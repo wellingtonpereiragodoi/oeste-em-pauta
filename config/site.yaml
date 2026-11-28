@@ -13,10 +13,36 @@ contato: contato@oesteempauta.com
 
 fuso: America/Sao_Paulo
 
-# Redes sociais (bloco "Siga" na página inicial). Deixe vazio o que ainda não existe.
+# ---------------------------------------------------------------------------
+# REDES SOCIAIS OFICIAIS — arquivo central. Preencha só o que já existe:
+# o que ficar vazio some do site (cabeçalho, rodapé, box "Siga", /links e JSON-LD).
+# ---------------------------------------------------------------------------
 redes:
-  instagram: oesteempauta          # usuário, sem @
-  whatsapp_canal: ""               # link do canal, ex.: https://whatsapp.com/channel/XXXX
+  instagram: oesteempauta          # usuário, sem @  → instagram.com/oesteempauta
+  tiktok: ""                       # usuário, sem @  → ex.: oesteempauta
+  facebook: ""                     # nome da página  → ex.: oesteempauta (facebook.com/oesteempauta)
+  youtube: ""                      # identificador com @ → ex.: @oesteempauta
+  whatsapp_canal: ""               # link completo do canal, ex.: https://whatsapp.com/channel/XXXX
+  x: ""                            # usuário do X/Twitter, sem @ (opcional; usado no twitter:site)
+
+# Vídeos curtos em destaque na home (seção "Na Rede"). Cole o link do Reels, TikTok ou
+# YouTube Shorts. "capa" é opcional (imagem em static/, ex.: static/videos/natal.jpg);
+# sem capa, YouTube usa a miniatura oficial e os demais usam um cartão com a marca.
+# O vídeo só carrega o player externo quando o leitor toca nele (não pesa no carregamento).
+videos: []
+#  - titulo: "Natal Encantado de Barueri: veja a programação"
+#    url: https://www.tiktok.com/@oesteempauta/video/1234567890123456789
+#    capa: static/videos/natal-barueri.jpg
+
+# ---------------------------------------------------------------------------
+# MÉTRICAS — os IDs ficam de preferência nas variáveis de ambiente da Cloudflare Pages
+# (Settings → Variables): GA4_ID, META_PIXEL_ID, TIKTOK_PIXEL_ID. Se a variável existir,
+# ela vence o valor abaixo. Vazio = script não é carregado.
+# ---------------------------------------------------------------------------
+metricas:
+  ga4: ""                          # ex.: G-XXXXXXXXXX
+  meta_pixel: ""                   # ex.: 123456789012345
+  tiktok_pixel: ""                 # ex.: CXXXXXXXXXXXXXXXXXXX
 
 # Cidades e bairros usados para filtrar notícias regionais e marcar a cidade de cada notícia.
 # A chave é o nome da cidade; a lista são termos que indicam aquela cidade.

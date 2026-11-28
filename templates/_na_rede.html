@@ -1,0 +1,32 @@
+{# Seção "Na Rede / Vídeos Curtos" da home. Leve: nenhum script de Instagram/TikTok/YouTube é carregado
+   até o leitor tocar no vídeo (fachada). Vídeos vêm de `videos:` no config/site.yaml. #}
+{% set redes_video = redes | selectattr("chave", "in", ["tiktok", "instagram", "youtube"]) | list %}
+{% if videos or redes_video %}
+<section class="na-rede" aria-labelledby="na-rede-titulo">
+  <div class="na-rede-cabeca">
+    <h2 class="secao-titulo" id="na-rede-titulo">Na Rede <span>· Vídeos curtos</span></h2>
+    {% if redes_video %}
+    <p class="na-rede-perfis">{% for r in redes_video %}<a href="{{ r.url }}" target="_blank" rel="noopener" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="home_na_rede">{% set tam = 16 %}{% include "_icone.html" %}{{ r.curto }}</a>{% endfor %}</p>
+    {% endif %}
+  </div>
+  {% if videos %}
+  <div class="videos">
+    {% for v in videos %}
+    <div class="video" data-video>
+      <a class="video-fachada" href="{{ v.url }}" target="_blank" rel="noopener"{% if v.embed %} data-embed="{{ v.embed }}"{% endif %}
+         data-evento="video_play" data-rede="{{ v.rede or 'link' }}" data-item="{{ v.titulo }}" aria-label="Assistir: {{ v.titulo }}">
+        {% if v.capa %}<img src="{{ v.capa if v.capa.startswith('http') else raiz ~ v.capa }}" alt="" loading="lazy" decoding="async" width="270" height="480">{% endif %}
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
+        <span class="video-info">
+          {% if v.rede %}<span class="video-rede">{{ v.rede | replace("youtube", "YouTube") | replace("tiktok", "TikTok") | replace("instagram", "Instagram") }}</span>{% endif %}
+          <span class="video-titulo">{{ v.titulo }}</span>
+        </span>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="na-rede-vazio">Resumo do dia, Radar de Empregos e Plantão Oeste em vídeos de 1 minuto. Siga e assista nas redes.</p>
+  {% endif %}
+</section>
+{% endif %}

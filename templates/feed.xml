@@ -1,17 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>{{ site.nome }}</title>
   <link>{{ site.url }}/</link>
+  <atom:link href="{{ feed_url }}" rel="self" type="application/rss+xml"/>
   <description>{{ site.slogan }}</description>
   <language>pt-BR</language>
+  <copyright>© {{ ano }} {{ site.nome }}</copyright>
+  <lastBuildDate>{{ atualizado }}</lastBuildDate>
+  <ttl>60</ttl>
+  <image>
+    <url>{{ site.url }}/static/marca/icone-192.png</url>
+    <title>{{ site.nome }}</title>
+    <link>{{ site.url }}/</link>
+  </image>
   {% for p in posts %}
   <item>
     <title>{{ p.titulo }}</title>
     <link>{{ site.url }}/posts/{{ p.slug }}.html</link>
     <guid isPermaLink="true">{{ site.url }}/posts/{{ p.slug }}.html</guid>
     <pubDate>{{ p.data_rss }}</pubDate>
+    <dc:creator>{{ site.nome }}</dc:creator>
     <description>{{ p.descricao }}</description>
+    {% for e in p.editorias %}<category domain="{{ site.url }}/editoria">{{ e }}</category>
+    {% endfor %}{% for c in p.cidades %}<category domain="{{ site.url }}/cidade">{{ c }}</category>
+    {% endfor %}{% if p.imagem_bytes %}<enclosure url="{{ p.og_imagem }}" length="{{ p.imagem_bytes }}" type="image/{{ 'png' if p.og_imagem.endswith('.png') else 'jpeg' }}"/>
+    {% endif %}<media:content url="{{ p.og_imagem }}" medium="image" width="1200" height="630"/>
+    <media:thumbnail url="{{ p.og_imagem }}" width="1200" height="630"/>
     <content:encoded>{{ p.html }}</content:encoded>
   </item>
   {% endfor %}

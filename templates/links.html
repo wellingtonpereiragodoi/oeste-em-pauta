@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{# Página de "link na bio": oesteempauta.com/links (e /redes). Sem cabeçalho/rodapé do site para abrir
+   instantâneo no navegador interno do Instagram/TikTok. Os parâmetros utm_* recebidos são repassados
+   aos links internos por static/social.js (atributo data-preservar-utm). #}
+{% block titulo %}{{ site.nome }} · Links oficiais{% endblock %}
+{% block descricao %}Últimas notícias, vagas de emprego, cursos gratuitos e alertas da Região Oeste da Grande SP. Siga o {{ site.nome }} nas redes.{% endblock %}
+{% block og_titulo %}{{ site.nome }} — Notícias, vagas e alertas da Região Oeste{% endblock %}
+{% block corpo_classe %} class="pagina-links" data-preservar-utm{% endblock %}
+{% block corpo %}
+{% set atalhos = [
+  ("empregos", "Empregos", "Vagas abertas hoje"),
+  ("cursos-gratuitos", "Cursos gratuitos", "Inscrições abertas"),
+  ("seguranca", "Segurança", "Plantão Oeste"),
+  ("politica", "Política", "Prefeituras e Câmaras"),
+] %}
+<main class="links">
+  <header class="links-cabeca">
+    <img src="static/marca/icone.svg" alt="" width="84" height="84">
+    <h1>{{ site.nome }}</h1>
+    <p>{{ site.slogan }}</p>
+  </header>
+
+  <a class="links-principal" href="{{ ('posts/' ~ ultimo_post.slug ~ '.html') if ultimo_post else 'index.html' }}"
+     data-evento="link_bio" data-item="ultimas_noticias">
+    <span class="links-pulso" aria-hidden="true"></span>
+    <strong>Últimas Notícias e Vagas de Hoje</strong>
+    {% if ultimo_post %}<small>{{ ultimo_post.data_curta }} · {{ ultimo_post.titulo | truncate(70) }}</small>{% endif %}
+  </a>
+
+  {% if rede.whatsapp_canal %}
+  <a class="links-botao links-zap" href="{{ rede.whatsapp_canal.url }}" target="_blank" rel="noopener"
+     data-evento="seguir_rede" data-rede="whatsapp_canal" data-local="links">
+    {% set r = rede.whatsapp_canal %}{% set tam = 22 %}{% include "_icone.html" %}
+    <span><strong>Alertas no WhatsApp</strong><small>Entre no canal oficial — grátis</small></span>
+  </a>
+  {% endif %}
+
+  <h2 class="links-secao">Editorias</h2>
+  <nav class="links-atalhos" aria-label="Editorias">
+    {% for s, nome, sub in atalhos %}
+    <a class="ed-{{ s }}" href="editoria/{{ s }}.html" data-evento="link_bio" data-item="editoria_{{ s }}"><strong>{{ nome }}</strong><small>{{ sub }}</small></a>
+    {% endfor %}
+  </nav>
+
+  <h2 class="links-secao">Sua cidade</h2>
+  <nav class="links-cidades" aria-label="Cidades">
+    {% for c in cidades %}<a href="cidade/{{ c.slug }}.html" data-evento="link_bio" data-item="cidade_{{ c.slug }}">{{ c.nome }}</a>{% endfor %}
+  </nav>
+
+  {% set seguir = redes | rejectattr("chave", "equalto", "whatsapp_canal") | list %}
+  {% if seguir %}
+  <h2 class="links-secao">Siga o {{ site.nome }}</h2>
+  <div class="links-redes">
+    {% for r in seguir %}
+    <a class="links-rede rede-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener"
+       data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="links">
+      {% set tam = 24 %}{% include "_icone.html" %}
+      <span><strong>{{ r.nome }}</strong>{% if r.usuario %}<small>@{{ r.usuario }}</small>{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <footer class="links-rodape">
+    <a href="index.html" data-evento="link_bio" data-item="site">oesteempauta.com</a> ·
+    <a href="busca.html">Buscar</a> · <a href="anuncie.html">Anuncie</a> ·
+    <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>
+  </footer>
+</main>
+{% endblock %}

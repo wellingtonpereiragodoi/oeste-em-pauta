@@ -1,0 +1,2 @@
+{# Ícone SVG de uma rede social. Uso: {% set r = ... %}{% include "_icone.html" %}  (tamanho em `tam`, padrão 20) #}
+<svg viewBox="0 0 24 24" width="{{ tam or 20 }}" height="{{ tam or 20 }}" aria-hidden="true" focusable="false">{{ r.icone | safe }}</svg>

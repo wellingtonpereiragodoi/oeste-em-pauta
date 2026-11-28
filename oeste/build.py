@@ -16,10 +16,12 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from . import social
 from .classify import EDITORIAS
 from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, normalizar
 
 SAIDA = RAIZ / "_site"
+OG_PADRAO = "{url}/static/marca/og-padrao.jpg"
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
@@ -34,8 +36,9 @@ def ler_post(caminho: Path) -> dict:
         data = date.fromisoformat(data)
     data = data or date.fromisoformat(caminho.stem)
     html = markdown.markdown(corpo, extensions=["extra", "sane_lists"])
+    html = saiba_mais(html)
     # links externos abrem em nova aba
-    html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', html)
+    html = re.sub(r'<a href="(https?://[^"]+)"(?! target)', r'<a href="\1" target="_blank" rel="noopener"', html)
     editorias = [ed for ed in EDITORIAS.values() if f"<h2>{ed}</h2>" in html]
     return {
         "slug": caminho.stem,
@@ -45,7 +48,28 @@ def ler_post(caminho: Path) -> dict:
         "data_curta": f"{data.day} {MESES[data.month - 1]} {data.year}",
         "html": html,
         "editorias": editorias,
+        # imagem de compartilhamento própria (opcional, 1200x630): caminho em static/ ou URL
+        "imagem": str(meta.get("imagem") or ""),
     }
+
+
+LINK_FONTE = re.compile(r'<a href="(https?://[^"]+)"[^>]*>(.*?)</a>')
+LINHA_FONTE = re.compile(r"<em>Fonte: (.*?)</em>", re.S)
+
+
+def saiba_mais(html: str) -> str:
+    """Troca '*Fonte: [Nome](url)*' por 'Fonte: Nome · Saiba mais →' (o link vai no 'Saiba mais').
+    O nome da fonte continua visível como crédito; o post em Markdown não muda."""
+    def trocar(m: re.Match) -> str:
+        fontes = LINK_FONTE.findall(m[1])
+        if not fontes:
+            return m[0]
+        itens = [f'<span class="fonte-nome">{nome}</span> <a class="saiba-mais" href="{url}" target="_blank" '
+                 f'rel="noopener" aria-label="Saiba mais no site {nome} (abre em nova aba)">Saiba mais →</a>'
+                 for url, nome in fontes]
+        rotulo = "Fontes" if len(itens) > 1 else "Fonte"
+        return f'<em class="fonte">{rotulo}: {" · ".join(itens)}</em>'
+    return LINHA_FONTE.sub(trocar, html)
 
 
 def slug(texto: str) -> str:
@@ -96,6 +120,7 @@ def construir() -> int:
         loader=FileSystemLoader(RAIZ / "templates"),
         autoescape=select_autoescape(["html", "xml"]),
     )
+    env.filters["utm"] = social.com_utm
     arquivos = sorted(PASTA_POSTS.glob("*.md")) if PASTA_POSTS.exists() else []
     posts, noticias = [], []
     for arq in arquivos:
@@ -105,8 +130,14 @@ def construir() -> int:
         noticias.extend(p["noticias"])
     posts.sort(key=lambda p: p["data"], reverse=True)
     noticias.sort(key=lambda n: n["data"], reverse=True)
+    hora_pub = datetime.min.time().replace(hour=7)
     for p in posts:
         p["cidades"] = sorted({c for n in p["noticias"] for c in n["cidades"]})
+        publicado = datetime.combine(p["data"], hora_pub, fuso(site))
+        p["data_iso"] = publicado.isoformat()
+        p["data_rss"] = format_datetime(publicado)
+        p["url"] = social.url_publica(site, f"posts/{p['slug']}.html")
+        p["og_imagem"] = social.url_absoluta(site, p["imagem"]) or OG_PADRAO.format(url=site["url"].rstrip("/"))
     fontes = [f for f in config_fontes() if f.get("ativo", True)]
 
     editorias = [{"nome": e, "slug": slug(e)} for e in EDITORIAS.values()]
@@ -131,18 +162,30 @@ def construir() -> int:
                   {"src": "/static/marca/icone-512.png", "sizes": "512x512", "type": "image/png"}],
     }, ensure_ascii=False), encoding="utf-8")
 
+    redes = social.redes_ativas(site)
     comum = {"site": site, "ano": datetime.now(fuso(site)).year, "editorias": editorias, "cidades": cidades,
-             "slug": slug}
+             "slug": slug, "redes": redes, "rede": {r["chave"]: r for r in redes},
+             "metricas": social.metricas(site), "videos": social.videos(site),
+             "og_padrao": OG_PADRAO.format(url=site["url"].rstrip("/")),
+             "ld_organizacao": social.json_ld(social.organizacao(site)),
+             "ultimo_post": posts[0] if posts else None}
 
     def gravar(destino: str, modelo: str, raiz: str = "", **extra) -> None:
+        extra.setdefault("pagina_url", social.url_publica(site, destino))
         (SAIDA / destino).write_text(env.get_template(modelo).render(**comum, raiz=raiz, **extra), encoding="utf-8")
 
     gravar("index.html", "index.html", posts=posts, ultimas=noticias[:6])
     for p in posts:
-        gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p)
+        ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
+        gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld)
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
     gravar("busca.html", "busca.html")
+    # página de "link na bio" (Instagram, TikTok, Facebook, YouTube): oesteempauta.com/links
+    gravar("links.html", "links.html")
+    # /redes é um apelido de /links (o _redirects vale na Cloudflare; o redes.html cobre outros servidores)
+    gravar("redes.html", "redirecionar.html", destino_url=social.url_publica(site, "links.html"))
+    (SAIDA / "_redirects").write_text("/redes /links 301\n/redes.html /links 301\n", encoding="utf-8")
 
     meses: dict = {}
     for p in posts:
@@ -165,11 +208,18 @@ def construir() -> int:
     (SAIDA / "busca.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
 
     # Feed RSS do próprio site: serve para ferramentas de newsletter (Beehiiv, Substack,
-    # Mailchimp) que enviam e-mail automaticamente a cada post novo.
+    # Mailchimp) e de agendamento nas redes (Meta Business Suite, Buffer, IFTTT, Zapier...).
+    # /rss.xml é o endereço oficial; /feed.xml continua igual para quem já assinou.
+    og = SAIDA / "static" / "marca" / "og-padrao.jpg"
     for p in posts:
-        p["data_rss"] = format_datetime(datetime.combine(p["data"], datetime.min.time(), fuso(site)).replace(hour=7))
-    (SAIDA / "feed.xml").write_text(
-        env.get_template("feed.xml").render(**comum, posts=posts[:20]), encoding="utf-8")
+        local = SAIDA / p["imagem"].lstrip("/") if p["imagem"] and not p["imagem"].startswith("http") else None
+        if not p["imagem"]:
+            local = og
+        p["imagem_bytes"] = local.stat().st_size if local and local.exists() else 0
+    for nome in ("rss.xml", "feed.xml"):
+        (SAIDA / nome).write_text(env.get_template("feed.xml").render(
+            **comum, posts=posts[:20], feed_url=f"{site['url'].rstrip('/')}/{nome}",
+            atualizado=format_datetime(datetime.now(fuso(site)))), encoding="utf-8")
     (SAIDA / ".nojekyll").write_text("")
     print(f"Site gerado em {SAIDA} com {len(posts)} post(s).")
     return 0

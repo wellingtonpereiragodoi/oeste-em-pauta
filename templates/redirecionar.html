@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>{{ site.nome }}</title>
+  <link rel="canonical" href="{{ destino_url }}">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ destino_url }}">
+  <script>location.replace({{ destino_url | tojson }} + location.search);</script>
+</head>
+<body><p><a href="{{ destino_url }}">Abrir os links do {{ site.nome }}</a></p></body>
+</html>

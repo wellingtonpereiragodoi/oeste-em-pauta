@@ -35,5 +35,5 @@ O nome "Oeste em Pauta" no cabeçalho é texto (Merriweather 900), não imagem: 
 4. **Agenda Cultural e Fim de Semana** — eventos gratuitos, shows e lazer.
 
 ## Redes no site
-Edite `redes:` em `config/site.yaml`. O bloco "Siga" da página inicial só mostra o que estiver preenchido
-(o botão do canal do WhatsApp aparece quando `whatsapp_canal` tiver o link).
+Tudo sai de um só lugar: `redes:` em `config/site.yaml` (código em `oeste/social.py`). O que estiver
+vazio some do site. Ver o guia completo em `docs/redes-sociais.md`.

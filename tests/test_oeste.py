@@ -314,3 +314,65 @@ def test_centro_paula_souza_so_oportunidades():
     item = lambda t: {"titulo": t, "link": "https://x/" + t[:5], "resumo": "", "publicado": momento}
     assert collect.enriquecer(item("Estudantes da Etec de Atibaia criam sistema"), fonte, SITE, momento) is None
     assert collect.enriquecer(item("Vestibulinho das Etecs recebe inscrições até sexta"), fonte, SITE, momento)
+
+
+# ---------------------------------------------------------------- integração social
+
+def test_social_utm_e_perfis():
+    from oeste import social
+    url = social.com_utm("https://oesteempauta.com/posts/x?utm_source=velho&a=1", "whatsapp", "share_button", "resumo_x")
+    assert url == "https://oesteempauta.com/posts/x?a=1&utm_source=whatsapp&utm_medium=share_button&utm_campaign=resumo_x"
+    site = {"url": "https://oesteempauta.com", "redes": {"instagram": "@oesteempauta", "tiktok": "", "youtube": "oeste",
+                                                          "whatsapp_canal": "https://whatsapp.com/channel/ABC"}}
+    redes = {r["chave"]: r["url"] for r in social.redes_ativas(site)}
+    assert redes == {"instagram": "https://www.instagram.com/oesteempauta/", "youtube": "https://www.youtube.com/@oeste",
+                     "whatsapp_canal": "https://whatsapp.com/channel/ABC"}
+    assert social.url_publica(site, "index.html") == "https://oesteempauta.com/"
+    assert social.url_publica(site, "posts/2026-11-28.html") == "https://oesteempauta.com/posts/2026-11-28"
+
+
+def test_social_videos_e_metricas(monkeypatch):
+    from oeste import social
+    vs = social.videos({"videos": [{"url": "https://www.youtube.com/shorts/abcDEF123"},
+                                   {"url": "https://www.tiktok.com/@oeste/video/7300000000000000000"},
+                                   {"url": "https://www.instagram.com/reel/XyZ_1/"}]})
+    assert [v["rede"] for v in vs] == ["youtube", "tiktok", "instagram"]
+    assert "youtube-nocookie.com/embed/abcDEF123" in vs[0]["embed"] and "i.ytimg.com" in vs[0]["capa"]
+    monkeypatch.setenv("GA4_ID", "G-ABC1234")
+    monkeypatch.delenv("META_PIXEL_ID", raising=False)
+    m = social.metricas({"metricas": {"ga4": "G-IGNORADO", "meta_pixel": "1234\"><script>"}})
+    assert m == {"ga4": "G-ABC1234"}  # variável de ambiente vence; ID estranho é ignorado
+    assert "<\\/script>" in social.json_ld({"x": "</script>"})
+
+
+def test_site_social_completo(pasta_temporaria, monkeypatch):
+    (pasta_temporaria / "posts").mkdir()
+    (pasta_temporaria / "posts" / "2026-11-24.md").write_text(
+        '---\ntitulo: "Vagas em Barueri"\ndata: 2026-11-24\ndescricao: "300 vagas abertas."\n---\n\n'
+        "## Empregos\n\n- **300 vagas em Barueri** (Barueri) — A Casa do Trabalhador abriu vagas. "
+        "*Fonte: [Jornal de Barueri](https://jornal.exemplo/vagas)*\n", encoding="utf-8")
+    original = util.config_site
+
+    def cfg():
+        c = original()
+        c["redes"] = {"instagram": "oesteempauta", "tiktok": "oesteempauta", "whatsapp_canal": "https://whatsapp.com/channel/ABC"}
+        return c
+    monkeypatch.setattr(build, "config_site", cfg)
+    build.construir()
+    site = pasta_temporaria / "_site"
+    post = (site / "posts" / "2026-11-24.html").read_text()
+    assert '<meta property="og:type" content="article">' in post
+    assert '<meta property="og:url" content="https://oesteempauta.com/posts/2026-11-24">' in post
+    assert '"@type":"NewsArticle"' in post and '"sameAs":["https://www.instagram.com/oesteempauta/"' in post
+    assert "utm_source%3Dwhatsapp%26utm_medium%3Dshare_button" in post
+    assert "utm_source=social_copy" in post and "data-compartilhar-nativo" in post
+    assert 'class="siga"' in post and "https://www.tiktok.com/@oesteempauta" in post
+    links = (site / "links.html").read_text()
+    assert "Últimas Notícias e Vagas de Hoje" in links and "posts/2026-11-24.html" in links and "data-preservar-utm" in links
+    assert "/redes /links 301" in (site / "_redirects").read_text()
+    import xml.dom.minidom
+    for nome in ("rss.xml", "feed.xml"):
+        xml.dom.minidom.parse(str(site / nome))
+    rss = (site / "rss.xml").read_text()
+    assert '<category domain="https://oesteempauta.com/cidade">Barueri</category>' in rss
+    assert '<enclosure url="https://oesteempauta.com/static/marca/og-padrao.jpg"' in rss

@@ -1,0 +1,135 @@
+/* Oeste em Pauta — compartilhamento, captação de seguidores e eventos de métricas.
+   Sem dependências; carregado com defer. Funciona mesmo sem GA4/Meta Pixel/TikTok Pixel configurados. */
+(function () {
+  "use strict";
+
+  /* ---------- métricas: um evento vai para todas as ferramentas ativas ---------- */
+  function rastrear(nome, dados) {
+    dados = dados || {};
+    try { if (typeof window.gtag === "function") window.gtag("event", nome, dados); } catch (e) {}
+    try {
+      if (typeof window.fbq === "function") {
+        window.fbq("trackCustom", nome === "share" ? "Compartilhar" : nome === "seguir_rede" ? "SeguirRede" : nome, dados);
+      }
+    } catch (e) {}
+    try {
+      if (window.ttq && typeof window.ttq.track === "function") {
+        window.ttq.track("ClickButton", {
+          content_id: dados.item_id || dados.rede || nome,
+          content_type: "product", // exigido pelo TikTok; o detalhe vai em description
+          description: nome + ":" + (dados.method || dados.rede || dados.item_id || "")
+        });
+      }
+    } catch (e) {}
+  }
+  window.oepRastrear = rastrear;
+
+  function dadosDoElemento(el) {
+    var nome = el.getAttribute("data-evento");
+    if (nome === "share") {
+      return [nome, { method: el.getAttribute("data-metodo"), content_type: el.getAttribute("data-tipo") || "resumo",
+                      item_id: el.getAttribute("data-item") }];
+    }
+    if (nome === "seguir_rede") {
+      return [nome, { rede: el.getAttribute("data-rede"), local: el.getAttribute("data-local") }];
+    }
+    return [nome, { item_id: el.getAttribute("data-item"), rede: el.getAttribute("data-rede") || undefined }];
+  }
+
+  document.addEventListener("click", function (ev) {
+    var el = ev.target.closest && ev.target.closest("[data-evento]");
+    // botões de copiar/compartilhar nativo disparam o evento só quando a ação dá certo
+    if (!el || el.hasAttribute("data-copiar") || el.hasAttribute("data-compartilhar-nativo")) return;
+    var d = dadosDoElemento(el);
+    rastrear(d[0], d[1]);
+  });
+
+  /* ---------- aviso curto ao lado dos botões ---------- */
+  function avisar(botao, texto) {
+    var barra = botao.closest(".compartilhar, .card-acoes");
+    var alvo = barra && barra.querySelector(".compartilhar-aviso");
+    if (!alvo && barra) {
+      alvo = document.createElement("span");
+      alvo.className = "compartilhar-aviso";
+      alvo.setAttribute("role", "status");
+      barra.appendChild(alvo);
+    }
+    if (!alvo) return;
+    alvo.textContent = texto;
+    alvo.classList.add("visivel");
+    clearTimeout(alvo._t);
+    alvo._t = setTimeout(function () { alvo.classList.remove("visivel"); }, 3200);
+  }
+
+  /* ---------- copiar link ---------- */
+  function copiar(texto) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    return new Promise(function (ok, erro) {
+      var t = document.createElement("textarea");
+      t.value = texto; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy") ? ok() : erro(); } catch (e) { erro(e); }
+      document.body.removeChild(t);
+    });
+  }
+
+  document.querySelectorAll("[data-copiar]").forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      copiar(b.getAttribute("data-url")).then(function () {
+        b.classList.add("ok");
+        avisar(b, "Link copiado para colar no Instagram/TikTok!");
+        setTimeout(function () { b.classList.remove("ok"); }, 2000);
+        var d = dadosDoElemento(b); rastrear(d[0], d[1]);
+      }, function () { avisar(b, "Não deu para copiar. Segure o dedo no endereço do navegador."); });
+    });
+  });
+
+  /* ---------- Web Share API (gaveta nativa do Android/iOS) ---------- */
+  if (navigator.share) {
+    document.querySelectorAll("[data-compartilhar-nativo]").forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        var dados = { title: b.getAttribute("data-titulo"), url: b.getAttribute("data-url") };
+        var texto = b.getAttribute("data-texto");
+        if (texto) dados.text = texto;
+        navigator.share(dados).then(function () {
+          var d = dadosDoElemento(b); rastrear(d[0], d[1]);
+        }).catch(function () { /* leitor fechou a gaveta */ });
+      });
+    });
+    // no celular, a gaveta nativa substitui o botão do Facebook (que continua no desktop)
+    document.documentElement.classList.add("tem-share-nativo");
+  }
+
+  /* ---------- vídeos curtos: carrega o player só no toque (fachada leve) ---------- */
+  document.querySelectorAll("[data-video] [data-embed]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; // abrir em nova aba continua funcionando
+      ev.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = a.getAttribute("data-embed");
+      f.title = a.getAttribute("aria-label") || "Vídeo";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; clipboard-write";
+      f.allowFullscreen = true;
+      f.loading = "lazy";
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      a.parentNode.replaceChild(f, a);
+    });
+  });
+
+  /* ---------- /links: repassa utm_* recebidos para os links internos ---------- */
+  if (document.body && document.body.hasAttribute("data-preservar-utm")) {
+    var recebidos = new URLSearchParams(location.search), utm = [];
+    recebidos.forEach(function (v, k) { if (/^utm_/.test(k)) utm.push([k, v]); });
+    if (utm.length) {
+      document.querySelectorAll("a[href]").forEach(function (a) {
+        var url;
+        try { url = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
+        if (url.origin !== location.origin) return;
+        utm.forEach(function (p) { if (!url.searchParams.has(p[0])) url.searchParams.set(p[0], p[1]); });
+        a.href = url.toString();
+      });
+    }
+  }
+})();

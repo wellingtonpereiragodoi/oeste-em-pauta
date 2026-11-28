@@ -1,0 +1,18 @@
+{# Box editorial "Siga o Oeste em Pauta" (fim de cada resumo). Só aparece se houver alguma rede preenchida. #}
+{% set siga = redes | selectattr("chave", "in", ["whatsapp_canal", "instagram", "tiktok", "facebook"]) | list %}
+{% if siga %}
+<aside class="siga" aria-labelledby="siga-titulo">
+  <p class="siga-selo">Siga o {{ site.nome }}</p>
+  <h2 id="siga-titulo">Receba alertas de vagas, trânsito e notícias da Região Oeste em tempo real</h2>
+  <p class="siga-texto">Santana de Parnaíba, Barueri, Osasco, Carapicuíba, Itapevi, Jandira, Cotia, Cajamar e Pirapora — tudo no seu celular.</p>
+  <div class="siga-botoes">
+    {% for r in siga %}
+    <a class="siga-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener"
+       data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="{{ local_siga or 'box_siga' }}">
+      {% set tam = 18 %}{% include "_icone.html" %}
+      <span>{% if r.chave == "whatsapp_canal" %}Entrar no canal{% elif r.chave == "instagram" and r.usuario %}@{{ r.usuario }}{% else %}{{ r.curto }}{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+</aside>
+{% endif %}

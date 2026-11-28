@@ -1,15 +1,19 @@
 {% extends "base.html" %}
 {% block titulo %}{{ post.titulo }} · {{ site.nome }}{% endblock %}
 {% block descricao %}{{ post.descricao or site.slogan }}{% endblock %}
+{% block og_tipo %}article{% endblock %}
+{% block og_titulo %}{{ post.titulo }}{% endblock %}
+{% block og_imagem %}{{ post.og_imagem }}{% endblock %}
 {% block cabeca %}
-  {% set endereco = site.url ~ "/posts/" ~ post.slug ~ ".html" %}
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{{ post.titulo }}">
-  <meta property="og:description" content="{{ post.descricao or site.slogan }}">
-  <meta property="og:url" content="{{ endereco }}">
+  <meta property="article:published_time" content="{{ post.data_iso }}">
+  <meta property="article:modified_time" content="{{ post.data_iso }}">
+  {% if rede.facebook %}<meta property="article:publisher" content="{{ rede.facebook.url }}">{% endif %}
+  {% for e in post.editorias %}<meta property="article:section" content="{{ e }}">
+  {% endfor %}{% for c in post.cidades %}<meta property="article:tag" content="{{ c }}">
+  {% endfor %}<script type="application/ld+json">{{ ld_artigo | safe }}</script>
 {% endblock %}
 {% block conteudo %}
-{% set endereco = site.url ~ "/posts/" ~ post.slug ~ ".html" %}
+{% set endereco = post.url %}
 <article class="post">
   <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a> · {{ post.data_curta }}</p>
   <h1>{{ post.titulo }}</h1>
@@ -19,6 +23,7 @@
     {{ post.html | safe }}
   </div>
   {% include "_compartilhar.html" %}
+  {% set local_siga = "fim_da_materia" %}{% include "_siga.html" %}
   <p class="aviso">Resumo produzido a partir das fontes indicadas em cada notícia e revisado antes da publicação.
     Encontrou um erro? Escreva para <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
 </article>

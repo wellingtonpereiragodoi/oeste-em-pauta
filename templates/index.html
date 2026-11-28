@@ -21,20 +21,20 @@
     {% if destaque.descricao %}<p class="desc">{{ destaque.descricao }}</p>{% endif %}
     <p class="etiquetas">{% for e in destaque.editorias %}<a class="etiqueta ed-{{ slug(e) }}" href="editoria/{{ slug(e) }}.html">{{ e }}</a>{% endfor %}</p>
     <a class="botao" href="posts/{{ destaque.slug }}.html">Ler o resumo completo</a>
-    {% set post = destaque %}{% set endereco = site.url ~ "/posts/" ~ destaque.slug ~ ".html" %}
+    {% set post = destaque %}{% set endereco = destaque.url %}
     {% include "_compartilhar.html" %}
   </article>
 
-  {% if site.redes and (site.redes.instagram or site.redes.whatsapp_canal) %}
-  <aside class="seguir">
+  {% set seguir = redes | rejectattr("chave", "equalto", "x") | list %}
+  {% if seguir %}
+  <aside class="seguir{% if seguir | length > 2 %} seguir-muitas{% endif %}">
     <img src="static/marca/icone.svg" alt="" width="52" height="52">
     <div class="seguir-texto">
       <strong>Receba as notícias da sua cidade primeiro</strong>
       <p>Siga o {{ site.nome }} e fique por dentro de vagas, cursos e alertas da Região Oeste.</p>
     </div>
     <div class="seguir-botoes">
-      {% if site.redes.instagram %}<a class="seguir-insta" href="https://instagram.com/{{ site.redes.instagram }}" target="_blank" rel="noopener">@{{ site.redes.instagram }}</a>{% endif %}
-      {% if site.redes.whatsapp_canal %}<a class="seguir-zap" href="{{ site.redes.whatsapp_canal }}" target="_blank" rel="noopener">Canal de alertas no WhatsApp</a>{% endif %}
+      {% for r in seguir %}<a class="seguir-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="home_seguir">{% set tam = 16 %}{% include "_icone.html" %}<span>{% if r.chave == "instagram" and r.usuario %}@{{ r.usuario }}{% elif r.chave == "whatsapp_canal" %}Canal de alertas{% else %}{{ r.curto }}{% endif %}</span></a>{% endfor %}
     </div>
   </aside>
   {% endif %}
@@ -45,6 +45,8 @@
     {% for n in ultimas %}{% include "_noticia.html" %}{% endfor %}
   </div>
   {% endif %}
+
+  {% include "_na_rede.html" %}
 
   <h2 class="secao-titulo">Notícias da sua cidade</h2>
   <div class="cidades">

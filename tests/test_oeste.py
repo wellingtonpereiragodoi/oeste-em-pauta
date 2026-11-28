@@ -375,4 +375,7 @@ def test_site_social_completo(pasta_temporaria, monkeypatch):
         xml.dom.minidom.parse(str(site / nome))
     rss = (site / "rss.xml").read_text()
     assert '<category domain="https://oesteempauta.com/cidade">Barueri</category>' in rss
+    # fonte: nome como crédito e o link no "Saiba mais →"
+    assert '<span class="fonte-nome">Jornal de Barueri</span> <a class="saiba-mais" href="https://jornal.exemplo/vagas"' in post
+    assert "Saiba mais →</a>" in (site / "index.html").read_text()
     assert '<enclosure url="https://oesteempauta.com/static/marca/og-padrao.jpg"' in rss

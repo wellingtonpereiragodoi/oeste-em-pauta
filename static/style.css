@@ -406,3 +406,13 @@ a.etiqueta:hover { border-color: currentColor; }
   .seguir-botoes { grid-column: 1 / -1; }
   .compartilhar .face span { display: none; }
 }
+
+/* crédito da fonte + "Saiba mais →" (link para a matéria original) */
+.fonte-nome { font-weight: 600; color: var(--suave); }
+a.saiba-mais, .texto li em a.saiba-mais, .card-fonte a.saiba-mais {
+  display: inline-block; margin-left: 4px; font-weight: 700; font-style: normal; white-space: nowrap;
+  color: var(--acento-escuro); text-decoration: none; border-bottom: 1.5px solid rgba(181, 61, 14, .35);
+  transition: color .15s, border-color .15s;
+}
+a.saiba-mais:hover, .texto li em a.saiba-mais:hover, .card-fonte a.saiba-mais:hover { color: var(--laranja); border-bottom-color: var(--laranja); }
+.card-fonte .card-resumo { color: var(--suave); }

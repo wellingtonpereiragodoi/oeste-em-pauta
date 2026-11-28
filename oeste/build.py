@@ -36,8 +36,9 @@ def ler_post(caminho: Path) -> dict:
         data = date.fromisoformat(data)
     data = data or date.fromisoformat(caminho.stem)
     html = markdown.markdown(corpo, extensions=["extra", "sane_lists"])
+    html = saiba_mais(html)
     # links externos abrem em nova aba
-    html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', html)
+    html = re.sub(r'<a href="(https?://[^"]+)"(?! target)', r'<a href="\1" target="_blank" rel="noopener"', html)
     editorias = [ed for ed in EDITORIAS.values() if f"<h2>{ed}</h2>" in html]
     return {
         "slug": caminho.stem,
@@ -50,6 +51,25 @@ def ler_post(caminho: Path) -> dict:
         # imagem de compartilhamento própria (opcional, 1200x630): caminho em static/ ou URL
         "imagem": str(meta.get("imagem") or ""),
     }
+
+
+LINK_FONTE = re.compile(r'<a href="(https?://[^"]+)"[^>]*>(.*?)</a>')
+LINHA_FONTE = re.compile(r"<em>Fonte: (.*?)</em>", re.S)
+
+
+def saiba_mais(html: str) -> str:
+    """Troca '*Fonte: [Nome](url)*' por 'Fonte: Nome · Saiba mais →' (o link vai no 'Saiba mais').
+    O nome da fonte continua visível como crédito; o post em Markdown não muda."""
+    def trocar(m: re.Match) -> str:
+        fontes = LINK_FONTE.findall(m[1])
+        if not fontes:
+            return m[0]
+        itens = [f'<span class="fonte-nome">{nome}</span> <a class="saiba-mais" href="{url}" target="_blank" '
+                 f'rel="noopener" aria-label="Saiba mais no site {nome} (abre em nova aba)">Saiba mais →</a>'
+                 for url, nome in fontes]
+        rotulo = "Fontes" if len(itens) > 1 else "Fonte"
+        return f'<em class="fonte">{rotulo}: {" · ".join(itens)}</em>'
+    return LINHA_FONTE.sub(trocar, html)
 
 
 def slug(texto: str) -> str:

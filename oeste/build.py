@@ -121,6 +121,15 @@ def construir() -> int:
     for pasta in ("posts", "editoria", "cidade"):
         (SAIDA / pasta).mkdir(parents=True)
     shutil.copytree(RAIZ / "static", SAIDA / "static")
+    # ícones na raiz, onde navegadores e o WhatsApp procuram por padrão
+    for nome in ("favicon.ico", "apple-touch-icon.png"):
+        shutil.copy(RAIZ / "static" / "marca" / nome, SAIDA / nome)
+    (SAIDA / "site.webmanifest").write_text(json.dumps({
+        "name": site["nome"], "short_name": site["nome"], "lang": "pt-BR", "start_url": "/",
+        "display": "standalone", "background_color": "#F8F6F2", "theme_color": "#0F223D",
+        "icons": [{"src": "/static/marca/icone-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/static/marca/icone-512.png", "sizes": "512x512", "type": "image/png"}],
+    }, ensure_ascii=False), encoding="utf-8")
 
     comum = {"site": site, "ano": datetime.now(fuso(site)).year, "editorias": editorias, "cidades": cidades,
              "slug": slug}

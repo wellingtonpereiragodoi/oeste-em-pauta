@@ -13,6 +13,11 @@ contato: contato@oesteempauta.com
 
 fuso: America/Sao_Paulo
 
+# Redes sociais (bloco "Siga" na página inicial). Deixe vazio o que ainda não existe.
+redes:
+  instagram: oesteempauta          # usuário, sem @
+  whatsapp_canal: ""               # link do canal, ex.: https://whatsapp.com/channel/XXXX
+
 # Cidades e bairros usados para filtrar notícias regionais e marcar a cidade de cada notícia.
 # A chave é o nome da cidade; a lista são termos que indicam aquela cidade.
 cidades:

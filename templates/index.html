@@ -6,6 +6,13 @@
     Osasco, Carapicuíba, Itapevi, Jandira, Cotia, Cajamar e Pirapora do Bom Jesus.</p>
 </section>
 
+<nav class="filtro-cidades" aria-label="Filtrar por cidade">
+  <span class="filtro-rotulo">Sua cidade:</span>
+  <div class="filtro-itens">
+    {% for c in cidades %}<a href="cidade/{{ c.slug }}.html">{{ c.nome }}</a>{% endfor %}
+  </div>
+</nav>
+
 {% if posts %}
   {% set destaque = posts[0] %}
   <article class="destaque">
@@ -14,7 +21,23 @@
     {% if destaque.descricao %}<p class="desc">{{ destaque.descricao }}</p>{% endif %}
     <p class="etiquetas">{% for e in destaque.editorias %}<a class="etiqueta ed-{{ slug(e) }}" href="editoria/{{ slug(e) }}.html">{{ e }}</a>{% endfor %}</p>
     <a class="botao" href="posts/{{ destaque.slug }}.html">Ler o resumo completo</a>
+    {% set post = destaque %}{% set endereco = site.url ~ "/posts/" ~ destaque.slug ~ ".html" %}
+    {% include "_compartilhar.html" %}
   </article>
+
+  {% if site.redes and (site.redes.instagram or site.redes.whatsapp_canal) %}
+  <aside class="seguir">
+    <img src="static/marca/icone.svg" alt="" width="52" height="52">
+    <div class="seguir-texto">
+      <strong>Receba as notícias da sua cidade primeiro</strong>
+      <p>Siga o {{ site.nome }} e fique por dentro de vagas, cursos e alertas da Região Oeste.</p>
+    </div>
+    <div class="seguir-botoes">
+      {% if site.redes.instagram %}<a class="seguir-insta" href="https://instagram.com/{{ site.redes.instagram }}" target="_blank" rel="noopener">@{{ site.redes.instagram }}</a>{% endif %}
+      {% if site.redes.whatsapp_canal %}<a class="seguir-zap" href="{{ site.redes.whatsapp_canal }}" target="_blank" rel="noopener">Canal de alertas no WhatsApp</a>{% endif %}
+    </div>
+  </aside>
+  {% endif %}
 
   {% if ultimas %}
   <h2 class="secao-titulo">Últimas notícias</h2>

@@ -1,19 +1,34 @@
+/* Oeste em Pauta — identidade visual (Manual de Marca, nov/2026) */
+@font-face { font-family: "Merriweather"; font-weight: 700; font-display: swap;
+  src: url("fontes/merriweather-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Merriweather"; font-weight: 900; font-display: swap;
+  src: url("fontes/merriweather-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap;
+  src: url("fontes/inter-latin-wght-normal.woff2") format("woff2"); }
+
 :root {
-  --fundo: #f6f3ee;
+  /* paleta oficial */
+  --marinho: #0F223D;        /* Azul-Marinho Profundo: marca, navegação, rodapé */
+  --laranja: #E8531A;        /* Laranja Pauta: destaques, alertas, botões */
+  --offwhite: #F8F6F2;       /* Off-White Editorial: fundo */
+  --carvao: #18181B;         /* Carvão Texto: manchetes e corpo */
+  --verde: #15803D;          /* Verde Utilidade: empregos e cursos */
+
+  --fundo: var(--offwhite);
   --papel: #ffffff;
-  --tinta: #16181b;
-  --suave: #5b6068;
-  --linha: #e4ded3;
-  --acento: #c2410c;
-  --acento-escuro: #9a3412;
-  --acento-claro: #fff1e6;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --tinta: var(--carvao);
+  --suave: #55595f;
+  --linha: #e6e1d8;
+  --acento: var(--laranja);
+  --acento-escuro: #B53D0E;  /* laranja escurecido para links (contraste AA) */
+  --acento-claro: #FDEDE5;
+  --serif: "Merriweather", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   /* cores das editorias */
   --politica: #1d4ed8;
   --seguranca: #b91c1c;
-  --empregos: #047857;
-  --cursos: #7c3aed;
+  --empregos: var(--verde);
+  --cursos: var(--verde);
   --eventos: #be185d;
   --geral: #57534e;
 }
@@ -27,6 +42,7 @@ body {
   font: 17px/1.6 var(--sans);
 }
 a { color: var(--acento-escuro); }
+h1, h2, h3 { color: var(--carvao); }
 a:hover { color: var(--acento); }
 
 .largura { max-width: 980px; margin: 0 auto; padding: 0 20px; }
@@ -34,22 +50,23 @@ a:hover { color: var(--acento); }
 /* topo */
 .topo { background: var(--papel); border-bottom: 1px solid var(--linha); position: sticky; top: 0; z-index: 10; }
 .topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; }
-.marca { font: 700 1.45rem/1 var(--serif); color: var(--tinta); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.marca:hover { color: var(--tinta); }
-.marca-ponto { width: 14px; height: 14px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 4px #fed7aa; flex: none; }
+.marca { display: flex; align-items: center; gap: 9px; text-decoration: none; white-space: nowrap; color: var(--marinho); }
+.marca:hover { color: var(--marinho); }
+.marca-simbolo { height: 40px; width: auto; flex: none; }
+.marca-nome { font: 900 1.45rem/1 var(--serif); letter-spacing: -.01em; }
 .menu { display: flex; gap: 18px; align-items: center; font-size: .92rem; }
 .menu a { color: var(--suave); text-decoration: none; }
-.menu a:hover { color: var(--acento); }
+.menu a:hover { color: var(--marinho); }
 .menu-busca { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--linha); border-radius: 99px; padding: 5px 12px; }
 
-.faixa { background: var(--tinta); }
+.faixa { background: var(--marinho); }
 .faixa-itens { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .faixa-itens::-webkit-scrollbar { display: none; }
 .faixa a {
-  color: #e7e5e4; text-decoration: none; font-size: .88rem; font-weight: 600; padding: 9px 12px;
+  color: #dbe2ec; text-decoration: none; font-size: .88rem; font-weight: 600; padding: 9px 12px;
   white-space: nowrap; border-bottom: 3px solid transparent;
 }
-.faixa a:hover, .faixa a.ativo { color: #fff; border-bottom-color: var(--cor, var(--acento)); }
+.faixa a:hover, .faixa a.ativo { color: #fff; border-bottom-color: var(--acento); }
 
 .ed-politica { --cor: var(--politica); }
 .ed-seguranca { --cor: var(--seguranca); }
@@ -60,7 +77,7 @@ a:hover { color: var(--acento); }
 
 /* home */
 .chamada { padding: 40px 0 8px; max-width: 760px; }
-.chamada h1 { font: 700 2.1rem/1.2 var(--serif); margin: 0 0 12px; }
+.chamada h1 { font: 900 2.1rem/1.2 var(--serif); margin: 0 0 12px; color: var(--marinho); }
 .chamada p { color: var(--suave); margin: 0; }
 
 .destaque {
@@ -84,7 +101,7 @@ a.etiqueta:hover { border-color: currentColor; }
 .botao { display: inline-block; background: var(--acento); color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: .95rem; }
 .botao:hover { background: var(--acento-escuro); color: #fff; }
 
-.secao-titulo { font: 700 1.2rem var(--serif); border-bottom: 2px solid var(--tinta); padding-bottom: 8px; margin: 36px 0 16px; }
+.secao-titulo { font: 900 1.2rem var(--serif); color: var(--marinho); border-bottom: 2px solid var(--marinho); padding-bottom: 8px; margin: 36px 0 16px; }
 .secao-titulo a { color: var(--tinta); text-decoration: none; }
 .secao-titulo a:hover { color: var(--acento); }
 
@@ -102,6 +119,12 @@ a.etiqueta:hover { border-color: currentColor; }
 .card-meta .card-ed { color: var(--cor, var(--acento)); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 .card-fonte { font-size: .8rem !important; color: var(--suave); margin-top: auto !important; margin-bottom: 0 !important; }
 .card-fonte a { color: var(--suave); }
+.card-zap {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+  font-size: .8rem; font-weight: 700; color: #15803d; text-decoration: none;
+  border: 1.5px solid #bfe3cb; border-radius: 99px; padding: 5px 11px;
+}
+.card-zap:hover { background: #1fa855; border-color: #1fa855; color: #fff; }
 
 .cidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .cidades a {
@@ -136,7 +159,7 @@ a.etiqueta:hover { border-color: currentColor; }
 .post h1 { font: 700 2.2rem/1.2 var(--serif); margin: 8px 0 14px; }
 .texto h2 {
   font: 700 1.25rem var(--serif); margin: 36px 0 12px; padding-top: 14px;
-  border-top: 2px solid var(--tinta);
+  border-top: 2px solid var(--marinho);
 }
 .texto ul { padding-left: 0; list-style: none; }
 .texto li { margin: 0 0 16px; padding-left: 16px; border-left: 3px solid var(--linha); }
@@ -145,6 +168,7 @@ a.etiqueta:hover { border-color: currentColor; }
 .texto li em a { color: var(--suave); }
 .aviso { margin-top: 32px; font-size: .85rem; color: var(--suave); background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; }
 
+.destaque .compartilhar { margin: 16px 0 0; }
 .compartilhar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0; font-size: .88rem; color: var(--suave); }
 .compartilhar a {
   display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-weight: 600;
@@ -154,18 +178,52 @@ a.etiqueta:hover { border-color: currentColor; }
 .compartilhar .face { background: #1877f2; }
 .compartilhar a:hover { filter: brightness(.92); color: #fff; }
 
+/* filtro rápido por cidade */
+.filtro-cidades { display: flex; align-items: center; gap: 10px; margin: 20px 0 0; }
+.filtro-rotulo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--marinho); white-space: nowrap; }
+.filtro-itens { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.filtro-itens::-webkit-scrollbar { display: none; }
+.filtro-itens a {
+  flex: none; font-size: .86rem; font-weight: 600; color: var(--marinho); background: var(--papel);
+  border: 1.5px solid #d3d9e2; border-radius: 99px; padding: 6px 13px; text-decoration: none;
+}
+.filtro-itens a:hover, .filtro-itens a:focus-visible { background: var(--marinho); border-color: var(--marinho); color: #fff; }
+
+@media (min-width: 900px) { .filtro-itens { flex-wrap: wrap; -webkit-mask-image: none; } }
+
+/* bloco "siga" */
+.seguir {
+  display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center;
+  background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--marinho);
+  border-radius: 12px; padding: 18px 22px; margin: -16px 0 32px;
+}
+.seguir img { border-radius: 12px; }
+.seguir-texto strong { font: 900 1.02rem/1.3 var(--serif); color: var(--marinho); }
+.seguir-texto p { margin: 2px 0 0; font-size: .9rem; color: var(--suave); }
+.seguir-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.seguir-botoes a { font-size: .88rem; font-weight: 700; text-decoration: none; padding: 9px 15px; border-radius: 8px; color: #fff; white-space: nowrap; }
+.seguir-insta { background: var(--marinho); }
+.seguir-zap { background: #1fa855; }
+.seguir-botoes a:hover { filter: brightness(1.1); color: #fff; }
+
 /* rodapé */
-.rodape { border-top: 1px solid var(--linha); background: var(--papel); margin-top: 48px; padding: 26px 0; font-size: .85rem; color: var(--suave); }
+.rodape { border-top: 4px solid var(--acento); background: var(--marinho); margin-top: 48px; padding: 30px 0; font-size: .85rem; color: #c3ccd9; }
 .rodape p { margin: 6px 0; }
+.rodape a { color: #fff; }
+.rodape a:hover { color: #ffb08f; }
+.rodape-marca { display: flex; align-items: center; gap: 10px; margin: 0 0 16px !important; }
+.rodape-marca img { border-radius: 8px; }
+.rodape-marca strong { font: 900 1.15rem var(--serif); color: #fff; }
 .rodape-cidades { margin-bottom: 14px; }
-.rodape-cidades strong { color: var(--tinta); }
-.rodape-cidades a { color: var(--suave); }
+.rodape-cidades strong { color: #fff; }
+.rodape-cidades a { color: #c3ccd9; }
 
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .largura { padding: 0 16px; }
   .topo-linha { min-height: 56px; }
-  .marca { font-size: 1.2rem; }
+  .marca-simbolo { height: 36px; }
+  .marca-nome { font-size: 1.15rem; }
   .menu { gap: 12px; font-size: .85rem; }
   .menu a:not(.menu-busca) { display: none; }
   .menu-busca span { display: none; }
@@ -178,4 +236,8 @@ a.etiqueta:hover { border-color: currentColor; }
   .cidades { grid-template-columns: 1fr 1fr; }
   .lista li { flex-direction: column; gap: 2px; }
   .lista .data { flex: none; }
+  .seguir { grid-template-columns: 44px 1fr; padding: 18px; }
+  .seguir img { width: 44px; height: 44px; }
+  .seguir-botoes { grid-column: 1 / -1; }
+  .compartilhar .face span { display: none; }
 }

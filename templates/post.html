@@ -7,7 +7,6 @@
   <meta property="og:title" content="{{ post.titulo }}">
   <meta property="og:description" content="{{ post.descricao or site.slogan }}">
   <meta property="og:url" content="{{ endereco }}">
-  <meta property="og:site_name" content="{{ site.nome }}">
 {% endblock %}
 {% block conteudo %}
 {% set endereco = site.url ~ "/posts/" ~ post.slug ~ ".html" %}

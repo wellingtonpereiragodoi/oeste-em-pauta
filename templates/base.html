@@ -5,16 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}{{ site.nome }}{% endblock %}</title>
   <meta name="description" content="{% block descricao %}{{ site.slogan }}{% endblock %}">
-  <meta name="theme-color" content="#c2410c">
+  <meta name="theme-color" content="#0F223D">
+  <link rel="preload" href="{{ raiz }}static/fontes/merriweather-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ raiz }}static/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ raiz }}static/style.css">
+  <link rel="icon" href="{{ raiz }}favicon.ico" sizes="any">
+  <link rel="icon" href="{{ raiz }}static/marca/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ raiz }}apple-touch-icon.png">
+  <link rel="manifest" href="{{ raiz }}site.webmanifest">
+  <meta property="og:site_name" content="{{ site.nome }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="{{ site.url }}/static/marca/og-padrao.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="{{ site.nome }}" href="{{ raiz }}feed.xml">
   {% block cabeca %}{% endblock %}
 </head>
 <body>
   <header class="topo">
     <div class="largura topo-linha">
-      <a class="marca" href="{{ raiz }}index.html">
-        <span class="marca-ponto" aria-hidden="true"></span>{{ site.nome }}
+      <a class="marca" href="{{ raiz }}index.html" aria-label="{{ site.nome }} — página inicial">
+        <img class="marca-simbolo" src="{{ raiz }}static/marca/simbolo.svg" alt="" width="35" height="40">
+        <span class="marca-nome">Oeste <span>em Pauta</span></span>
       </a>
       <nav class="menu">
         <a href="{{ raiz }}arquivo.html">Arquivo</a>
@@ -39,6 +52,7 @@
 
   <footer class="rodape">
     <div class="largura">
+      <p class="rodape-marca"><img src="{{ raiz }}static/marca/icone.svg" alt="" width="36" height="36"> <strong>{{ site.nome }}</strong></p>
       <div class="rodape-cidades">
         <strong>Notícias por cidade</strong>
         <p>{% for c in cidades %}<a href="{{ raiz }}cidade/{{ c.slug }}.html">{{ c.nome }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>

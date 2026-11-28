@@ -1,5 +1,33 @@
 [
   {
+    "id": "8cdd9201bcc3",
+    "titulo": "Família confirma localização do corpo de caminhoneiro no Rio Tietê",
+    "link": "https://jornaldebarueri.com.br/cotidiano/familia-confirma-localizacao-do-corpo-de-caminhoneiro-no-rio-tiete",
+    "resumo": "Arnaldo da Silva, de 63 anos, estava desaparecido desde quarta-feira (25), quando a cabine da carreta que dirigia caiu no rio após uma colisão na Castello Branco, em Barueri.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-28T17:12:00-03:00",
+    "coletado_em": "2026-11-28T18:41:18-03:00"
+  },
+  {
+    "id": "bb58d9c80266",
+    "titulo": "Prefeitura confirma programação completa de shows do Natal Encantado de Barueri 2026",
+    "link": "https://jornaldebarueri.com.br/cultura/prefeitura-confirma-programacao-completa-de-shows-do-natal-encantado-de-barueri-2026",
+    "resumo": "Jão abre a programação em 5 de dezembro e Xand Avião encerra a série de oito noites em frente ao Ginásio José Corrêa.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-11-28T15:38:00-03:00",
+    "coletado_em": "2026-11-28T18:41:18-03:00"
+  },
+  {
     "id": "e346e7d7ebd6",
     "titulo": "Feiras de adoção de pets percorrem Barueri em dezembro",
     "link": "https://folhadealphaville.com.br/cidades/2026/11/27/feiras-de-adocao-de-pets-percorrem-barueri-em-dezembro.html",

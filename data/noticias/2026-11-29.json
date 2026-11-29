@@ -1,5 +1,76 @@
 [
   {
+    "id": "3b804d7aa283",
+    "titulo": "Mudança em condomínio de Alphaville: checklist do agendamento ao primeiro dia",
+    "link": "https://jornaldebarueri.com.br/imoveis/mudanca-condominio-alphaville-checklist",
+    "resumo": "Regimento, horário, elevador, caução, equipe identificada e fotos das áreas comuns evitam mudança barrada e cobranças inesperadas",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-29T08:00:00-03:00",
+    "coletado_em": "2026-11-29T14:51:52-03:00"
+  },
+  {
+    "id": "8b255d1eb5de",
+    "titulo": "Dois homens são presos em Barueri após relato de disparos em Jandira",
+    "link": "https://jornaldebarueri.com.br/cotidiano/dois-homens-sao-presos-em-barueri-apos-relato-de-disparos-em-jandira",
+    "resumo": "Polícia Militar apreendeu uma pistola, dez munições e uma motocicleta no Parque dos Camargos",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri",
+      "Jandira"
+    ],
+    "editoria": "policial",
+    "publicado_em": "2026-11-29T07:06:00-03:00",
+    "coletado_em": "2026-11-29T14:51:52-03:00"
+  },
+  {
+    "id": "52524b6a5c02",
+    "titulo": "Casa do Trabalhador anuncia 24 vagas de emprego em Barueri para esta semana",
+    "link": "https://jornaldebarueri.com.br/emprego-e-carreira/casa-do-trabalhador-anuncia-24-vagas-de-emprego-em-barueri-para-esta-semana",
+    "resumo": "Seleções vão de 30 de novembro a 4 de dezembro; candidaturas são feitas pela Carteira de Trabalho Digital",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-11-29T06:37:00-03:00",
+    "coletado_em": "2026-11-29T14:51:52-03:00"
+  },
+  {
+    "id": "10e709c3304f",
+    "titulo": "Barueri abre em 2 de dezembro consulta por vagas em escolas de tempo integral",
+    "link": "https://jornaldebarueri.com.br/cotidiano/barueri-abre-na-quarta-consulta-de-interesse-por-escolas-em-tempo-integral",
+    "resumo": "Formulário abre às 8h de quarta-feira (2) para famílias de alunos do 1º ao 5º ano em 2027; pedido não garante matrícula",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-11-29T06:36:00-03:00",
+    "coletado_em": "2026-11-29T14:51:52-03:00"
+  },
+  {
+    "id": "88bf46f2f268",
+    "titulo": "Camaleão vence nos pênaltis",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11367/camaleao-vence-nos-penaltis/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-29T12:00:00-03:00",
+    "coletado_em": "2026-11-29T14:51:52-03:00"
+  },
+  {
     "id": "a8f035b960f6",
     "titulo": "Barueri está entre os 11,9% de cidades com piscinões, diz IBGE",
     "link": "https://folhadealphaville.com.br/2026/11/25/barueri-esta-entre-os-119-de-cidades-com-piscinoes-diz-ibge.html",

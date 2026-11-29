@@ -1,5 +1,33 @@
 [
   {
+    "id": "bd0e61b8ef8b",
+    "titulo": "Barueri começa a semana com alerta de chuva e esfria a partir de quinta (3)",
+    "link": "https://jornaldebarueri.com.br/noticias/barueri-comeca-a-semana-com-alerta-de-chuva-e-esfria-a-partir-de-quinta-3",
+    "resumo": "Inmet põe Barueri em alerta amarelo para chuva de até 50 mm nesta segunda (30). Quarta deve ter máxima de 28°C, e a temperatura cai na quinta e na sexta.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-29T17:06:08-03:00",
+    "coletado_em": "2026-11-29T18:40:47-03:00"
+  },
+  {
+    "id": "0a470cf8e169",
+    "titulo": "FiebTech encerra na segunda inscrições para cadastro reserva de professores em Barueri",
+    "link": "https://jornaldebarueri.com.br/emprego-e-carreira/fiebtech-encerra-na-segunda-inscricoes-para-cadastro-reserva-de-professores-em-barueri",
+    "resumo": "Seleção é para contratações temporárias em 2027; taxa de inscrição é de R$ 80 e prova está prevista para 6 de dezembro",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-29T17:00:00-03:00",
+    "coletado_em": "2026-11-29T18:40:47-03:00"
+  },
+  {
     "id": "3b804d7aa283",
     "titulo": "Mudança em condomínio de Alphaville: checklist do agendamento ao primeiro dia",
     "link": "https://jornaldebarueri.com.br/imoveis/mudanca-condominio-alphaville-checklist",

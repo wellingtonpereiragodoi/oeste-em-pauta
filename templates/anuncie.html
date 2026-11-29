@@ -25,7 +25,11 @@
     </ul>
 
     <h2>Fale com a gente</h2>
-    <p>Mande um e-mail contando sobre o seu negócio e o que você quer divulgar. Respondemos com valores e datas disponíveis.</p>
+    <p>Chame no WhatsApp ou mande um e-mail contando sobre o seu negócio e o que você quer divulgar. Respondemos com valores e datas disponíveis.</p>
+    {% if site.whatsapp_anuncie %}
+    <p><a class="botao botao-zap" href="https://wa.me/{{ site.whatsapp_anuncie }}?text={{ ('Olá, quero anunciar no ' ~ site.nome) | urlencode }}"
+          target="_blank" rel="noopener" data-evento="anunciar_whatsapp" data-local="anuncie">Falar no WhatsApp</a></p>
+    {% endif %}
     <p><a class="botao" href="mailto:{{ site.contato }}?subject=Quero%20anunciar%20no%20{{ site.nome | urlencode }}">Escrever para {{ site.contato }}</a></p>
   </div>
 </article>

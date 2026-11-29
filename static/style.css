@@ -101,6 +101,8 @@ a:hover { color: var(--acento); }
 a.etiqueta:hover { border-color: currentColor; }
 .botao { display: inline-block; background: var(--acento); color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: .95rem; }
 .botao:hover { background: var(--acento-escuro); color: #fff; }
+.botao-zap { background: var(--verde); }
+.botao-zap:hover { background: #12612F; }
 
 .secao-titulo { font: 900 1.2rem var(--serif); color: var(--marinho); border-bottom: 2px solid var(--marinho); padding-bottom: 8px; margin: 36px 0 16px; }
 .secao-titulo a { color: var(--tinta); text-decoration: none; }
@@ -410,9 +412,13 @@ a.etiqueta:hover { border-color: currentColor; }
 /* crédito da fonte + "Saiba mais →" (link para a matéria original) */
 .fonte-nome { font-weight: 600; color: var(--suave); }
 a.saiba-mais, .texto li em a.saiba-mais, .card-fonte a.saiba-mais {
-  display: inline-block; margin-left: 4px; font-weight: 700; font-style: normal; white-space: nowrap;
-  color: var(--acento-escuro); text-decoration: none; border-bottom: 1.5px solid rgba(181, 61, 14, .35);
-  transition: color .15s, border-color .15s;
+  display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 2px 6px; padding: 3px 12px;
+  font: 700 .8rem/1.5 var(--sans); font-style: normal; white-space: nowrap; letter-spacing: .01em;
+  color: var(--acento-escuro); background: var(--acento-claro); text-decoration: none;
+  border: 1.5px solid rgba(232, 83, 26, .45); border-radius: 999px;
+  transition: background .15s, color .15s, border-color .15s, transform .15s;
 }
-a.saiba-mais:hover, .texto li em a.saiba-mais:hover, .card-fonte a.saiba-mais:hover { color: var(--laranja); border-bottom-color: var(--laranja); }
+a.saiba-mais:hover, .texto li em a.saiba-mais:hover, .card-fonte a.saiba-mais:hover,
+a.saiba-mais:focus-visible { color: #fff; background: var(--acento-escuro); border-color: var(--acento-escuro); transform: translateX(2px); }
+a.saiba-mais:focus-visible { outline: 2px solid var(--marinho); outline-offset: 2px; }
 .card-fonte .card-resumo { color: var(--suave); }

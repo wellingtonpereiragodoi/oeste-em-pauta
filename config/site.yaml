@@ -11,6 +11,10 @@ url: https://oesteempauta.com
 # Contato para correções e pedidos de remoção (obrigatório mostrar no site)
 contato: contato@oesteempauta.com
 
+# WhatsApp para anunciantes (botão na página Anuncie). Só números, com 55 + DDD, ex.: 5511999998888.
+# Vazio = o botão não aparece.
+whatsapp_anuncie: "5511998186752"
+
 fuso: America/Sao_Paulo
 
 # ---------------------------------------------------------------------------

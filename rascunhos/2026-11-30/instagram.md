@@ -6,7 +6,7 @@
 Confira os destaques da Região Oeste de SP
 2. BARUERI — Orçamento da cidade para 2027 é estimado em R$ 7,08 bilhões, o maior da região.
 3. COTIA — Prefeitura solicita apoio estadual para obras emergenciais na Estrada de Caucaia.
-4. ESTADO DE SP — Abertas mais de 1,1 mil vagas em cursos gratuitos de capacitação profissional.
+4. ESTADO DE SP — Abertas mais de 1,1 mil vagas em cursos gratuitos de capacitação na Grande SP.
 5. OSASCO — Abertura do Natal Mágico reúne multidão com show de Simone Mendes.
 6. BARUERI — Cidade abre 250 vagas para castração gratuita de pets nesta quarta-feira (2).
 7. Siga @oesteempauta e leia as notícias completas no site oesteempauta.com

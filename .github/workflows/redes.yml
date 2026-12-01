@@ -1,0 +1,85 @@
+name: Publicar nas redes (Instagram e Facebook)
+
+# Roda depois do Merge do resumo do dia (só conteúdo aprovado chega ao main).
+# DESLIGADO até existir a variável do repositório REDES_AUTOMATICAS = sim
+# (Settings → Secrets and variables → Actions → Variables) e os secrets META_TOKEN,
+# IG_USER_ID e FB_PAGE_ID. Passo a passo em docs/redes-sociais.md.
+on:
+  push:
+    branches: [main]
+    paths: ["conteudo/posts/**"]
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Dia do resumo (AAAA-MM-DD). Vazio = o mais recente"
+        required: false
+      redes:
+        description: "Redes"
+        default: "instagram,facebook"
+      teste:
+        description: "Só testar (não publica)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  publicar:
+    if: github.event_name == 'workflow_dispatch' || vars.REDES_AUTOMATICAS == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Qual resumo publicar
+        id: dia
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "dia=${{ inputs.dia }}" >> "$GITHUB_OUTPUT"
+          else
+            # só resumos NOVOS deste Merge (editar um resumo antigo não reposta)
+            novo=$(git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- 'conteudo/posts/*.md' | sort | tail -1)
+            if [ -z "$novo" ]; then echo "Nenhum resumo novo neste push."; fi
+            echo "dia=$(basename "$novo" .md)" >> "$GITHUB_OUTPUT"
+            echo "pular=$([ -z "$novo" ] && echo sim || echo nao)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publicar
+        if: steps.dia.outputs.pular != 'sim'
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          GRAPH_VERSAO: ${{ vars.GRAPH_VERSAO }}
+        run: |
+          args="--redes ${{ inputs.redes || 'instagram,facebook' }}"
+          [ -n "${{ steps.dia.outputs.dia }}" ] && args="$args --dia ${{ steps.dia.outputs.dia }}"
+          [ "${{ inputs.teste }}" = "true" ] && args="$args --teste"
+          python -m oeste.meta $args
+
+      - name: Salvar registro do que foi publicado
+        if: always() && steps.dia.outputs.pular != 'sim'
+        run: |
+          git config user.name "oeste-em-pauta-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/social/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Registro das redes $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')"
+            git pull --rebase
+            git push
+          fi

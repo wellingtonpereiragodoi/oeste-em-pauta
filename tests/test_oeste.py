@@ -641,3 +641,123 @@ def test_selecionar_ignora_policiais_ja_coletadas(pasta_temporaria):
         {**base, "id": "b", "titulo": "Vagas em Barueri", "link": "https://x/b", "editoria": "empregos"},
     ])
     assert [n["id"] for n in draft.selecionar(momento)] == ["b"]
+
+
+# ---------------------------------------------------------------------------
+# Carrossel em imagens + publicação nas redes (sem internet: sessão falsa)
+# ---------------------------------------------------------------------------
+INSTAGRAM_MD = """# Carrossel Instagram — 01/12/2026
+
+## Slides
+
+1. RESUMO DO DIA
+1º de dezembro de 2026
+Shows de Natal em Barueri
+2. BARUERI — Jão faz show gratuito no fim de semana.
+3. Siga @oesteempauta2026 e leia tudo em oesteempauta.com
+
+## Legenda
+
+Resumo do dia! Fontes: Jornal de Barueri.
+
+#barueri #oesteempauta
+"""
+
+
+def _rascunho(tmp_path, monkeypatch, dia="2026-12-01"):
+    from oeste import carrossel, meta
+    (tmp_path / "rascunhos" / dia).mkdir(parents=True)
+    (tmp_path / "rascunhos" / dia / "instagram.md").write_text(INSTAGRAM_MD, encoding="utf-8")
+    (tmp_path / "posts").mkdir()
+    (tmp_path / "posts" / f"{dia}.md").write_text("---\ntitulo: x\n---\n", encoding="utf-8")
+    monkeypatch.setattr(carrossel, "PASTA_RASCUNHOS", tmp_path / "rascunhos")
+    monkeypatch.setattr(meta, "PASTA_RASCUNHOS", tmp_path / "rascunhos")
+    monkeypatch.setattr(meta, "PASTA_POSTS", tmp_path / "posts")
+    monkeypatch.setattr(meta, "REGISTRO", tmp_path / "publicados.json")
+    return carrossel, meta
+
+
+def test_ler_instagram_e_rotulo(tmp_path, monkeypatch):
+    carrossel, _ = _rascunho(tmp_path, monkeypatch)
+    slides, legenda = carrossel.ler_instagram(tmp_path / "rascunhos" / "2026-12-01" / "instagram.md")
+    assert len(slides) == 3
+    assert slides[0] == "RESUMO DO DIA\n1º de dezembro de 2026\nShows de Natal em Barueri"
+    assert legenda.startswith("Resumo do dia!") and "#barueri" in legenda
+    assert carrossel.separar_rotulo(slides[1]) == ("BARUERI", "Jão faz show gratuito no fim de semana.")
+    assert carrossel.separar_rotulo("Texto sem rótulo — com travessão")[0] == ""
+
+
+def test_gerar_imagens_jpeg(tmp_path, monkeypatch):
+    from PIL import Image
+    carrossel, _ = _rascunho(tmp_path, monkeypatch)
+    arquivos = carrossel.gerar("2026-12-01", tmp_path / "saida")
+    assert [a.name for a in arquivos] == ["slide-01.jpg", "slide-02.jpg", "slide-03.jpg"]
+    with Image.open(arquivos[0]) as im:
+        assert im.size == (1080, 1350) and im.format == "JPEG"
+    assert carrossel.gerar("2026-01-01", tmp_path / "nada") == []
+
+
+class _Resp:
+    def __init__(self, dados, status=200, tipo="application/json"):
+        self._d, self.status_code, self.headers, self.text = dados, status, {"content-type": tipo}, ""
+
+    def json(self):
+        return self._d
+
+
+class _SessaoFalsa:
+    def __init__(self):
+        self.chamadas = []
+        self.headers = {}
+
+    def get(self, url, timeout=None):
+        return _Resp({}, 200, "image/jpeg")
+
+    def request(self, metodo, url, data=None, params=None, timeout=None):
+        self.chamadas.append((metodo, url.split("/v")[-1].split("/", 1)[1], data or params))
+        if metodo == "GET":
+            return _Resp({"status_code": "FINISHED"})
+        return _Resp({"id": f"id{len(self.chamadas)}"})
+
+
+def test_publicar_instagram_carrossel_e_facebook(tmp_path, monkeypatch):
+    _, meta = _rascunho(tmp_path, monkeypatch)
+    conteudo = meta.montar("2026-12-01", SITE)
+    assert conteudo["imagens"][0].endswith("/social/2026-12-01/slide-01.jpg")
+    assert "/posts/2026-12-01.html" in conteudo["texto_facebook"]
+
+    s = _SessaoFalsa()
+    meta.publicar_instagram(s, conteudo, "IG1", "tok")
+    posts = [c for c in s.chamadas if c[0] == "POST"]
+    assert sum(c[2].get("is_carousel_item") == "true" for c in posts) == 3
+    assert any(c[2].get("media_type") == "CAROUSEL" and c[2]["caption"] == conteudo["legenda_instagram"] for c in posts)
+    assert posts[-1][1] == "IG1/media_publish"
+
+    s = _SessaoFalsa()
+    meta.publicar_facebook(s, conteudo, "PG1", "tok")
+    assert [c[1] for c in s.chamadas] == ["PG1/photos"] * 3 + ["PG1/feed"]
+    assert all(c[2]["published"] == "false" for c in s.chamadas[:3])
+    assert '"media_fbid"' in s.chamadas[-1][2]["attached_media[0]"]
+
+
+def test_meta_sem_token_nao_publica_e_nao_reposta(tmp_path, monkeypatch, capsys):
+    _, meta = _rascunho(tmp_path, monkeypatch)
+    monkeypatch.delenv("META_TOKEN", raising=False)
+    hoje = datetime.now(FUSO).date().isoformat()
+    monkeypatch.setattr(meta, "dia_mais_recente", lambda: hoje)
+    assert meta.main(["--dia", "2026-01-01"]) == 0           # antigo: ignora
+    assert "mais de" in capsys.readouterr().out
+    (tmp_path / "rascunhos" / "2026-12-01").rename(tmp_path / "rascunhos" / hoje)
+    (tmp_path / "posts" / "2026-12-01.md").rename(tmp_path / "posts" / f"{hoje}.md")
+    assert meta.main([]) == 0
+    assert "desligada" in capsys.readouterr().out
+
+    s = _SessaoFalsa()
+    monkeypatch.setattr(meta.requests, "Session", lambda: s)
+    monkeypatch.setenv("META_TOKEN", "tok")
+    monkeypatch.setenv("IG_USER_ID", "IG1")
+    monkeypatch.setenv("FB_PAGE_ID", "")
+    assert meta.main([]) == 0
+    assert hoje in meta.ler_registro() and "instagram" in meta.ler_registro()[hoje]
+    n = len(s.chamadas)
+    assert meta.main([]) == 0 and len(s.chamadas) == n        # já publicado: não reposta

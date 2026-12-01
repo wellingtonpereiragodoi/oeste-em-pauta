@@ -257,6 +257,15 @@ def construir() -> int:
         (SAIDA / nome).write_text(env.get_template("feed.xml").render(
             **comum, posts=posts[:20], feed_url=f"{site['url'].rstrip('/')}/{nome}",
             atualizado=format_datetime(datetime.now(fuso(site)))), encoding="utf-8")
+    # Carrossel do Instagram/Facebook em imagens (só dos últimos resumos aprovados):
+    # /social/AAAA-MM-DD/slide-01.jpg… — o oeste.meta publica a partir desses endereços.
+    for p in posts[:3]:
+        dia = p["data"].isoformat()
+        try:
+            from . import carrossel  # usa Pillow; se faltar, o site sai sem as imagens
+            carrossel.gerar(dia, SAIDA / "social" / dia)
+        except Exception as e:  # imagem com problema não pode derrubar o site
+            print(f"Aviso: não gerei o carrossel de {dia}: {e}")
     (SAIDA / ".nojekyll").write_text("")
     print(f"Site gerado em {SAIDA} com {len(posts)} post(s).")
     return 0

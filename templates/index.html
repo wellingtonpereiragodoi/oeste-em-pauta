@@ -1,10 +1,7 @@
 {% extends "base.html" %}
 {% block conteudo %}
-<section class="chamada">
-  <h1>{{ site.slogan }}</h1>
-  <p>Política, vagas de emprego, cursos gratuitos e eventos de Santana de Parnaíba, Barueri,
-    Osasco, Carapicuíba, Itapevi, Jandira, Cotia, Cajamar e Pirapora do Bom Jesus.</p>
-</section>
+<h1 class="so-leitor">{{ site.nome }}: {{ site.slogan }}</h1>
+{% include "_banner.html" %}
 
 <nav class="filtro-cidades" aria-label="Filtrar por cidade">
   <span class="filtro-rotulo">Sua cidade:</span>
@@ -14,16 +11,12 @@
 </nav>
 
 {% if posts %}
-  {% set destaque = posts[0] %}
-  <article class="destaque">
-    <p class="rotulo">Resumo mais recente · {{ destaque.data_curta }}</p>
-    <h2><a href="posts/{{ destaque.slug }}.html">{{ destaque.titulo }}</a></h2>
-    {% if destaque.descricao %}<p class="desc">{{ destaque.descricao }}</p>{% endif %}
-    <p class="etiquetas">{% for e in destaque.editorias %}<a class="etiqueta ed-{{ slug(e) }}" href="editoria/{{ slug(e) }}.html">{{ e }}</a>{% endfor %}</p>
-    <a class="botao" href="posts/{{ destaque.slug }}.html">Ler o resumo completo</a>
-    {% set post = destaque %}{% set endereco = destaque.url %}
-    {% include "_compartilhar.html" %}
-  </article>
+  {% if ultimas %}
+  <h2 class="secao-titulo">Últimas notícias</h2>
+  <div class="cards">
+    {% for n in ultimas %}{% include "_noticia.html" %}{% endfor %}
+  </div>
+  {% endif %}
 
   {% set seguir = redes | rejectattr("chave", "equalto", "x") | list %}
   {% if seguir %}
@@ -39,16 +32,9 @@
   </aside>
   {% endif %}
 
-  {% if ultimas %}
-  <h2 class="secao-titulo">Últimas notícias</h2>
-  <div class="cards">
-    {% for n in ultimas %}{% include "_noticia.html" %}{% endfor %}
-  </div>
-  {% endif %}
-
   {% include "_na_rede.html" %}
 
-  <h2 class="secao-titulo">Notícias da sua cidade</h2>
+  <h2 class="secao-titulo" id="cidades">Notícias da sua cidade</h2>
   <div class="cidades">
     {% for c in cidades %}<a href="cidade/{{ c.slug }}.html"><span>{{ c.nome }}</span>{% if c.total %}<small>{{ c.total }} notícia{{ 's' if c.total > 1 }}</small>{% endif %}</a>{% endfor %}
   </div>

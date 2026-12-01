@@ -383,6 +383,10 @@ def test_site_social_completo(pasta_temporaria, monkeypatch):
     # fonte: nome como crédito e o link no "Saiba mais →"
     assert '<span class="fonte-nome">Jornal de Barueri</span> <a class="saiba-mais" href="https://jornal.exemplo/vagas"' in post
     assert "Saiba mais →</a>" in (site / "index.html").read_text()
+    # home: banner em carrossel (cidade, resumo, app, anuncie) no lugar do bloco de resumo
+    home = (site / "index.html").read_text()
+    assert "data-carrossel" in home and 'href="posts/2026-11-24.html"' in home
+    assert "data-instalar" in home and "https://wa.me/" in home and "Resumo mais recente" not in home
     assert '<enclosure url="https://oesteempauta.com/static/marca/og-padrao.jpg"' in rss
 
 

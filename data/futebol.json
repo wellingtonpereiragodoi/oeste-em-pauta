@@ -1,0 +1,897 @@
+{
+  "atualizado_em": "2026-12-01T08:52:31-03:00",
+  "clubes": [
+    {
+      "id": "corinthians",
+      "nome": "Corinthians",
+      "site": "https://www.corinthians.com.br",
+      "calendario": "https://www.corinthians.com.br/",
+      "status": "https://www.corinthians.com.br/feed: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/feed; https://www.corinthians.com.br/noticias: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/noticias",
+      "status_jogos": "https://www.corinthians.com.br/: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/",
+      "noticias": [],
+      "jogos": [],
+      "proximos_jogos": [],
+      "ultimo_resultado": null
+    },
+    {
+      "id": "palmeiras",
+      "nome": "Palmeiras",
+      "site": "https://www.palmeiras.com.br",
+      "calendario": "https://www.palmeiras.com.br/calendario/",
+      "status": "16 lidas em https://www.palmeiras.com.br/",
+      "status_jogos": "3 jogo(s)",
+      "noticias": [
+        {
+          "id": "8469b7bfa926",
+          "titulo": "Especial Libertadores 2020",
+          "link": "https://www.palmeiras.com.br/noticias/o-caminho-alviverde-rumo-a-gloria-eterna/",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "e8ebe519d7b0",
+          "titulo": "Especial Libertadores 2021",
+          "link": "https://www.palmeiras.com.br/noticias/jogo-a-jogo-a-campanha-do-tricampeonato-palestrino/",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "46afaead8ffb",
+          "titulo": "Sosa relembra discurso de Gómez e se emociona ao falar da família",
+          "link": "https://www.palmeiras.com.br/pt-br/noticias/heroi-do-tetra-da-libertadores-sosa-relembra-discurso-de-gomez-e-se-emociona-ao-falar-da-familia/",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "319a87854300",
+          "titulo": "Palmeiras bate Corinthians novamente e conquista Paulista Sub-20",
+          "link": "https://palmeiras.com.br/noticias/palmeiras-bate-corinthians-novamente-e-conquista-paulista-sub-20/",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "43e239658c77",
+          "titulo": "Palmeiras goleia Operário-PR e avança à final da Copa do Brasil",
+          "link": "https://palmeiras.com.br/noticias/palmeiras-goleia-operario-pr-e-avanca-a-final-da-copa-do-brasil-sub-20/",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "023a03ff28bd",
+          "titulo": "Ingressos para jogo contra Coritiba no Nubank Parque",
+          "link": "https://palmeiras.com.br/noticias/ingressos-para-jogo-contra-coritiba-no-nubank-parque-havera-setores-com-visibilidade-parcial/",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        }
+      ],
+      "jogos": [
+        {
+          "data": "2026-12-02T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Palmeiras",
+          "visitante": "Coritiba",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Brasileirão Série A 2026",
+          "local": "NUBANK PARQUE",
+          "fonte": "https://www.palmeiras.com.br/"
+        },
+        {
+          "data": "2026-12-06T16:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Grêmio",
+          "visitante": "Palmeiras",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Copa do Brasil",
+          "local": "Mané Garrincha",
+          "fonte": "https://www.palmeiras.com.br/"
+        },
+        {
+          "data": "2026-12-09T14:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Palmeiras",
+          "visitante": "Toluca",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Copa Intercontinental da FIFA 2026",
+          "local": "Jassim Bin Hamad",
+          "fonte": "https://www.palmeiras.com.br/"
+        }
+      ],
+      "proximos_jogos": [
+        {
+          "data": "2026-12-02T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Palmeiras",
+          "visitante": "Coritiba",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Brasileirão Série A 2026",
+          "local": "NUBANK PARQUE",
+          "fonte": "https://www.palmeiras.com.br/"
+        },
+        {
+          "data": "2026-12-06T16:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Grêmio",
+          "visitante": "Palmeiras",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Copa do Brasil",
+          "local": "Mané Garrincha",
+          "fonte": "https://www.palmeiras.com.br/"
+        },
+        {
+          "data": "2026-12-09T14:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Palmeiras",
+          "visitante": "Toluca",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Copa Intercontinental da FIFA 2026",
+          "local": "Jassim Bin Hamad",
+          "fonte": "https://www.palmeiras.com.br/"
+        }
+      ],
+      "ultimo_resultado": null
+    },
+    {
+      "id": "sao-paulo",
+      "nome": "São Paulo",
+      "site": "https://www.saopaulofc.net",
+      "calendario": "https://www.saopaulofc.net/calendario-de-jogos/",
+      "status": "10 lidas em https://www.saopaulofc.net/feed/",
+      "status_jogos": "60 jogo(s)",
+      "noticias": [
+        {
+          "id": "4c82e9ba2cd6",
+          "titulo": "São Paulo é superado pelo Fluminense pela Copinha F",
+          "link": "https://www.saopaulofc.net/sao-paulo-e-superado-pelo-fluminense-pela-copinha-f/",
+          "resumo": "Nesta segunda-feira (30), o São Paulo foi superado pelo Fluminense por 3 a 1, na Ibrachina Arena, em São Paulo (SP), pela terceira rodada da Copinha F. O gol são-paulino fora marcado por Vitorinha. VEJA MAIS FOTOS DA PARTIDA A partida…",
+          "publicado_em": "2026-11-30T17:33:55-03:00",
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "a07c2ab534f6",
+          "titulo": "Tricolor realiza penúltimo treino da temporada com foco no Athletico Paranaense",
+          "link": "https://www.saopaulofc.net/tricolor-realiza-penultimo-treino-da-temporada-com-foco-no-athletico-paranaense/",
+          "resumo": "O elenco realizou o penúltimo treino da temporada nesta segunda-feira (30), no CT da Barra Funda, com foco no duelo com Athletico Paranaense que será disputado na próxima quarta (02/12), às 21h30, na Arena da Baixada, pela rodada final do…",
+          "publicado_em": "2026-11-30T15:08:51-03:00",
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "f53cf189080d",
+          "titulo": "Apuração: Assembleia Geral Ordinária de 29 de novembro de 2026",
+          "link": "https://www.saopaulofc.net/apuracao-assembleia-geral-ordinaria-de-29-de-novembro-de-2026/",
+          "resumo": "Em Assembleia Geral Ordinária realizada neste domingo (29), os sócios do São Paulo Futebol Clube elegeram 100 nomes para compor o Conselho Deliberativo, sendo 60 da Chapa 1 (Branca) e 40 da Chapa 2 (Azul). CONFIRA A LISTA DOS CONSELHEIROS…",
+          "publicado_em": "2026-11-29T18:12:12-03:00",
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "480627149532",
+          "titulo": "São Paulo sofre revés para o SESI no Paulista F Sub-13",
+          "link": "https://www.saopaulofc.net/sao-paulo-sofre-reves-para-o-sesi-no-paulista-f-sub-13/",
+          "resumo": "O São Paulo foi derrotado pelo SESI por 2 a 0, neste domingo (29), no SESI Rio Claro, em Rio Claro (SP), na disputa do terceiro lugar do Paulista F Sub-13. SÃO PAULO 0 x 2 SESI Paulista Cup Sub-13 Local: SESI Rio Claro, em Rio Claro (SP)…",
+          "publicado_em": "2026-11-29T18:01:17-03:00",
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "653a56216a0a",
+          "titulo": "São Paulo enfrenta Fluminense pela terceira rodada da Copinha F",
+          "link": "https://www.saopaulofc.net/sao-paulo-enfrenta-fluminense-pela-terceira-rodada-da-copinha-f/",
+          "resumo": "Nesta segunda-feira (30), o São Paulo encara o Fluminense pela terceira e última rodada da fase de grupos da Copinha F. A partida ocorre às 15h, na Ibrachina Arena, em São Paulo (SP), e conta com transmissão do Youtube do Paulistão. Os…",
+          "publicado_em": "2026-11-29T09:00:00-03:00",
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        },
+        {
+          "id": "36a8dcb32e07",
+          "titulo": "Sub-14 vence o Santos no primeiro jogo da final do Paulista, em Cotia",
+          "link": "https://www.saopaulofc.net/sub-14-vence-o-santos-no-primeiro-jogo-da-final-do-paulista-em-cotia/",
+          "resumo": "Neste sábado (28), o Sub-14 venceu de virada o Santos por 2 a 1, no CFA Laudo Natel, em Cotia (SP), pelo jogo de ida da final do Campeonato Paulista. Os gols foram marcados por Piva e Thieghi. Primeiro tempo A melhor chance são-paulina no…",
+          "publicado_em": "2026-11-28T16:19:49-03:00",
+          "visto_em": "2026-12-01T08:52:31-03:00"
+        }
+      ],
+      "jogos": [
+        {
+          "data": "2026-01-11T20:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Mirassol",
+          "visitante": "São Paulo",
+          "placar_mandante": 3,
+          "placar_visitante": 0,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "José Maria de Campos Maia",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-01-15T21:45:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "São Bernardo",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-01-18T16:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Corinthians",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "Neo Química Arena",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-01-21T19:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Portuguesa",
+          "placar_mandante": 2,
+          "placar_visitante": 3,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-01-24T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Palmeiras",
+          "visitante": "São Paulo",
+          "placar_mandante": 3,
+          "placar_visitante": 1,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "Arena Barueri",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-01-28T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Flamengo",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-01-31T20:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Santos",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-02-04T20:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Santos",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "Vila Belmiro",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-02-07T20:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Primavera SAF",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-02-11T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Grêmio",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-02-15T20:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Ponte Preta",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 2,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "Moisés Lucarelli",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-02-21T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Red Bull Bragantino",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 2,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "Cicero de Souza Marques",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-02-25T19:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Coritiba",
+          "visitante": "São Paulo",
+          "placar_mandante": 0,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "Couto Pereira",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-03-01T20:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Palmeiras",
+          "visitante": "São Paulo",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Campeonato Paulista 2026",
+          "local": "Arena Barueri",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-03-12T20:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Chapecoense",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Canindé",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-03-15T20:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Red Bull Bragantino",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 2,
+          "competicao": "Brasileirão 2026",
+          "local": "Cícero S. Marques",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-03-18T20:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Atlético-MG",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Arena MRV",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-03-21T21:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Palmeiras",
+          "placar_mandante": 0,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-01T19:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Internacional",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "Beira-Rio",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-04T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Cruzeiro",
+          "placar_mandante": 4,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-07T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Boston River-URU",
+          "visitante": "São Paulo",
+          "placar_mandante": 0,
+          "placar_visitante": 1,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "Centenario",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-11T16:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Vitória",
+          "visitante": "São Paulo",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Barradão",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-14T19:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "O'Higgins-CHI",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-18T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Vasco",
+          "visitante": "São Paulo",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "São Januário",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-21T19:15:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Juventude",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Copa do Brasil 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-25T21:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Mirassol",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Brinco de Ouro",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-04-28T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Millonarios-COL",
+          "visitante": "São Paulo",
+          "placar_mandante": 0,
+          "placar_visitante": 0,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "El Campín",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-03T16:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Bahia",
+          "placar_mandante": 2,
+          "placar_visitante": 2,
+          "competicao": "Brasileirão 2026",
+          "local": "Cícero de Souza Marques",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-07T19:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "O'Higgins-CHI",
+          "visitante": "São Paulo",
+          "placar_mandante": 0,
+          "placar_visitante": 0,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "El Teniente",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-10T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Corinthians",
+          "visitante": "São Paulo",
+          "placar_mandante": 3,
+          "placar_visitante": 2,
+          "competicao": "Brasileirão 2026",
+          "local": "Neo Química Arena",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-13T19:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Juventude",
+          "visitante": "São Paulo",
+          "placar_mandante": 3,
+          "placar_visitante": 1,
+          "competicao": "Copa do Brasil 2026",
+          "local": "Alfredo Jaconi",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-16T19:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Fluminense",
+          "visitante": "São Paulo",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "Maracanã",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-19T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Millonarios-COL",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-23T17:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Botafogo",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-26T19:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Boston River-URU",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-05-31T20:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Remo",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Mangueirão",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-07-22T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Athletico-PR",
+          "placar_mandante": 1,
+          "placar_visitante": 2,
+          "competicao": "Brasileirão 2026",
+          "local": "Cícero Souza Marques",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-07-26T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Flamengo",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "Maracanã",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-08-08T16:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Grêmio",
+          "visitante": "São Paulo",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "Arena do Grêmio",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-08-11T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Bolívar-BOL",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "Hernando Siles",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-08-15T21:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Coritiba",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-08-18T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Bolívar-BOL",
+          "placar_mandante": 3,
+          "placar_visitante": 1,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-08-23T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Chapecoense",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Arena Condá",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-08-29T20:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Red Bull Bragantino",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-09-05T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Atlético-MG",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-09-08T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Boca Juniors-ARG",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "La Bombonera",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-09-12T18:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Palmeiras",
+          "visitante": "São Paulo",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Nubank Parque",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-09-15T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Boca Juniors-ARG",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "CONMEBOL Sul | Americana 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-09-19T21:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Internacional",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-10-02T20:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Santos",
+          "placar_mandante": 1,
+          "placar_visitante": 2,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-10-07T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Cruzeiro",
+          "visitante": "São Paulo",
+          "placar_mandante": 2,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Mineirão",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-10-10T21:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Vitória",
+          "placar_mandante": 2,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-10-17T21:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Vasco",
+          "placar_mandante": 1,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-10-24T16:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Mirassol",
+          "visitante": "São Paulo",
+          "placar_mandante": 1,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "José Maria de Campos Maia",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-10-28T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Bahia",
+          "visitante": "São Paulo",
+          "placar_mandante": 3,
+          "placar_visitante": 2,
+          "competicao": "Brasileirão 2026",
+          "local": "Arena Fonte Nova",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-11-04T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Corinthians",
+          "placar_mandante": 0,
+          "placar_visitante": 0,
+          "competicao": "Brasileirão 2026",
+          "local": "Vila Belmiro",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-11-19T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Fluminense",
+          "placar_mandante": 0,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-11-23T20:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "Botafogo",
+          "visitante": "São Paulo",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Brasileirão 2026",
+          "local": "Nilton Santos",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-11-26T20:00:00-03:00",
+          "hora_definida": true,
+          "mandante": "São Paulo",
+          "visitante": "Remo",
+          "placar_mandante": 3,
+          "placar_visitante": 1,
+          "competicao": "Brasileirão 2026",
+          "local": "MorumBIS",
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
+        },
+        {
+          "data": "2026-12-02T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Athletico-PR",
+          "visitante": "São Paulo",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Brasileirão 2026",
+          "local": "Arena da Baixada",
+          "fonte": "https://www.saopaulofc.net/"
+        }
+      ],
+      "proximos_jogos": [
+        {
+          "data": "2026-12-02T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Athletico-PR",
+          "visitante": "São Paulo",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Brasileirão 2026",
+          "local": "Arena da Baixada",
+          "fonte": "https://www.saopaulofc.net/"
+        }
+      ],
+      "ultimo_resultado": {
+        "texto": "São Paulo 3 x 1 Remo",
+        "competicao": "Brasileirão 2026",
+        "data": "2026-11-26T20:00:00-03:00",
+        "link": "https://www.saopaulofc.net/calendario-de-jogos/"
+      }
+    },
+    {
+      "id": "santos",
+      "nome": "Santos",
+      "site": "https://www.santosfc.com.br",
+      "calendario": "https://www.santosfc.com.br/",
+      "status": "https://www.santosfc.com.br/feed/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/feed/; https://www.santosfc.com.br/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt; https://www.santosfc.com.br/noticias/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/noticias/",
+      "status_jogos": "https://www.santosfc.com.br/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/",
+      "noticias": [],
+      "jogos": [],
+      "proximos_jogos": [],
+      "ultimo_resultado": null
+    }
+  ]
+}

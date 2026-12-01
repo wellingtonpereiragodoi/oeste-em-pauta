@@ -26,7 +26,6 @@
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   /* cores das editorias */
   --politica: #1d4ed8;
-  --seguranca: #b91c1c;
   --empregos: var(--verde);
   --cursos: var(--verde);
   --eventos: #be185d;
@@ -70,7 +69,6 @@ a:hover { color: var(--acento); }
 .faixa a:hover, .faixa a.ativo { color: #fff; border-bottom-color: var(--acento); }
 
 .ed-politica { --cor: var(--politica); }
-.ed-seguranca { --cor: var(--seguranca); }
 .ed-empregos { --cor: var(--empregos); }
 .ed-cursos-gratuitos { --cor: var(--cursos); }
 .ed-eventos { --cor: var(--eventos); }

@@ -6,9 +6,12 @@ import re
 from .util import normalizar
 
 # ordem de exibição no site
+# "policial" NÃO é editoria do site: as palavras-chave abaixo servem só para identificar
+# notícias policiais e descartá-las na coleta (o site não publica notícias policiais).
+POLICIAL = "policial"
+
 EDITORIAS = {
     "politica": "Política",
-    "policial": "Segurança",
     "empregos": "Empregos",
     "cursos": "Cursos gratuitos",
     "eventos": "Eventos",

@@ -31,7 +31,7 @@ O nome "Oeste em Pauta" no cabeçalho é texto (Merriweather 900), não imagem: 
 ## Formatos fixos para as redes
 1. **Resumo do Dia (carrossel)** — 3 a 5 principais acontecimentos (gerado pelo rascunho diário).
 2. **Radar de Empregos e Cursos** — vagas por cidade, requisitos básicos, link na bio.
-3. **Plantão Oeste** — trânsito, interdições, clima, saúde e segurança; fundo `#0F223D` com tarja `#E8531A`.
+3. **Plantão Oeste** — trânsito, interdições, clima, saúde e serviços; fundo `#0F223D` com tarja `#E8531A`.
 4. **Agenda Cultural e Fim de Semana** — eventos gratuitos, shows e lazer.
 
 ## Redes no site

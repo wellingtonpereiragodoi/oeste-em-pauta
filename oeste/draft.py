@@ -14,7 +14,7 @@ import logging
 import sys
 from datetime import datetime, timedelta
 
-from .classify import EDITORIAS
+from .classify import EDITORIAS, POLICIAL
 from .gemini import ErroGemini, gerar_json
 from .util import (
     PASTA_DADOS, PASTA_POSTS, PASTA_RASCUNHOS, agora, config_site, encurtar, gravar_json, ler_json,
@@ -22,7 +22,7 @@ from .util import (
 
 log = logging.getLogger("rascunho")
 
-ORDEM_EDITORIAS = ["politica", "policial", "empregos", "cursos", "eventos", "geral"]
+ORDEM_EDITORIAS = ["politica", "empregos", "cursos", "eventos", "geral"]
 MAX_NOTICIAS = 45
 ARQ_OFERECIDAS = PASTA_DADOS.parent / "oferecidas.json"  # notícias já enviadas a um rascunho
 MAX_GERAL = 12           # notícias "gerais" (esporte, obras, serviços) no máximo por dia
@@ -40,9 +40,8 @@ REGRAS OBRIGATÓRIAS
    vira 1 ou 2 frases curtas (no máximo 45 palavras).
 2. Use SOMENTE as informações fornecidas abaixo. Não invente números, datas, nomes, horários
    ou locais. Se a informação for vaga, seja vago também.
-3. Segurança/policial: use "suspeito", "investigado", "preso por suspeita de". Nunca chame
-   ninguém de criminoso. NÃO escreva nomes de suspeitos, vítimas ou de qualquer menor de idade.
-   Sem detalhes violentos.
+3. O site NÃO publica notícias policiais: ignore crimes, prisões, ocorrências, operações
+   policiais e investigações. NÃO escreva nomes de suspeitos, vítimas ou de qualquer menor de idade.
 4. Política: neutralidade total. Descreva o fato, sem opinião, sem adjetivos de valor e sem
    favorecer partido ou político.
 5. Empregos e cursos: destaque quantidade de vagas, prazos e como se inscrever, se informado.
@@ -54,7 +53,7 @@ REGRAS OBRIGATÓRIAS
 6. Ignore notícias que não sejam de interesse da região ou que sejam só propaganda.
 7. Refira-se às notícias pelo campo "id" exatamente como fornecido. NÃO escreva links.
 8. Em "alertas", liste o que o editor humano deve conferir antes de publicar (ex.: notícia
-   policial sensível, informação que pode estar desatualizada, possível duplicidade).
+   sensível, informação que pode estar desatualizada, possível duplicidade).
 
 Responda APENAS com um JSON neste formato:
 {{
@@ -62,7 +61,7 @@ Responda APENAS com um JSON neste formato:
   "descricao": "uma frase de até 160 caracteres para o Google e redes sociais",
   "abertura": "2 ou 3 frases apresentando os destaques do dia",
   "secoes": [
-    {{"editoria": "politica|policial|empregos|cursos|eventos|geral",
+    {{"editoria": "politica|empregos|cursos|eventos|geral",
       "itens": [{{"id": "id da notícia", "titulo": "título reescrito", "texto": "1-2 frases"}}]}}
   ],
   "newsletter_assunto": "assunto do e-mail (até 60 caracteres, sem emoji)",
@@ -75,7 +74,7 @@ Responda APENAS com um JSON neste formato:
 Instagram no formato fixo "Resumo do Dia" (carrossel de 5 a 7 slides): slide 1 é a capa
 "RESUMO DO DIA" com a data e o destaque principal; depois 3 a 5 slides, um acontecimento por
 slide, começando pela cidade em maiúsculas (ex.: "BARUERI — ..."); o último slide chama para
-seguir @oesteempauta e ler tudo no site oesteempauta.com. Coloque as editorias na ordem: politica, policial,
+seguir @oesteempauta e ler tudo no site oesteempauta.com. Coloque as editorias na ordem: politica,
 empregos, cursos, eventos, geral, e só inclua editorias que tenham notícias.
 """
 
@@ -111,6 +110,8 @@ def selecionar(momento: datetime) -> list[dict]:
                 continue
             if n["id"] in oferecidas or n["link"] in publicados or any(o["link"] in publicados for o in n.get("outras_fontes", [])):
                 continue
+            if n.get("editoria") not in ORDEM_EDITORIAS:
+                continue  # notícias policiais (coletadas antes da mudança) não entram no resumo
             noticias.append(n)
     vistos, unicas = set(), []
     for n in noticias:
@@ -172,7 +173,10 @@ def _secoes_markdown(resp: dict, por_id: dict) -> tuple[str, list[str]]:
     """Monta as seções em Markdown. Os links vêm dos nossos dados, nunca da IA."""
     linhas, problemas = [], []
     usados = set()
-    for secao in sorted(resp.get("secoes", []),
+    secoes = [s for s in resp.get("secoes", []) if s.get("editoria") != POLICIAL]
+    if len(secoes) < len(resp.get("secoes", [])):
+        problemas.append("A IA montou uma seção policial; ela foi descartada (o site não publica notícias policiais).")
+    for secao in sorted(secoes,
                         key=lambda s: ORDEM_EDITORIAS.index(s.get("editoria", "geral"))
                         if s.get("editoria") in ORDEM_EDITORIAS else 99):
         itens_ok = []
@@ -240,15 +244,12 @@ def escrever_arquivos(resp: dict, noticias: list[dict], site: dict, momento: dat
         f"## Legenda\n\n{resp.get('instagram_legenda', '').strip()}\n",
         encoding="utf-8",
     )
-    policiais = [n for n in noticias if n["editoria"] == "policial"]
     revisao = ["## O que conferir antes de aprovar", ""]
     revisao += [f"- [ ] {a}" for a in alertas] or ["- [ ] Nenhum alerta automático."]
-    if policiais:
-        revisao += ["", "### Notícias policiais incluídas (revisar com atenção)", ""]
-        revisao += [f"- [ ] {n['titulo']} — {n['fonte']}: {n['link']}" for n in policiais]
     revisao += [
         "", "### Checklist geral", "",
-        "- [ ] Nenhum nome de suspeito, vítima ou menor de idade",
+        "- [ ] Nenhuma notícia policial (crimes, prisões, ocorrências)",
+        "- [ ] Nenhum nome de vítima ou menor de idade",
         "- [ ] Textos com palavras próprias (nada copiado das fontes)",
         "- [ ] Números de vagas, datas e prazos conferem com a fonte",
         "- [ ] Política descrita de forma neutra",

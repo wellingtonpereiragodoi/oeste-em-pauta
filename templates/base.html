@@ -54,7 +54,7 @@
         <a href="{{ raiz }}anuncie.html">Anuncie</a>
         {% if redes %}
         <span class="menu-redes" aria-label="Redes sociais">
-          {% for r in redes if r.chave != "x" %}<a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ site.nome }} no {{ r.nome }}" title="{{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="cabecalho">{% set tam = 18 %}{% include "_icone.html" %}</a>{% endfor %}
+          {% for r in redes if r.chave != "x" %}<a class="rede-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ site.nome }} no {{ r.nome }}" title="Siga no {{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="cabecalho">{% set tam = 18 %}{% include "_icone.html" %}</a>{% endfor %}
         </span>
         {% endif %}
         <a class="menu-busca" href="{{ raiz }}busca.html" aria-label="Buscar">
@@ -74,7 +74,7 @@
             {% if redes %}
             <p class="menu-movel-rotulo">Siga o {{ site.nome }}</p>
             <div class="menu-movel-redes">
-              {% for r in redes if r.chave != "x" %}<a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="menu_mobile">{% set tam = 22 %}{% include "_icone.html" %}</a>{% endfor %}
+              {% for r in redes if r.chave != "x" %}<a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="menu_mobile" class="rede-{{ r.chave }}">{% set tam = 22 %}{% include "_icone.html" %}</a>{% endfor %}
             </div>
             {% endif %}
           </div>
@@ -99,7 +99,7 @@
         {% if redes %}
         <div class="rodape-redes">
           <span>Siga o {{ site.nome }}</span>
-          <div>{% for r in redes %}<a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ site.nome }} no {{ r.nome }}" title="{{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="rodape">{% set tam = 20 %}{% include "_icone.html" %}</a>{% endfor %}</div>
+          <div>{% for r in redes %}<a class="rede-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ site.nome }} no {{ r.nome }}" title="Siga no {{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="rodape">{% set tam = 20 %}{% include "_icone.html" %}</a>{% endfor %}</div>
         </div>
         {% endif %}
       </div>

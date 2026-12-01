@@ -24,7 +24,7 @@ fuso: America/Sao_Paulo
 redes:
   instagram: oesteempauta2026      # usuário, sem @  → instagram.com/oesteempauta2026
   tiktok: ""                       # usuário, sem @  → ex.: oesteempauta
-  facebook: ""                     # nome da página  → ex.: oesteempauta (facebook.com/oesteempauta)
+  facebook: https://www.facebook.com/profile.php?id=61597260294363   # nome da página (ex.: oesteempauta) ou o link completo
   youtube: ""                      # identificador com @ → ex.: @oesteempauta
   whatsapp_canal: ""               # link completo do canal, ex.: https://whatsapp.com/channel/XXXX
   x: ""                            # usuário do X/Twitter, sem @ (opcional; usado no twitter:site)

@@ -11,7 +11,7 @@
   <link rel="preload" href="{{ raiz }}static/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ raiz }}static/style.css?v={{ versao["style.css"] }}">
   <link rel="icon" href="{{ raiz }}favicon.ico" sizes="any">
-  <link rel="icon" href="{{ raiz }}static/marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ raiz }}static/marca/favicon.svg?v={{ versao["marca/favicon.svg"] }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ raiz }}apple-touch-icon.png">
   <link rel="manifest" href="{{ raiz }}site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="{{ site.nome }}" href="{{ site.url }}/rss.xml">
@@ -44,7 +44,7 @@
   <header class="topo">
     <div class="largura topo-linha">
       <a class="marca" href="{{ raiz }}index.html" aria-label="{{ site.nome }} — página inicial">
-        <img class="marca-simbolo" src="{{ raiz }}static/marca/simbolo.svg" alt="" width="62" height="40">
+        <img class="marca-simbolo" src="{{ raiz }}static/marca/simbolo.svg?v={{ versao["marca/simbolo.svg"] }}" alt="" width="62" height="40">
         <span class="marca-nome">Oeste em Pauta<span class="marca-sp">SP</span></span>
       </a>
       <nav class="menu">
@@ -95,7 +95,7 @@
   <footer class="rodape">
     <div class="largura">
       <div class="rodape-topo">
-        <p class="rodape-marca"><img src="{{ raiz }}static/marca/icone.svg" alt="" width="36" height="36"> <strong>Oeste em Pauta <span class="marca-sp">SP</span></strong></p>
+        <p class="rodape-marca"><img src="{{ raiz }}static/marca/icone.svg?v={{ versao["marca/icone.svg"] }}" alt="" width="36" height="36"> <strong>Oeste em Pauta <span class="marca-sp">SP</span></strong></p>
         {% if redes %}
         <div class="rodape-redes">
           <span>Siga o {{ site.nome }}</span>

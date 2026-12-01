@@ -21,7 +21,7 @@
   {% set seguir = redes | rejectattr("chave", "equalto", "x") | list %}
   {% if seguir %}
   <aside class="seguir{% if seguir | length > 2 %} seguir-muitas{% endif %}">
-    <img src="static/marca/icone.svg" alt="" width="52" height="52">
+    <img src="static/marca/icone.svg?v={{ versao["marca/icone.svg"] }}" alt="" width="52" height="52">
     <div class="seguir-texto">
       <strong>Receba as notícias da sua cidade primeiro</strong>
       <p>Siga o {{ site.nome }} e fique por dentro de vagas, cursos e alertas da Região Oeste.</p>

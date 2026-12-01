@@ -74,7 +74,7 @@ Responda APENAS com um JSON neste formato:
 Instagram no formato fixo "Resumo do Dia" (carrossel de 5 a 7 slides): slide 1 é a capa
 "RESUMO DO DIA" com a data e o destaque principal; depois 3 a 5 slides, um acontecimento por
 slide, começando pela cidade em maiúsculas (ex.: "BARUERI — ..."); o último slide chama para
-seguir @oesteempauta e ler tudo no site oesteempauta.com. Coloque as editorias na ordem: politica,
+seguir @oesteempauta2026 e ler tudo no site oesteempauta.com. Coloque as editorias na ordem: politica,
 empregos, cursos, eventos, geral, e só inclua editorias que tenham notícias.
 """
 

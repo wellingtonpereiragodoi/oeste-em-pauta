@@ -228,11 +228,22 @@ a.etiqueta:hover { border-color: currentColor; }
 .siga-botoes a:hover { background: #fff; color: var(--grafite); transform: translateY(-1px); }
 .siga-botoes .siga-whatsapp_canal { background: #1fa855; color: #fff; }
 .siga-botoes .siga-whatsapp_canal:hover { background: #17994b; color: #fff; }
+.siga-botoes .siga-facebook, .siga-botoes .siga-facebook:hover { background: #1877f2; color: #fff; }
+.siga-botoes .siga-instagram, .siga-botoes .siga-instagram:hover { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); color: #fff; }
 
 /* ícones de redes no cabeçalho e rodapé */
 .menu-redes { display: inline-flex; gap: 2px; padding-left: 6px; border-left: 1px solid var(--linha); }
 .menu .menu-redes a { display: inline-flex; padding: 6px; border-radius: 8px; color: var(--grafite); }
 .menu .menu-redes a:hover { color: var(--coral); background: var(--acento-claro); }
+/* Facebook e Instagram em destaque: botões redondos com a cor de cada rede */
+.menu .menu-redes a.rede-facebook, .menu .menu-redes a.rede-instagram,
+.menu .menu-movel-redes a.rede-facebook, .menu .menu-movel-redes a.rede-instagram { color: #fff; }
+.menu .menu-redes a.rede-facebook, .menu .menu-redes a.rede-instagram { padding: 7px; border-radius: 50%; margin-left: 4px; }
+.menu a.rede-facebook, .rodape-redes a.rede-facebook { background: #1877f2; }
+.menu a.rede-instagram, .rodape-redes a.rede-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.rodape-redes a.rede-facebook, .rodape-redes a.rede-instagram { border-color: transparent; }
+.menu .menu-redes a.rede-facebook:hover, .menu .menu-redes a.rede-instagram:hover,
+.rodape-redes a.rede-facebook:hover, .rodape-redes a.rede-instagram:hover { color: #fff; filter: brightness(1.1); transform: translateY(-1px); }
 .menu-movel { display: none; position: relative; }
 .menu-movel summary {
   list-style: none; cursor: pointer; display: inline-flex; padding: 7px; border-radius: 99px;
@@ -381,6 +392,8 @@ a.etiqueta:hover { border-color: currentColor; }
 .seguir-botoes a { display: inline-flex; align-items: center; gap: 6px; background: var(--grafite); }
 .seguir-botoes .seguir-whatsapp_canal { background: #1fa855; }
 .seguir-botoes .seguir-tiktok { background: var(--carvao); }
+.seguir-botoes .seguir-facebook { background: #1877f2; }
+.seguir-botoes .seguir-instagram { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
 .seguir-botoes a:hover { filter: brightness(1.1); color: #fff; }
 
 /* banner em carrossel (home) */
@@ -472,6 +485,11 @@ img.banner-arte { width: 100px; padding: 22px; }
   .marca { gap: 6px; }
   .menu { gap: 12px; font-size: .85rem; }
   .menu > a:not(.menu-busca), .menu-redes { display: none; }
+  /* no celular, Facebook e Instagram continuam à vista no cabeçalho */
+  .menu .menu-redes:has(.rede-facebook, .rede-instagram) { display: inline-flex; border-left: 0; padding-left: 0; gap: 6px; }
+  .menu .menu-redes a:not(.rede-facebook):not(.rede-instagram) { display: none; }
+  .menu .menu-redes a.rede-facebook, .menu .menu-redes a.rede-instagram { margin-left: 0; padding: 5px; }
+  .menu:has(.rede-facebook, .rede-instagram) { gap: 6px; }
   .menu-movel { display: block; }
   .tem-share-nativo .compartilhar .face { display: none; }
   .compartilhar .zap { flex: 1 1 100%; justify-content: center; }
@@ -493,6 +511,17 @@ img.banner-arte { width: 100px; padding: 22px; }
   .seguir img { width: 44px; height: 44px; }
   .seguir-botoes { grid-column: 1 / -1; }
   .compartilhar .face span { display: none; }
+}
+
+@media (max-width: 400px) {
+  .marca-nome { font-size: 1rem; }
+  .marca-simbolo { height: 24px; width: auto; }
+  .marca { gap: 4px; }
+  .menu .menu-redes a.rede-facebook, .menu .menu-redes a.rede-instagram, .menu-busca, .menu-movel summary { padding: 5px; }
+  .menu .menu-redes { gap: 4px; }
+}
+@media (max-width: 350px) {
+  .marca-simbolo { display: none; }
 }
 
 /* crédito da fonte + "Saiba mais →" (link para a matéria original) */

@@ -1,5 +1,280 @@
 [
   {
+    "id": "cdacbc1176f9",
+    "titulo": "Linha 22-Marrom terá estações em Cotia e Osasco",
+    "link": "https://folhadealphaville.com.br/2026/12/01/linha-22-marrom-tera-estacoes-em-cotia-e-osasco.html",
+    "resumo": "O Metrô confirmou que Cotia e Osasco terão estações na futura Linha 22-Marrom. Audiências públicas ocorrem nesta terça (1º) em Osasco e na quarta-feira (2) em Cotia para debater o projeto com a população.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Osasco",
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T09:44:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "f433fca1d7b2",
+    "titulo": "Free flow na Castello Branco terá cobrança em março de 2027",
+    "link": "https://folhadealphaville.com.br/2026/12/01/free-flow-na-castello-branco-tera-cobranca-em-marco-de-2027.html",
+    "resumo": "A Rodovia Castello Branco substituirá as praças físicas de pedágio pelo sistema eletrônico free flow a partir de março de 2027. A cobrança será proporcional ao trecho percorrido em Barueri, Osasco e Itapevi.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri",
+      "Osasco",
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T09:26:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "004486d74810",
+    "titulo": "Tarifas de água e esgoto da Sabesp terão reajuste médio de 6,2% em janeiro",
+    "link": "https://jornaldebarueri.com.br/cotidiano/tarifas-de-agua-e-esgoto-da-sabesp-terao-reajuste-medio-de-6-2-por-cento-em-janeiro",
+    "resumo": "Novos valores entram em vigor em 1º de janeiro de 2027 e valem para os 371 municípios atendidos pela Sabesp no contrato regional, entre eles Barueri.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T18:24:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "3b3776a621a2",
+    "titulo": "Lançamento oficial do RYO Copacabana movimenta Alphaville",
+    "link": "https://jornaldebarueri.com.br/negocios/lancamento-oficial-do-ryo-copacabana-movimenta-alphaville",
+    "resumo": "Novo empreendimento da NLS Incorp, em parceria com a Rainha, reúne apartamentos de 43 a 77 m², arquitetura contemporânea e lazer no rooftop; evento de lançamento terá ação especial com a marca de semijoias Le Jodê",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T17:52:54-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "d59c9f5f9196",
+    "titulo": "Treino no condomínio ou na academia? Decida em Alphaville",
+    "link": "https://jornaldebarueri.com.br/bem-estar/treino-no-condominio-ou-na-academia-decida-em-alphaville-ai-draft",
+    "resumo": "Treino no condomínio ou na academia? Compare os dois ambientes em Alphaville com um checklist de visita e os erros mais comuns na hora de escolher o espaço.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T15:33:52-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "426d7de7dd1f",
+    "titulo": "Jornalista de Osasco lança livro sobre os hinos da Grande São Paulo",
+    "link": "https://jornaldebarueri.com.br/cultura/jornalista-de-osasco-lanca-livro-sobre-os-hinos-da-grande-sao-paulo",
+    "resumo": "Paulo Talarico analisa o que as canções oficiais contam e omitem sobre a história de cidades como Osasco, Barueri, Itapevi, Jandira e Santana de Parnaíba",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Santana de Parnaíba",
+      "Barueri",
+      "Osasco",
+      "Itapevi",
+      "Jandira"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T15:11:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "d4cf2c31fa47",
+    "titulo": "Vestibulinho das Etecs tem prova no domingo (6); locais saem nesta quarta (2)",
+    "link": "https://jornaldebarueri.com.br/educacao/vestibulinho-das-etecs-tem-prova-no-domingo-6-locais-saem-nesta-quarta-2",
+    "resumo": "Exame começa às 13h30 e o gabarito oficial sai no dia 9; em Barueri, a Etec Antônio Furlan oferece oito cursos para o primeiro semestre de 2027",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-01T14:19:42-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "d094d342d0dd",
+    "titulo": "Vestibulinho FiebTech 2027: como funcionam as próximas chamadas em Barueri",
+    "link": "https://jornaldebarueri.com.br/educacao/vestibulinho-fiebtech-2027-como-funcionam-as-proximas-chamadas-em-barueri",
+    "resumo": "Edital prevê convocações sucessivas até o início do ano letivo, e quem for chamado tem dois dias úteis para fazer a matrícula on-line",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-01T14:18:24-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "dc72fe9b87bc",
+    "titulo": "Barueri tem alerta de tempestade nesta quarta (2) e máxima de 19°C na sexta (4)",
+    "link": "https://jornaldebarueri.com.br/noticias/barueri-tem-alerta-de-tempestade-nesta-quarta-2-e-maxima-de-19c-na-sexta-4",
+    "resumo": "Inmet prevê chuva de até 60 mm por hora e ventos de até 100 km/h na quarta; frente fria derruba as temperaturas no fim da semana",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T13:37:10-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "952036d2e734",
+    "titulo": "FiebTech divulga segunda chamada do Vestibulinho 2027 em Barueri",
+    "link": "https://jornaldebarueri.com.br/educacao/fiebtech-divulga-segunda-chamada-do-vestibulinho-2027-em-barueri",
+    "resumo": "Convocados para o 1º ano do ensino fundamental e a 1ª série do ensino médio têm até sexta-feira (4), às 23h59, para fazer a matrícula on-line.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-01T13:18:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "ca4162d4e641",
+    "titulo": "Projeto da FiebTech que facilita o acesso à informação ganha destaque internacional",
+    "link": "https://jornaldebarueri.com.br/educacao/projeto-da-fiebtech-que-facilita-o-acesso-a-informacao-ganha-destaque-internacional",
+    "resumo": "Iniciativa de Barueri foi selecionada para atlas do Pnud e reúne vídeos sobre cursos, processos seletivos e serviços à comunidade",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-01T10:40:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "e88659f62d2a",
+    "titulo": "Dezembro Vermelho: Estação Jandira tem testagem gratuita para ISTs até quarta (2)",
+    "link": "https://jornaldebarueri.com.br/saude/dezembro-vermelho-veja-onde-fazer-testes-gratuitos-de-hiv-em-barueri-e-carapicuiba",
+    "resumo": "Ação na Linha 8-Diamante vai até quarta-feira (2); Carapicuíba terá mutirão na sexta (4), e Barueri oferece testes no CTA e nas UBSs",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri",
+      "Carapicuíba",
+      "Jandira"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T10:22:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "7b59a6eedaa4",
+    "titulo": "Barueri abre programação de Natal com shows gratuitos de Jão e Mariana Fagundes",
+    "link": "https://jornaldebarueri.com.br/cultura/barueri-abre-programacao-de-natal-com-shows-gratuitos-de-jao-e-mariana-fagundes",
+    "resumo": "Cantores se apresentam neste fim de semana, às 20h30, em frente ao Ginásio José Corrêa; grupos regionais abrem a agenda às 17h",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-01T10:19:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "d498cf742e9f",
+    "titulo": "Programa Nossa História homenageia Secretaria de Transportes e Mobilidade Urbana",
+    "link": "https://osasco.sp.gov.br/programa-nossa-historia-homenageia-secretaria-de-transportes-e-mobilidade-urbana/",
+    "resumo": "Texto: Rogério Novaes Imagens: Jonathan Augusto Na manhã desta terça-feira, 1/12, a Prefeitura de Osasco realizou a 485ª edição do Programa Nossa História, iniciativa realizada em parceria com a Frente Parlamentar Nossa História. O ato cívico, realizado no Paço Municipal, marcou o tradicional hasteamento das bandeiras do Brasil, do Estado de São Paulo e de…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T15:04:11-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "d2c15f05b16d",
+    "titulo": "Trio Infantil de Osasco conquista título no Campeonato Brasileiro de Ginástica Rítmica",
+    "link": "https://osasco.sp.gov.br/trio-infantil-de-osasco-conquista-titulo-no-campeonato-brasileiro-de-ginastica-ritmica/",
+    "resumo": "Texto: Filippo Di Martino Fotos: Divulgação A Ginástica Rítmica de Osasco conquistou o primeiro lugar no Trio Infantil do Campeonato Brasileiro de Conjuntos e Trios – Ilona Peuker, realizado de 25 a 29 de novembro, em Belém, no Pará. A cidade foi representada por 18 atletas na competição, que reuniu 450 ginastas de 30 municípios.…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T14:54:22-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "ad3d865f9cd1",
+    "titulo": "Educação de Osasco premia professores inovadores",
+    "link": "https://osasco.sp.gov.br/educacao-de-osasco-premia-professores-inovadores/",
+    "resumo": "Texto: Marco Borba Fotos: David Mazzo A Secretaria de Educação da Prefeitura de Osasco realizou quinta-feira, 26/11, no Teatro Municipal Glória Giglio (Avenida dos Autonomistas, 1.533, Vila Campesina) a edição 2026 do prêmio Professor Inovador, cuja finalidade é reconhecer o mérito dos professores da rede municipal que contribuem para a melhoria da qualidade da educação…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T11:02:26-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "19776b812deb",
+    "titulo": "Carreta da Saúde em Movimento reforça atendimento em especialidades e amplia oferta de exames em Cotia",
+    "link": "https://cotia.sp.gov.br/carreta-da-saude-em-movimento-reforca-atendimento-em-especialidades-e-amplia-oferta-de-exames-em-cotia/",
+    "resumo": "A Carreta da Saúde em Movimento reforça atendimento em especialidades e amplia oferta de exames em Cotia com atendimento aos sábados na Policlínica e a chegada da unidade móvel, rede municipal prevê realizar 2 mil atendimentos em especialidades até o início de janeiro. A Prefeitura de Cotia, por meio da Secretaria Municipal de Saúde, amplia…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-01T16:54:10-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "ddcbfbdd95fa",
+    "titulo": "Papai Noel chega a Cotia nesta sexta-feira (4) na abertura do Natal dos Sonhos",
+    "link": "https://cotia.sp.gov.br/papai-noel-chega-a-cotia-nesta-sexta-feira-4-na-abertura-do-natal-dos-sonhos/",
+    "resumo": "O Papai Noel chega a Cotia nesta sexta-feira (4/12), às 19h, para abrir a segunda edição do Natal dos Sonhos. A chegada do Bom Velhinho acontece em frente à Prefeitura, na mesma noite em que serão acesas as luzes da Vila dos Sonhos do Natal. As famílias poderão visitar o Papai Noel na vila…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T14:57:31-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
+    "id": "dac2da475fba",
+    "titulo": "Barueri recebe 96ª reunião do Fórum Paulista de Mobilidade Urbana e apresenta avanços no setor",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/01-12-2026-barueri-recebe-96-reuniao-do-forum-paulista-de-mobilidade-urbana-e-apresenta-avancos-no-setor",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-01T12:00:00-03:00",
+    "coletado_em": "2026-12-01T18:40:49-03:00"
+  },
+  {
     "id": "fe624954dccb",
     "titulo": "Reajuste do IPTU e taxas são aprovados em Parnaíba",
     "link": "https://folhadealphaville.com.br/2026/11/26/reajuste-do-iptu-e-taxas-sao-aprovados-em-parnaiba.html",

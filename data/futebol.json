@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-01T08:52:31-03:00",
+  "atualizado_em": "2026-12-01T18:41:29-03:00",
   "clubes": [
     {
       "id": "corinthians",
@@ -22,52 +22,52 @@
       "status_jogos": "3 jogo(s)",
       "noticias": [
         {
-          "id": "8469b7bfa926",
-          "titulo": "Especial Libertadores 2020",
-          "link": "https://www.palmeiras.com.br/noticias/o-caminho-alviverde-rumo-a-gloria-eterna/",
+          "id": "58a0647e38cf",
+          "titulo": "Evangelista revela conversa com Marcos: 'Nossas mães estão comemorando juntas'",
+          "link": "https://www.palmeiras.com.br/pt-br/noticias/evangelista-revela-conversa-com-idolo-marcos-nossas-maes-estao-comemorando-essa-taca-juntas/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T08:52:31-03:00"
+          "visto_em": "2026-12-01T18:41:29-03:00"
         },
         {
-          "id": "e8ebe519d7b0",
-          "titulo": "Especial Libertadores 2021",
-          "link": "https://www.palmeiras.com.br/noticias/jogo-a-jogo-a-campanha-do-tricampeonato-palestrino/",
+          "id": "4009dcb6ab72",
+          "titulo": "Final única da Copa do Brasil Sub-20 terá entrada gratuita",
+          "link": "https://palmeiras.com.br/noticias/final-unica-da-copa-do-brasil-sub-20-contra-atletico-mg-tera-entrada-gratuita/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T08:52:31-03:00"
+          "visto_em": "2026-12-01T18:41:29-03:00"
         },
         {
-          "id": "46afaead8ffb",
-          "titulo": "Sosa relembra discurso de Gómez e se emociona ao falar da família",
-          "link": "https://www.palmeiras.com.br/pt-br/noticias/heroi-do-tetra-da-libertadores-sosa-relembra-discurso-de-gomez-e-se-emociona-ao-falar-da-familia/",
+          "id": "8e7507128441",
+          "titulo": "Palmeiras anuncia Jonas Urias como novo técnico do time feminino",
+          "link": "https://palmeiras.com.br/noticias/palmeiras-anuncia-jonas-urias-como-novo-tecnico-do-time-feminino/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T08:52:31-03:00"
+          "visto_em": "2026-12-01T18:41:29-03:00"
         },
         {
-          "id": "319a87854300",
-          "titulo": "Palmeiras bate Corinthians novamente e conquista Paulista Sub-20",
-          "link": "https://palmeiras.com.br/noticias/palmeiras-bate-corinthians-novamente-e-conquista-paulista-sub-20/",
+          "id": "a38dc46900a0",
+          "titulo": "Verdão goleia Red Bull Bragantino como visitante no jogo de ida da final",
+          "link": "https://palmeiras.com.br/noticias/verdao-goleia-red-bull-bragantino-como-visitante-no-jogo-de-ida-da-final-do-paulista-sub-17/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T08:52:31-03:00"
+          "visto_em": "2026-12-01T18:41:29-03:00"
         },
         {
-          "id": "43e239658c77",
-          "titulo": "Palmeiras goleia Operário-PR e avança à final da Copa do Brasil",
-          "link": "https://palmeiras.com.br/noticias/palmeiras-goleia-operario-pr-e-avanca-a-final-da-copa-do-brasil-sub-20/",
+          "id": "15b867ddd81c",
+          "titulo": "FIFA projeta Eduardo como destaque na disputa do Mundial",
+          "link": "https://palmeiras.com.br/noticias/fifa-projeta-eduardo-como-destaque-na-disputa-do-mundial-sub-17/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T08:52:31-03:00"
+          "visto_em": "2026-12-01T18:41:29-03:00"
         },
         {
-          "id": "023a03ff28bd",
-          "titulo": "Ingressos para jogo contra Coritiba no Nubank Parque",
-          "link": "https://palmeiras.com.br/noticias/ingressos-para-jogo-contra-coritiba-no-nubank-parque-havera-setores-com-visibilidade-parcial/",
+          "id": "4fe123061f87",
+          "titulo": "Sub-11 e Sub-12 do Verdão disputam Paulista; veja resultados",
+          "link": "https://palmeiras.com.br/noticias/atuais-campeoes-sub-11-e-sub-12-do-verdao-disputam-paulista/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T08:52:31-03:00"
+          "visto_em": "2026-12-01T18:41:29-03:00"
         }
       ],
       "jogos": [
@@ -151,6 +151,14 @@
       "status_jogos": "60 jogo(s)",
       "noticias": [
         {
+          "id": "e58100a24f32",
+          "titulo": "No último treino do ano, Tricolor conclui preparação para enfrentar o Athletico Paranaense",
+          "link": "https://www.saopaulofc.net/no-ultimo-treino-do-ano-tricolor-conclui-preparacao-para-enfrentar-o-athletico-paranaense/",
+          "resumo": "No último treino da temporada – realizado nesta terça-feira (01/12), no CT da Barra Funda -, o elenco concluiu a preparação para enfrentar o Athletico Paranaense na noite desta quarta (02/12), às 21h30, na Arena da Baixada, pela rodada de…",
+          "publicado_em": "2026-12-01T14:11:53-03:00",
+          "visto_em": "2026-12-01T18:41:29-03:00"
+        },
+        {
           "id": "4c82e9ba2cd6",
           "titulo": "São Paulo é superado pelo Fluminense pela Copinha F",
           "link": "https://www.saopaulofc.net/sao-paulo-e-superado-pelo-fluminense-pela-copinha-f/",
@@ -188,14 +196,6 @@
           "link": "https://www.saopaulofc.net/sao-paulo-enfrenta-fluminense-pela-terceira-rodada-da-copinha-f/",
           "resumo": "Nesta segunda-feira (30), o São Paulo encara o Fluminense pela terceira e última rodada da fase de grupos da Copinha F. A partida ocorre às 15h, na Ibrachina Arena, em São Paulo (SP), e conta com transmissão do Youtube do Paulistão. Os…",
           "publicado_em": "2026-11-29T09:00:00-03:00",
-          "visto_em": "2026-12-01T08:52:31-03:00"
-        },
-        {
-          "id": "36a8dcb32e07",
-          "titulo": "Sub-14 vence o Santos no primeiro jogo da final do Paulista, em Cotia",
-          "link": "https://www.saopaulofc.net/sub-14-vence-o-santos-no-primeiro-jogo-da-final-do-paulista-em-cotia/",
-          "resumo": "Neste sábado (28), o Sub-14 venceu de virada o Santos por 2 a 1, no CFA Laudo Natel, em Cotia (SP), pelo jogo de ida da final do Campeonato Paulista. Os gols foram marcados por Piva e Thieghi. Primeiro tempo A melhor chance são-paulina no…",
-          "publicado_em": "2026-11-28T16:19:49-03:00",
           "visto_em": "2026-12-01T08:52:31-03:00"
         }
       ],

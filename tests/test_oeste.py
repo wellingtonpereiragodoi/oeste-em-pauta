@@ -641,3 +641,45 @@ def test_selecionar_ignora_policiais_ja_coletadas(pasta_temporaria):
         {**base, "id": "b", "titulo": "Vagas em Barueri", "link": "https://x/b", "editoria": "empregos"},
     ])
     assert [n["id"] for n in draft.selecionar(momento)] == ["b"]
+
+
+# ---------------------------------------------------------------- Instagram
+
+def test_instagram_le_rascunho_e_gera_imagens(tmp_path, monkeypatch):
+    from oeste import instagram
+
+    pasta = tmp_path / "rascunhos" / "2026-12-01"
+    pasta.mkdir(parents=True)
+    (pasta / "instagram.md").write_text(
+        "# Carrossel Instagram — 01/12/2026\n\n## Slides\n\n"
+        "1. RESUMO DO DIA\n1º de dezembro de 2026\nManchete da capa\n"
+        "2. BARUERI — Texto do segundo slide.\n"
+        "3. Siga @oesteempauta2026 e leia em oesteempauta.com\n\n"
+        "## Legenda\n\nLegenda do dia #Barueri\n", encoding="utf-8")
+    monkeypatch.setattr(instagram, "RAIZ", tmp_path)
+
+    slides, legenda = instagram.ler_rascunho("2026-12-01")
+    assert slides[0] == "RESUMO DO DIA\n1º de dezembro de 2026\nManchete da capa"
+    assert slides[1].startswith("BARUERI — ")
+    assert legenda == "Legenda do dia #Barueri"
+
+    arquivos = instagram.gerar("2026-12-01")
+    assert [a.name for a in arquivos] == ["01.jpg", "02.jpg", "03.jpg"]
+
+
+def test_instagram_recusa_rascunho_incompleto(tmp_path, monkeypatch):
+    from oeste import instagram
+
+    pasta = tmp_path / "rascunhos" / "2026-12-02"
+    pasta.mkdir(parents=True)
+    (pasta / "instagram.md").write_text("## Slides\n\n1. [ESCREVER]\n\n## Legenda\n\n[ESCREVER]\n", encoding="utf-8")
+    monkeypatch.setattr(instagram, "RAIZ", tmp_path)
+    with pytest.raises(ValueError):
+        instagram.ler_rascunho("2026-12-02")
+
+
+def test_instagram_escolhe_host_pelo_token():
+    from oeste import instagram
+
+    assert instagram._host("IGAAxyz") == "https://graph.instagram.com"
+    assert instagram._host("EAAxyz") == "https://graph.facebook.com"

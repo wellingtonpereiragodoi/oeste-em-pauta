@@ -10,6 +10,9 @@ empregos, cursos gratuitos, eventos e geral. Responda sempre em português do Br
 - `oeste/draft.py` — Gemini (`GEMINI_API_KEY`) escreve o resumo do dia, newsletter, TikTok e Instagram.
   Gera `conteudo/posts/AAAA-MM-DD.md` + `rascunhos/AAAA-MM-DD/`.
 - `oeste/build.py` — gera o site estático em `_site/`.
+- `oeste/instagram.py` — gera as imagens do carrossel (`static/instagram/AAAA-MM-DD/`) e publica no
+  Instagram pela API da Meta (`INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`). Só roda depois do Merge
+  (`.github/workflows/instagram.yml`); `renovar-token-instagram.yml` renova o token (precisa de `GH_PAT`).
 - `.github/workflows/` — coleta a cada 2h, rascunho diário via Pull Request (o dono aprova com Merge),
   publicação na Cloudflare Pages (https://oesteempauta.com, também em https://oeste-em-pauta.pages.dev). O `publicar.yml` (GitHub Pages) ficou só com disparo manual.
 

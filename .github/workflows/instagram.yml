@@ -1,0 +1,104 @@
+name: Publicar no Instagram
+
+# Roda quando o Pull Request do resumo do dia recebe Merge (o post chega na main).
+# Gera as imagens do carrossel a partir de rascunhos/AAAA-MM-DD/instagram.md, espera a
+# Cloudflare Pages colocá-las no ar e publica em @oesteempauta2026.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "conteudo/posts/*.md"
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Dia do rascunho (AAAA-MM-DD). Vazio = hoje."
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Qual dia publicar
+        id: dia
+        env:
+          DIA_MANUAL: ${{ inputs.dia }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          dia="$DIA_MANUAL"
+          if [ -z "$dia" ] && [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then
+            dia=$(git diff --name-only "$ANTES" HEAD -- 'conteudo/posts/*.md' | sed -E 's#.*/([0-9-]{10})\.md#\1#' | sort | tail -1)
+          fi
+          [ -z "$dia" ] && dia=$(TZ=America/Sao_Paulo date +%F)
+          echo "dia=$dia" >> "$GITHUB_OUTPUT"
+          if [ ! -f "rascunhos/$dia/instagram.md" ]; then
+            echo "Sem rascunho de Instagram para $dia."; echo "pular=sim" >> "$GITHUB_OUTPUT"
+          elif python -c "import json,sys; sys.exit(0 if '$dia' in json.load(open('data/instagram.json')) else 1)" 2>/dev/null; then
+            echo "Carrossel de $dia já publicado."; echo "pular=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Gerar imagens do carrossel
+        if: steps.dia.outputs.pular != 'sim'
+        run: python -m oeste.instagram gerar "${{ steps.dia.outputs.dia }}"
+
+      - name: Colocar as imagens no site
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          git config user.name "oeste-em-pauta-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add static/instagram/
+          if ! git diff --cached --quiet; then
+            git commit -m "Imagens do Instagram de ${{ steps.dia.outputs.dia }}"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Esperar a Cloudflare publicar as imagens
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          dia="${{ steps.dia.outputs.dia }}"
+          ultima=$(ls static/instagram/$dia/*.jpg | tail -1 | xargs basename)
+          url="https://oesteempauta.com/static/instagram/$dia/$ultima"
+          for i in $(seq 1 60); do
+            tipo=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$url?v=$i" || true)
+            echo "Tentativa $i: $tipo"
+            case "$tipo" in "200 image/jpeg"*) exit 0;; esac
+            sleep 15
+          done
+          echo "As imagens não apareceram em $url depois de 15 minutos."; exit 1
+
+      - name: Publicar no Instagram
+        if: steps.dia.outputs.pular != 'sim'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: python -m oeste.instagram publicar "${{ steps.dia.outputs.dia }}"
+
+      - name: Registrar publicação
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          git add data/instagram.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Instagram: carrossel de ${{ steps.dia.outputs.dia }} publicado"
+            git pull --rebase
+            git push
+          fi

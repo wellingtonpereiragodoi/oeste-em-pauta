@@ -1,7 +1,7 @@
 # Oeste em Pauta
 
-Site que resume todo dia as notícias da Região Oeste da Grande SP: **política, segurança,
-empregos e cursos gratuitos** de Santana de Parnaíba, Barueri, Osasco, Carapicuíba, Itapevi,
+Site que resume todo dia as notícias da Região Oeste da Grande SP: **política, empregos,
+cursos gratuitos e eventos** (o site não publica notícias policiais) de Santana de Parnaíba, Barueri, Osasco, Carapicuíba, Itapevi,
 Jandira, Cotia, Cajamar e Pirapora do Bom Jesus.
 
 ## Como funciona
@@ -46,7 +46,7 @@ Jandira, Cotia, Cajamar e Pirapora do Bom Jesus.
 
 1. Às 18h40 a tarefa agendada do Claude coleta as notícias, gera o rascunho (Pull Request "📰 Resumo do dia …"),
    faz a pré-revisão com correções e manda uma notificação perguntando "Posso publicar?".
-2. Leia o checklist na descrição do PR — ele lista as notícias policiais e o que a IA pediu para conferir.
+2. Leia o checklist na descrição do PR — ele lista o que a IA pediu para conferir.
 3. Na aba **Files changed**, leia o post (`conteudo/posts/…md`). Para corrigir: abra o arquivo,
    clique no lápis ✏️, edite e clique em *Commit changes*.
 4. Tudo certo? Clique em **Merge pull request**. O site atualiza em 1 a 2 minutos.

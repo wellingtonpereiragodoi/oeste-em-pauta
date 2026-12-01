@@ -213,7 +213,9 @@ def construir() -> int:
     gravar("links.html", "links.html")
     # /redes é um apelido de /links (o _redirects vale na Cloudflare; o redes.html cobre outros servidores)
     gravar("redes.html", "redirecionar.html", destino_url=social.url_publica(site, "links.html"))
-    (SAIDA / "_redirects").write_text("/redes /links 301\n/redes.html /links 301\n", encoding="utf-8")
+    # a editoria Segurança foi retirada do site: o endereço antigo leva para a capa
+    (SAIDA / "_redirects").write_text("/redes /links 301\n/redes.html /links 301\n"
+                                      "/editoria/seguranca / 301\n/editoria/seguranca.html / 301\n", encoding="utf-8")
 
     meses: dict = {}
     for p in posts:

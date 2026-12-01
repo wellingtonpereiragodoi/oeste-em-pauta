@@ -196,15 +196,16 @@ def test_rascunho_e_site(pasta_temporaria, monkeypatch):
     noticias = draft.selecionar(datetime(2026, 11, 24, 6, 12, tzinfo=FUSO))
     ids = {n["titulo"]: n["id"] for n in noticias}
     id_vagas = next(v for k, v in ids.items() if "300 vagas de emprego" in k)
-    id_pm = next(v for k, v in ids.items() if "PM prende" in k)
+    # notícias policiais são descartadas na coleta: o site não as publica
+    assert not any("PM prende" in k for k in ids)
 
     resposta_ia = {
         "titulo": "Barueri tem 300 vagas e mais destaques da região",
-        "descricao": "Vagas de emprego, segurança e agenda cultural na Região Oeste.",
+        "descricao": "Vagas de emprego e agenda cultural na Região Oeste.",
         "abertura": "Bom dia! Veja o que aconteceu na região.",
         "secoes": [
             {"editoria": "empregos", "itens": [{"id": id_vagas, "titulo": "300 vagas em Barueri", "texto": "A Casa do Trabalhador abriu 300 vagas."}]},
-            {"editoria": "policial", "itens": [{"id": id_pm, "titulo": "Suspeito detido em Alphaville", "texto": "A PM deteve um suspeito de roubo."}]},
+            {"editoria": "policial", "itens": [{"id": id_vagas, "titulo": "Suspeito detido em Alphaville", "texto": "A PM deteve um suspeito de roubo."}]},
             {"editoria": "geral", "itens": [{"id": "inventado", "titulo": "X", "texto": "Y"}]},
         ],
         "newsletter_assunto": "Região Oeste hoje",
@@ -219,12 +220,13 @@ def test_rascunho_e_site(pasta_temporaria, monkeypatch):
     assert r["com_ia"]
 
     post = (pasta_temporaria / "posts" / "2026-11-24.md").read_text()
-    # política vem antes, depois segurança, depois empregos (ordem fixa, não a da IA)
-    assert post.index("## Segurança") < post.index("## Empregos")
+    # se a IA inventar uma seção policial, ela é descartada
+    assert "## Segurança" not in post and "Suspeito detido" not in post
     assert "https://jornal.exemplo/barueri-vagas" in post and "https://folha.exemplo/vagas" in post
     assert "inventado" not in post
     revisao = (pasta_temporaria / "rascunhos" / "2026-11-24" / "revisao.md").read_text()
-    assert "notícia inexistente" in revisao and "PM prende suspeito" in revisao
+    assert "notícia inexistente" in revisao and "seção policial" in revisao
+    assert "PM prende suspeito" not in revisao
 
     build.construir()
     pagina = (pasta_temporaria / "_site" / "posts" / "2026-11-24.html").read_text()
@@ -237,7 +239,10 @@ def test_rascunho_e_site(pasta_temporaria, monkeypatch):
     assert (site / "cidade" / "cajamar.html").exists() and (site / "arquivo.html").exists()
     import json
     indice = json.loads((site / "busca.json").read_text())
-    assert any(n["t"] == "Suspeito detido em Alphaville" and n["e"] == "Segurança" for n in indice)
+    assert not any(n["e"] == "Segurança" for n in indice)
+    assert not (site / "editoria" / "seguranca.html").exists()
+    assert "Segurança" not in (site / "index.html").read_text()
+    assert "/editoria/seguranca.html / 301" in (site / "_redirects").read_text()
 
 
 def test_rascunho_sem_ia(pasta_temporaria):
@@ -280,7 +285,7 @@ def test_nao_repete_noticia_ja_publicada(pasta_temporaria):
         "- **x** *Fonte: [J](https://jornal.exemplo/barueri-vagas)*", encoding="utf-8")
     titulos = [n["titulo"] for n in draft.selecionar(datetime(2026, 11, 24, 6, 12, tzinfo=FUSO))]
     assert not any("300 vagas de emprego" in t for t in titulos)
-    assert any("PM prende" in t for t in titulos)
+    assert titulos  # as demais notícias continuam disponíveis
 
 
 def test_policial_nao_por_orgao_no_resumo():
@@ -615,3 +620,19 @@ def test_jogos_ignora_manchete_com_data():
     html = """<article><a href="/n">Palmeiras x Coritiba: onde assistir e escalações</a><time>30/11/2026</time></article>
     <article><a href="/m">São Paulo x Remo</a><time>29/11/2026</time></article>"""
     assert jogos.ler_jogos(html, momento) == []
+
+def test_noticia_policial_descartada_na_coleta():
+    momento = datetime(2026, 11, 23, 15, 0, tzinfo=FUSO)
+    item = {"titulo": "PM prende suspeito de roubo em Barueri", "link": "https://x/pm", "resumo": "", "publicado": None}
+    assert collect.enriquecer(item, FONTES["pref-barueri"], SITE, momento) is None
+
+
+def test_selecionar_ignora_policiais_ja_coletadas(pasta_temporaria):
+    momento = datetime(2026, 11, 24, 6, 12, tzinfo=FUSO)
+    base = {"resumo": "", "fonte": "F", "fonte_id": "f", "cidades": ["Barueri"], "publicado_em": None,
+            "coletado_em": momento.isoformat()}
+    util.gravar_json(util.PASTA_DADOS / "2026-11-24.json", [
+        {**base, "id": "a", "titulo": "Suspeito preso", "link": "https://x/a", "editoria": "policial"},
+        {**base, "id": "b", "titulo": "Vagas em Barueri", "link": "https://x/b", "editoria": "empregos"},
+    ])
+    assert [n["id"] for n in draft.selecionar(momento)] == ["b"]

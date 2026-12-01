@@ -15,7 +15,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 import feedparser
 from bs4 import BeautifulSoup
 
-from .classify import classificar_editoria, detectar_cidades, e_regional
+from .classify import POLICIAL, classificar_editoria, detectar_cidades, e_regional
 from .fetch import Bloqueado, Navegador
 from .util import (
     PASTA_DADOS, agora, config_fontes, config_site, encurtar, fuso, gravar_json, ler_json,
@@ -148,6 +148,8 @@ def mesma_noticia(t1: str, t2: str) -> bool:
 def enriquecer(item: dict, fonte: dict, site: dict, momento: datetime) -> dict | None:
     texto = f"{item['titulo']} {item['resumo']}"
     editoria = classificar_editoria(item["titulo"], item["resumo"])
+    if editoria == POLICIAL:
+        return None  # o site não publica notícias policiais
     if fonte.get("so_editorias") and editoria not in fonte["so_editorias"]:
         return None  # fonte estadual: só aproveita cursos/vagas
     if fonte.get("exigir_termos"):

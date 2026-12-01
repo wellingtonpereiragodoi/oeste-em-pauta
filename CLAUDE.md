@@ -2,7 +2,7 @@
 
 Site de notícias regionais (Região Oeste da Grande SP: Santana de Parnaíba, Barueri, Osasco,
 Carapicuíba, Itapevi, Jandira, Cotia, Cajamar, Pirapora do Bom Jesus). Editorias: política,
-segurança, empregos, cursos gratuitos. Responda sempre em português do Brasil.
+empregos, cursos gratuitos, eventos e geral. Responda sempre em português do Brasil.
 
 ## Como funciona
 - `oeste/collect.py` — coletor: lê as fontes de `config/sources.yaml` (RSS ou página HTML),
@@ -29,7 +29,8 @@ Atalho: `testar.bat` faz tudo e salva a saída em `resultado-teste.log`.
 - Nunca republicar texto completo das fontes: guardar só título, trecho curto (≤400 caracteres) e link.
 - Respeitar robots.txt (regra mais específica vence, ver `oeste/robots.py`).
 - Links nos posts vêm dos dados coletados, nunca da IA.
-- Notícias policiais: sem nomes de suspeitos, vítimas ou menores.
+- O site NÃO publica notícias policiais: `collect.py` descarta o que `classify.py` marca como "policial".
+  Não recriar a editoria Segurança sem pedido do editor. Nunca nomes de vítimas ou menores.
 - Nunca colocar a chave do Gemini em arquivo; usar a variável de ambiente / secret do GitHub.
 
 ## Próximo passo esperado

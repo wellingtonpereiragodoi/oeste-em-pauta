@@ -9,7 +9,7 @@
   <link rel="canonical" href="{{ pagina_url }}">
   <link rel="preload" href="{{ raiz }}static/fontes/merriweather-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ raiz }}static/fontes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ raiz }}static/style.css">
+  <link rel="stylesheet" href="{{ raiz }}static/style.css?v={{ versao["style.css"] }}">
   <link rel="icon" href="{{ raiz }}favicon.ico" sizes="any">
   <link rel="icon" href="{{ raiz }}static/marca/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ raiz }}apple-touch-icon.png">
@@ -37,7 +37,7 @@
   {% block cabeca %}{% endblock %}
   <script type="application/ld+json">{{ ld_organizacao | safe }}</script>
   {% include "_metricas.html" %}
-  <script src="{{ raiz }}static/social.js" defer></script>
+  <script src="{{ raiz }}static/social.js?v={{ versao["social.js"] }}" defer></script>
 </head>
 <body{% block corpo_classe %}{% endblock %}>
 {% block corpo %}

@@ -4,6 +4,7 @@ Uso:  python -m oeste.build
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -190,7 +191,10 @@ def construir() -> int:
     }, ensure_ascii=False), encoding="utf-8")
 
     redes = social.redes_ativas(site)
-    comum = {"site": site, "ano": datetime.now(fuso(site)).year, "editorias": editorias, "cidades": cidades,
+    # versão dos arquivos estáticos (?v=...): o celular baixa o CSS/JS novo assim que o site muda
+    versao = {nome: hashlib.sha1((RAIZ / "static" / nome).read_bytes()).hexdigest()[:10]
+              for nome in ("style.css", "social.js")}
+    comum = {"versao": versao, "site": site, "ano": datetime.now(fuso(site)).year, "editorias": editorias, "cidades": cidades,
              "slug": slug, "redes": redes, "rede": {r["chave"]: r for r in redes},
              "metricas": social.metricas(site), "videos": social.videos(site),
              "og_padrao": OG_PADRAO.format(url=site["url"].rstrip("/")),

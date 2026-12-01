@@ -386,6 +386,7 @@ def test_site_social_completo(pasta_temporaria, monkeypatch):
     # home: banner em carrossel (cidade, resumo, app, anuncie) no lugar do bloco de resumo
     home = (site / "index.html").read_text()
     assert "data-carrossel" in home and 'href="posts/2026-11-24.html"' in home
+    assert 'static/style.css?v=' in home and 'static/social.js?v=' in home
     assert "data-instalar" in home and "https://wa.me/" in home and "Resumo mais recente" not in home
     assert '<enclosure url="https://oesteempauta.com/static/marca/og-padrao.jpg"' in rss
 

@@ -192,8 +192,11 @@ def construir() -> int:
 
     redes = social.redes_ativas(site)
     # versão dos arquivos estáticos (?v=...): o celular baixa o CSS/JS novo assim que o site muda
+    # (inclui os arquivos da marca: sem isso o navegador continua mostrando o logo antigo do cache)
     versao = {nome: hashlib.sha1((RAIZ / "static" / nome).read_bytes()).hexdigest()[:10]
               for nome in ("style.css", "social.js")}
+    versao.update({f"marca/{a.name}": hashlib.sha1(a.read_bytes()).hexdigest()[:10]
+                   for a in (RAIZ / "static" / "marca").iterdir() if a.is_file()})
     comum = {"versao": versao, "site": site, "ano": datetime.now(fuso(site)).year, "editorias": editorias, "cidades": cidades,
              "slug": slug, "redes": redes, "rede": {r["chave"]: r for r in redes},
              "metricas": social.metricas(site), "videos": social.videos(site),

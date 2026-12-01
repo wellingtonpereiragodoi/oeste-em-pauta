@@ -57,3 +57,18 @@ No cabeçalho do post, `imagem: static/og/2026-11-28.jpg` (1200×630). Sem isso,
 ## Atenção (LGPD)
 Meta Pixel e TikTok Pixel usam cookies de publicidade. Antes de ativá-los, o ideal é ter um aviso de
 cookies com opção de recusar e mencionar isso na página Sobre.
+
+## Publicação automática no Instagram
+Quando o Pull Request do resumo do dia recebe **Merge**, o workflow `Publicar no Instagram`:
+1. gera as imagens do carrossel (1080×1350) a partir de `rascunhos/AAAA-MM-DD/instagram.md`;
+2. salva em `static/instagram/AAAA-MM-DD/` e espera a Cloudflare colocá-las no ar;
+3. publica o carrossel com a legenda do rascunho e anota o ID em `data/instagram.json` (não posta duas vezes).
+
+Para corrigir um slide ou a legenda, edite o `instagram.md` no próprio Pull Request antes do Merge.
+Para repostar ou postar um dia específico: Actions → Publicar no Instagram → Run workflow → informe o dia.
+
+Secrets usados: `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`.
+O token vale 60 dias; `Renovar token do Instagram` o renova nos dias 1 e 15. Para ele conseguir gravar o
+novo token, crie o secret `GH_PAT` (GitHub → Settings → Developer settings → Fine-grained tokens, só este
+repositório, permissão *Secrets: Read and write*). A renovação automática só funciona com token de
+Login do Instagram (começa com `IG`).

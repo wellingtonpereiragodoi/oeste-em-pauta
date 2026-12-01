@@ -1,0 +1,152 @@
+"""Seção Futebol: notícias dos sites oficiais de Corinthians, Palmeiras, São Paulo e Santos.
+
+Uso:  python -m oeste.futebol              (coleta e grava data/futebol.json)
+      python -m oeste.futebol --rascunho   (copia a coleta para conteudo/futebol.json,
+                                            que só vai ao ar depois do Merge do PR do dia)
+
+Como no resto do site, só guardamos título, um trecho curto e o link: a matéria
+completa fica no site do clube. O robots.txt de cada site é respeitado.
+"""
+from __future__ import annotations
+
+import argparse
+import logging
+import re
+import sys
+from datetime import datetime, timedelta
+
+from .collect import id_da_noticia, ler_html, ler_rss, ler_wordpress, normalizar_link
+from .fetch import Bloqueado, Navegador
+from .util import (
+    PASTA_DADOS, PASTA_POSTS, PASTA_RASCUNHOS, RAIZ, agora, carregar_yaml, config_site, encurtar,
+    fuso, gravar_json, ler_json, normalizar,
+)
+
+log = logging.getLogger("futebol")
+
+ARQ_DADOS = PASTA_DADOS.parent / "futebol.json"        # coleta (não vai ao ar sozinha)
+ARQ_PUBLICADO = PASTA_POSTS.parent / "futebol.json"    # versão aprovada, usada pelo site
+LEITORES = {"rss": lambda f, r, fz: ler_rss(f, r.content, fz),
+            "wordpress": lambda f, r, fz: ler_wordpress(f, r.content, fz),
+            "html": lambda f, r, fz: ler_html(f, r.text, fz)}
+
+
+def config_futebol() -> dict:
+    return carregar_yaml(RAIZ / "config" / "futebol.yaml")
+
+
+def _quando(n: dict) -> str:
+    return n.get("publicado_em") or n["visto_em"]
+
+
+def ler_clube(clube: dict, navegador, fz) -> tuple[list[dict], str]:
+    """Tenta as fontes do clube em ordem e devolve os itens da primeira que funcionar."""
+    problemas = []
+    for fonte in clube.get("fontes", []):
+        fonte = {"nome": clube["nome"], "id": clube["id"], **fonte}
+        try:
+            resposta = navegador.baixar(fonte["url"])
+            itens = LEITORES[fonte["tipo"]](fonte, resposta, fz)
+        except Bloqueado:
+            problemas.append(f"{fonte['url']}: bloqueada pelo robots.txt")
+            continue
+        except Exception as e:  # tenta a próxima fonte do clube
+            problemas.append(f"{fonte['url']}: erro {e}")
+            continue
+        if itens:
+            return itens, f"{len(itens)} lidas em {fonte['url']}"
+        problemas.append(f"{fonte['url']}: 0 lidas")
+    return [], "; ".join(problemas) or "sem fontes"
+
+
+def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[dict]) -> list[dict]:
+    ignorar = [normalizar(t) for t in cfg.get("ignorar_termos", [])]
+    tamanho = min(int(cfg.get("tamanho_trecho", 240)), 400)
+    limite = momento - timedelta(days=int(cfg.get("idade_maxima_dias", 10)))
+    vistos = {normalizar_link(n["link"]): n for n in anteriores}
+
+    novas = []
+    for item in itens:
+        titulo_norm = normalizar(item["titulo"])
+        if any(re.search(rf"\b{re.escape(t)}\b", titulo_norm) for t in ignorar):
+            continue
+        chave = normalizar_link(item["link"])
+        antiga = vistos.pop(chave, None)
+        publicado = item.get("publicado")
+        novas.append({
+            "id": id_da_noticia(item["link"]),
+            "titulo": item["titulo"],
+            "link": item["link"],
+            "resumo": encurtar(item.get("resumo", ""), tamanho),
+            "publicado_em": publicado.isoformat() if publicado else (antiga or {}).get("publicado_em"),
+            # páginas HTML não trazem data: guardamos quando a notícia apareceu pela primeira vez
+            "visto_em": (antiga or {}).get("visto_em") or momento.isoformat(timespec="seconds"),
+        })
+    # notícias da rodada anterior que saíram da capa do clube continuam até ficarem velhas
+    todas = novas + list(vistos.values())
+    todas = [n for n in todas if datetime.fromisoformat(_quando(n)) >= limite]
+    todas.sort(key=_quando, reverse=True)
+    return todas[: int(cfg.get("max_por_clube", 6))]
+
+
+def coletar(navegador: Navegador | None = None, momento: datetime | None = None,
+            cfg: dict | None = None) -> dict:
+    site = config_site()
+    fz = fuso(site)
+    cfg = cfg or config_futebol()
+    momento = momento or agora(site)
+    navegador = navegador or Navegador()
+    anterior = {c["id"]: c for c in ler_json(ARQ_DADOS, {}).get("clubes", [])}
+
+    clubes = []
+    for clube in cfg.get("clubes", []):
+        if not clube.get("ativo", True):
+            continue
+        log.info("Lendo %s...", clube["nome"])
+        itens, status = ler_clube(clube, navegador, fz)
+        antes = anterior.get(clube["id"], {}).get("noticias", [])
+        noticias = filtrar(itens, cfg, momento, antes)
+        clubes.append({"id": clube["id"], "nome": clube["nome"], "site": clube["site"],
+                       "status": status, "noticias": noticias})
+    dados = {"atualizado_em": momento.isoformat(timespec="seconds"), "clubes": clubes}
+    gravar_json(ARQ_DADOS, dados)
+    return dados
+
+
+def preparar_rascunho(momento: datetime | None = None) -> dict:
+    """Copia a coleta para conteudo/futebol.json (entra no PR do dia) e lista na revisão."""
+    momento = momento or agora()
+    dados = ler_json(ARQ_DADOS, {})
+    if not dados.get("clubes"):
+        return {}
+    gravar_json(ARQ_PUBLICADO, dados)
+    linhas = ["", "## ⚽ Futebol (sites oficiais dos clubes)", ""]
+    for c in dados["clubes"]:
+        linhas.append(f"**{c['nome']}** — {len(c['noticias'])} notícia(s)")
+        linhas += [f"- [{n['titulo']}]({n['link']})" for n in c["noticias"]]
+        if not c["noticias"]:
+            linhas.append(f"- (nada coletado: {c['status']})")
+        linhas.append("")
+    pasta = PASTA_RASCUNHOS / momento.date().isoformat()
+    pasta.mkdir(parents=True, exist_ok=True)
+    with open(pasta / "revisao.md", "a", encoding="utf-8") as f:
+        f.write("\n".join(linhas) + "\n")
+    return dados
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    p = argparse.ArgumentParser()
+    p.add_argument("--rascunho", action="store_true", help="prepara a versão do PR do dia")
+    if p.parse_args().rascunho:
+        dados = preparar_rascunho()
+        print(f"Futebol no rascunho: {sum(len(c['noticias']) for c in dados.get('clubes', []))} notícia(s)")
+        return 0
+    dados = coletar()
+    for c in dados["clubes"]:
+        print(f"  {c['id']}: {c['status']} -> {len(c['noticias'])} na página")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

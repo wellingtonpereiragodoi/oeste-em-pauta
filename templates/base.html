@@ -48,6 +48,7 @@
         <span class="marca-nome">Oeste <span>em Pauta</span></span>
       </a>
       <nav class="menu">
+        <a href="{{ raiz }}futebol.html"{% if atual == "futebol" %} aria-current="page"{% endif %}>Futebol</a>
         <a href="{{ raiz }}arquivo.html">Arquivo</a>
         <a href="{{ raiz }}sobre.html">Sobre</a>
         <a href="{{ raiz }}anuncie.html">Anuncie</a>
@@ -66,6 +67,7 @@
           </summary>
           <div class="menu-movel-painel">
             <a href="{{ raiz }}links.html">Destaques de hoje</a>
+            <a href="{{ raiz }}futebol.html">Futebol</a>
             <a href="{{ raiz }}arquivo.html">Arquivo</a>
             <a href="{{ raiz }}sobre.html">Sobre</a>
             <a href="{{ raiz }}anuncie.html">Anuncie</a>
@@ -108,7 +110,7 @@
       <p>{{ site.nome }} reúne e resume notícias publicadas por jornais da região e órgãos públicos.
         Cada notícia traz o link para a fonte original — leia a matéria completa lá.</p>
       <p>Correções ou pedidos de remoção: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>
-        · <a href="{{ raiz }}sobre.html">Política editorial</a> · <a href="{{ raiz }}arquivo.html">Arquivo</a> · <a href="{{ raiz }}anuncie.html">Anuncie</a>
+        · <a href="{{ raiz }}sobre.html">Política editorial</a> · <a href="{{ raiz }}futebol.html">Futebol</a> · <a href="{{ raiz }}arquivo.html">Arquivo</a> · <a href="{{ raiz }}anuncie.html">Anuncie</a>
         · <a href="{{ raiz }}links.html">Links</a> · <a href="{{ raiz }}rss.xml">RSS</a> · © {{ ano }}</p>
     </div>
   </footer>

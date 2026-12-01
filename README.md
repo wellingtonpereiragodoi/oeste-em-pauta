@@ -102,6 +102,15 @@ Para adicionar uma fonte, copie um bloco em `config/sources.yaml` e ajuste. Se u
 mudar o site, a fonte para de trazer notícias (aparece "0 lidas" no log da coleta) e o padrão
 do link precisa ser atualizado.
 
+### Seção Futebol (`/futebol.html`)
+
+Notícias dos sites oficiais de Corinthians, Palmeiras, São Paulo e Santos, configuradas em
+`config/futebol.yaml` (cada clube tem uma lista de fontes, tentadas em ordem). A coleta
+(`python -m oeste.futebol`) roda junto com a das notícias e grava `data/futebol.json`, mas a página
+só muda quando o PR do dia é aprovado: o rascunho copia a coleta para `conteudo/futebol.json` e lista
+as notícias de futebol no fim da descrição do PR. Só entram título, trecho curto e link; outros
+esportes (futsal, basquete, vôlei...) ficam de fora pelo `ignorar_termos`.
+
 ## Ainda a fazer
 
 - Coleta semanal de **vagas** (PATs, Emprega SP) e **cursos** (Qualifica SP, Senai, Etec/Fatec).

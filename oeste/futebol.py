@@ -17,6 +17,7 @@ from datetime import datetime, timedelta
 
 from .collect import id_da_noticia, ler_html, ler_rss, ler_wordpress, normalizar_link
 from .fetch import Bloqueado, Navegador
+from .jogos import do_clube, e_resultado, ler_jogos
 from .util import (
     PASTA_DADOS, PASTA_POSTS, PASTA_RASCUNHOS, RAIZ, agora, carregar_yaml, config_site, encurtar,
     fuso, gravar_json, ler_json, normalizar,
@@ -89,6 +90,48 @@ def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[di
     return todas[: int(cfg.get("max_por_clube", 6))]
 
 
+def ler_partidas(clube: dict, navegador, momento: datetime, anteriores: list[dict]) -> tuple[list[dict], str]:
+    """Jogos do clube nas páginas de agenda/calendário configuradas (mantém os anteriores se o site cair)."""
+    apelidos = clube.get("apelidos") or [clube["nome"]]
+    jogos, problemas = {}, []
+    for url in clube.get("jogos", []):
+        try:
+            achados = ler_jogos(navegador.baixar(url).text, momento, url)
+        except Bloqueado:
+            problemas.append(f"{url}: bloqueada pelo robots.txt")
+            continue
+        except Exception as e:
+            problemas.append(f"{url}: erro {e}")
+            continue
+        for j in achados:
+            if do_clube(j, apelidos):
+                chave = (j["data"][:10], normalizar(j["mandante"]), normalizar(j["visitante"]))
+                # a mesma partida pode aparecer na home e no calendário: fica a versão com placar
+                if chave not in jogos or (j["placar_mandante"] is not None and jogos[chave]["placar_mandante"] is None):
+                    jogos[chave] = j
+    if not jogos and problemas:
+        return anteriores, "; ".join(problemas)
+    lista = sorted(jogos.values(), key=lambda j: j["data"])
+    return lista, f"{len(lista)} jogo(s)" + (f" ({'; '.join(problemas)})" if problemas else "")
+
+
+def resumo_jogos(jogos: list[dict], noticias: list[dict], momento: datetime) -> dict:
+    """Próximos 3 jogos e o último resultado (do calendário ou, se não houver placar, das notícias)."""
+    corte = (momento - timedelta(hours=3)).isoformat()
+    proximos = [j for j in jogos if j["data"] >= corte][:3]
+    com_placar = [j for j in jogos if j["placar_mandante"] is not None and j["placar_visitante"] is not None
+                  and j["data"] < momento.isoformat()]
+    resultado = None
+    if com_placar:
+        j = com_placar[-1]
+        resultado = {"texto": f"{j['mandante']} {j['placar_mandante']} x {j['placar_visitante']} {j['visitante']}",
+                     "competicao": j["competicao"], "data": j["data"], "link": j["fonte"]}
+    noticia = next((n for n in noticias if e_resultado(n["titulo"])), None)
+    if noticia and (resultado is None or _quando(noticia)[:10] > resultado["data"][:10]):
+        resultado = {"texto": noticia["titulo"], "competicao": "", "data": _quando(noticia), "link": noticia["link"]}
+    return {"proximos_jogos": proximos, "ultimo_resultado": resultado}
+
+
 def coletar(navegador: Navegador | None = None, momento: datetime | None = None,
             cfg: dict | None = None) -> dict:
     site = config_site()
@@ -106,8 +149,11 @@ def coletar(navegador: Navegador | None = None, momento: datetime | None = None,
         itens, status = ler_clube(clube, navegador, fz)
         antes = anterior.get(clube["id"], {}).get("noticias", [])
         noticias = filtrar(itens, cfg, momento, antes)
+        jogos, status_jogos = ler_partidas(clube, navegador, momento, anterior.get(clube["id"], {}).get("jogos", []))
         clubes.append({"id": clube["id"], "nome": clube["nome"], "site": clube["site"],
-                       "status": status, "noticias": noticias})
+                       "calendario": clube.get("calendario", clube["site"]),
+                       "status": status, "status_jogos": status_jogos, "noticias": noticias,
+                       "jogos": jogos, **resumo_jogos(jogos, noticias, momento)})
     dados = {"atualizado_em": momento.isoformat(timespec="seconds"), "clubes": clubes}
     gravar_json(ARQ_DADOS, dados)
     return dados
@@ -123,6 +169,11 @@ def preparar_rascunho(momento: datetime | None = None) -> dict:
     linhas = ["", "## ⚽ Futebol (sites oficiais dos clubes)", ""]
     for c in dados["clubes"]:
         linhas.append(f"**{c['nome']}** — {len(c['noticias'])} notícia(s)")
+        for j in c.get("proximos_jogos", []):
+            linhas.append(f"- Próximo jogo: {j['mandante']} x {j['visitante']} em {j['data'][8:10]}/{j['data'][5:7]}"
+                          f" {j['data'][11:16] if j['hora_definida'] else ''} {j['competicao']} {j['local']}".rstrip())
+        if c.get("ultimo_resultado"):
+            linhas.append(f"- Último resultado: {c['ultimo_resultado']['texto']}")
         linhas += [f"- [{n['titulo']}]({n['link']})" for n in c["noticias"]]
         if not c["noticias"]:
             linhas.append(f"- (nada coletado: {c['status']})")
@@ -144,7 +195,7 @@ def main() -> int:
         return 0
     dados = coletar()
     for c in dados["clubes"]:
-        print(f"  {c['id']}: {c['status']} -> {len(c['noticias'])} na página")
+        print(f"  {c['id']}: {c['status']} -> {len(c['noticias'])} na página | jogos: {c['status_jogos']}")
     return 0
 
 

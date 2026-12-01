@@ -8,7 +8,7 @@ import json
 import re
 import shutil
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -22,6 +22,7 @@ from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, ler_json,
 
 SAIDA = RAIZ / "_site"
 OG_PADRAO = "{url}/static/marca/og-padrao.jpg"
+DIAS_SEMANA = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
@@ -117,10 +118,23 @@ def agrupar_por_dia(noticias: list[dict]) -> list[dict]:
 def dados_futebol(site: dict) -> dict:
     """Notícias aprovadas da seção Futebol (conteudo/futebol.json, que entra pelo PR do dia)."""
     dados = ler_json(futebol.ARQ_PUBLICADO, {})
+    agora_ = datetime.now(fuso(site))
     for c in dados.get("clubes", []):
         for n in c["noticias"]:
             d = datetime.fromisoformat(n.get("publicado_em") or n["visto_em"]).astimezone(fuso(site))
             n["data_curta"] = f"{d.day} {MESES[d.month - 1]}"
+        # o site é estático: jogo que já passou quando o site foi gerado sai da lista
+        proximos = []
+        for j in c.get("proximos_jogos", []):
+            d = datetime.fromisoformat(j["data"]).astimezone(fuso(site))
+            if d < agora_ - timedelta(hours=3):
+                continue
+            hora = f" · {d.hour}h{d.minute:02d}".replace("h00", "h") if j.get("hora_definida") else ""
+            proximos.append({**j, "quando": f"{DIAS_SEMANA[d.weekday()]}, {d.day} {MESES[d.month - 1]}{hora}"})
+        c["proximos_jogos"] = proximos
+        if c.get("ultimo_resultado"):
+            d = datetime.fromisoformat(c["ultimo_resultado"]["data"]).astimezone(fuso(site))
+            c["ultimo_resultado"]["quando"] = f"{d.day} {MESES[d.month - 1]}"
     if dados.get("atualizado_em"):
         d = datetime.fromisoformat(dados["atualizado_em"])
         dados["atualizado"] = f"{d.day} {MESES[d.month - 1]} {d.year}, {d:%H:%M}"

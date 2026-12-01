@@ -111,6 +111,11 @@ só muda quando o PR do dia é aprovado: o rascunho copia a coleta para `conteud
 as notícias de futebol no fim da descrição do PR. Só entram título, trecho curto e link; outros
 esportes (futsal, basquete, vôlei...) ficam de fora pelo `ignorar_termos`.
 
+Cada clube também mostra **próximos jogos** e **último resultado**, lidos das páginas listadas em
+`jogos:` (home e calendário oficial) por `oeste/jogos.py`. Quando o calendário não traz placar, o
+último resultado vem de uma notícia do clube ("São Paulo vence o Remo por 3 a 1"). Se o log da
+coleta mostrar "0 jogo(s)" para um clube, o site dele mudou ou carrega os jogos por JavaScript.
+
 ## Ainda a fazer
 
 - Coleta semanal de **vagas** (PATs, Emprega SP) e **cursos** (Qualifica SP, Senai, Etec/Fatec).

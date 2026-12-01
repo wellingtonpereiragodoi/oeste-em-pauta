@@ -5,6 +5,9 @@
 # O robots.txt de cada site é respeitado (oeste/robots.py). Guardamos só título,
 # trecho curto e link: o leitor lê a matéria completa no site do clube.
 #
+# apelidos: como o clube aparece no confronto ("São Paulo x Remo"), para achar os jogos dele
+# jogos: páginas lidas para os próximos jogos e resultados (oeste/jogos.py)
+# calendario: link "Calendário completo" mostrado no site
 # ativo: false -> clube desligado (sem apagar a configuração)
 
 max_por_clube: 6        # notícias mostradas por clube
@@ -12,13 +15,16 @@ idade_maxima_dias: 10   # notícias mais antigas que isso saem da página
 tamanho_trecho: 240     # caracteres do trecho mostrado (sempre bem abaixo de 400)
 
 # Notícias com estes termos no título ficam de fora (outros esportes do clube).
-ignorar_termos: [futsal, basquete, basket, volei, voleibol, remo, natacao, judo, atletismo,
+ignorar_termos: [futsal, basquete, basket, volei, voleibol, natacao, judo, atletismo, canoagem,
                  polo aquatico, handebol, beach soccer, e-sports, esports, tenis de mesa]
 
 clubes:
   - id: corinthians
     nome: Corinthians
     site: https://www.corinthians.com.br
+    apelidos: [corinthians]
+    jogos: [https://www.corinthians.com.br/]
+    calendario: https://www.corinthians.com.br/
     fontes:
       - tipo: rss
         url: https://www.corinthians.com.br/feed
@@ -30,6 +36,10 @@ clubes:
   - id: palmeiras
     nome: Palmeiras
     site: https://www.palmeiras.com.br
+    apelidos: [palmeiras]
+    # o "Próximas partidas" da home tem os próximos jogos (data, hora, estádio, competição)
+    jogos: [https://www.palmeiras.com.br/]
+    calendario: https://www.palmeiras.com.br/calendario/
     fontes:
       # o feed e a API do WordPress do Palmeiras trazem posts de 2009 no topo;
       # a home e a central de mídia mostram as notícias do dia
@@ -44,6 +54,10 @@ clubes:
   - id: sao-paulo
     nome: São Paulo
     site: https://www.saopaulofc.net
+    apelidos: [sao paulo, spfc]
+    # o calendário traz os jogos da temporada, com placar dos que já aconteceram
+    jogos: [https://www.saopaulofc.net/, https://www.saopaulofc.net/calendario-de-jogos/]
+    calendario: https://www.saopaulofc.net/calendario-de-jogos/
     fontes:
       - tipo: rss
         url: https://www.saopaulofc.net/feed/
@@ -54,6 +68,9 @@ clubes:
   - id: santos
     nome: Santos
     site: https://www.santosfc.com.br
+    apelidos: [santos]
+    jogos: [https://www.santosfc.com.br/]
+    calendario: https://www.santosfc.com.br/
     fontes:
       - tipo: rss
         url: https://www.santosfc.com.br/feed/

@@ -22,7 +22,7 @@ fuso: America/Sao_Paulo
 # o que ficar vazio some do site (cabeçalho, rodapé, box "Siga", /links e JSON-LD).
 # ---------------------------------------------------------------------------
 redes:
-  instagram: oesteempauta          # usuário, sem @  → instagram.com/oesteempauta
+  instagram: ""                    # usuário, sem @  → ex.: oesteempauta (vazio até o perfil ser criado)
   tiktok: ""                       # usuário, sem @  → ex.: oesteempauta
   facebook: ""                     # nome da página  → ex.: oesteempauta (facebook.com/oesteempauta)
   youtube: ""                      # identificador com @ → ex.: @oesteempauta

@@ -185,7 +185,7 @@ def construir() -> int:
         shutil.copy(RAIZ / "static" / "marca" / nome, SAIDA / nome)
     (SAIDA / "site.webmanifest").write_text(json.dumps({
         "name": site["nome"], "short_name": site["nome"], "lang": "pt-BR", "start_url": "/",
-        "display": "standalone", "background_color": "#F8F6F2", "theme_color": "#0F223D",
+        "display": "standalone", "background_color": "#F4F5F7", "theme_color": "#181A1F",
         "icons": [{"src": "/static/marca/icone-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "/static/marca/icone-512.png", "sizes": "512x512", "type": "image/png"}],
     }, ensure_ascii=False), encoding="utf-8")

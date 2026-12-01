@@ -4,7 +4,7 @@
 {% set campanha = "resumo_" ~ post.slug %}
 {% set link_zap = endereco | utm("whatsapp", "share_button", campanha) %}
 {% set gancho = post.descricao if post.descricao else ("📍 " ~ post.cidades | join(", ") if post.cidades else "") %}
-{% set zap = "*" ~ post.titulo ~ "*" ~ ("\n" ~ gancho if gancho else "") ~ "\n\n👉 Leia no Oeste em Pauta: " ~ link_zap %}
+{% set zap = "*" ~ post.titulo ~ "*" ~ ("\n" ~ gancho if gancho else "") ~ "\n\n👉 Leia no " ~ site.nome ~ ": " ~ link_zap %}
 <div class="compartilhar" data-item="{{ post.slug }}">
   <a class="zap" href="https://wa.me/?text={{ zap | urlencode }}" target="_blank" rel="noopener"
      data-evento="share" data-metodo="whatsapp" data-item="{{ post.slug }}">

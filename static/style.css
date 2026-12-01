@@ -422,3 +422,14 @@ a.saiba-mais:hover, .texto li em a.saiba-mais:hover, .card-fonte a.saiba-mais:ho
 a.saiba-mais:focus-visible { color: #fff; background: var(--acento-escuro); border-color: var(--acento-escuro); transform: translateX(2px); }
 a.saiba-mais:focus-visible { outline: 2px solid var(--marinho); outline-offset: 2px; }
 .card-fonte .card-resumo { color: var(--suave); }
+
+/* seção Futebol */
+.futebol-intro { color: var(--suave); max-width: 720px; }
+.futebol-clube { scroll-margin-top: 16px; }
+.futebol-clube .secao-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.futebol-site { font: 600 .85rem var(--sans, inherit); text-decoration: none; }
+.clube-corinthians .card { --cor: #1a1a1a; }
+.clube-palmeiras .card { --cor: #006437; }
+.clube-sao-paulo .card { --cor: #c8102e; }
+.clube-santos .card { --cor: #555; }
+.futebol-aviso { color: var(--suave); margin: 24px 0 40px; }

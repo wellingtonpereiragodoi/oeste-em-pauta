@@ -16,9 +16,9 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import social
+from . import futebol, social
 from .classify import EDITORIAS
-from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, normalizar
+from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, ler_json, normalizar
 
 SAIDA = RAIZ / "_site"
 OG_PADRAO = "{url}/static/marca/og-padrao.jpg"
@@ -114,6 +114,19 @@ def agrupar_por_dia(noticias: list[dict]) -> list[dict]:
     return sorted(dias.values(), key=lambda d: d["data"], reverse=True)
 
 
+def dados_futebol(site: dict) -> dict:
+    """Notícias aprovadas da seção Futebol (conteudo/futebol.json, que entra pelo PR do dia)."""
+    dados = ler_json(futebol.ARQ_PUBLICADO, {})
+    for c in dados.get("clubes", []):
+        for n in c["noticias"]:
+            d = datetime.fromisoformat(n.get("publicado_em") or n["visto_em"]).astimezone(fuso(site))
+            n["data_curta"] = f"{d.day} {MESES[d.month - 1]}"
+    if dados.get("atualizado_em"):
+        d = datetime.fromisoformat(dados["atualizado_em"])
+        dados["atualizado"] = f"{d.day} {MESES[d.month - 1]} {d.year}, {d:%H:%M}"
+    return dados
+
+
 def construir() -> int:
     site = config_site()
     env = Environment(
@@ -178,9 +191,10 @@ def construir() -> int:
     for p in posts:
         ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
         gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld)
-    gravar("sobre.html", "sobre.html", fontes=fontes)
+    gravar("sobre.html", "sobre.html", fontes=fontes, clubes=[c for c in futebol.config_futebol().get("clubes", []) if c.get("ativo", True)])
     gravar("anuncie.html", "anuncie.html")
     gravar("busca.html", "busca.html")
+    gravar("futebol.html", "futebol.html", atual="futebol", futebol=dados_futebol(site))
     # página de "link na bio" (Instagram, TikTok, Facebook, YouTube): oesteempauta.com/links
     gravar("links.html", "links.html")
     # /redes é um apelido de /links (o _redirects vale na Cloudflare; o redes.html cobre outros servidores)

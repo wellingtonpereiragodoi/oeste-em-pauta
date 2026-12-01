@@ -1,0 +1,65 @@
+# Seção "Futebol" do Oeste em Pauta: notícias dos sites OFICIAIS dos grandes paulistas.
+#
+# Para cada clube, as fontes são tentadas em ordem; vale a primeira que trouxer notícias.
+# Os tipos são os mesmos de config/sources.yaml (rss, wordpress, html + padrao_link).
+# O robots.txt de cada site é respeitado (oeste/robots.py). Guardamos só título,
+# trecho curto e link: o leitor lê a matéria completa no site do clube.
+#
+# ativo: false -> clube desligado (sem apagar a configuração)
+
+max_por_clube: 6        # notícias mostradas por clube
+idade_maxima_dias: 10   # notícias mais antigas que isso saem da página
+tamanho_trecho: 240     # caracteres do trecho mostrado (sempre bem abaixo de 400)
+
+# Notícias com estes termos no título ficam de fora (outros esportes do clube).
+ignorar_termos: [futsal, basquete, basket, volei, voleibol, remo, natacao, judo, atletismo,
+                 polo aquatico, handebol, beach soccer, e-sports, esports, tenis de mesa]
+
+clubes:
+  - id: corinthians
+    nome: Corinthians
+    site: https://www.corinthians.com.br
+    fontes:
+      - tipo: rss
+        url: https://www.corinthians.com.br/feed
+      - tipo: html
+        url: https://www.corinthians.com.br/noticias
+        padrao_link: "^/noticias/[^/?#]+/?$"
+    ativo: true
+
+  - id: palmeiras
+    nome: Palmeiras
+    site: https://www.palmeiras.com.br
+    fontes:
+      # o feed e a API do WordPress do Palmeiras trazem posts de 2009 no topo;
+      # a home e a central de mídia mostram as notícias do dia
+      - tipo: html
+        url: https://www.palmeiras.com.br/
+        padrao_link: "^/(pt-br/)?noticias/(?!esportes/)[^/?#]+/?$"
+      - tipo: html
+        url: https://www.palmeiras.com.br/central-de-midia/noticias/
+        padrao_link: "^/(pt-br/)?noticias/(?!esportes/)[^/?#]+/?$"
+    ativo: true
+
+  - id: sao-paulo
+    nome: São Paulo
+    site: https://www.saopaulofc.net
+    fontes:
+      - tipo: rss
+        url: https://www.saopaulofc.net/feed/
+      - tipo: wordpress
+        url: https://www.saopaulofc.net/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt
+    ativo: true
+
+  - id: santos
+    nome: Santos
+    site: https://www.santosfc.com.br
+    fontes:
+      - tipo: rss
+        url: https://www.santosfc.com.br/feed/
+      - tipo: wordpress
+        url: https://www.santosfc.com.br/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt
+      - tipo: html
+        url: https://www.santosfc.com.br/noticias/
+        padrao_link: "^/noticias?/[^/?#]+/?$"
+    ativo: true

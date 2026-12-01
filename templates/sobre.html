@@ -24,6 +24,7 @@
     <h2>Fontes acompanhadas</h2>
     <ul>
       {% for f in fontes %}<li><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.nome }}</a></li>{% endfor %}
+      {% for c in clubes %}<li><a href="{{ c.site }}" target="_blank" rel="noopener">Site oficial do {{ c.nome }}</a> (seção Futebol)</li>{% endfor %}
       <li>Postos de Atendimento ao Trabalhador (PATs), Emprega SP, Qualifica SP, Senai e Centro Paula Souza (empregos e cursos)</li>
     </ul>
   </div>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Futebol · {{ site.nome }}{% endblock %}
+{% block descricao %}As principais notícias de Corinthians, Palmeiras, São Paulo e Santos, direto dos sites oficiais dos clubes.{% endblock %}
+{% block conteudo %}
+<section class="cabeca-lista">
+  <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a> · Seção</p>
+  <h1>Futebol</h1>
+  <p class="futebol-intro">As principais notícias dos grandes paulistas, reunidas dos <strong>sites oficiais dos clubes</strong>.
+    Mostramos só o título e um trecho curto: toque em “Saiba mais” para ler a matéria completa no site do clube.
+    {% if futebol.atualizado %}<br><small>Atualizado em {{ futebol.atualizado }}.</small>{% endif %}</p>
+  {% if futebol.clubes %}
+  <p class="outras">{% for c in futebol.clubes %}<a href="#{{ c.id }}">{{ c.nome }}</a>{% endfor %}</p>
+  {% endif %}
+</section>
+
+{% for c in futebol.clubes %}
+  <section class="futebol-clube clube-{{ c.id }}" id="{{ c.id }}">
+    <h2 class="secao-titulo">{{ c.nome }}
+      <a class="futebol-site" href="{{ c.site }}" target="_blank" rel="noopener">Site oficial →</a></h2>
+    {% if c.noticias %}
+    <div class="cards">
+      {% for n in c.noticias %}
+      <article class="card">
+        <p class="card-meta"><span class="card-ed">{{ c.nome }}</span> · {{ n.data_curta }}</p>
+        <h3>{{ n.titulo }}</h3>
+        {% if n.resumo %}<p>{{ n.resumo }}</p>{% endif %}
+        <p class="card-fonte">Fonte: <span class="fonte-nome">site oficial do {{ c.nome }}</span>
+          <a class="saiba-mais" href="{{ n.link }}" target="_blank" rel="noopener" aria-label="Saiba mais no site oficial do {{ c.nome }} (abre em nova aba)">Saiba mais →</a></p>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="vazio">Sem notícias novas do {{ c.nome }} agora. Veja no <a href="{{ c.site }}" target="_blank" rel="noopener">site oficial</a>.</p>
+    {% endif %}
+  </section>
+{% else %}
+  <p class="vazio">A seção de futebol estreia em breve. Volte amanhã!</p>
+{% endfor %}
+<p class="futebol-aviso"><small>O {{ site.nome }} não tem ligação com os clubes. Nomes e marcas pertencem aos seus donos.</small></p>
+{% endblock %}

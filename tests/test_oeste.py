@@ -1,5 +1,5 @@
 """Testes com dados de exemplo (não acessam a internet)."""
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -379,3 +379,110 @@ def test_site_social_completo(pasta_temporaria, monkeypatch):
     assert '<span class="fonte-nome">Jornal de Barueri</span> <a class="saiba-mais" href="https://jornal.exemplo/vagas"' in post
     assert "Saiba mais →</a>" in (site / "index.html").read_text()
     assert '<enclosure url="https://oesteempauta.com/static/marca/og-padrao.jpg"' in rss
+
+
+# ---------------------------------------------------------------- futebol
+
+from oeste import futebol  # noqa: E402
+
+RSS_SPFC = b"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>SPFC</title>
+<item><title>Tricolor realiza penultimo treino antes do Athletico</title>
+<link>https://www.saopaulofc.net/tricolor-treino</link>
+<description>&lt;p&gt;O elenco treinou no CT da Barra Funda...&lt;/p&gt;</description>
+<pubDate>Mon, 30 Nov 2026 18:00:00 +0000</pubDate></item>
+<item><title>Futsal sub-20 vence classico</title>
+<link>https://www.saopaulofc.net/futsal</link><description>x</description>
+<pubDate>Mon, 30 Nov 2026 17:00:00 +0000</pubDate></item>
+<item><title>Noticia antiga de outubro</title>
+<link>https://www.saopaulofc.net/antiga</link><description>x</description>
+<pubDate>Thu, 01 Oct 2026 12:00:00 +0000</pubDate></item>
+</channel></rss>"""
+
+HTML_PALMEIRAS = """<html><body>
+<a href="https://palmeiras.com.br/noticias/palmeiras-recebe-coritiba-no-nubank-parque/">Palmeiras recebe o Coritiba no Nubank Parque pelo Brasileirão</a>
+<a href="https://palmeiras.com.br/noticias/esportes/futsal-sub-20-se-despede/">Notícia velha de 2009</a>
+<a href="/category/noticias/">Ver todas</a>
+</body></html>"""
+
+CFG_FUTEBOL = {
+    "max_por_clube": 6, "idade_maxima_dias": 10, "tamanho_trecho": 240,
+    "ignorar_termos": ["futsal"],
+    "clubes": [
+        {"id": "palmeiras", "nome": "Palmeiras", "site": "https://www.palmeiras.com.br",
+         "fontes": [{"tipo": "html", "url": "https://www.palmeiras.com.br/",
+                     "padrao_link": "^/(pt-br/)?noticias/(?!esportes/)[^/?#]+/?$"}]},
+        {"id": "sao-paulo", "nome": "São Paulo", "site": "https://www.saopaulofc.net",
+         "fontes": [{"tipo": "rss", "url": "https://fora.do.ar/feed"},
+                    {"tipo": "rss", "url": "https://www.saopaulofc.net/feed/"}]},
+        {"id": "santos", "nome": "Santos", "site": "https://www.santosfc.com.br",
+         "fontes": [{"tipo": "rss", "url": "https://www.santosfc.com.br/feed/"}]},
+    ],
+}
+
+
+@pytest.fixture
+def pasta_futebol(pasta_temporaria, monkeypatch):
+    monkeypatch.setattr(futebol, "ARQ_DADOS", pasta_temporaria / "data" / "futebol.json")
+    monkeypatch.setattr(futebol, "ARQ_PUBLICADO", pasta_temporaria / "conteudo" / "futebol.json")
+    monkeypatch.setattr(futebol, "PASTA_RASCUNHOS", pasta_temporaria / "rascunhos")
+    return pasta_temporaria
+
+
+def _paginas_futebol():
+    return {"https://www.palmeiras.com.br/": HTML_PALMEIRAS, "https://www.saopaulofc.net/feed/": RSS_SPFC}
+
+
+def test_futebol_coleta(pasta_futebol):
+    momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
+    dados = futebol.coletar(NavegadorFalso(_paginas_futebol()), momento, CFG_FUTEBOL)
+    clubes = {c["id"]: c for c in dados["clubes"]}
+
+    spfc = clubes["sao-paulo"]
+    assert [n["titulo"] for n in spfc["noticias"]] == ["Tricolor realiza penultimo treino antes do Athletico"]
+    assert "saopaulofc.net/feed/" in spfc["status"]  # caiu para a 2ª fonte
+    assert len(spfc["noticias"][0]["resumo"]) <= 240
+
+    palm = clubes["palmeiras"]
+    assert [n["link"] for n in palm["noticias"]] == [
+        "https://palmeiras.com.br/noticias/palmeiras-recebe-coritiba-no-nubank-parque/"]
+    assert palm["noticias"][0]["visto_em"] == momento.isoformat(timespec="seconds")
+
+    assert clubes["santos"]["noticias"] == [] and "erro" in clubes["santos"]["status"]
+
+    # site fora do ar na rodada seguinte: as notícias já coletadas continuam
+    dados2 = futebol.coletar(NavegadorFalso({}), momento + timedelta(hours=2), CFG_FUTEBOL)
+    palm2 = next(c for c in dados2["clubes"] if c["id"] == "palmeiras")
+    assert palm2["noticias"][0]["visto_em"] == momento.isoformat(timespec="seconds")
+    # ...até ficarem velhas
+    dados3 = futebol.coletar(NavegadorFalso({}), momento + timedelta(days=11), CFG_FUTEBOL)
+    assert all(not c["noticias"] for c in dados3["clubes"])
+
+
+def test_futebol_robots_bloqueia(pasta_futebol):
+    class NavegadorBloqueado:
+        def baixar(self, url):
+            raise futebol.Bloqueado(url)
+
+    dados = futebol.coletar(NavegadorBloqueado(), datetime(2026, 12, 1, 9, 0, tzinfo=FUSO), CFG_FUTEBOL)
+    assert all("robots.txt" in c["status"] for c in dados["clubes"])
+
+
+def test_futebol_so_vai_ao_ar_depois_do_rascunho(pasta_futebol):
+    momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
+    futebol.coletar(NavegadorFalso(_paginas_futebol()), momento, CFG_FUTEBOL)
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Tricolor realiza" not in pagina, "coleta sem aprovação não pode ir ao ar"
+    assert "estreia em breve" in pagina
+
+    futebol.preparar_rascunho(momento)
+    revisao = (pasta_futebol / "rascunhos" / "2026-12-01" / "revisao.md").read_text(encoding="utf-8")
+    assert "Futebol" in revisao and "https://www.saopaulofc.net/tricolor-treino" in revisao
+
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Tricolor realiza penultimo treino" in pagina
+    assert 'href="https://www.saopaulofc.net/tricolor-treino"' in pagina
+    assert "30 nov" in pagina
+    assert 'href="futebol.html"' in (pasta_futebol / "_site" / "index.html").read_text(encoding="utf-8")

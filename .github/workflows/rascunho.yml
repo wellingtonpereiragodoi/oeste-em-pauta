@@ -30,10 +30,16 @@ jobs:
       - name: Coleta de última hora
         run: python -m oeste.collect
 
+      - name: Coleta de futebol (sites oficiais dos clubes)
+        run: python -m oeste.futebol
+
       - name: Gerar rascunhos com o Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m oeste.draft
+
+      - name: Seção Futebol no rascunho (só vai ao ar com o Merge)
+        run: python -m oeste.futebol --rascunho
 
       - name: Salvar registro de notícias já usadas
         run: |
@@ -62,6 +68,7 @@ jobs:
             echo "**Para descartar:** clique em *Close pull request*."
             echo
             echo "- Post do site: \`conteudo/posts/${{ steps.hoje.outputs.dia }}.md\`"
+            echo "- Seção Futebol: \`conteudo/futebol.json\` (notícias dos sites oficiais; lista no fim desta descrição)"
             echo "- Newsletter, TikTok e Instagram: pasta \`rascunhos/${{ steps.hoje.outputs.dia }}/\` (não vão para o site; copie e poste nas redes)"
             echo
             cat "rascunhos/${{ steps.hoje.outputs.dia }}/revisao.md" 2>/dev/null || echo "(sem notícias hoje)"
@@ -76,6 +83,7 @@ jobs:
           body-path: /tmp/descricao.md
           add-paths: |
             conteudo/posts/*.md
+            conteudo/futebol.json
             rascunhos/**
           labels: rascunho
           delete-branch: true

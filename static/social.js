@@ -132,4 +132,102 @@
       });
     }
   }
+  /* ---------- banner da home: carrossel (troca a cada 6 s, pausa ao passar o mouse/focar) ---------- */
+  var carrossel = document.querySelector("[data-carrossel]");
+  if (carrossel) {
+    var trilho = carrossel.querySelector("[data-trilho]");
+    var slides = Array.prototype.slice.call(trilho.children);
+    var controles = carrossel.querySelector("[data-controles]");
+    var pontos = carrossel.querySelector("[data-pontos]");
+    var botaoPausa = carrossel.querySelector("[data-pausa]");
+    var atual = 0, timer = null, pausadoPeloLeitor = false, emFoco = false, sobre = false;
+    var semMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    slides.forEach(function (sl, i) {
+      sl.setAttribute("aria-label", (i + 1) + " de " + slides.length + ": " + sl.getAttribute("aria-label"));
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ir para o slide " + (i + 1) + ": " + sl.getAttribute("aria-label").split(": ").slice(1).join(": "));
+      b.addEventListener("click", function () { irPara(i); reiniciar(); });
+      pontos.appendChild(b);
+    });
+    var botoesPonto = pontos.querySelectorAll("button");
+
+    function marcar(i) {
+      atual = i;
+      botoesPonto.forEach(function (b, j) { b.setAttribute("aria-current", j === i ? "true" : "false"); });
+      slides.forEach(function (sl, j) { sl.setAttribute("aria-hidden", j === i ? "false" : "true"); sl.inert = j !== i; });
+    }
+    function irPara(i) {
+      i = (i + slides.length) % slides.length;
+      trilho.scrollTo({ left: slides[i].offsetLeft, behavior: semMovimento ? "auto" : "smooth" });
+      marcar(i);
+    }
+    function parar() { clearInterval(timer); timer = null; }
+    function rodar() {
+      parar();
+      if (pausadoPeloLeitor || emFoco || sobre || slides.length < 2) return;
+      timer = setInterval(function () { irPara(atual + 1); }, 6000);
+    }
+    function reiniciar() { rodar(); }
+    function atualizarLive() { trilho.setAttribute("aria-live", timer ? "off" : "polite"); }
+
+    // rolagem com o dedo: descobre o slide visível
+    var espera;
+    trilho.addEventListener("scroll", function () {
+      clearTimeout(espera);
+      espera = setTimeout(function () {
+        var i = Math.round(trilho.scrollLeft / trilho.clientWidth);
+        if (i !== atual && slides[i]) { marcar(i); rodar(); }
+      }, 120);
+    }, { passive: true });
+
+    carrossel.querySelector("[data-anterior]").addEventListener("click", function () { irPara(atual - 1); rodar(); });
+    carrossel.querySelector("[data-proximo]").addEventListener("click", function () { irPara(atual + 1); rodar(); });
+    botaoPausa.addEventListener("click", function () {
+      pausadoPeloLeitor = !pausadoPeloLeitor;
+      botaoPausa.setAttribute("aria-pressed", pausadoPeloLeitor ? "true" : "false");
+      botaoPausa.setAttribute("aria-label", pausadoPeloLeitor ? "Continuar o carrossel" : "Pausar o carrossel");
+      rodar(); atualizarLive();
+    });
+    carrossel.addEventListener("mouseenter", function () { sobre = true; parar(); });
+    carrossel.addEventListener("mouseleave", function () { sobre = false; rodar(); });
+    carrossel.addEventListener("focusin", function () { emFoco = true; parar(); atualizarLive(); });
+    carrossel.addEventListener("focusout", function (ev) {
+      if (!carrossel.contains(ev.relatedTarget)) { emFoco = false; rodar(); atualizarLive(); }
+    });
+    document.addEventListener("visibilitychange", function () { document.hidden ? parar() : rodar(); });
+
+    botaoPausa.setAttribute("aria-pressed", "false");
+    if (semMovimento) { pausadoPeloLeitor = true; botaoPausa.setAttribute("aria-pressed", "true"); botaoPausa.setAttribute("aria-label", "Continuar o carrossel"); }
+    controles.hidden = slides.length < 2;
+    marcar(0); rodar(); atualizarLive();
+  }
+
+  /* ---------- "Instalar o app" (PWA): Android/Chrome abre o pedido nativo; iPhone recebe instruções ---------- */
+  var pedidoInstalar = null;
+  window.addEventListener("beforeinstallprompt", function (ev) { ev.preventDefault(); pedidoInstalar = ev; });
+  var instalado = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  document.querySelectorAll("[data-instalar]").forEach(function (b) {
+    var dica = b.closest(".banner-texto") && b.closest(".banner-texto").querySelector("[data-instalar-dica]");
+    if (instalado) {
+      b.hidden = true;
+      if (dica) { dica.hidden = false; dica.textContent = "Você já está usando o app. Obrigado!"; }
+      return;
+    }
+    b.addEventListener("click", function () {
+      if (pedidoInstalar) {
+        pedidoInstalar.prompt();
+        pedidoInstalar.userChoice.then(function (r) { if (r.outcome === "accepted") rastrear("instalar_app", { local: "banner" }); });
+        pedidoInstalar = null;
+        return;
+      }
+      if (!dica) return;
+      var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      dica.textContent = ios
+        ? "No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”."
+        : "No menu do navegador (⋮), toque em “Instalar app” ou “Adicionar à tela inicial”.";
+      dica.hidden = false;
+    });
+  });
 })();

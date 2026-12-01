@@ -493,6 +493,134 @@ def test_futebol_so_vai_ao_ar_depois_do_rascunho(pasta_futebol):
     assert 'href="futebol.html"' in (pasta_futebol / "_site" / "index.html").read_text(encoding="utf-8")
 
 
+# ---------------------------------------------------------------- futebol: jogos
+
+from oeste import jogos  # noqa: E402
+
+# home do São Paulo: escudos com alt, "x" em linha própria, data com dia da semana
+HTML_SPFC_HOME = """<html><body>
+<div class="proximo"><p>Próximo jogo Brasileirão 2026</p>
+  <div><img src="cap.png" alt="Athletico-PR"><span>x</span><img src="spfc.png" alt="São Paulo"></div>
+  <p>02/12/2026 - Quarta - 21:30</p><h4>Arena da Baixada</h4></div>
+<section><h2>PRÓXIMOS JOGOS</h2><a href="/calendario-de-jogos/">CALENDÁRIO COMPLETO</a>
+  <div><h3>Brasileirão 2026</h3><img alt="Athletico-PR"><p>02/12/2026 - Quarta 21:30</p><h4>Arena da Baixada</h4><img alt="São Paulo"></div>
+</section>
+<article><a href="/noticia">São Paulo vence o Remo por 3 a 1 pelo Brasileirão</a><time>29/11/2026</time></article>
+<script>var x = "01/01/2026 Time A x Time B";</script>
+</body></html>"""
+
+# calendário do São Paulo: placar ao lado de cada escudo
+HTML_SPFC_CALENDARIO = """<html><body><ul>
+<li><p>Brasileirão 2026 23/11/2026 (Segunda) - 20:00</p><h4>Nilton Santos</h4>
+  <div>Botafogo <img alt="Botafogo"></div><div>x</div><div><img alt="São Paulo"> São Paulo</div></li>
+<li><p>Brasileirão 2026 26/11/2026 (Quinta) - 20:00</p><h4>MorumBIS</h4>
+  <div><img alt="São Paulo"> 3</div><div>x</div><div>1 <img alt="Remo"></div><a href="/x">Saiba Mais</a></li>
+<li><p>Brasileirão 2026 02/12/2026 (Quarta) - 21:30</p><h4>Arena da Baixada</h4>
+  <div>Athletico-PR <img alt="Athletico-PR"></div><div>x</div><div><img alt="São Paulo"> São Paulo</div></li>
+</ul></body></html>"""
+
+# home do Palmeiras: "X" maiúsculo, data sem ano, hora "21H30", escudos sem alt
+HTML_PALMEIRAS_JOGOS = """<html><body>
+<div class="destaque"><a href="/jogo?idjogo=4700">Palmeiras X Coritiba</a>
+  <p>Brasileirão Série A 2026 | 02/12/2026 | 21H30</p><strong>NUBANK PARQUE</strong>
+  <a href="/ingressos">Ingressos</a></div>
+<p>Próximas partidas</p><p>Contagem regressiva:</p><p>00 dias 00 h 00 min</p>
+<div class="carrossel">
+  <div class="cartao"><span>Palmeiras</span><img src="a.png"><span>X</span><img src="b.png"><span>Coritiba</span>
+    <p>02/12</p><b>21H30</b><p>Nubank Parque</p><b>Brasileirão Série A 2026</b><p>38ª rodada</p><a>Página do jogo</a></div>
+  <div class="cartao"><span>Grêmio</span><img src="a.png"><span>X</span><img src="b.png"><span>Palmeiras</span>
+    <p>06/12</p><b>16H00</b><p>Mané Garrincha</p><b>Copa do Brasil</b><p>Final</p></div>
+  <div class="cartao"><span>Palmeiras</span><img><span>X</span><img><span>Toluca</span>
+    <p>09/12</p><b>14H00</b><p>Jassim Bin Hamad</p><b>Copa Intercontinental da FIFA 2026</b></div>
+</div></body></html>"""
+
+
+def _por_jogo(lista):
+    return {(j["data"][:10], j["mandante"], j["visitante"]): j for j in lista}
+
+
+def test_jogos_home_sao_paulo():
+    momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
+    achados = jogos.ler_jogos(HTML_SPFC_HOME, momento)
+    assert len(achados) == 1
+    j = achados[0]
+    assert (j["mandante"], j["visitante"]) == ("Athletico-PR", "São Paulo")
+    assert j["data"] == "2026-12-02T21:30:00-03:00"
+    assert j["local"] == "Arena da Baixada" and j["competicao"] == "Brasileirão 2026"
+
+
+def test_jogos_calendario_sao_paulo_com_placar():
+    momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
+    por = _por_jogo(jogos.ler_jogos(HTML_SPFC_CALENDARIO, momento))
+    assert len(por) == 3
+    remo = por[("2026-11-26", "São Paulo", "Remo")]
+    assert (remo["placar_mandante"], remo["placar_visitante"]) == (3, 1)
+    assert remo["local"] == "MorumBIS"
+    bota = por[("2026-11-23", "Botafogo", "São Paulo")]
+    assert bota["placar_mandante"] is None  # jogo sem placar publicado
+    assert por[("2026-12-02", "Athletico-PR", "São Paulo")]["placar_mandante"] is None
+
+
+def test_jogos_home_palmeiras():
+    momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
+    por = _por_jogo(jogos.ler_jogos(HTML_PALMEIRAS_JOGOS, momento))
+    assert set(por) == {("2026-12-02", "Palmeiras", "Coritiba"), ("2026-12-06", "Grêmio", "Palmeiras"),
+                        ("2026-12-09", "Palmeiras", "Toluca")}
+    gremio = por[("2026-12-06", "Grêmio", "Palmeiras")]
+    assert gremio["data"] == "2026-12-06T16:00:00-03:00"
+    assert gremio["local"] == "Mané Garrincha" and gremio["competicao"] == "Copa do Brasil"
+    assert por[("2026-12-02", "Palmeiras", "Coritiba")]["data"].endswith("21:30:00-03:00")
+
+
+def test_jogos_data_sem_ano_na_virada():
+    momento = datetime(2026, 12, 28, 9, 0, tzinfo=FUSO)
+    html = "<div><span>Palmeiras</span><span>X</span><span>Santos</span><p>18/01</p><b>16H00</b></div>"
+    assert jogos.ler_jogos(html, momento)[0]["data"].startswith("2027-01-18")
+
+
+def test_resultado_pelo_titulo():
+    assert jogos.e_resultado("São Paulo vence o Remo por 3 a 1 pelo Brasileirão")
+    assert jogos.e_resultado("Corinthians empata com o Bahia fora de casa")
+    assert not jogos.e_resultado("Palmeiras recebe o Coritiba no Nubank Parque")
+
+
+def test_futebol_jogos_na_coleta_e_no_site(pasta_futebol):
+    from datetime import timedelta as td
+    momento = datetime.now(FUSO).replace(second=0, microsecond=0)
+    amanha, ontem = momento + td(days=1), momento - td(days=2)
+    calendario = (HTML_SPFC_CALENDARIO
+                  .replace("26/11/2026", ontem.strftime("%d/%m/%Y"))
+                  .replace("02/12/2026", amanha.strftime("%d/%m/%Y"))
+                  .replace("23/11/2026", (momento - td(days=5)).strftime("%d/%m/%Y")))
+    cfg = {**CFG_FUTEBOL, "clubes": [
+        {**CFG_FUTEBOL["clubes"][1], "apelidos": ["sao paulo"],
+         "jogos": ["https://www.saopaulofc.net/calendario-de-jogos/", "https://fora.do.ar/"],
+         "calendario": "https://www.saopaulofc.net/calendario-de-jogos/"}]}
+    paginas = {**_paginas_futebol(), "https://www.saopaulofc.net/calendario-de-jogos/": calendario}
+    dados = futebol.coletar(NavegadorFalso(paginas), momento, cfg)
+    spfc = dados["clubes"][0]
+    assert [(j["mandante"], j["visitante"]) for j in spfc["proximos_jogos"]] == [("Athletico-PR", "São Paulo")]
+    assert spfc["ultimo_resultado"]["texto"] == "São Paulo 3 x 1 Remo"
+    assert "erro" in spfc["status_jogos"]  # uma página fora do ar não apaga as outras
+
+    # rodada seguinte com todas as páginas de jogos fora do ar: mantém os jogos anteriores
+    dados2 = futebol.coletar(NavegadorFalso(_paginas_futebol()), momento, cfg)
+    assert dados2["clubes"][0]["proximos_jogos"] == spfc["proximos_jogos"]
+
+    futebol.preparar_rascunho(momento)
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Athletico-PR x São Paulo" in pagina and "Arena da Baixada" in pagina
+    assert "São Paulo 3 x 1 Remo" in pagina
+    assert "Calendário completo" in pagina
+
+
+def test_jogos_ignora_manchete_com_data():
+    momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
+    html = """<article><a href="/n">Palmeiras x Coritiba: onde assistir e escalações</a><time>30/11/2026</time></article>
+    <article><a href="/m">São Paulo x Remo</a><time>29/11/2026</time></article>"""
+    assert jogos.ler_jogos(html, momento) == []
+
 def test_noticia_policial_descartada_na_coleta():
     momento = datetime(2026, 11, 23, 15, 0, tzinfo=FUSO)
     item = {"titulo": "PM prende suspeito de roubo em Barueri", "link": "https://x/pm", "resumo": "", "publicado": None}

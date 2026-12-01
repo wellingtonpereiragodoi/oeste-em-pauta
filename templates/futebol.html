@@ -17,6 +17,31 @@
   <section class="futebol-clube clube-{{ c.id }}" id="{{ c.id }}">
     <h2 class="secao-titulo">{{ c.nome }}
       <a class="futebol-site" href="{{ c.site }}" target="_blank" rel="noopener">Site oficial →</a></h2>
+    {% if c.proximos_jogos or c.ultimo_resultado %}
+    <div class="jogos">
+      {% if c.proximos_jogos %}
+      <div class="jogos-bloco">
+        <p class="jogos-rotulo">Próximos jogos</p>
+        <ul class="jogos-lista">
+          {% for j in c.proximos_jogos %}
+          <li><strong>{{ j.mandante }} x {{ j.visitante }}</strong>
+            <span>{{ j.quando }}{% if j.local %} · {{ j.local }}{% endif %}</span>
+            {% if j.competicao %}<small>{{ j.competicao }}</small>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if c.ultimo_resultado %}
+      <div class="jogos-bloco">
+        <p class="jogos-rotulo">Último resultado</p>
+        <p class="jogos-resultado"><a href="{{ c.ultimo_resultado.link }}" target="_blank" rel="noopener">{{ c.ultimo_resultado.texto }}</a>
+          <small>{{ c.ultimo_resultado.quando }}{% if c.ultimo_resultado.competicao %} · {{ c.ultimo_resultado.competicao }}{% endif %}</small></p>
+      </div>
+      {% endif %}
+      <p class="jogos-fonte">Datas e horários conforme o site oficial, sujeitos a mudança.
+        <a href="{{ c.calendario or c.site }}" target="_blank" rel="noopener">Calendário completo →</a></p>
+    </div>
+    {% endif %}
     {% if c.noticias %}
     <div class="cards">
       {% for n in c.noticias %}

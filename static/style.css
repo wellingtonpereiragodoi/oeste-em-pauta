@@ -430,4 +430,21 @@ a.saiba-mais:focus-visible { outline: 2px solid var(--marinho); outline-offset: 
 .clube-palmeiras .card { --cor: #006437; }
 .clube-sao-paulo .card { --cor: #c8102e; }
 .clube-santos .card { --cor: #555; }
+.jogos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px;
+  background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--cor, var(--acento));
+  border-radius: 10px; padding: 14px 18px; margin-bottom: 16px;
+}
+.clube-corinthians .jogos { --cor: #1a1a1a; }
+.clube-palmeiras .jogos { --cor: #006437; }
+.clube-sao-paulo .jogos { --cor: #c8102e; }
+.clube-santos .jogos { --cor: #555; }
+.jogos-rotulo { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 0 0 6px; }
+.jogos-lista { list-style: none; padding: 0; margin: 0 0 8px; }
+.jogos-lista li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid var(--linha); }
+.jogos-lista li:last-child { border-bottom: 0; }
+.jogos-lista span, .jogos-lista small, .jogos-resultado small { font-size: .85rem; color: var(--suave); }
+.jogos-resultado { margin: 0 0 8px; display: flex; flex-direction: column; }
+.jogos-resultado a { font-weight: 700; color: var(--tinta); }
+.jogos-fonte { grid-column: 1 / -1; font-size: .78rem; color: var(--suave); margin: 4px 0 0; }
 .futebol-aviso { color: var(--suave); margin: 24px 0 40px; }

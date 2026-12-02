@@ -24,7 +24,8 @@
     <h2>Fontes acompanhadas</h2>
     <ul>
       {% for f in fontes %}<li><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.nome }}</a></li>{% endfor %}
-      {% for c in clubes %}<li><a href="{{ c.site }}" target="_blank" rel="noopener">Site oficial do {{ c.nome }}</a> (seção Futebol)</li>{% endfor %}
+      <li><a href="https://ge.globo.com/" target="_blank" rel="noopener">ge</a>, <a href="https://www.lance.com.br/" target="_blank" rel="noopener">Lance</a>, <a href="https://www.uol.com.br/esporte/" target="_blank" rel="noopener">UOL Esporte</a> e <a href="https://www.estadao.com.br/esportes/" target="_blank" rel="noopener">Estadão</a> (notícias da seção Futebol)</li>
+      {% for c in clubes %}<li><a href="{{ c.site }}" target="_blank" rel="noopener">Site oficial do {{ c.nome }}</a> (jogos da seção Futebol)</li>{% endfor %}
       <li>Postos de Atendimento ao Trabalhador (PATs), Emprega SP, Qualifica SP, Senai e Centro Paula Souza (empregos e cursos)</li>
     </ul>
   </div>

@@ -104,8 +104,11 @@ do link precisa ser atualizado.
 
 ### Seção Futebol (`/futebol.html`)
 
-Notícias dos sites oficiais de Corinthians, Palmeiras, São Paulo e Santos, configuradas em
-`config/futebol.yaml` (cada clube tem uma lista de fontes, tentadas em ordem). A coleta
+Notícias de Corinthians, Palmeiras, São Paulo e Santos no ge, Lance, UOL e Estadão, configuradas
+em `config/futebol.yaml`. Todas as fontes de cada clube são lidas e mescladas: a mesma notícia em
+dois veículos aparece uma vez só, e ficam as 2 mais recentes (`max_por_clube`). Fonte fora do ar ou
+bloqueada pelo robots.txt é pulada. (Os sites oficiais de Corinthians e Santos bloqueiam robôs,
+por isso as notícias vêm da imprensa.) A coleta
 (`python -m oeste.futebol`) roda junto com a das notícias e grava `data/futebol.json`, mas a página
 só muda quando o PR do dia é aprovado: o rascunho copia a coleta para `conteudo/futebol.json` e lista
 as notícias de futebol no fim da descrição do PR. Só entram título, trecho curto e link; outros

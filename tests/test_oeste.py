@@ -456,7 +456,8 @@ def test_futebol_coleta(pasta_futebol):
 
     spfc = clubes["sao-paulo"]
     assert [n["titulo"] for n in spfc["noticias"]] == ["Tricolor realiza penultimo treino antes do Athletico"]
-    assert "saopaulofc.net/feed/" in spfc["status"]  # caiu para a 2ª fonte
+    # todas as fontes são lidas: a que caiu é pulada e a outra vale
+    assert "fora.do.ar: erro" in spfc["status"] and "saopaulofc.net: 3" in spfc["status"]
     assert len(spfc["noticias"][0]["resumo"]) <= 240
 
     palm = clubes["palmeiras"]
@@ -697,14 +698,16 @@ def test_futebol_no_maximo_duas_por_clube(pasta_futebol):
     """Cada clube mostra só as 2 notícias mais recentes, para nenhum time dominar a seção."""
     momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
     itens = "".join(
-        f"<item><title>Noticia {h}h</title><link>https://www.saopaulofc.net/n{h}</link>"
+        f"<item><title>{t}</title><link>https://www.saopaulofc.net/n{h}</link>"
         f"<description>x</description><pubDate>Mon, 30 Nov 2026 {h:02d}:00:00 +0000</pubDate></item>"
-        for h in (10, 14, 12, 16, 11))
+        for h, t in ((10, "Elenco treina na Barra Funda"), (14, "Diretoria anuncia novo patrocinio"),
+                     (12, "Base vence classico no Cotia"), (16, "Tecnico confirma time titular"),
+                     (11, "Torcida esgota ingressos para decisao")))
     rss = f'<?xml version="1.0"?><rss version="2.0"><channel><title>SPFC</title>{itens}</channel></rss>'
     cfg = {**CFG_FUTEBOL, "max_por_clube": 2}
     dados = futebol.coletar(NavegadorFalso({"https://www.saopaulofc.net/feed/": rss}), momento, cfg)
     spfc = next(c for c in dados["clubes"] if c["id"] == "sao-paulo")
-    assert [n["titulo"] for n in spfc["noticias"]] == ["Noticia 16h", "Noticia 14h"]
+    assert [n["titulo"] for n in spfc["noticias"]] == ["Tecnico confirma time titular", "Diretoria anuncia novo patrocinio"]
 
     # arquivo aprovado antigo com mais notícias: o site mostra só as 2 mais recentes
     publicado = {"atualizado_em": momento.isoformat(), "clubes": [{
@@ -717,3 +720,51 @@ def test_futebol_no_maximo_duas_por_clube(pasta_futebol):
     pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
     assert "Materia das 16h" in pagina and "Materia das 14h" in pagina
     assert not any(f"Materia das {h}h" in pagina for h in (10, 11, 12))
+
+
+def test_futebol_mescla_veiculos_sem_repetir(pasta_futebol):
+    """ge + Lance + Estadão: junta tudo, tira a mesma notícia contada por dois veículos e fica com as 2 mais novas."""
+    momento = datetime(2026, 12, 2, 12, 0, tzinfo=FUSO)
+    def rss(itens):
+        corpo = "".join(f"<item><title>{t}</title><link>{l}</link><description>{d}</description>"
+                        f"<pubDate>{p}</pubDate></item>" for t, l, d, p in itens)
+        return f'<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>{corpo}</channel></rss>'
+    ge = rss([
+        ("Corinthians sofre seis transfer bans da Fifa e pode perder pontos", "https://ge.globo.com/c/1.ghtml", "", "Wed, 02 Dec 2026 13:00:00 +0000"),
+        ("Memphis encerra o ano no Corinthians com mais lesoes do que gols", "https://ge.globo.com/c/2.ghtml", "", "Wed, 02 Dec 2026 10:00:00 +0000"),
+        ("Brasileirao: veja o que esta em jogo na ultima rodada", "https://ge.globo.com/c/3.ghtml", "", "Wed, 02 Dec 2026 14:00:00 +0000"),
+    ])
+    estadao = rss([
+        # mesma notícia do ge, mais recente e com outro título
+        ("Corinthians sofre mais seis transfer bans e pode perder pontos no Brasileirao", "https://www.estadao.com.br/c/9/", "", "Wed, 02 Dec 2026 13:30:00 +0000"),
+        ("Flamengo anuncia renovacao de contrato", "https://www.estadao.com.br/f/1/", "", "Wed, 02 Dec 2026 14:30:00 +0000"),
+    ])
+    lance = """<html><body>
+      <a href="/corinthians/timao-busca-vaga-na-sul-americana.html"><h2>Timao busca vaga na Sul-Americana para salvar o ano</h2></a>
+      <a href="/futebol-nacional/guia-da-rodada.html"><h2>Guia da rodada final do Brasileirao com todos os jogos</h2></a>
+    </body></html>"""
+    cfg = {**CFG_FUTEBOL, "max_por_clube": 2, "clubes": [{
+        "id": "corinthians", "nome": "Corinthians", "site": "https://www.corinthians.com.br",
+        "termos_noticia": ["corinthians", "timao"],
+        "fontes": [
+            {"veiculo": "ge", "tipo": "rss", "url": "https://ge.globo.com/rss/c/", "so_com_clube": True},
+            {"veiculo": "Lance", "tipo": "html", "url": "https://www.lance.com.br/corinthians",
+             "padrao_link": "^/corinthians/[^/?#]+\\.html$", "so_com_clube": True},
+            {"veiculo": "UOL", "tipo": "rss", "url": "https://fora.do.ar/uol"},
+            {"veiculo": "Estadão", "tipo": "rss", "url": "https://www.estadao.com.br/rss/", "so_com_clube": True},
+        ]}]}
+    paginas = {"https://ge.globo.com/rss/c/": ge, "https://www.lance.com.br/corinthians": lance,
+               "https://www.estadao.com.br/rss/": estadao}
+    dados = futebol.coletar(NavegadorFalso(paginas), momento, cfg)
+    cor = dados["clubes"][0]
+    assert "UOL: erro" in cor["status"]
+    # Lance (sem data: conta a hora da coleta) e a versão mais nova do transfer ban (Estadão); a do ge sai
+    assert [(n["fonte"], n["link"]) for n in cor["noticias"]] == [
+        ("Lance", "https://www.lance.com.br/corinthians/timao-busca-vaga-na-sul-americana.html"),
+        ("Estadão", "https://www.estadao.com.br/c/9/"),
+    ]
+    futebol.preparar_rascunho(momento)
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Fonte: <span class=\"fonte-nome\">Estadão</span>" in pagina
+    assert "Flamengo" not in pagina and "Guia da rodada" not in pagina

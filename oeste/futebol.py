@@ -1,11 +1,12 @@
-"""Seção Futebol: notícias dos sites oficiais de Corinthians, Palmeiras, São Paulo e Santos.
+"""Seção Futebol: notícias de Corinthians, Palmeiras, São Paulo e Santos na imprensa esportiva
+(ge, Lance, UOL e Estadão), mescladas e sem repetidas; jogos vêm dos sites oficiais dos clubes.
 
 Uso:  python -m oeste.futebol              (coleta e grava data/futebol.json)
       python -m oeste.futebol --rascunho   (copia a coleta para conteudo/futebol.json,
                                             que só vai ao ar depois do Merge do PR do dia)
 
 Como no resto do site, só guardamos título, um trecho curto e o link: a matéria
-completa fica no site do clube. O robots.txt de cada site é respeitado.
+completa fica no site do veículo. O robots.txt de cada site é respeitado.
 """
 from __future__ import annotations
 
@@ -13,9 +14,10 @@ import argparse
 import logging
 import re
 import sys
+from urllib.parse import urlsplit
 from datetime import datetime, timedelta
 
-from .collect import id_da_noticia, ler_html, ler_rss, ler_wordpress, normalizar_link
+from .collect import id_da_noticia, ler_html, ler_rss, ler_wordpress, mesma_noticia, normalizar_link
 from .fetch import Bloqueado, Navegador
 from .jogos import do_clube, e_resultado, ler_jogos
 from .util import (
@@ -46,24 +48,55 @@ def _quando(n: dict) -> str:
     return n.get("publicado_em") or n["visto_em"]
 
 
+def _palavras(titulo: str) -> set[str]:
+    return {p for p in re.findall(r"[a-z0-9]+", normalizar(titulo)) if len(p) > 3}
+
+
+def repetida(a: dict, b: dict) -> bool:
+    """Mesmo link, ou o mesmo assunto contado por veículos diferentes (títulos muito parecidos)."""
+    if normalizar_link(a["link"]) == normalizar_link(b["link"]):
+        return True
+    if mesma_noticia(a["titulo"], b["titulo"]):
+        return True
+    pa, pb = _palavras(a["titulo"]), _palavras(b["titulo"])
+    comuns = pa & pb
+    return len(comuns) >= 3 and len(comuns) / len(pa | pb) >= 0.5
+
+
+def fala_do_clube(item: dict, clube: dict) -> bool:
+    texto = normalizar(f"{item['titulo']} {item.get('resumo', '')}")
+    termos = clube.get("termos_noticia") or clube.get("apelidos") or [clube["nome"]]
+    return any(re.search(rf"\b{re.escape(normalizar(t))}\b", texto) for t in termos)
+
+
 def ler_clube(clube: dict, navegador, fz) -> tuple[list[dict], str]:
-    """Tenta as fontes do clube em ordem e devolve os itens da primeira que funcionar."""
-    problemas = []
+    """Lê TODAS as fontes do clube (ge, Lance, UOL, Estadão...) e junta as notícias.
+
+    Fonte bloqueada pelo robots.txt ou fora do ar é pulada: as outras continuam valendo.
+    Fontes gerais (so_com_clube: true) só entram com notícias que citam o clube.
+    """
+    itens, partes = [], []
     for fonte in clube.get("fontes", []):
-        fonte = {"nome": clube["nome"], "id": clube["id"], **fonte}
+        veiculo = fonte.get("veiculo") or urlsplit(fonte["url"]).netloc.removeprefix("www.")
+        fonte = {"nome": veiculo, "id": clube["id"], **fonte}
         try:
             resposta = navegador.baixar(fonte["url"])
-            itens = LEITORES[fonte["tipo"]](fonte, resposta, fz)
+            lidos = LEITORES[fonte["tipo"]](fonte, resposta, fz)
         except Bloqueado:
-            problemas.append(f"{fonte['url']}: bloqueada pelo robots.txt")
+            partes.append(f"{veiculo}: bloqueada pelo robots.txt")
             continue
-        except Exception as e:  # tenta a próxima fonte do clube
-            problemas.append(f"{fonte['url']}: erro {e}")
+        except Exception as e:  # segue com as outras fontes
+            partes.append(f"{veiculo}: erro {e}")
             continue
-        if itens:
-            return itens, f"{len(itens)} lidas em {fonte['url']}"
-        problemas.append(f"{fonte['url']}: 0 lidas")
-    return [], "; ".join(problemas) or "sem fontes"
+        if fonte.get("max_itens"):
+            lidos = lidos[: int(fonte["max_itens"])]
+        if fonte.get("so_com_clube"):
+            lidos = [i for i in lidos if fala_do_clube(i, clube)]
+        for i in lidos:
+            i["fonte"] = veiculo
+        itens += lidos
+        partes.append(f"{veiculo}: {len(lidos)}")
+    return itens, "; ".join(partes) or "sem fontes"
 
 
 def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[dict]) -> list[dict]:
@@ -84,16 +117,23 @@ def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[di
             "id": id_da_noticia(item["link"]),
             "titulo": item["titulo"],
             "link": item["link"],
+            "fonte": item.get("fonte") or (antiga or {}).get("fonte", ""),
             "resumo": encurtar(item.get("resumo", ""), tamanho),
             "publicado_em": publicado.isoformat() if publicado else (antiga or {}).get("publicado_em"),
             # páginas HTML não trazem data: guardamos quando a notícia apareceu pela primeira vez
             "visto_em": (antiga or {}).get("visto_em") or momento.isoformat(timespec="seconds"),
         })
     # notícias da rodada anterior que saíram da capa do clube continuam até ficarem velhas
-    todas = novas + list(vistos.values())
+    # (as que não têm veículo são da época dos sites oficiais e saem)
+    todas = novas + [n for n in vistos.values() if n.get("fonte")]
     todas = [n for n in todas if datetime.fromisoformat(_quando(n)) >= limite]
     todas.sort(key=_quando, reverse=True)
-    return todas[: max_por_clube(cfg)]
+    # a mesma notícia em vários veículos aparece uma vez só (fica a mais recente)
+    unicas = []
+    for n in todas:
+        if not any(repetida(n, u) for u in unicas):
+            unicas.append(n)
+    return unicas[: max_por_clube(cfg)]
 
 
 def ler_partidas(clube: dict, navegador, momento: datetime, anteriores: list[dict]) -> tuple[list[dict], str]:
@@ -172,7 +212,7 @@ def preparar_rascunho(momento: datetime | None = None) -> dict:
     if not dados.get("clubes"):
         return {}
     gravar_json(ARQ_PUBLICADO, dados)
-    linhas = ["", "## ⚽ Futebol (sites oficiais dos clubes)", ""]
+    linhas = ["", "## ⚽ Futebol (ge, Lance, UOL e Estadão)", ""]
     for c in dados["clubes"]:
         linhas.append(f"**{c['nome']}** — {len(c['noticias'])} notícia(s)")
         for j in c.get("proximos_jogos", []):
@@ -180,7 +220,7 @@ def preparar_rascunho(momento: datetime | None = None) -> dict:
                           f" {j['data'][11:16] if j['hora_definida'] else ''} {j['competicao']} {j['local']}".rstrip())
         if c.get("ultimo_resultado"):
             linhas.append(f"- Último resultado: {c['ultimo_resultado']['texto']}")
-        linhas += [f"- [{n['titulo']}]({n['link']})" for n in c["noticias"]]
+        linhas += [f"- [{n['titulo']}]({n['link']}) ({n.get('fonte', '')})" for n in c["noticias"]]
         if not c["noticias"]:
             linhas.append(f"- (nada coletado: {c['status']})")
         linhas.append("")

@@ -1,10 +1,17 @@
-# Seção "Futebol" do Oeste em Pauta: notícias dos sites OFICIAIS dos grandes paulistas.
+# Seção "Futebol" do Oeste em Pauta: notícias dos grandes paulistas na imprensa esportiva
+# (ge, Lance, UOL e Estadão). Os sites oficiais de Corinthians e Santos bloqueiam robôs
+# (erros 405/403), por isso as notícias vêm dos veículos; os jogos continuam vindo dos clubes.
 #
-# Para cada clube, as fontes são tentadas em ordem; vale a primeira que trouxer notícias.
+# Para cada clube TODAS as fontes são lidas e as notícias são mescladas: a mesma notícia em
+# dois veículos aparece uma vez só, e ficam as mais recentes (max_por_clube).
+# Uma fonte fora do ar ou bloqueada pelo robots.txt é pulada; as outras continuam valendo.
 # Os tipos são os mesmos de config/sources.yaml (rss, wordpress, html + padrao_link).
-# O robots.txt de cada site é respeitado (oeste/robots.py). Guardamos só título,
-# trecho curto e link: o leitor lê a matéria completa no site do clube.
+# Guardamos só título, trecho curto e link: o leitor lê a matéria completa no veículo.
 #
+# veiculo: nome mostrado no card ("Fonte: ge")
+# so_com_clube: true -> só entram notícias que citam o clube (termos_noticia) no título/trecho
+# max_itens: lê só as primeiras N notícias da página (páginas sem data, como a do Lance)
+# termos_noticia: como o clube é chamado nas notícias
 # apelidos: como o clube aparece no confronto ("São Paulo x Remo"), para achar os jogos dele
 # jogos: páginas lidas para os próximos jogos e resultados (oeste/jogos.py)
 # calendario: link "Calendário completo" mostrado no site
@@ -22,61 +29,124 @@ clubes:
   - id: corinthians
     nome: Corinthians
     site: https://www.corinthians.com.br
+    termos_noticia: [corinthians, timao, corinthiano, corintiano]
     apelidos: [corinthians]
     jogos: [https://www.corinthians.com.br/]
     calendario: https://www.corinthians.com.br/
     fontes:
-      - tipo: rss
-        url: https://www.corinthians.com.br/feed
-      - tipo: html
-        url: https://www.corinthians.com.br/noticias
-        padrao_link: "^/noticias/[^/?#]+/?$"
+      - veiculo: ge
+        tipo: rss
+        url: https://ge.globo.com/rss/ge/futebol/times/corinthians/
+        so_com_clube: true
+      - veiculo: Lance
+        tipo: html
+        url: https://www.lance.com.br/corinthians
+        padrao_link: '^/corinthians/[^/?#]+\.html$'
+        so_com_clube: true
+        max_itens: 8
+      - veiculo: UOL
+        tipo: html
+        url: https://www.uol.com.br/esporte/futebol/times/corinthians/
+        padrao_link: '^/esporte/(futebol|colunas)/.*/\d{4}/\d{2}/\d{2}/[^/]+\.g?htm$'
+        data_na_url: '/(?P<ano>\d{4})/(?P<mes>\d{2})/(?P<dia>\d{2})/'
+        so_com_clube: true
+      - veiculo: Estadão
+        tipo: rss
+        url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/esportes/futebol/
+        so_com_clube: true
     ativo: true
 
   - id: palmeiras
     nome: Palmeiras
     site: https://www.palmeiras.com.br
+    termos_noticia: [palmeiras, verdao, palmeirense]
     apelidos: [palmeiras]
     # o "Próximas partidas" da home tem os próximos jogos (data, hora, estádio, competição)
     jogos: [https://www.palmeiras.com.br/]
     calendario: https://www.palmeiras.com.br/calendario/
     fontes:
-      # o feed e a API do WordPress do Palmeiras trazem posts de 2009 no topo;
-      # a home e a central de mídia mostram as notícias do dia
-      - tipo: html
-        url: https://www.palmeiras.com.br/
-        padrao_link: "^/(pt-br/)?noticias/(?!esportes/)[^/?#]+/?$"
-      - tipo: html
-        url: https://www.palmeiras.com.br/central-de-midia/noticias/
-        padrao_link: "^/(pt-br/)?noticias/(?!esportes/)[^/?#]+/?$"
+      - veiculo: ge
+        tipo: rss
+        url: https://ge.globo.com/rss/ge/futebol/times/palmeiras/
+        so_com_clube: true
+      - veiculo: Lance
+        tipo: html
+        url: https://www.lance.com.br/palmeiras
+        padrao_link: '^/palmeiras/[^/?#]+\.html$'
+        so_com_clube: true
+        max_itens: 8
+      - veiculo: UOL
+        tipo: html
+        url: https://www.uol.com.br/esporte/futebol/times/palmeiras/
+        padrao_link: '^/esporte/(futebol|colunas)/.*/\d{4}/\d{2}/\d{2}/[^/]+\.g?htm$'
+        data_na_url: '/(?P<ano>\d{4})/(?P<mes>\d{2})/(?P<dia>\d{2})/'
+        so_com_clube: true
+      - veiculo: Estadão
+        tipo: rss
+        url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/esportes/futebol/
+        so_com_clube: true
     ativo: true
 
   - id: sao-paulo
     nome: São Paulo
     site: https://www.saopaulofc.net
+    termos_noticia: [sao paulo, spfc, sao-paulino, sao paulino]
     apelidos: [sao paulo, spfc]
     # o calendário traz os jogos da temporada, com placar dos que já aconteceram
     jogos: [https://www.saopaulofc.net/, https://www.saopaulofc.net/calendario-de-jogos/]
     calendario: https://www.saopaulofc.net/calendario-de-jogos/
     fontes:
-      - tipo: rss
-        url: https://www.saopaulofc.net/feed/
-      - tipo: wordpress
-        url: https://www.saopaulofc.net/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt
+      - veiculo: ge
+        tipo: rss
+        url: https://ge.globo.com/rss/ge/futebol/times/sao-paulo/
+        so_com_clube: true
+      - veiculo: Lance
+        tipo: html
+        url: https://www.lance.com.br/sao-paulo
+        padrao_link: '^/sao-paulo/[^/?#]+\.html$'
+        so_com_clube: true
+        max_itens: 8
+      - veiculo: UOL
+        tipo: html
+        url: https://www.uol.com.br/esporte/futebol/times/sao-paulo/
+        padrao_link: '^/esporte/(futebol|colunas)/.*/\d{4}/\d{2}/\d{2}/[^/]+\.g?htm$'
+        data_na_url: '/(?P<ano>\d{4})/(?P<mes>\d{2})/(?P<dia>\d{2})/'
+        so_com_clube: true
+      - veiculo: Estadão
+        tipo: rss
+        url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/esportes/futebol/
+        so_com_clube: true
     ativo: true
 
   - id: santos
     nome: Santos
     site: https://www.santosfc.com.br
+    termos_noticia: [santos, peixe, santista, vila belmiro]
     apelidos: [santos]
     jogos: [https://www.santosfc.com.br/]
     calendario: https://www.santosfc.com.br/
     fontes:
-      - tipo: rss
-        url: https://www.santosfc.com.br/feed/
-      - tipo: wordpress
-        url: https://www.santosfc.com.br/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt
-      - tipo: html
-        url: https://www.santosfc.com.br/noticias/
-        padrao_link: "^/noticias?/[^/?#]+/?$"
+      # o RSS do ge para o Santos está parado desde 2018: lemos a página do time
+      - veiculo: ge
+        tipo: html
+        url: https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/
+        padrao_link: '^/sp/santos-e-regiao/futebol/times/santos/noticia/\d{4}/\d{2}/\d{2}/'
+        data_na_url: '/noticia/(?P<ano>\d{4})/(?P<mes>\d{2})/(?P<dia>\d{2})/'
+        so_com_clube: true
+      - veiculo: Lance
+        tipo: html
+        url: https://www.lance.com.br/santos
+        padrao_link: '^/santos/[^/?#]+\.html$'
+        so_com_clube: true
+        max_itens: 8
+      - veiculo: UOL
+        tipo: html
+        url: https://www.uol.com.br/esporte/futebol/times/santos/
+        padrao_link: '^/esporte/(futebol|colunas)/.*/\d{4}/\d{2}/\d{2}/[^/]+\.g?htm$'
+        data_na_url: '/(?P<ano>\d{4})/(?P<mes>\d{2})/(?P<dia>\d{2})/'
+        so_com_clube: true
+      - veiculo: Estadão
+        tipo: rss
+        url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/esportes/futebol/
+        so_com_clube: true
     ativo: true

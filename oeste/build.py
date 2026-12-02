@@ -165,8 +165,9 @@ def construir() -> int:
     posts.sort(key=lambda p: p["data"], reverse=True)
     noticias.sort(key=lambda n: n["data"], reverse=True)
     hora_pub = datetime.min.time().replace(hour=7)
+    com_pagina = set(site.get("cidades", {}))  # só cidades com página própria viram etiqueta/link
     for p in posts:
-        p["cidades"] = sorted({c for n in p["noticias"] for c in n["cidades"]})
+        p["cidades"] = sorted({c for n in p["noticias"] for c in n["cidades"] if c in com_pagina})
         publicado = datetime.combine(p["data"], hora_pub, fuso(site))
         p["data_iso"] = publicado.isoformat()
         p["data_rss"] = format_datetime(publicado)
@@ -246,7 +247,7 @@ def construir() -> int:
                dias=agrupar_por_dia([n for n in noticias if c["nome"] in n["cidades"]]))
 
     # índice para a busca (feita no navegador, sem servidor)
-    indice = [{"t": n["titulo"], "x": n["texto"], "c": n["cidades"], "e": n["editoria"], "d": n["data_curta"],
+    indice = [{"t": n["titulo"], "x": n["texto"], "c": [c for c in n["cidades"] if c in com_pagina], "e": n["editoria"], "d": n["data_curta"],
                "p": n["post"], "f": n["fontes"][0]["nome"] if n["fontes"] else ""} for n in noticias]
     (SAIDA / "busca.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
 

@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-02T18:41:42-03:00",
+  "atualizado_em": "2026-12-02T18:52:00-03:00",
   "clubes": [
     {
       "id": "corinthians",
@@ -22,20 +22,20 @@
       "status_jogos": "3 jogo(s)",
       "noticias": [
         {
-          "id": "8469b7bfa926",
-          "titulo": "Especial Libertadores 2020",
-          "link": "https://www.palmeiras.com.br/noticias/o-caminho-alviverde-rumo-a-gloria-eterna/",
+          "id": "59b841de6c9b",
+          "titulo": "Informações, estatísticas e curiosidades",
+          "link": "https://www.palmeiras.com.br/pt-br/noticias/palmeiras-x-coritiba-informacoes-estatisticas-e-curiosidades-4/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-02T18:41:42-03:00"
+          "visto_em": "2026-12-02T18:52:00-03:00"
         },
         {
-          "id": "e8ebe519d7b0",
-          "titulo": "Especial Libertadores 2021",
-          "link": "https://www.palmeiras.com.br/noticias/jogo-a-jogo-a-campanha-do-tricampeonato-palestrino/",
+          "id": "58a0647e38cf",
+          "titulo": "Evangelista revela conversa com Marcos: 'Nossas mães estão comemorando juntas'",
+          "link": "https://www.palmeiras.com.br/pt-br/noticias/evangelista-revela-conversa-com-idolo-marcos-nossas-maes-estao-comemorando-essa-taca-juntas/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-02T18:41:42-03:00"
+          "visto_em": "2026-12-02T18:52:00-03:00"
         }
       ],
       "jogos": [

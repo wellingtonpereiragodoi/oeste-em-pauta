@@ -48,7 +48,7 @@ jobs:
           git add data/
           if ! git diff --cached --quiet; then
             git commit -m "Registro do rascunho de $(TZ=America/Sao_Paulo date '+%d/%m')"
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           fi
 

@@ -683,3 +683,29 @@ def test_instagram_escolhe_host_pelo_token():
 
     assert instagram._host("IGAAxyz") == "https://graph.instagram.com"
     assert instagram._host("EAAxyz") == "https://graph.facebook.com"
+
+
+def test_futebol_no_maximo_duas_por_clube(pasta_futebol):
+    """Cada clube mostra só as 2 notícias mais recentes, para nenhum time dominar a seção."""
+    momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
+    itens = "".join(
+        f"<item><title>Noticia {h}h</title><link>https://www.saopaulofc.net/n{h}</link>"
+        f"<description>x</description><pubDate>Mon, 30 Nov 2026 {h:02d}:00:00 +0000</pubDate></item>"
+        for h in (10, 14, 12, 16, 11))
+    rss = f'<?xml version="1.0"?><rss version="2.0"><channel><title>SPFC</title>{itens}</channel></rss>'
+    cfg = {**CFG_FUTEBOL, "max_por_clube": 2}
+    dados = futebol.coletar(NavegadorFalso({"https://www.saopaulofc.net/feed/": rss}), momento, cfg)
+    spfc = next(c for c in dados["clubes"] if c["id"] == "sao-paulo")
+    assert [n["titulo"] for n in spfc["noticias"]] == ["Noticia 16h", "Noticia 14h"]
+
+    # arquivo aprovado antigo com mais notícias: o site mostra só as 2 mais recentes
+    publicado = {"atualizado_em": momento.isoformat(), "clubes": [{
+        "id": "sao-paulo", "nome": "São Paulo", "site": "https://www.saopaulofc.net",
+        "noticias": [{"id": str(h), "titulo": f"Materia das {h}h", "link": f"https://www.saopaulofc.net/m{h}",
+                      "resumo": "x", "publicado_em": f"2026-11-30T{h:02d}:00:00-03:00", "visto_em": momento.isoformat()}
+                     for h in (10, 14, 12, 16, 11)]}]}
+    util.gravar_json(futebol.ARQ_PUBLICADO, publicado)
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Materia das 16h" in pagina and "Materia das 14h" in pagina
+    assert not any(f"Materia das {h}h" in pagina for h in (10, 11, 12))

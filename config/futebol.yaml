@@ -10,7 +10,7 @@
 # calendario: link "Calendário completo" mostrado no site
 # ativo: false -> clube desligado (sem apagar a configuração)
 
-max_por_clube: 6        # notícias mostradas por clube
+max_por_clube: 2        # notícias mostradas por clube (só as mais recentes)
 idade_maxima_dias: 10   # notícias mais antigas que isso saem da página
 tamanho_trecho: 240     # caracteres do trecho mostrado (sempre bem abaixo de 400)
 

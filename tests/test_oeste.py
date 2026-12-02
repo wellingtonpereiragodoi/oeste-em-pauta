@@ -371,6 +371,11 @@ def test_site_social_completo(pasta_temporaria, monkeypatch):
     assert '"@type":"NewsArticle"' in post and '"sameAs":["https://www.instagram.com/oesteempauta/"' in post
     assert "utm_source%3Dwhatsapp%26utm_medium%3Dshare_button" in post
     assert "utm_source=social_copy" in post and "data-compartilhar-nativo" in post
+    # botões de compartilhar em todas as redes (resumo completo e cada notícia dos cards)
+    for rede in ("facebook.com/sharer", "x.com/intent/post", "t.me/share/url", "linkedin.com/sharing",
+                 "threads.net/intent/post", "mailto:?subject=", "data-instagram"):
+        assert rede in post, rede
+    assert "utm_source=instagram" in post and "utm_source%3Dtelegram" in post
     assert 'class="siga"' in post and "https://www.tiktok.com/@oesteempauta" in post
     links = (site / "links.html").read_text()
     assert "Últimas Notícias e Vagas de Hoje" in links and "posts/2026-11-24.html" in links and "data-preservar-utm" in links
@@ -388,6 +393,7 @@ def test_site_social_completo(pasta_temporaria, monkeypatch):
     assert "data-carrossel" in home and 'href="posts/2026-11-24.html"' in home
     assert 'static/style.css?v=' in home and 'static/social.js?v=' in home
     assert "data-instalar" in home and "https://wa.me/" in home and "Resumo mais recente" not in home
+    assert home.count("t.me/share/url") == home.count('class="card ') and "data-instagram" in home
     assert '<enclosure url="https://oesteempauta.com/static/marca/og-padrao.jpg"' in rss
 
 

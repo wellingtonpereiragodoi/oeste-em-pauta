@@ -9,13 +9,13 @@
     Mostramos só o título e um trecho curto: toque em “Saiba mais” para ler a matéria completa no site do clube.
     {% if futebol.atualizado %}<br><small>Atualizado em {{ futebol.atualizado }}.</small>{% endif %}</p>
   {% if futebol.clubes %}
-  <p class="outras">{% for c in futebol.clubes %}<a href="#{{ c.id }}">{{ c.nome }}</a>{% endfor %}</p>
+  <p class="outras futebol-atalhos">{% for c in futebol.clubes %}<a href="#{{ c.id }}">{% if c.escudo %}<img src="{{ raiz }}{{ c.escudo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ c.nome }}</a>{% endfor %}</p>
   {% endif %}
 </section>
 
 {% for c in futebol.clubes %}
   <section class="futebol-clube clube-{{ c.id }}" id="{{ c.id }}">
-    <h2 class="secao-titulo">{{ c.nome }}
+    <h2 class="secao-titulo"><span class="clube-nome">{% if c.escudo %}<img class="escudo" src="{{ raiz }}{{ c.escudo }}" alt="Escudo do {{ c.nome }}" width="40" height="40">{% endif %}{{ c.nome }}</span>
       <a class="futebol-site" href="{{ c.site }}" target="_blank" rel="noopener">Site oficial →</a></h2>
     {% if c.proximos_jogos or c.ultimo_resultado %}
     <div class="jogos">

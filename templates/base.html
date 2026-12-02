@@ -83,7 +83,7 @@
     </div>
     <nav class="faixa" aria-label="Editorias">
       <div class="largura faixa-itens">
-        {% for e in editorias %}<a class="ed-{{ e.slug }}{% if atual == e.slug %} ativo{% endif %}" href="{{ raiz }}editoria/{{ e.slug }}.html">{{ e.nome }}</a>{% endfor %}
+        {% for e in editorias %}<a class="ed-{{ e.slug }}{% if atual == e.slug %} ativo{% endif %}" href="{{ raiz }}editoria/{{ e.slug }}.html">{{ e.nome }}</a>{% endfor %}<a class="ed-futebol{% if atual == 'futebol' %} ativo{% endif %}" href="{{ raiz }}futebol.html">Futebol</a>
       </div>
     </nav>
   </header>

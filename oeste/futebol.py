@@ -49,7 +49,8 @@ def _quando(n: dict) -> str:
 
 
 def _palavras(titulo: str) -> set[str]:
-    return {p for p in re.findall(r"[a-z0-9]+", normalizar(titulo)) if len(p) > 3}
+    # só o começo de cada palavra: "renova"/"renovam", "patrocinador"/"patrocinadora" contam iguais
+    return {p[:6] for p in re.findall(r"[a-z0-9]+", normalizar(titulo)) if len(p) > 3}
 
 
 def repetida(a: dict, b: dict) -> bool:
@@ -59,8 +60,9 @@ def repetida(a: dict, b: dict) -> bool:
     if mesma_noticia(a["titulo"], b["titulo"]):
         return True
     pa, pb = _palavras(a["titulo"]), _palavras(b["titulo"])
-    comuns = pa & pb
-    return len(comuns) >= 3 and len(comuns) / len(pa | pb) >= 0.5
+    comuns = len(pa & pb)
+    menor = min(len(pa), len(pb)) or 1
+    return (comuns >= 3 and comuns / menor >= 0.75) or (comuns >= 4 and comuns / menor >= 0.6)
 
 
 def fala_do_clube(item: dict, clube: dict) -> bool:
@@ -88,6 +90,12 @@ def ler_clube(clube: dict, navegador, fz) -> tuple[list[dict], str]:
         except Exception as e:  # segue com as outras fontes
             partes.append(f"{veiculo}: erro {e}")
             continue
+        if fonte["tipo"] == "html":  # só matérias do próprio veículo (fora placares, vídeos de outros sites)
+            casa = urlsplit(fonte["url"]).netloc.removeprefix("www.")
+            lidos = [i for i in lidos if urlsplit(i["link"]).netloc.removeprefix("www.") == casa]
+        if fonte.get("data_na_url"):  # a URL só tem o dia, não a hora
+            for i in lidos:
+                i["so_dia"] = True
         if fonte.get("max_itens"):
             lidos = lidos[: int(fonte["max_itens"])]
         if fonte.get("so_com_clube"):
@@ -99,11 +107,19 @@ def ler_clube(clube: dict, navegador, fz) -> tuple[list[dict], str]:
     return itens, "; ".join(partes) or "sem fontes"
 
 
-def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[dict]) -> list[dict]:
+def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[dict],
+            memoria: dict | None = None) -> list[dict]:
+    """Junta as notícias lidas com as da rodada anterior, tira repetidas e devolve as mais recentes.
+
+    memoria (link -> quando apareceu e veículo) guarda TODAS as notícias já vistas, não só as
+    que foram ao ar, para que uma notícia sem data não pareça nova a cada coleta.
+    """
+    memoria = {} if memoria is None else memoria
     ignorar = [normalizar(t) for t in cfg.get("ignorar_termos", [])]
     tamanho = min(int(cfg.get("tamanho_trecho", 240)), 400)
     limite = momento - timedelta(days=int(cfg.get("idade_maxima_dias", 10)))
     vistos = {normalizar_link(n["link"]): n for n in anteriores}
+    veiculos_antes = {m.get("fonte") for m in memoria.values()} | {n.get("fonte") for n in anteriores}
 
     novas = []
     for item in itens:
@@ -111,8 +127,16 @@ def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[di
         if any(re.search(rf"\b{re.escape(t)}\b", titulo_norm) for t in ignorar):
             continue
         chave = normalizar_link(item["link"])
-        antiga = vistos.pop(chave, None)
+        antiga = vistos.pop(chave, None) or memoria.get(chave)
         publicado = item.get("publicado")
+        if publicado and item.get("so_dia") and publicado.date() >= momento.date():
+            publicado = None  # notícia de hoje sem hora: vale a hora em que apareceu
+        visto = momento
+        if not publicado and antiga is None and item.get("fonte") and item["fonte"] not in veiculos_antes:
+            # primeira leitura de um veículo sem data: não dá para saber a hora, conta como mais antiga
+            visto = momento - timedelta(hours=12)
+        memoria.setdefault(chave, {"visto_em": (antiga or {}).get("visto_em") or visto.isoformat(timespec="seconds"),
+                                   "fonte": item.get("fonte", "")})
         novas.append({
             "id": id_da_noticia(item["link"]),
             "titulo": item["titulo"],
@@ -121,12 +145,14 @@ def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[di
             "resumo": encurtar(item.get("resumo", ""), tamanho),
             "publicado_em": publicado.isoformat() if publicado else (antiga or {}).get("publicado_em"),
             # páginas HTML não trazem data: guardamos quando a notícia apareceu pela primeira vez
-            "visto_em": (antiga or {}).get("visto_em") or momento.isoformat(timespec="seconds"),
+            "visto_em": (antiga or {}).get("visto_em") or visto.isoformat(timespec="seconds"),
         })
     # notícias da rodada anterior que saíram da capa do clube continuam até ficarem velhas
     # (as que não têm veículo são da época dos sites oficiais e saem)
     todas = novas + [n for n in vistos.values() if n.get("fonte")]
     todas = [n for n in todas if datetime.fromisoformat(_quando(n)) >= limite]
+    for chave in [k for k, m in memoria.items() if datetime.fromisoformat(m["visto_em"]) < limite]:
+        del memoria[chave]
     todas.sort(key=_quando, reverse=True)
     # a mesma notícia em vários veículos aparece uma vez só (fica a mais recente)
     unicas = []
@@ -194,11 +220,12 @@ def coletar(navegador: Navegador | None = None, momento: datetime | None = None,
         log.info("Lendo %s...", clube["nome"])
         itens, status = ler_clube(clube, navegador, fz)
         antes = anterior.get(clube["id"], {}).get("noticias", [])
-        noticias = filtrar(itens, cfg, momento, antes)
+        memoria = dict(anterior.get(clube["id"], {}).get("memoria", {}))
+        noticias = filtrar(itens, cfg, momento, antes, memoria)
         jogos, status_jogos = ler_partidas(clube, navegador, momento, anterior.get(clube["id"], {}).get("jogos", []))
         clubes.append({"id": clube["id"], "nome": clube["nome"], "site": clube["site"],
                        "calendario": clube.get("calendario", clube["site"]),
-                       "status": status, "status_jogos": status_jogos, "noticias": noticias,
+                       "status": status, "status_jogos": status_jogos, "noticias": noticias, "memoria": memoria,
                        "jogos": jogos, **resumo_jogos(jogos, noticias, momento)})
     dados = {"atualizado_em": momento.isoformat(timespec="seconds"), "clubes": clubes}
     gravar_json(ARQ_DADOS, dados)

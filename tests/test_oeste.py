@@ -463,14 +463,15 @@ def test_futebol_coleta(pasta_futebol):
     palm = clubes["palmeiras"]
     assert [n["link"] for n in palm["noticias"]] == [
         "https://palmeiras.com.br/noticias/palmeiras-recebe-coritiba-no-nubank-parque/"]
-    assert palm["noticias"][0]["visto_em"] == momento.isoformat(timespec="seconds")
+    # página sem data lida pela primeira vez: conta como 12h antes da coleta
+    assert palm["noticias"][0]["visto_em"] == (momento - timedelta(hours=12)).isoformat(timespec="seconds")
 
     assert clubes["santos"]["noticias"] == [] and "erro" in clubes["santos"]["status"]
 
     # site fora do ar na rodada seguinte: as notícias já coletadas continuam
     dados2 = futebol.coletar(NavegadorFalso({}), momento + timedelta(hours=2), CFG_FUTEBOL)
     palm2 = next(c for c in dados2["clubes"] if c["id"] == "palmeiras")
-    assert palm2["noticias"][0]["visto_em"] == momento.isoformat(timespec="seconds")
+    assert palm2["noticias"][0]["visto_em"] == (momento - timedelta(hours=12)).isoformat(timespec="seconds")
     # ...até ficarem velhas
     dados3 = futebol.coletar(NavegadorFalso({}), momento + timedelta(days=11), CFG_FUTEBOL)
     assert all(not c["noticias"] for c in dados3["clubes"])
@@ -758,13 +759,34 @@ def test_futebol_mescla_veiculos_sem_repetir(pasta_futebol):
     dados = futebol.coletar(NavegadorFalso(paginas), momento, cfg)
     cor = dados["clubes"][0]
     assert "UOL: erro" in cor["status"]
-    # Lance (sem data: conta a hora da coleta) e a versão mais nova do transfer ban (Estadão); a do ge sai
+    # a versão mais nova do transfer ban (Estadão) fica e a do ge sai; o Lance não tem data e, na
+    # primeira leitura, conta como mais antigo
     assert [(n["fonte"], n["link"]) for n in cor["noticias"]] == [
-        ("Lance", "https://www.lance.com.br/corinthians/timao-busca-vaga-na-sul-americana.html"),
         ("Estadão", "https://www.estadao.com.br/c/9/"),
+        ("ge", "https://ge.globo.com/c/2.ghtml"),
     ]
+    # na coleta seguinte, uma notícia nova do Lance vale a hora em que apareceu; as já vistas não "renascem"
+    paginas["https://www.lance.com.br/corinthians"] = lance.replace("</body>",
+        '<a href="/corinthians/seedorf-confirma-desfalques-contra-o-remo.html"><h2>Seedorf confirma desfalques do Corinthians contra o Remo</h2></a></body>')
+    dados = futebol.coletar(NavegadorFalso(paginas), momento + timedelta(hours=2), cfg)
+    assert [n["fonte"] for n in dados["clubes"][0]["noticias"]] == ["Lance", "Estadão"]
+    assert "timao-busca-vaga" not in dados["clubes"][0]["noticias"][0]["link"]
     futebol.preparar_rascunho(momento)
     build.construir()
     pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
     assert "Fonte: <span class=\"fonte-nome\">Estadão</span>" in pagina
     assert "Flamengo" not in pagina and "Guia da rodada" not in pagina
+
+
+def test_futebol_repetida_entre_veiculos():
+    r = futebol.repetida
+    def n(t, l): return {"titulo": t, "link": l}
+    assert r(n("Conselho do Santos aprova orçamento 2027; veja números", "https://ge.globo.com/a"),
+             n("Conselho Deliberativo do Santos aprova orçamento para 2027 em reunião marcada por atritos", "https://lance.com.br/b"))
+    assert r(n("Santos e patrocinadora renovam", "https://ge.globo.com/a"),
+             n("Santos renova com patrocinador por mais uma temporada", "https://lance.com.br/b"))
+    assert r(n("x qualquer", "https://ge.globo.com/a?utm_source=whatsapp"), n("y outra", "https://ge.globo.com/a"))
+    assert not r(n("Santos pode ter retorno de Barreal para decisão contra o Botafogo", "https://a.com/1"),
+                 n("Santos realiza último treino da temporada para enfrentar o Botafogo", "https://b.com/2"))
+    assert not r(n("Corinthians vence o Santos na Vila", "https://a.com/1"),
+                 n("Corinthians perde para o Santos na Neo Química", "https://b.com/2"))

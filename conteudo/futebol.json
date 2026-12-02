@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-01T18:42:38-03:00",
+  "atualizado_em": "2026-12-02T18:52:00-03:00",
   "clubes": [
     {
       "id": "corinthians",
@@ -18,56 +18,24 @@
       "nome": "Palmeiras",
       "site": "https://www.palmeiras.com.br",
       "calendario": "https://www.palmeiras.com.br/calendario/",
-      "status": "16 lidas em https://www.palmeiras.com.br/",
+      "status": "18 lidas em https://www.palmeiras.com.br/",
       "status_jogos": "3 jogo(s)",
       "noticias": [
         {
-          "id": "8469b7bfa926",
-          "titulo": "Especial Libertadores 2020",
-          "link": "https://www.palmeiras.com.br/noticias/o-caminho-alviverde-rumo-a-gloria-eterna/",
+          "id": "59b841de6c9b",
+          "titulo": "Palmeiras x Coritiba: informações, estatísticas e curiosidades",
+          "link": "https://www.palmeiras.com.br/pt-br/noticias/palmeiras-x-coritiba-informacoes-estatisticas-e-curiosidades-4/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T18:52:00-03:00"
         },
         {
-          "id": "e8ebe519d7b0",
-          "titulo": "Especial Libertadores 2021",
-          "link": "https://www.palmeiras.com.br/noticias/jogo-a-jogo-a-campanha-do-tricampeonato-palestrino/",
+          "id": "58a0647e38cf",
+          "titulo": "Evangelista revela conversa com Marcos: 'Nossas mães estão comemorando juntas'",
+          "link": "https://www.palmeiras.com.br/pt-br/noticias/evangelista-revela-conversa-com-idolo-marcos-nossas-maes-estao-comemorando-essa-taca-juntas/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
-        },
-        {
-          "id": "46afaead8ffb",
-          "titulo": "Sosa relembra discurso de Gómez e se emociona ao falar da família",
-          "link": "https://www.palmeiras.com.br/pt-br/noticias/heroi-do-tetra-da-libertadores-sosa-relembra-discurso-de-gomez-e-se-emociona-ao-falar-da-familia/",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
-        },
-        {
-          "id": "319a87854300",
-          "titulo": "Palmeiras bate Corinthians novamente e conquista Paulista Sub-20",
-          "link": "https://palmeiras.com.br/noticias/palmeiras-bate-corinthians-novamente-e-conquista-paulista-sub-20/",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
-        },
-        {
-          "id": "023a03ff28bd",
-          "titulo": "Ingressos para jogo contra Coritiba no Nubank Parque",
-          "link": "https://palmeiras.com.br/noticias/ingressos-para-jogo-contra-coritiba-no-nubank-parque-havera-setores-com-visibilidade-parcial/",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
-        },
-        {
-          "id": "c0e87941cf72",
-          "titulo": "Palmeiras se sagra bicampeão mundial de futebol de mesa",
-          "link": "https://palmeiras.com.br/noticias/palmeiras-se-sagra-bicampeao-mundial-de-futebol-de-mesa/",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T18:52:00-03:00"
         }
       ],
       "jogos": [
@@ -148,55 +116,23 @@
       "site": "https://www.saopaulofc.net",
       "calendario": "https://www.saopaulofc.net/calendario-de-jogos/",
       "status": "10 lidas em https://www.saopaulofc.net/feed/",
-      "status_jogos": "60 jogo(s)",
+      "status_jogos": "61 jogo(s)",
       "noticias": [
         {
-          "id": "e58100a24f32",
-          "titulo": "No último treino do ano, Tricolor conclui preparação para enfrentar o Athletico Paranaense",
-          "link": "https://www.saopaulofc.net/no-ultimo-treino-do-ano-tricolor-conclui-preparacao-para-enfrentar-o-athletico-paranaense/",
-          "resumo": "No último treino da temporada – realizado nesta terça-feira (01/12), no CT da Barra Funda -, o elenco concluiu a preparação para enfrentar o Athletico Paranaense na noite desta quarta (02/12), às 21h30, na Arena da Baixada, pela rodada de…",
-          "publicado_em": "2026-12-01T14:11:53-03:00",
-          "visto_em": "2026-12-01T18:41:29-03:00"
+          "id": "60db103c14bb",
+          "titulo": "Nota de pesar – Palhinha",
+          "link": "https://www.saopaulofc.net/nota-de-pesar-palhinha/",
+          "resumo": "O São Paulo Futebol Clube, com imensa tristeza, informa e lamenta o falecimento de Jorge Ferreira da Silva, o Palhinha, ocorrido na manhã desta quarta-feira, dia 2 de dezembro de 2026, em Guarantã (SP). O ex-atleta tinha 58 anos de idade…",
+          "publicado_em": "2026-12-02T15:52:54-03:00",
+          "visto_em": "2026-12-02T18:41:42-03:00"
         },
         {
-          "id": "4c82e9ba2cd6",
-          "titulo": "São Paulo é superado pelo Fluminense pela Copinha F",
-          "link": "https://www.saopaulofc.net/sao-paulo-e-superado-pelo-fluminense-pela-copinha-f/",
-          "resumo": "Nesta segunda-feira (30), o São Paulo foi superado pelo Fluminense por 3 a 1, na Ibrachina Arena, em São Paulo (SP), pela terceira rodada da Copinha F. O gol são-paulino fora marcado por Vitorinha. VEJA MAIS FOTOS DA PARTIDA A partida…",
-          "publicado_em": "2026-11-30T17:33:55-03:00",
-          "visto_em": "2026-12-01T08:52:31-03:00"
-        },
-        {
-          "id": "a07c2ab534f6",
-          "titulo": "Tricolor realiza penúltimo treino da temporada com foco no Athletico Paranaense",
-          "link": "https://www.saopaulofc.net/tricolor-realiza-penultimo-treino-da-temporada-com-foco-no-athletico-paranaense/",
-          "resumo": "O elenco realizou o penúltimo treino da temporada nesta segunda-feira (30), no CT da Barra Funda, com foco no duelo com Athletico Paranaense que será disputado na próxima quarta (02/12), às 21h30, na Arena da Baixada, pela rodada final do…",
-          "publicado_em": "2026-11-30T15:08:51-03:00",
-          "visto_em": "2026-12-01T08:52:31-03:00"
-        },
-        {
-          "id": "f53cf189080d",
-          "titulo": "Apuração: Assembleia Geral Ordinária de 29 de novembro de 2026",
-          "link": "https://www.saopaulofc.net/apuracao-assembleia-geral-ordinaria-de-29-de-novembro-de-2026/",
-          "resumo": "Em Assembleia Geral Ordinária realizada neste domingo (29), os sócios do São Paulo Futebol Clube elegeram 100 nomes para compor o Conselho Deliberativo, sendo 60 da Chapa 1 (Branca) e 40 da Chapa 2 (Azul). CONFIRA A LISTA DOS CONSELHEIROS…",
-          "publicado_em": "2026-11-29T18:12:12-03:00",
-          "visto_em": "2026-12-01T08:52:31-03:00"
-        },
-        {
-          "id": "480627149532",
-          "titulo": "São Paulo sofre revés para o SESI no Paulista F Sub-13",
-          "link": "https://www.saopaulofc.net/sao-paulo-sofre-reves-para-o-sesi-no-paulista-f-sub-13/",
-          "resumo": "O São Paulo foi derrotado pelo SESI por 2 a 0, neste domingo (29), no SESI Rio Claro, em Rio Claro (SP), na disputa do terceiro lugar do Paulista F Sub-13. SÃO PAULO 0 x 2 SESI Paulista Cup Sub-13 Local: SESI Rio Claro, em Rio Claro (SP)…",
-          "publicado_em": "2026-11-29T18:01:17-03:00",
-          "visto_em": "2026-12-01T08:52:31-03:00"
-        },
-        {
-          "id": "653a56216a0a",
-          "titulo": "São Paulo enfrenta Fluminense pela terceira rodada da Copinha F",
-          "link": "https://www.saopaulofc.net/sao-paulo-enfrenta-fluminense-pela-terceira-rodada-da-copinha-f/",
-          "resumo": "Nesta segunda-feira (30), o São Paulo encara o Fluminense pela terceira e última rodada da fase de grupos da Copinha F. A partida ocorre às 15h, na Ibrachina Arena, em São Paulo (SP), e conta com transmissão do Youtube do Paulistão. Os…",
-          "publicado_em": "2026-11-29T09:00:00-03:00",
-          "visto_em": "2026-12-01T08:52:31-03:00"
+          "id": "0ac23f9b616a",
+          "titulo": "Pela rodada de encerramento do Brasileirão, Tricolor visita o Athletico Paranaense",
+          "link": "https://www.saopaulofc.net/pela-rodada-de-encerramento-do-brasileirao-tricolor-visita-o-athletico-paranaense/",
+          "resumo": "Em duelo válido pela rodada de encerramento do Campeonato Brasileiro de 2026, o Tricolor visitará o Athletico Paranaense na noite desta quarta-feira (02/12), às 21h30, na Arena da Baixada. O São Paulo é o 11º colocado no Brasileirão, com…",
+          "publicado_em": "2026-12-02T00:18:23-03:00",
+          "visto_em": "2026-12-02T08:49:24-03:00"
         }
       ],
       "jogos": [

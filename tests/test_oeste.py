@@ -708,7 +708,9 @@ def test_futebol_no_maximo_duas_por_clube(pasta_futebol):
     cfg = {**CFG_FUTEBOL, "max_por_clube": 2}
     dados = futebol.coletar(NavegadorFalso({"https://www.saopaulofc.net/feed/": rss}), momento, cfg)
     spfc = next(c for c in dados["clubes"] if c["id"] == "sao-paulo")
-    assert [n["titulo"] for n in spfc["noticias"]] == ["Tecnico confirma time titular", "Diretoria anuncia novo patrocinio"]
+    # a coleta guarda as mais recentes (2 + candidatas extras para o Gemini escolher)
+    assert [n["titulo"] for n in spfc["noticias"]][:2] == ["Tecnico confirma time titular", "Diretoria anuncia novo patrocinio"]
+    assert len(spfc["noticias"]) == 2 + futebol.CANDIDATAS_EXTRAS
 
     # arquivo aprovado antigo com mais notícias: o site mostra só as 2 mais recentes
     publicado = {"atualizado_em": momento.isoformat(), "clubes": [{
@@ -764,17 +766,18 @@ def test_futebol_mescla_veiculos_sem_repetir(pasta_futebol):
     assert [(n["fonte"], n["link"]) for n in cor["noticias"]] == [
         ("Estadão", "https://www.estadao.com.br/c/9/"),
         ("ge", "https://ge.globo.com/c/2.ghtml"),
+        ("Lance", "https://www.lance.com.br/corinthians/timao-busca-vaga-na-sul-americana.html"),
     ]
     # na coleta seguinte, uma notícia nova do Lance vale a hora em que apareceu; as já vistas não "renascem"
     paginas["https://www.lance.com.br/corinthians"] = lance.replace("</body>",
         '<a href="/corinthians/seedorf-confirma-desfalques-contra-o-remo.html"><h2>Seedorf confirma desfalques do Corinthians contra o Remo</h2></a></body>')
     dados = futebol.coletar(NavegadorFalso(paginas), momento + timedelta(hours=2), cfg)
-    assert [n["fonte"] for n in dados["clubes"][0]["noticias"]] == ["Lance", "Estadão"]
+    assert [n["fonte"] for n in dados["clubes"][0]["noticias"]][:2] == ["Lance", "Estadão"]
     assert "timao-busca-vaga" not in dados["clubes"][0]["noticias"][0]["link"]
-    futebol.preparar_rascunho(momento)
+    futebol.preparar_rascunho(momento, usar_ia=False)
     build.construir()
     pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
-    assert "Fonte: <span class=\"fonte-nome\">Estadão</span>" in pagina
+    assert "Fonte: <span class=\"fonte-nome\">Lance</span>" in pagina
     assert "Flamengo" not in pagina and "Guia da rodada" not in pagina
 
 
@@ -790,3 +793,38 @@ def test_futebol_repetida_entre_veiculos():
                  n("Santos realiza último treino da temporada para enfrentar o Botafogo", "https://b.com/2"))
     assert not r(n("Corinthians vence o Santos na Vila", "https://a.com/1"),
                  n("Corinthians perde para o Santos na Neo Química", "https://b.com/2"))
+
+
+def test_futebol_gemini_escolhe_e_reescreve(pasta_futebol, monkeypatch):
+    """O Gemini escolhe 2 por clube, tira a repetida e reescreve; os links vêm dos nossos dados."""
+    momento = datetime(2026, 12, 2, 18, 40, tzinfo=FUSO)
+    noticias = [{"id": f"n{i}", "titulo": t, "link": f"https://ge.globo.com/{i}.ghtml", "fonte": "ge",
+                 "resumo": "trecho", "publicado_em": f"2026-12-02T1{i}:00:00-03:00", "visto_em": momento.isoformat()}
+                for i, t in enumerate(["Santos renova com patrocinador por mais uma temporada",
+                                       "Santos e patrocinadora renovam", "Neymar fala sobre renovacao com o Santos"])]
+    util.gravar_json(futebol.ARQ_DADOS, {"atualizado_em": momento.isoformat(), "clubes": [
+        {"id": "santos", "nome": "Santos", "site": "https://www.santosfc.com.br", "status": "ok",
+         "noticias": noticias, "memoria": {"x": {"visto_em": momento.isoformat(), "fonte": "ge"}}}]})
+    pedidos = []
+    def falso_gemini(prompt, modelo):
+        pedidos.append(prompt)
+        return {"clubes": [{"id": "santos", "itens": [
+            {"id": "n0", "titulo": "Santos mantém patrocinador em 2027", "texto": "O clube renovou o acordo."},
+            {"id": "n1", "titulo": "Patrocínio renovado", "texto": "Repetida."},  # mesma notícia: sai
+            {"id": "inventada", "titulo": "x", "texto": "y"},
+            {"id": "n2", "titulo": "Neymar comenta renovação", "texto": "O atacante falou sobre o contrato."}]}],
+            "alertas": ["Conferir se a renovação foi oficializada"]}
+    monkeypatch.setattr(futebol, "gerar_json", falso_gemini)
+    publicado = futebol.preparar_rascunho(momento)
+    santos = publicado["clubes"][0]
+    assert [n["id"] for n in santos["noticias"]] == ["n0", "n2"]
+    assert santos["noticias"][0]["titulo"] == "Santos mantém patrocinador em 2027"
+    assert santos["noticias"][0]["link"] == "https://ge.globo.com/0.ghtml"
+    assert "memoria" not in santos and publicado["gerado_por"] == "gemini"
+    assert "NÃO escreva links" in pedidos[0]
+    revisao = (pasta_futebol / "rascunhos" / "2026-12-02" / "revisao.md").read_text(encoding="utf-8")
+    assert "Conferir se a renovação foi oficializada" in revisao and "notícia inexistente" in revisao
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Santos mantém patrocinador em 2027" in pagina and "O clube renovou o acordo." in pagina
+    assert "Patrocínio renovado" not in pagina

@@ -48,7 +48,7 @@
       <article class="card">
         <p class="card-meta"><span class="card-ed">{{ c.nome }}</span> · {{ n.data_curta }}</p>
         <h3>{{ n.titulo }}</h3>
-        {% if n.resumo %}<p>{{ n.resumo }}</p>{% endif %}
+        {% if n.texto or n.resumo %}<p>{{ n.texto or n.resumo }}</p>{% endif %}
         <p class="card-fonte">Fonte: <span class="fonte-nome">{{ n.fonte or ("site oficial do " ~ c.nome) }}</span>
           <a class="saiba-mais" href="{{ n.link }}" target="_blank" rel="noopener" aria-label="Saiba mais em {{ n.fonte or ('site oficial do ' ~ c.nome) }} (abre em nova aba)">Saiba mais →</a></p>
       </article>

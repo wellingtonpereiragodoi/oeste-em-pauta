@@ -11,6 +11,7 @@ completa fica no site do veículo. O robots.txt de cada site é respeitado.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import re
 import sys
@@ -19,6 +20,7 @@ from datetime import datetime, timedelta
 
 from .collect import id_da_noticia, ler_html, ler_rss, ler_wordpress, mesma_noticia, normalizar_link
 from .fetch import Bloqueado, Navegador
+from .gemini import ErroGemini, gerar_json
 from .jogos import do_clube, e_resultado, ler_jogos
 from .util import (
     PASTA_DADOS, PASTA_POSTS, PASTA_RASCUNHOS, RAIZ, agora, carregar_yaml, config_site, encurtar,
@@ -36,6 +38,32 @@ LEITORES = {"rss": lambda f, r, fz: ler_rss(f, r.content, fz),
 
 def config_futebol() -> dict:
     return carregar_yaml(RAIZ / "config" / "futebol.yaml")
+
+
+CANDIDATAS_EXTRAS = 3  # notícias a mais por clube oferecidas ao Gemini no rascunho
+
+REGRAS_IA = """
+Você é editor da seção Futebol do site "{nome}". Para cada clube abaixo há notícias coletadas do
+ge, Lance, UOL e Estadão (mais recentes primeiro). Escreva em português do Brasil, tom jornalístico,
+claro e neutro.
+
+REGRAS OBRIGATÓRIAS
+1. Escolha no máximo {maximo} notícias por clube, as MAIS RECENTES, sobre fatos diferentes.
+2. Notícias repetidas (o mesmo fato contado por veículos diferentes, mesmo com títulos diferentes):
+   escolha só uma, a mais recente. Ignore também notícias que não sejam sobre o clube.
+3. Reescreva o título (até 90 caracteres) e escreva 1 ou 2 frases curtas (no máximo 35 palavras)
+   SEMPRE com suas próprias palavras. Nunca copie frases das fontes.
+4. Use SOMENTE as informações fornecidas. Não invente placares, números, datas, nomes ou declarações.
+5. Nada policial (crimes, brigas de torcida com presos, ocorrências) e nenhum nome de vítima ou de
+   menor de idade.
+6. Refira-se às notícias pelo campo "id" exatamente como fornecido. NÃO escreva links.
+7. Em "alertas", liste o que o editor deve conferir antes de publicar (ex.: informação que pode
+   ter mudado, rumor de contratação, possível repetição).
+
+Responda APENAS com um JSON neste formato:
+{{"clubes": [{{"id": "id do clube", "itens": [{{"id": "id da notícia", "titulo": "título reescrito", "texto": "1-2 frases"}}]}}],
+  "alertas": ["..."]}}
+"""
 
 
 def max_por_clube(cfg: dict | None = None) -> int:
@@ -66,7 +94,8 @@ def repetida(a: dict, b: dict) -> bool:
 
 
 def fala_do_clube(item: dict, clube: dict) -> bool:
-    texto = normalizar(f"{item['titulo']} {item.get('resumo', '')}")
+    # só o título: notícias gerais ("veja onde assistir a rodada") citam todos os clubes no trecho
+    texto = normalizar(item["titulo"])
     termos = clube.get("termos_noticia") or clube.get("apelidos") or [clube["nome"]]
     return any(re.search(rf"\b{re.escape(normalizar(t))}\b", texto) for t in termos)
 
@@ -75,7 +104,7 @@ def ler_clube(clube: dict, navegador, fz) -> tuple[list[dict], str]:
     """Lê TODAS as fontes do clube (ge, Lance, UOL, Estadão...) e junta as notícias.
 
     Fonte bloqueada pelo robots.txt ou fora do ar é pulada: as outras continuam valendo.
-    Fontes gerais (so_com_clube: true) só entram com notícias que citam o clube.
+    Fontes com so_com_clube: true só trazem notícias que citam o clube no título.
     """
     itens, partes = [], []
     for fonte in clube.get("fontes", []):
@@ -159,7 +188,8 @@ def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[di
     for n in todas:
         if not any(repetida(n, u) for u in unicas):
             unicas.append(n)
-    return unicas[: max_por_clube(cfg)]
+    # guardamos algumas a mais: no rascunho o Gemini escolhe as 2 do dia (e tira repetidas que escaparam)
+    return unicas[: max_por_clube(cfg) + CANDIDATAS_EXTRAS]
 
 
 def ler_partidas(clube: dict, navegador, momento: datetime, anteriores: list[dict]) -> tuple[list[dict], str]:
@@ -232,22 +262,80 @@ def coletar(navegador: Navegador | None = None, momento: datetime | None = None,
     return dados
 
 
-def preparar_rascunho(momento: datetime | None = None) -> dict:
-    """Copia a coleta para conteudo/futebol.json (entra no PR do dia) e lista na revisão."""
+def _prompt_ia(dados: dict, maximo: int) -> str:
+    entrada = [{"id": c["id"], "clube": c["nome"], "noticias": [
+        {"id": n["id"], "veiculo": n.get("fonte", ""), "quando": _quando(n)[:16],
+         "titulo_original": n["titulo"], "trecho": encurtar(n.get("resumo", ""), 300)}
+        for n in c["noticias"]]} for c in dados["clubes"] if c["noticias"]]
+    return (REGRAS_IA.format(nome=config_site()["nome"], maximo=maximo)
+            + "\nNOTÍCIAS COLETADAS:\n" + json.dumps(entrada, ensure_ascii=False, indent=1))
+
+
+def escolher_com_ia(dados: dict, usar_ia: bool = True) -> tuple[dict, list[str], bool]:
+    """O Gemini escolhe as 2 notícias de cada clube, tira repetidas e reescreve título e texto.
+
+    Os links vêm sempre dos nossos dados. Sem Gemini, ficam as 2 mais recentes com o trecho original
+    e um alerta para o editor reescrever.
+    """
+    maximo = max_por_clube()
+    alertas: list[str] = []
+    resposta, com_ia = None, False
+    if usar_ia and any(c["noticias"] for c in dados["clubes"]):
+        try:
+            modelo = config_site().get("gemini", {}).get("modelo", "gemini-3.5-flash")
+            resposta = gerar_json(_prompt_ia(dados, maximo), modelo)
+            com_ia = True
+            alertas += [str(a) for a in resposta.get("alertas", [])]
+        except ErroGemini as e:
+            log.warning("Gemini indisponível (%s); Futebol vai com os trechos originais.", e)
+            alertas.append("Futebol gerado SEM IA: os títulos e trechos são os originais dos veículos e precisam ser reescritos.")
+    escolhas = {c.get("id"): c.get("itens", []) for c in (resposta or {}).get("clubes", []) if isinstance(c, dict)}
+    clubes = []
+    for c in dados["clubes"]:
+        por_id = {n["id"]: n for n in c["noticias"]}
+        finais = []
+        for item in escolhas.get(c["id"], []):
+            n = por_id.get(item.get("id")) if isinstance(item, dict) else None
+            if n is None:
+                if com_ia:
+                    alertas.append(f"{c['nome']}: a IA citou uma notícia inexistente; item descartado.")
+                continue
+            if any(repetida(n, {**f, "titulo": f["titulo_original"]}) for f in finais) or len(finais) >= maximo:
+                continue
+            finais.append({**n, "titulo_original": n["titulo"],
+                           "titulo": (item.get("titulo") or n["titulo"]).strip(),
+                           "texto": (item.get("texto") or "").strip()})
+        if not com_ia:
+            finais = [{**n, "titulo_original": n["titulo"], "texto": n.get("resumo", "")} for n in c["noticias"][:maximo]]
+        clubes.append({**c, "noticias": finais})
+    return {**dados, "clubes": clubes}, alertas, com_ia
+
+
+def preparar_rascunho(momento: datetime | None = None, usar_ia: bool = True) -> dict:
+    """Gemini escolhe e reescreve as notícias; grava conteudo/futebol.json (entra no PR do dia) e lista na revisão."""
     momento = momento or agora()
     dados = ler_json(ARQ_DADOS, {})
     if not dados.get("clubes"):
         return {}
-    gravar_json(ARQ_PUBLICADO, dados)
-    linhas = ["", "## ⚽ Futebol (ge, Lance, UOL e Estadão)", ""]
-    for c in dados["clubes"]:
+    dados, alertas, com_ia = escolher_com_ia(dados, usar_ia)
+    # a memória de links vistos só interessa à coleta
+    publicado = {**dados, "gerado_por": "gemini" if com_ia else "sem-ia",
+                 "clubes": [{k: v for k, v in c.items() if k != "memoria"} for c in dados["clubes"]]}
+    gravar_json(ARQ_PUBLICADO, publicado)
+    linhas = ["", "## ⚽ Futebol (ge, Lance, UOL e Estadão" + (", texto do Gemini)" if com_ia else ", SEM IA)"), ""]
+    linhas += [f"- [ ] {a}" for a in alertas]
+    linhas += ["- [ ] Textos com palavras próprias e sem notícia repetida entre os clubes", ""]
+    for c in publicado["clubes"]:
         linhas.append(f"**{c['nome']}** — {len(c['noticias'])} notícia(s)")
         for j in c.get("proximos_jogos", []):
             linhas.append(f"- Próximo jogo: {j['mandante']} x {j['visitante']} em {j['data'][8:10]}/{j['data'][5:7]}"
                           f" {j['data'][11:16] if j['hora_definida'] else ''} {j['competicao']} {j['local']}".rstrip())
         if c.get("ultimo_resultado"):
             linhas.append(f"- Último resultado: {c['ultimo_resultado']['texto']}")
-        linhas += [f"- [{n['titulo']}]({n['link']}) ({n.get('fonte', '')})" for n in c["noticias"]]
+        for n in c["noticias"]:
+            linhas.append(f"- **{n['titulo']}** — {n.get('texto', '')} *Fonte: [{n.get('fonte', '')}]({n['link']})*")
+            if n["titulo"] != n.get("titulo_original"):
+                linhas.append(f"  - original: {n['titulo_original']}")
         if not c["noticias"]:
             linhas.append(f"- (nada coletado: {c['status']})")
         linhas.append("")
@@ -255,7 +343,7 @@ def preparar_rascunho(momento: datetime | None = None) -> dict:
     pasta.mkdir(parents=True, exist_ok=True)
     with open(pasta / "revisao.md", "a", encoding="utf-8") as f:
         f.write("\n".join(linhas) + "\n")
-    return dados
+    return publicado
 
 
 def main() -> int:

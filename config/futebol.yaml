@@ -9,7 +9,7 @@
 # Guardamos só título, trecho curto e link: o leitor lê a matéria completa no veículo.
 #
 # veiculo: nome mostrado no card ("Fonte: ge")
-# so_com_clube: true -> só entram notícias que citam o clube (termos_noticia) no título/trecho
+# so_com_clube: true -> só entram notícias que citam o clube (termos_noticia) no título
 # max_itens: lê só as primeiras N notícias da página (páginas sem data, como a do Lance)
 # termos_noticia: como o clube é chamado nas notícias
 # apelidos: como o clube aparece no confronto ("São Paulo x Remo"), para achar os jogos dele

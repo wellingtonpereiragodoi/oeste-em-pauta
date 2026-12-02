@@ -38,7 +38,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m oeste.draft
 
-      - name: Seção Futebol no rascunho (só vai ao ar com o Merge)
+      - name: Seção Futebol no rascunho com o Gemini (só vai ao ar com o Merge)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m oeste.futebol --rascunho
 
       - name: Salvar registro de notícias já usadas

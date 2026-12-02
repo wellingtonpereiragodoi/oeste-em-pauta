@@ -65,9 +65,17 @@ fontes:
   - id: pref-itapevi
     nome: Prefeitura de Itapevi
     tipo: rss
-    url: https://itapevi.sp.gov.br/feed
+    # as notícias mudaram para o subdomínio "noticias." (o feed antigo parou em 17/06/2026)
+    url: https://noticias.itapevi.sp.gov.br/feed/
     cidade: Itapevi
-    ativo: false   # feed parado desde 17/06/2026 - religar se voltar a atualizar
+    ativo: true
+
+  - id: pref-cajamar
+    nome: Prefeitura de Cajamar
+    tipo: wordpress
+    url: https://cajamar.sp.gov.br/noticias/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt
+    cidade: Cajamar
+    ativo: true
 
   # ---------- Prefeituras sem RSS (leitura da página de notícias) ----------
   - id: pref-santana-de-parnaiba

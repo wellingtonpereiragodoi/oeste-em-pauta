@@ -179,36 +179,36 @@ a.etiqueta:hover { border-color: currentColor; }
 .texto li em a { color: var(--suave); }
 .aviso { margin-top: 32px; font-size: .85rem; color: var(--suave); background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; }
 
-/* botões de compartilhar (resumo e cada notícia): cores oficiais de cada rede, no padrão dos botões do cabeçalho */
-.partilha { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 14px; font-size: .8rem; }
-.partilha-rotulo { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); margin-right: 2px; }
+/* botões de compartilhar (resumo e cada notícia): discretos, ícones pequenos com as cores de cada rede.
+   À vista só WhatsApp, Facebook, Instagram e X; o "+" abre as demais. */
+.partilha { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; font-size: .8rem; }
+.partilha-rotulo { font-size: .78rem; font-weight: 600; color: var(--suave); margin-right: 2px; }
 .partilha .pt {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 32px; height: 32px; padding: 0;
-  border-radius: 50%; border: 0; color: #fff; text-decoration: none; font: inherit; font-weight: 700; cursor: pointer;
-  transition: transform .15s, filter .15s, box-shadow .15s;
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
+  border-radius: 50%; border: 0; color: #fff; text-decoration: none; font: inherit; cursor: pointer;
+  transition: transform .15s, filter .15s;
 }
+.partilha .pt svg { width: 14px; height: 14px; }
 .partilha .pt span { display: none; }
 .partilha [hidden] { display: none !important; }
-.partilha .pt:hover, .partilha .pt:focus-visible { color: #fff; filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 4px 10px -4px rgba(24, 26, 31, .45); }
-.partilha .pt-whatsapp { width: auto; padding: 0 13px; border-radius: 99px; background: #1fa855; }
-.partilha .pt-whatsapp span { display: inline; }
+.partilha .pt:hover, .partilha .pt:focus-visible { color: #fff; filter: brightness(1.08); transform: translateY(-1px); }
+.partilha-extras { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.partilha-extras:not([hidden]) { animation: partilha-abre .18s ease-out; }
+@keyframes partilha-abre { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+.pt-whatsapp { background: #1fa855; }
 .pt-facebook { background: #1877f2; }
 .pt-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .pt-x, .pt-threads { background: #000; }
 .pt-telegram { background: #229ed9; }
 .pt-linkedin { background: #0a66c2; }
 .pt-email { background: var(--coral); }
-.partilha .pt-copiar, .partilha .pt-mais { background: var(--papel); color: var(--grafite); box-shadow: inset 0 0 0 1.5px #d5dbe4; }
-.partilha .pt-copiar:hover, .partilha .pt-mais:hover { color: var(--grafite); box-shadow: inset 0 0 0 1.5px var(--grafite); filter: none; }
+.partilha .pt-abrir, .partilha .pt-copiar, .partilha .pt-mais { background: var(--papel); color: var(--grafite); box-shadow: inset 0 0 0 1.5px #d5dbe4; }
+.partilha .pt-abrir:hover, .partilha .pt-copiar:hover, .partilha .pt-mais:hover { color: var(--grafite); box-shadow: inset 0 0 0 1.5px var(--grafite); filter: none; }
+.partilha .pt-abrir svg { transition: transform .2s; }
+.partilha .pt-abrir[aria-expanded="true"] { background: var(--grafite); color: #fff; box-shadow: none; }
+.partilha .pt-abrir[aria-expanded="true"] svg { transform: rotate(45deg); }
 .partilha .pt-copiar.ok { background: var(--grafite); color: #fff; box-shadow: none; }
-.partilha .pt-mais { background: var(--coral); color: #fff; box-shadow: none; }
-.partilha .pt-mais:hover { color: #fff; background: var(--coral-escuro); box-shadow: none; }
-/* página do resumo: botões maiores e com nome */
-.partilha-completa { gap: 8px; margin: 18px 0; padding: 12px 14px; background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--coral); border-radius: 12px; }
-.partilha-completa .partilha-rotulo { flex-basis: 100%; color: var(--grafite); margin-bottom: 2px; }
-.partilha-completa .pt { width: auto; height: 36px; padding: 0 14px; border-radius: 99px; font-size: .85rem; }
-.partilha-completa .pt span { display: inline; }
-.partilha-completa .pt-whatsapp { font-size: .9rem; }
+.partilha-completa { margin: 14px 0 18px; }
 .compartilhar-aviso {
   flex-basis: 100%; font-size: .82rem; font-weight: 600; color: var(--grafite); min-height: 0;
   opacity: 0; transform: translateY(-3px); transition: opacity .2s, transform .2s;
@@ -498,8 +498,6 @@ img.banner-arte { width: 100px; padding: 22px; }
   .menu .menu-redes a.rede-facebook, .menu .menu-redes a.rede-instagram { margin-left: 0; padding: 5px; }
   .menu:has(.rede-facebook, .rede-instagram) { gap: 6px; }
   .menu-movel { display: block; }
-  .partilha-completa .pt { flex: 1 1 calc(50% - 8px); }
-  .partilha-completa .pt-whatsapp { flex: 1 1 100%; height: 42px; font-size: .95rem; }
   .siga { padding: 20px 18px; }
   .siga h2 { font-size: 1.1rem; }
   .siga-botoes a { flex: 1 1 calc(50% - 10px); justify-content: center; }

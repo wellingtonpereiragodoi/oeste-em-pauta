@@ -7,18 +7,20 @@
      zap       mensagem pronta do WhatsApp (já com o link)
      campanha  utm_campaign (ex.: resumo_2026-12-01, noticia_2026-12-01)
      item      id do item para as métricas;  tipo: "resumo" ou "noticia"
-     completo  true = página do resumo (mostra também Threads e e-mail e os rótulos)
+     completo  true = página do resumo (só muda o espaçamento)
+   Discreto: só WhatsApp, Facebook, Instagram e X à vista, em ícones pequenos; o "+" mostra
+   Telegram, LinkedIn, Threads, e-mail, copiar link e a gaveta nativa do celular.
    Instagram não tem link de compartilhar pela web: no celular abre a gaveta nativa (onde aparecem
    Stories/Direct); no computador copia o link e abre o Instagram numa aba nova. "Copiar link",
    "Mais…" e o comportamento do Instagram vêm de static/social.js. #}
 {% macro botoes(url, titulo, texto, zap, campanha, item, tipo="resumo", completo=false) %}
-{% set ic = 16 if completo else 15 %}
+{% set ic = 15 %}
 {% set t_x = url | utm("x", "share_button", campanha) %}
 {% set t_tg = url | utm("telegram", "share_button", campanha) %}
 {% set t_threads = url | utm("threads", "share_button", campanha) %}
 {% set t_mail = url | utm("email", "share_button", campanha) %}
 <div class="partilha{{ ' partilha-completa' if completo else '' }}" data-item="{{ item }}">
-  <span class="partilha-rotulo">Compartilhe:</span>
+  <span class="partilha-rotulo">Compartilhar</span>
   <a class="pt pt-whatsapp" href="https://wa.me/?text={{ zap | urlencode }}" target="_blank" rel="noopener"
      aria-label="Compartilhar no WhatsApp: {{ titulo }}" title="WhatsApp"
      data-evento="share" data-metodo="whatsapp" data-item="{{ item }}" data-tipo="{{ tipo }}">
@@ -41,6 +43,10 @@
      data-evento="share" data-metodo="x" data-item="{{ item }}" data-tipo="{{ tipo }}">
     <svg viewBox="0 0 24 24" width="{{ ic }}" height="{{ ic }}" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
     <span>X</span></a>
+  <button type="button" class="pt pt-abrir" hidden aria-expanded="false" aria-label="Mais redes para compartilhar" title="Mais redes"
+          data-abrir-redes>
+    <svg viewBox="0 0 24 24" width="{{ ic }}" height="{{ ic }}" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <span class="partilha-extras" hidden>
   <a class="pt pt-telegram" href="https://t.me/share/url?url={{ t_tg | urlencode }}&amp;text={{ titulo | urlencode }}" target="_blank" rel="noopener"
      aria-label="Compartilhar no Telegram: {{ titulo }}" title="Telegram"
      data-evento="share" data-metodo="telegram" data-item="{{ item }}" data-tipo="{{ tipo }}">
@@ -51,7 +57,6 @@
      data-evento="share" data-metodo="linkedin" data-item="{{ item }}" data-tipo="{{ tipo }}">
     <svg viewBox="0 0 24 24" width="{{ ic }}" height="{{ ic }}" aria-hidden="true"><path fill="currentColor" d="M5 3.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6ZM3 9.8h4V21H3V9.8Zm6.5 0h3.8v1.6c.6-1 1.9-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4V9.8Z"/></svg>
     <span>LinkedIn</span></a>
-  {% if completo %}
   <a class="pt pt-threads" href="https://www.threads.net/intent/post?text={{ (titulo ~ ' ' ~ t_threads) | urlencode }}" target="_blank" rel="noopener"
      aria-label="Compartilhar no Threads: {{ titulo }}" title="Threads"
      data-evento="share" data-metodo="threads" data-item="{{ item }}" data-tipo="{{ tipo }}">
@@ -62,7 +67,6 @@
      data-evento="share" data-metodo="email" data-item="{{ item }}" data-tipo="{{ tipo }}">
     <svg viewBox="0 0 24 24" width="{{ ic }}" height="{{ ic }}" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     <span>E-mail</span></a>
-  {% endif %}
   <button type="button" class="pt pt-copiar" hidden aria-label="Copiar link: {{ titulo }}" title="Copiar link"
           data-copiar data-url="{{ url | utm('social_copy', 'share_button', campanha) }}"
           data-evento="share" data-metodo="copiar_link" data-item="{{ item }}" data-tipo="{{ tipo }}">
@@ -74,6 +78,7 @@
           data-evento="share" data-metodo="nativo" data-item="{{ item }}" data-tipo="{{ tipo }}">
     <svg viewBox="0 0 24 24" width="{{ ic }}" height="{{ ic }}" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>Mais…</span></button>
+  </span>
   <span class="compartilhar-aviso" role="status" aria-live="polite"></span>
 </div>
 {% endmacro %}

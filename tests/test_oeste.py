@@ -502,6 +502,8 @@ def test_futebol_so_vai_ao_ar_depois_do_rascunho(pasta_futebol):
     assert 'href="https://www.saopaulofc.net/tricolor-treino"' in pagina
     assert "30 nov" in pagina
     assert 'href="futebol.html"' in (pasta_futebol / "_site" / "index.html").read_text(encoding="utf-8")
+    # escudo ao lado do nome do clube
+    assert 'src="static/futebol/escudos/sao-paulo.png"' in pagina and 'alt="Escudo do São Paulo"' in pagina
 
 
 # ---------------------------------------------------------------- futebol: jogos

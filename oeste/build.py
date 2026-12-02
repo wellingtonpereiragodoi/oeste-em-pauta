@@ -122,6 +122,9 @@ def dados_futebol(site: dict) -> dict:
     agora_ = datetime.now(fuso(site))
     limite = futebol.max_por_clube()
     for c in dados.get("clubes", []):
+        # escudo do clube (static/futebol/escudos/<id>.png), se existir
+        if (RAIZ / "static" / "futebol" / "escudos" / f"{c['id']}.png").exists():
+            c["escudo"] = f"static/futebol/escudos/{c['id']}.png"
         # só as mais recentes de cada clube, mesmo que o arquivo aprovado traga mais
         c["noticias"] = sorted(c["noticias"], key=futebol._quando, reverse=True)[:limite]
         for n in c["noticias"]:

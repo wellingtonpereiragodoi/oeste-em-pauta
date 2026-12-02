@@ -101,6 +101,20 @@
     document.documentElement.classList.add("tem-share-nativo");
   }
 
+  /* ---------- "+": mostra/esconde as outras redes ---------- */
+  document.querySelectorAll("[data-abrir-redes]").forEach(function (b) {
+    var extras = b.nextElementSibling;
+    if (!extras) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      var abrir = extras.hidden;
+      extras.hidden = !abrir;
+      b.setAttribute("aria-expanded", abrir ? "true" : "false");
+      b.setAttribute("aria-label", abrir ? "Fechar as outras redes" : "Mais redes para compartilhar");
+      b.title = abrir ? "Fechar" : "Mais redes";
+    });
+  });
+
   /* ---------- Instagram: não existe link de compartilhar pela web ----------
      Celular: abre a gaveta nativa, onde o Instagram aparece (Stories/Direct/Feed).
      Computador: copia o link e deixa o link abrir o Instagram numa aba nova, para colar no Direct ou Story. */

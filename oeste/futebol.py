@@ -36,6 +36,12 @@ def config_futebol() -> dict:
     return carregar_yaml(RAIZ / "config" / "futebol.yaml")
 
 
+def max_por_clube(cfg: dict | None = None) -> int:
+    """Quantas notícias cada clube mostra (as mais recentes), para nenhum time dominar a seção."""
+    cfg = config_futebol() if cfg is None else cfg
+    return max(int(cfg.get("max_por_clube", 2)), 1)
+
+
 def _quando(n: dict) -> str:
     return n.get("publicado_em") or n["visto_em"]
 
@@ -87,7 +93,7 @@ def filtrar(itens: list[dict], cfg: dict, momento: datetime, anteriores: list[di
     todas = novas + list(vistos.values())
     todas = [n for n in todas if datetime.fromisoformat(_quando(n)) >= limite]
     todas.sort(key=_quando, reverse=True)
-    return todas[: int(cfg.get("max_por_clube", 6))]
+    return todas[: max_por_clube(cfg)]
 
 
 def ler_partidas(clube: dict, navegador, momento: datetime, anteriores: list[dict]) -> tuple[list[dict], str]:

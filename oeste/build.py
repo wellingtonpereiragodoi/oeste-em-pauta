@@ -120,7 +120,10 @@ def dados_futebol(site: dict) -> dict:
     """Notícias aprovadas da seção Futebol (conteudo/futebol.json, que entra pelo PR do dia)."""
     dados = ler_json(futebol.ARQ_PUBLICADO, {})
     agora_ = datetime.now(fuso(site))
+    limite = futebol.max_por_clube()
     for c in dados.get("clubes", []):
+        # só as mais recentes de cada clube, mesmo que o arquivo aprovado traga mais
+        c["noticias"] = sorted(c["noticias"], key=futebol._quando, reverse=True)[:limite]
         for n in c["noticias"]:
             d = datetime.fromisoformat(n.get("publicado_em") or n["visto_em"]).astimezone(fuso(site))
             n["data_curta"] = f"{d.day} {MESES[d.month - 1]}"

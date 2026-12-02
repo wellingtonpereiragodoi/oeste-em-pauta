@@ -270,6 +270,12 @@ a.etiqueta:hover { border-color: currentColor; }
 .menu-movel-rotulo { margin: 8px 12px 4px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
 .menu-movel-redes { display: flex; gap: 6px; padding: 0 6px 6px; }
 .menu .menu-movel-redes a { display: inline-flex !important; padding: 9px; background: var(--gelo); color: var(--grafite); }
+/* Facebook e Instagram no menu do celular: fundo com a cor da marca + ícone branco (antes o fundo cinza-claro deixava o ícone branco apagado) */
+.menu .menu-movel-painel .menu-movel-redes a.rede-facebook,
+.menu .menu-movel-painel .menu-movel-redes a.rede-facebook:hover { background: #1877f2; color: #fff; }
+.menu .menu-movel-painel .menu-movel-redes a.rede-instagram,
+.menu .menu-movel-painel .menu-movel-redes a.rede-instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); color: #fff; }
+.menu .menu-movel-redes a.rede-facebook:hover, .menu .menu-movel-redes a.rede-instagram:hover { filter: brightness(1.1); }
 
 .rodape-topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
 .rodape-topo .rodape-marca { margin: 0 !important; }

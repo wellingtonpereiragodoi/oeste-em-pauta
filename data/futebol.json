@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-01T18:42:38-03:00",
+  "atualizado_em": "2026-12-02T08:49:24-03:00",
   "clubes": [
     {
       "id": "corinthians",
@@ -22,52 +22,52 @@
       "status_jogos": "3 jogo(s)",
       "noticias": [
         {
-          "id": "8469b7bfa926",
-          "titulo": "Especial Libertadores 2020",
-          "link": "https://www.palmeiras.com.br/noticias/o-caminho-alviverde-rumo-a-gloria-eterna/",
+          "id": "58a0647e38cf",
+          "titulo": "Evangelista revela conversa com Marcos: 'Nossas mães estão comemorando juntas'",
+          "link": "https://www.palmeiras.com.br/pt-br/noticias/evangelista-revela-conversa-com-idolo-marcos-nossas-maes-estao-comemorando-essa-taca-juntas/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T08:49:24-03:00"
         },
         {
-          "id": "e8ebe519d7b0",
-          "titulo": "Especial Libertadores 2021",
-          "link": "https://www.palmeiras.com.br/noticias/jogo-a-jogo-a-campanha-do-tricampeonato-palestrino/",
+          "id": "4009dcb6ab72",
+          "titulo": "Final única da Copa do Brasil Sub-20 terá entrada gratuita",
+          "link": "https://palmeiras.com.br/noticias/final-unica-da-copa-do-brasil-sub-20-contra-atletico-mg-tera-entrada-gratuita/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T08:49:24-03:00"
         },
         {
-          "id": "46afaead8ffb",
-          "titulo": "Sosa relembra discurso de Gómez e se emociona ao falar da família",
-          "link": "https://www.palmeiras.com.br/pt-br/noticias/heroi-do-tetra-da-libertadores-sosa-relembra-discurso-de-gomez-e-se-emociona-ao-falar-da-familia/",
+          "id": "8e7507128441",
+          "titulo": "Palmeiras anuncia Jonas Urias como novo técnico do time feminino",
+          "link": "https://palmeiras.com.br/noticias/palmeiras-anuncia-jonas-urias-como-novo-tecnico-do-time-feminino/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T08:49:24-03:00"
         },
         {
-          "id": "319a87854300",
-          "titulo": "Palmeiras bate Corinthians novamente e conquista Paulista Sub-20",
-          "link": "https://palmeiras.com.br/noticias/palmeiras-bate-corinthians-novamente-e-conquista-paulista-sub-20/",
+          "id": "a38dc46900a0",
+          "titulo": "Verdão goleia Red Bull Bragantino como visitante no jogo de ida da final",
+          "link": "https://palmeiras.com.br/noticias/verdao-goleia-red-bull-bragantino-como-visitante-no-jogo-de-ida-da-final-do-paulista-sub-17/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T08:49:24-03:00"
         },
         {
-          "id": "023a03ff28bd",
-          "titulo": "Ingressos para jogo contra Coritiba no Nubank Parque",
-          "link": "https://palmeiras.com.br/noticias/ingressos-para-jogo-contra-coritiba-no-nubank-parque-havera-setores-com-visibilidade-parcial/",
+          "id": "15b867ddd81c",
+          "titulo": "FIFA projeta Eduardo como destaque na disputa do Mundial",
+          "link": "https://palmeiras.com.br/noticias/fifa-projeta-eduardo-como-destaque-na-disputa-do-mundial-sub-17/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T08:49:24-03:00"
         },
         {
-          "id": "c0e87941cf72",
-          "titulo": "Palmeiras se sagra bicampeão mundial de futebol de mesa",
-          "link": "https://palmeiras.com.br/noticias/palmeiras-se-sagra-bicampeao-mundial-de-futebol-de-mesa/",
+          "id": "4fe123061f87",
+          "titulo": "Sub-11 e Sub-12 do Verdão disputam Paulista; veja resultados",
+          "link": "https://palmeiras.com.br/noticias/atuais-campeoes-sub-11-e-sub-12-do-verdao-disputam-paulista/",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-01T18:42:38-03:00"
+          "visto_em": "2026-12-02T08:49:24-03:00"
         }
       ],
       "jogos": [
@@ -148,8 +148,16 @@
       "site": "https://www.saopaulofc.net",
       "calendario": "https://www.saopaulofc.net/calendario-de-jogos/",
       "status": "10 lidas em https://www.saopaulofc.net/feed/",
-      "status_jogos": "60 jogo(s)",
+      "status_jogos": "61 jogo(s)",
       "noticias": [
+        {
+          "id": "0ac23f9b616a",
+          "titulo": "Pela rodada de encerramento do Brasileirão, Tricolor visita o Athletico Paranaense",
+          "link": "https://www.saopaulofc.net/pela-rodada-de-encerramento-do-brasileirao-tricolor-visita-o-athletico-paranaense/",
+          "resumo": "Em duelo válido pela rodada de encerramento do Campeonato Brasileiro de 2026, o Tricolor visitará o Athletico Paranaense na noite desta quarta-feira (02/12), às 21h30, na Arena da Baixada. O São Paulo é o 11º colocado no Brasileirão, com…",
+          "publicado_em": "2026-12-02T00:18:23-03:00",
+          "visto_em": "2026-12-02T08:49:24-03:00"
+        },
         {
           "id": "e58100a24f32",
           "titulo": "No último treino do ano, Tricolor conclui preparação para enfrentar o Athletico Paranaense",
@@ -188,14 +196,6 @@
           "link": "https://www.saopaulofc.net/sao-paulo-sofre-reves-para-o-sesi-no-paulista-f-sub-13/",
           "resumo": "O São Paulo foi derrotado pelo SESI por 2 a 0, neste domingo (29), no SESI Rio Claro, em Rio Claro (SP), na disputa do terceiro lugar do Paulista F Sub-13. SÃO PAULO 0 x 2 SESI Paulista Cup Sub-13 Local: SESI Rio Claro, em Rio Claro (SP)…",
           "publicado_em": "2026-11-29T18:01:17-03:00",
-          "visto_em": "2026-12-01T08:52:31-03:00"
-        },
-        {
-          "id": "653a56216a0a",
-          "titulo": "São Paulo enfrenta Fluminense pela terceira rodada da Copinha F",
-          "link": "https://www.saopaulofc.net/sao-paulo-enfrenta-fluminense-pela-terceira-rodada-da-copinha-f/",
-          "resumo": "Nesta segunda-feira (30), o São Paulo encara o Fluminense pela terceira e última rodada da fase de grupos da Copinha F. A partida ocorre às 15h, na Ibrachina Arena, em São Paulo (SP), e conta com transmissão do Youtube do Paulistão. Os…",
-          "publicado_em": "2026-11-29T09:00:00-03:00",
           "visto_em": "2026-12-01T08:52:31-03:00"
         }
       ],
@@ -859,6 +859,17 @@
           "competicao": "Brasileirão 2026",
           "local": "Arena da Baixada",
           "fonte": "https://www.saopaulofc.net/"
+        },
+        {
+          "data": "2026-12-02T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Athletico Paranaense",
+          "visitante": "São Paulo",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Duelo será disputado nesta  (), às , na Arena da Baixada, pelo Brasileirão",
+          "local": "",
+          "fonte": "https://www.saopaulofc.net/"
         }
       ],
       "proximos_jogos": [
@@ -871,6 +882,17 @@
           "placar_visitante": null,
           "competicao": "Brasileirão 2026",
           "local": "Arena da Baixada",
+          "fonte": "https://www.saopaulofc.net/"
+        },
+        {
+          "data": "2026-12-02T21:30:00-03:00",
+          "hora_definida": true,
+          "mandante": "Athletico Paranaense",
+          "visitante": "São Paulo",
+          "placar_mandante": null,
+          "placar_visitante": null,
+          "competicao": "Duelo será disputado nesta  (), às , na Arena da Baixada, pelo Brasileirão",
+          "local": "",
           "fonte": "https://www.saopaulofc.net/"
         }
       ],

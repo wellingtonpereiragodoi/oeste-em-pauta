@@ -456,20 +456,22 @@ def test_futebol_coleta(pasta_futebol):
 
     spfc = clubes["sao-paulo"]
     assert [n["titulo"] for n in spfc["noticias"]] == ["Tricolor realiza penultimo treino antes do Athletico"]
-    assert "saopaulofc.net/feed/" in spfc["status"]  # caiu para a 2ª fonte
+    # todas as fontes são lidas: a que caiu é pulada e a outra vale
+    assert "fora.do.ar: erro" in spfc["status"] and "saopaulofc.net: 3" in spfc["status"]
     assert len(spfc["noticias"][0]["resumo"]) <= 240
 
     palm = clubes["palmeiras"]
     assert [n["link"] for n in palm["noticias"]] == [
         "https://palmeiras.com.br/noticias/palmeiras-recebe-coritiba-no-nubank-parque/"]
-    assert palm["noticias"][0]["visto_em"] == momento.isoformat(timespec="seconds")
+    # página sem data lida pela primeira vez: conta como 12h antes da coleta
+    assert palm["noticias"][0]["visto_em"] == (momento - timedelta(hours=12)).isoformat(timespec="seconds")
 
     assert clubes["santos"]["noticias"] == [] and "erro" in clubes["santos"]["status"]
 
     # site fora do ar na rodada seguinte: as notícias já coletadas continuam
     dados2 = futebol.coletar(NavegadorFalso({}), momento + timedelta(hours=2), CFG_FUTEBOL)
     palm2 = next(c for c in dados2["clubes"] if c["id"] == "palmeiras")
-    assert palm2["noticias"][0]["visto_em"] == momento.isoformat(timespec="seconds")
+    assert palm2["noticias"][0]["visto_em"] == (momento - timedelta(hours=12)).isoformat(timespec="seconds")
     # ...até ficarem velhas
     dados3 = futebol.coletar(NavegadorFalso({}), momento + timedelta(days=11), CFG_FUTEBOL)
     assert all(not c["noticias"] for c in dados3["clubes"])
@@ -697,14 +699,18 @@ def test_futebol_no_maximo_duas_por_clube(pasta_futebol):
     """Cada clube mostra só as 2 notícias mais recentes, para nenhum time dominar a seção."""
     momento = datetime(2026, 12, 1, 9, 0, tzinfo=FUSO)
     itens = "".join(
-        f"<item><title>Noticia {h}h</title><link>https://www.saopaulofc.net/n{h}</link>"
+        f"<item><title>{t}</title><link>https://www.saopaulofc.net/n{h}</link>"
         f"<description>x</description><pubDate>Mon, 30 Nov 2026 {h:02d}:00:00 +0000</pubDate></item>"
-        for h in (10, 14, 12, 16, 11))
+        for h, t in ((10, "Elenco treina na Barra Funda"), (14, "Diretoria anuncia novo patrocinio"),
+                     (12, "Base vence classico no Cotia"), (16, "Tecnico confirma time titular"),
+                     (11, "Torcida esgota ingressos para decisao")))
     rss = f'<?xml version="1.0"?><rss version="2.0"><channel><title>SPFC</title>{itens}</channel></rss>'
     cfg = {**CFG_FUTEBOL, "max_por_clube": 2}
     dados = futebol.coletar(NavegadorFalso({"https://www.saopaulofc.net/feed/": rss}), momento, cfg)
     spfc = next(c for c in dados["clubes"] if c["id"] == "sao-paulo")
-    assert [n["titulo"] for n in spfc["noticias"]] == ["Noticia 16h", "Noticia 14h"]
+    # a coleta guarda as mais recentes (2 + candidatas extras para o Gemini escolher)
+    assert [n["titulo"] for n in spfc["noticias"]][:2] == ["Tecnico confirma time titular", "Diretoria anuncia novo patrocinio"]
+    assert len(spfc["noticias"]) == 2 + futebol.CANDIDATAS_EXTRAS
 
     # arquivo aprovado antigo com mais notícias: o site mostra só as 2 mais recentes
     publicado = {"atualizado_em": momento.isoformat(), "clubes": [{
@@ -717,3 +723,108 @@ def test_futebol_no_maximo_duas_por_clube(pasta_futebol):
     pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
     assert "Materia das 16h" in pagina and "Materia das 14h" in pagina
     assert not any(f"Materia das {h}h" in pagina for h in (10, 11, 12))
+
+
+def test_futebol_mescla_veiculos_sem_repetir(pasta_futebol):
+    """ge + Lance + Estadão: junta tudo, tira a mesma notícia contada por dois veículos e fica com as 2 mais novas."""
+    momento = datetime(2026, 12, 2, 12, 0, tzinfo=FUSO)
+    def rss(itens):
+        corpo = "".join(f"<item><title>{t}</title><link>{l}</link><description>{d}</description>"
+                        f"<pubDate>{p}</pubDate></item>" for t, l, d, p in itens)
+        return f'<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>{corpo}</channel></rss>'
+    ge = rss([
+        ("Corinthians sofre seis transfer bans da Fifa e pode perder pontos", "https://ge.globo.com/c/1.ghtml", "", "Wed, 02 Dec 2026 13:00:00 +0000"),
+        ("Memphis encerra o ano no Corinthians com mais lesoes do que gols", "https://ge.globo.com/c/2.ghtml", "", "Wed, 02 Dec 2026 10:00:00 +0000"),
+        ("Brasileirao: veja o que esta em jogo na ultima rodada", "https://ge.globo.com/c/3.ghtml", "", "Wed, 02 Dec 2026 14:00:00 +0000"),
+    ])
+    estadao = rss([
+        # mesma notícia do ge, mais recente e com outro título
+        ("Corinthians sofre mais seis transfer bans e pode perder pontos no Brasileirao", "https://www.estadao.com.br/c/9/", "", "Wed, 02 Dec 2026 13:30:00 +0000"),
+        ("Flamengo anuncia renovacao de contrato", "https://www.estadao.com.br/f/1/", "", "Wed, 02 Dec 2026 14:30:00 +0000"),
+    ])
+    lance = """<html><body>
+      <a href="/corinthians/timao-busca-vaga-na-sul-americana.html"><h2>Timao busca vaga na Sul-Americana para salvar o ano</h2></a>
+      <a href="/futebol-nacional/guia-da-rodada.html"><h2>Guia da rodada final do Brasileirao com todos os jogos</h2></a>
+    </body></html>"""
+    cfg = {**CFG_FUTEBOL, "max_por_clube": 2, "clubes": [{
+        "id": "corinthians", "nome": "Corinthians", "site": "https://www.corinthians.com.br",
+        "termos_noticia": ["corinthians", "timao"],
+        "fontes": [
+            {"veiculo": "ge", "tipo": "rss", "url": "https://ge.globo.com/rss/c/", "so_com_clube": True},
+            {"veiculo": "Lance", "tipo": "html", "url": "https://www.lance.com.br/corinthians",
+             "padrao_link": "^/corinthians/[^/?#]+\\.html$", "so_com_clube": True},
+            {"veiculo": "UOL", "tipo": "rss", "url": "https://fora.do.ar/uol"},
+            {"veiculo": "Estadão", "tipo": "rss", "url": "https://www.estadao.com.br/rss/", "so_com_clube": True},
+        ]}]}
+    paginas = {"https://ge.globo.com/rss/c/": ge, "https://www.lance.com.br/corinthians": lance,
+               "https://www.estadao.com.br/rss/": estadao}
+    dados = futebol.coletar(NavegadorFalso(paginas), momento, cfg)
+    cor = dados["clubes"][0]
+    assert "UOL: erro" in cor["status"]
+    # a versão mais nova do transfer ban (Estadão) fica e a do ge sai; o Lance não tem data e, na
+    # primeira leitura, conta como mais antigo
+    assert [(n["fonte"], n["link"]) for n in cor["noticias"]] == [
+        ("Estadão", "https://www.estadao.com.br/c/9/"),
+        ("ge", "https://ge.globo.com/c/2.ghtml"),
+        ("Lance", "https://www.lance.com.br/corinthians/timao-busca-vaga-na-sul-americana.html"),
+    ]
+    # na coleta seguinte, uma notícia nova do Lance vale a hora em que apareceu; as já vistas não "renascem"
+    paginas["https://www.lance.com.br/corinthians"] = lance.replace("</body>",
+        '<a href="/corinthians/seedorf-confirma-desfalques-contra-o-remo.html"><h2>Seedorf confirma desfalques do Corinthians contra o Remo</h2></a></body>')
+    dados = futebol.coletar(NavegadorFalso(paginas), momento + timedelta(hours=2), cfg)
+    assert [n["fonte"] for n in dados["clubes"][0]["noticias"]][:2] == ["Lance", "Estadão"]
+    assert "timao-busca-vaga" not in dados["clubes"][0]["noticias"][0]["link"]
+    futebol.preparar_rascunho(momento, usar_ia=False)
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Fonte: <span class=\"fonte-nome\">Lance</span>" in pagina
+    assert "Flamengo" not in pagina and "Guia da rodada" not in pagina
+
+
+def test_futebol_repetida_entre_veiculos():
+    r = futebol.repetida
+    def n(t, l): return {"titulo": t, "link": l}
+    assert r(n("Conselho do Santos aprova orçamento 2027; veja números", "https://ge.globo.com/a"),
+             n("Conselho Deliberativo do Santos aprova orçamento para 2027 em reunião marcada por atritos", "https://lance.com.br/b"))
+    assert r(n("Santos e patrocinadora renovam", "https://ge.globo.com/a"),
+             n("Santos renova com patrocinador por mais uma temporada", "https://lance.com.br/b"))
+    assert r(n("x qualquer", "https://ge.globo.com/a?utm_source=whatsapp"), n("y outra", "https://ge.globo.com/a"))
+    assert not r(n("Santos pode ter retorno de Barreal para decisão contra o Botafogo", "https://a.com/1"),
+                 n("Santos realiza último treino da temporada para enfrentar o Botafogo", "https://b.com/2"))
+    assert not r(n("Corinthians vence o Santos na Vila", "https://a.com/1"),
+                 n("Corinthians perde para o Santos na Neo Química", "https://b.com/2"))
+
+
+def test_futebol_gemini_escolhe_e_reescreve(pasta_futebol, monkeypatch):
+    """O Gemini escolhe 2 por clube, tira a repetida e reescreve; os links vêm dos nossos dados."""
+    momento = datetime(2026, 12, 2, 18, 40, tzinfo=FUSO)
+    noticias = [{"id": f"n{i}", "titulo": t, "link": f"https://ge.globo.com/{i}.ghtml", "fonte": "ge",
+                 "resumo": "trecho", "publicado_em": f"2026-12-02T1{i}:00:00-03:00", "visto_em": momento.isoformat()}
+                for i, t in enumerate(["Santos renova com patrocinador por mais uma temporada",
+                                       "Santos e patrocinadora renovam", "Neymar fala sobre renovacao com o Santos"])]
+    util.gravar_json(futebol.ARQ_DADOS, {"atualizado_em": momento.isoformat(), "clubes": [
+        {"id": "santos", "nome": "Santos", "site": "https://www.santosfc.com.br", "status": "ok",
+         "noticias": noticias, "memoria": {"x": {"visto_em": momento.isoformat(), "fonte": "ge"}}}]})
+    pedidos = []
+    def falso_gemini(prompt, modelo):
+        pedidos.append(prompt)
+        return {"clubes": [{"id": "santos", "itens": [
+            {"id": "n0", "titulo": "Santos mantém patrocinador em 2027", "texto": "O clube renovou o acordo."},
+            {"id": "n1", "titulo": "Patrocínio renovado", "texto": "Repetida."},  # mesma notícia: sai
+            {"id": "inventada", "titulo": "x", "texto": "y"},
+            {"id": "n2", "titulo": "Neymar comenta renovação", "texto": "O atacante falou sobre o contrato."}]}],
+            "alertas": ["Conferir se a renovação foi oficializada"]}
+    monkeypatch.setattr(futebol, "gerar_json", falso_gemini)
+    publicado = futebol.preparar_rascunho(momento)
+    santos = publicado["clubes"][0]
+    assert [n["id"] for n in santos["noticias"]] == ["n0", "n2"]
+    assert santos["noticias"][0]["titulo"] == "Santos mantém patrocinador em 2027"
+    assert santos["noticias"][0]["link"] == "https://ge.globo.com/0.ghtml"
+    assert "memoria" not in santos and publicado["gerado_por"] == "gemini"
+    assert "NÃO escreva links" in pedidos[0]
+    revisao = (pasta_futebol / "rascunhos" / "2026-12-02" / "revisao.md").read_text(encoding="utf-8")
+    assert "Conferir se a renovação foi oficializada" in revisao and "notícia inexistente" in revisao
+    build.construir()
+    pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
+    assert "Santos mantém patrocinador em 2027" in pagina and "O clube renovou o acordo." in pagina
+    assert "Patrocínio renovado" not in pagina

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block titulo %}Futebol · {{ site.nome }}{% endblock %}
-{% block descricao %}As principais notícias de Corinthians, Palmeiras, São Paulo e Santos, direto dos sites oficiais dos clubes.{% endblock %}
+{% block descricao %}As principais notícias de Corinthians, Palmeiras, São Paulo e Santos, reunidas do ge, Lance, UOL e Estadão.{% endblock %}
 {% block conteudo %}
 <section class="cabeca-lista">
   <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a> · Seção</p>
   <h1>Futebol</h1>
-  <p class="futebol-intro">As principais notícias dos grandes paulistas, reunidas dos <strong>sites oficiais dos clubes</strong>.
-    Mostramos só o título e um trecho curto: toque em “Saiba mais” para ler a matéria completa no site do clube.
+  <p class="futebol-intro">As principais notícias dos grandes paulistas, reunidas do <strong>ge, Lance, UOL e Estadão</strong>, sem repetidas.
+    Mostramos só o título e um trecho curto: toque em “Saiba mais” para ler a matéria completa no site do veículo.
     {% if futebol.atualizado %}<br><small>Atualizado em {{ futebol.atualizado }}.</small>{% endif %}</p>
   {% if futebol.clubes %}
   <p class="outras futebol-atalhos">{% for c in futebol.clubes %}<a href="#{{ c.id }}">{% if c.escudo %}<img src="{{ raiz }}{{ c.escudo }}" alt="" width="20" height="20" loading="lazy">{% endif %}{{ c.nome }}</a>{% endfor %}</p>
@@ -48,14 +48,14 @@
       <article class="card">
         <p class="card-meta"><span class="card-ed">{{ c.nome }}</span> · {{ n.data_curta }}</p>
         <h3>{{ n.titulo }}</h3>
-        {% if n.resumo %}<p>{{ n.resumo }}</p>{% endif %}
-        <p class="card-fonte">Fonte: <span class="fonte-nome">site oficial do {{ c.nome }}</span>
-          <a class="saiba-mais" href="{{ n.link }}" target="_blank" rel="noopener" aria-label="Saiba mais no site oficial do {{ c.nome }} (abre em nova aba)">Saiba mais →</a></p>
+        {% if n.texto or n.resumo %}<p>{{ n.texto or n.resumo }}</p>{% endif %}
+        <p class="card-fonte">Fonte: <span class="fonte-nome">{{ n.fonte or ("site oficial do " ~ c.nome) }}</span>
+          <a class="saiba-mais" href="{{ n.link }}" target="_blank" rel="noopener" aria-label="Saiba mais em {{ n.fonte or ('site oficial do ' ~ c.nome) }} (abre em nova aba)">Saiba mais →</a></p>
       </article>
       {% endfor %}
     </div>
     {% else %}
-    <p class="vazio">Sem notícias novas do {{ c.nome }} agora. Veja no <a href="{{ c.site }}" target="_blank" rel="noopener">site oficial</a>.</p>
+    <p class="vazio">Sem notícias novas do {{ c.nome }} agora. Veja no <a href="{{ c.site }}" target="_blank" rel="noopener">site oficial do clube</a>.</p>
     {% endif %}
   </section>
 {% else %}

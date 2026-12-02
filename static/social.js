@@ -39,14 +39,14 @@
   document.addEventListener("click", function (ev) {
     var el = ev.target.closest && ev.target.closest("[data-evento]");
     // botões de copiar/compartilhar nativo disparam o evento só quando a ação dá certo
-    if (!el || el.hasAttribute("data-copiar") || el.hasAttribute("data-compartilhar-nativo")) return;
+    if (!el || el.hasAttribute("data-copiar") || el.hasAttribute("data-compartilhar-nativo") || el.hasAttribute("data-instagram")) return;
     var d = dadosDoElemento(el);
     rastrear(d[0], d[1]);
   });
 
   /* ---------- aviso curto ao lado dos botões ---------- */
   function avisar(botao, texto) {
-    var barra = botao.closest(".compartilhar, .card-acoes");
+    var barra = botao.closest(".partilha");
     var alvo = barra && barra.querySelector(".compartilhar-aviso");
     if (!alvo && barra) {
       alvo = document.createElement("span");
@@ -78,7 +78,7 @@
     b.addEventListener("click", function () {
       copiar(b.getAttribute("data-url")).then(function () {
         b.classList.add("ok");
-        avisar(b, "Link copiado para colar no Instagram/TikTok!");
+        avisar(b, "Link copiado! É só colar no Instagram, TikTok ou onde quiser.");
         setTimeout(function () { b.classList.remove("ok"); }, 2000);
         var d = dadosDoElemento(b); rastrear(d[0], d[1]);
       }, function () { avisar(b, "Não deu para copiar. Segure o dedo no endereço do navegador."); });
@@ -98,9 +98,30 @@
         }).catch(function () { /* leitor fechou a gaveta */ });
       });
     });
-    // no celular, a gaveta nativa substitui o botão do Facebook (que continua no desktop)
     document.documentElement.classList.add("tem-share-nativo");
   }
+
+  /* ---------- Instagram: não existe link de compartilhar pela web ----------
+     Celular: abre a gaveta nativa, onde o Instagram aparece (Stories/Direct/Feed).
+     Computador: copia o link e deixa o link abrir o Instagram numa aba nova, para colar no Direct ou Story. */
+  document.querySelectorAll("[data-instagram]").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      var url = a.getAttribute("data-url");
+      var d = dadosDoElemento(a);
+      if (navigator.share) {
+        ev.preventDefault();
+        var dados = { title: a.getAttribute("data-titulo"), url: url };
+        var texto = a.getAttribute("data-texto");
+        if (texto) dados.text = texto;
+        navigator.share(dados).then(function () { rastrear(d[0], d[1]); }).catch(function () {});
+        return;
+      }
+      copiar(url).then(function () {
+        avisar(a, "Link copiado! Cole no Direct, no Story ou na bio do Instagram.");
+      }, function () {});
+      rastrear(d[0], d[1]);
+    });
+  });
 
   /* ---------- vídeos curtos: carrega o player só no toque (fachada leve) ---------- */
   document.querySelectorAll("[data-video] [data-embed]").forEach(function (a) {

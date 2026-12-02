@@ -1,5 +1,358 @@
 [
   {
+    "id": "f78f9a8d9fa2",
+    "titulo": "Escândalo: Prefeitura de Barueri é alvo de operação contra esquema de fraudes em contratos públicos",
+    "link": "https://folhadealphaville.com.br/2026/12/02/escandalo-prefeitura-de-barueri-e-alvo-de-operacao-contra-esquema-de-fraudes-em-contratos-publicos.html",
+    "resumo": "Barueri está entre os municípios envolvidos na Operação Pastelaria, deflagrada nesta quarta-feira (2) pela Polícia Militar de São Paulo, em conjunto com o Ministério Público Estadual, por meio do Grup...",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T14:09:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "4c63d39ecd7e",
+    "titulo": "MP mira esquema do PCC em licitações em Barueri e Osasco",
+    "link": "https://folhadealphaville.com.br/cidades/2026/12/02/mp-mira-esquema-do-pcc-em-licitacoes-em-barueri-e-osasco.html",
+    "resumo": "O MP-SP deflagrou a Operação Pastelaria contra rede ligada ao PCC que fraudava licitações em prefeituras como Barueri e Osasco, movimentando R$ 2,41 bilhões.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri",
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T09:25:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "274a9ec2605c",
+    "titulo": "Jão abre o Natal Encantado de Barueri com show gratuito no sábado (5)",
+    "link": "https://jornaldebarueri.com.br/cultura/jao-abre-o-natal-encantado-de-barueri-com-show-gratuito-no-sabado-5",
+    "resumo": "Cantor paulista de Américo Brasiliense faz o primeiro dos oito shows da programação, às 20h30, em frente ao Ginásio José Corrêa",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T12:48:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "192bf55be0c8",
+    "titulo": "Mariana Fagundes leva o sertanejo ao Natal Encantado de Barueri no domingo (6)",
+    "link": "https://jornaldebarueri.com.br/cultura/mariana-fagundes-leva-o-sertanejo-ao-natal-encantado-de-barueri-no-domingo-6",
+    "resumo": "Cantora sul-mato-grossense, de \"Peão Todo Tatuado\", fecha o primeiro fim de semana de shows gratuitos, às 20h30",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T12:47:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "2156c62e9d18",
+    "titulo": "Michel Teló faz show gratuito no Natal Encantado de Barueri em 11 de dezembro",
+    "link": "https://jornaldebarueri.com.br/cultura/michel-telo-faz-show-gratuito-no-natal-encantado-de-barueri-em-11-de-dezembro",
+    "resumo": "Cantor de \"Ai Se Eu Te Pego\" abre o segundo fim de semana de apresentações, na sexta-feira, às 20h30",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T12:46:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "9de5b1ab1ac2",
+    "titulo": "Fábio Jr. canta no Natal Encantado de Barueri no sábado (12)",
+    "link": "https://jornaldebarueri.com.br/cultura/fabio-jr-canta-no-natal-encantado-de-barueri-no-sabado-12",
+    "resumo": "Um dos principais nomes da música romântica brasileira se apresenta de graça, às 20h30, em frente ao Ginásio José Corrêa",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:45:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "cb6bb90f5d55",
+    "titulo": "Mumuzinho leva o pagode ao Natal Encantado de Barueri no domingo (13)",
+    "link": "https://jornaldebarueri.com.br/cultura/mumuzinho-leva-o-pagode-ao-natal-encantado-de-barueri-no-domingo-13",
+    "resumo": "Cantor carioca encerra o segundo fim de semana de shows gratuitos, às 20h30, na véspera do próprio aniversário",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T12:44:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "76a28bd1ff7a",
+    "titulo": "Maiara & Maraisa cantam no Natal Encantado de Barueri em 18 de dezembro",
+    "link": "https://jornaldebarueri.com.br/cultura/maiara-e-maraisa-cantam-no-natal-encantado-de-barueri-em-18-de-dezembro",
+    "resumo": "Dupla de \"10%\" e \"Medo Bobo\" abre o último fim de semana de shows gratuitos, na sexta-feira, às 20h30",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T12:43:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "74ec18701550",
+    "titulo": "Xande de Pilares faz show gratuito no Natal Encantado de Barueri no sábado (19)",
+    "link": "https://jornaldebarueri.com.br/cultura/xande-de-pilares-faz-show-gratuito-no-natal-encantado-de-barueri-no-sabado-19",
+    "resumo": "Ex-vocalista do Grupo Revelação faz a penúltima noite da programação, às 20h30, em frente ao Ginásio José Corrêa",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T12:42:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "1b6c1bbd95f3",
+    "titulo": "Xand Avião encerra o Natal Encantado de Barueri no domingo (20)",
+    "link": "https://jornaldebarueri.com.br/cultura/xand-aviao-encerra-o-natal-encantado-de-barueri-no-domingo-20",
+    "resumo": "Cantor de forró eletrônico, ex-Aviões do Forró, fecha a série de oito shows gratuitos, às 20h30",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T12:41:09-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "24a2ed5eba4a",
+    "titulo": "Firehouse Subs faz mutirão de emprego com vagas em Barueri e Osasco",
+    "link": "https://jornaldebarueri.com.br/emprego-e-carreira/firehouse-subs-faz-mutirao-de-emprego-com-vagas-em-barueri-e-osasco",
+    "resumo": "Seleção para atendente ocorre nesta sexta-feira (4), na capital; remuneração pode chegar a R$ 2.800",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri",
+      "Osasco"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-02T11:27:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "92ed03121533",
+    "titulo": "Conecta Barueri reúne ciclistas no Parque da Juventude neste domingo (6)",
+    "link": "https://jornaldebarueri.com.br/esportes/conecta-barueri-reune-ciclistas-no-parque-da-juventude-neste-domingo-6",
+    "resumo": "Evento gratuito terá largada a partir das 9h, distribuição de frutas e água e sorteio de uma bicicleta",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T11:01:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "202552c96d74",
+    "titulo": "Defesa Civil alerta para chuva forte em Barueri e região até domingo (6)",
+    "link": "https://jornaldebarueri.com.br/cotidiano/defesa-civil-alerta-para-chuva-forte-em-barueri-e-regiao-ate-domingo-6",
+    "resumo": "Previsão indica pancadas frequentes, raios, vento e possibilidade de granizo; solo encharcado aumenta o risco de alagamentos e deslizamentos",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T10:52:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "642e7afbd1dc",
+    "titulo": "Gaeco investiga ligação entre dinheiro do PCC e contratos em Barueri e Osasco",
+    "link": "https://jornaldebarueri.com.br/seguranca/gaeco-investiga-ligacao-entre-dinheiro-do-pcc-e-contratos-em-barueri-e-osasco",
+    "resumo": "Operação Pastelaria tem 69 mandados de busca em 11 cidades; Osasco abriu sindicância e Barueri anunciou que fará o mesmo",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri",
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T10:27:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "7b12aad637fb",
+    "titulo": "Palmeiras abre resgate gratuito para final da Copa do Brasil Sub-20 em Barueri",
+    "link": "https://jornaldebarueri.com.br/esportes/palmeiras-abre-resgate-gratuito-para-final-da-copa-do-brasil-sub-20-em-barueri",
+    "resumo": "Ingressos podem ser retirados a partir das 12h desta quarta (2); decisão contra o Atlético-MG será na sexta (4), às 20h",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T09:26:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "bf3edba55599",
+    "titulo": "Barueri conquista três títulos paulistas no vôlei feminino de base",
+    "link": "https://jornaldebarueri.com.br/esportes/e-triplice-coroa-barueri-conquista-os-tres-titulos-paulistas-do-volei-feminino-d-01122026-zxwks",
+    "resumo": "Equipes sub-13, sub-14 e sub-15 venceram as finais da Série Ouro no Ginásio do Jardim Belval",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T09:00:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "80bc8f2152b2",
+    "titulo": "Logística concentra mais de 40% das vagas de emprego nos PATs de SP no final do ano",
+    "link": "https://www.agenciasp.sp.gov.br/desenvolvimento/logistica-concentra-mais-de-40-das-vagas-de-emprego-nos-pats-de-sp-no-final-do-ano/",
+    "resumo": "Postos de Atendimento ao Trabalhador contam com mais de 4,5 mil vagas no setor que movimenta quase R$ 1 trilhão por ano no país",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-02T17:04:40-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "de53f3fad9a0",
+    "titulo": "Natal Encantado reúne famílias nos CEUs das Artes de Osasco",
+    "link": "https://osasco.sp.gov.br/natal-encantado-reune-familias-nos-ceus-das-artes-de-osasco/",
+    "resumo": "Evento gratuito acontece nos dias 5 e 12 de dezembro, com atrações para toda a família, espetáculo Frozen, chegada do Papai Noel e doces para as crianças Imagens: Divulgação Osasco recebe, nos dias 5 e 12 de dezembro, o Natal Encantado 2026 dos CEUs das Artes. A programação acontece das 17h às 20h: no sábado,…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T14:41:47-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "30631cd36c6e",
+    "titulo": "Feirão de Empregos PcD oferece mais de mil vagas em Osasco",
+    "link": "https://osasco.sp.gov.br/feirao-de-empregos-pcd-oferece-mais-de-mil-vagas-em-osasco/",
+    "resumo": "Texto: Gabriel Felicio Imagens: Arquivo Secom Acontece na quinta-feira, 03/12, mais um feirão PcD, evento realizado pela Secretaria de Emprego, Trabalho e Renda (SETRE) da Prefeitura de Osasco, em celebração ao Dia Internacional da Pessoa com Deficiência. O evento será das 9h às 15h, na Faculdade Anhanguera, localizada na Avenida dos Autonomistas, 1325 – Vila…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-02T11:18:37-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "c2f7ffc56404",
+    "titulo": "Caucaia em Movimento celebrou os 82 anos de Caucaia do Alto com história, caminhada e participação dos moradores",
+    "link": "https://cotia.sp.gov.br/caucaia-em-movimento-celebrou-os-82-anos-de-caucaia-do-alto-com-historia-caminhada-e-participacao-dos-moradores/",
+    "resumo": "A primeira edição do Caucaia em Movimento reuniu moradores e instituições locais para celebrar os 82 anos de Caucaia do Alto, completados em 30 de novembro. A programação ocorreu entre os dias 23 e 28 de novembro, por iniciativa do Conselho Municipal dos Direitos da Pessoa Idosa (CMDPI), com realização da Secretaria Municipal de Desenvolvimento…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-02T18:21:20-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "b342f47cdfb1",
+    "titulo": "Cotia realiza mutirão de vacinação contra a Covid-19 para grupos prioritários neste sábado (5)",
+    "link": "https://cotia.sp.gov.br/cotia-realiza-mutirao-de-vacinacao-contra-a-covid-19-para-grupos-prioritarios-neste-sabado-5/",
+    "resumo": "A Prefeitura de Cotia, por meio da Secretaria Municipal de Saúde, promove neste sábado (5 de dezembro) um mutirão de vacinação contra a Covid-19. A ação será realizada na Carreta Saúde em Movimento, estacionada ao lado da Prefeitura das 9h às 14h A vacinação será destinada a pessoas com mais de 12 anos que façam…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-02T16:47:12-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "9e2536771dbb",
+    "titulo": "Concurso Público – Edital 03/2024 – Diversos Cargos na área da Saúde",
+    "link": "https://cotia.sp.gov.br/concurso-publico-edital-03-2024-diversos-cargos-na-area-da-saude/",
+    "resumo": "Confira AQUI 30ª Convocação do Edital 03/2024 do Concurso Público para diversos cargos na área da Saúde [02.12.2026] Confira AQUI 29ª Convocação do Edital 03/2024 do Concurso Público para diversos cargos na área da Saúde [18.11.2026] Confira AQUI 28ª Convocação do Edital 03/2024 do Concurso Público para diversos cargos na área da Saúde [05.11.2026] Confira…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T11:00:44-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "a11fcc627f09",
+    "titulo": "Cotia terá nova feira livre noturna na Vila São Joaquim",
+    "link": "https://cotia.sp.gov.br/cotia-tera-nova-feira-livre-noturna-na-vila-sao-joaquim/",
+    "resumo": "A Prefeitura de Cotia inaugura, nesta quinta-feira (3/12), uma nova feira livre na Vila São Joaquim. A feira livre noturna será realizada às quintas-feiras das 17h às 22h, na Rua São Joaquim, próximo à praça do bairro. A feira oferece aos moradores mais uma opção de compras perto de casa e abre um novo espaço…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T10:06:16-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "d3e2456f333a",
+    "titulo": "Carapicuíba promove audiências públicas para revisão do Plano Diretor Municipal",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11371/carapicuiba-promove-audiencias-publicas-para-revisao-do-plano-diretor-municipal/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
+    "id": "2979d476a6bb",
+    "titulo": "Prefeitura de Carapicuíba leva Procon Itinerante a dois locais da cidade",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11370/prefeitura-de-carapicuiba-leva-procon-itinerante-a-dois-locais-da-cidade/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "coletado_em": "2026-12-02T18:41:14-03:00"
+  },
+  {
     "id": "e346e7d7ebd6",
     "titulo": "Feiras de adoção de pets percorrem Barueri em dezembro",
     "link": "https://folhadealphaville.com.br/cidades/2026/11/27/feiras-de-adocao-de-pets-percorrem-barueri-em-dezembro.html",

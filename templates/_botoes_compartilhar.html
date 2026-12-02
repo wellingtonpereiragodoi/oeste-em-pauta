@@ -10,8 +10,8 @@
      completo  true = página do resumo (só muda o espaçamento)
    Discreto: só WhatsApp, Facebook, Instagram e X à vista, em ícones pequenos; o "+" mostra
    Telegram, LinkedIn, Threads, e-mail, copiar link e a gaveta nativa do celular.
-   Instagram não tem link de compartilhar pela web: no celular abre a gaveta nativa (onde aparecem
-   Stories/Direct); no computador copia o link e abre o Instagram numa aba nova. "Copiar link",
+   Instagram não tem link de compartilhar pela web: no celular copia o link e abre o app do Instagram
+   (Direct); no computador copia o link e abre o Instagram numa aba nova. "Copiar link",
    "Mais…" e o comportamento do Instagram vêm de static/social.js. #}
 {% macro botoes(url, titulo, texto, zap, campanha, item, tipo="resumo", completo=false) %}
 {% set ic = 15 %}
@@ -31,7 +31,7 @@
      data-evento="share" data-metodo="facebook" data-item="{{ item }}" data-tipo="{{ tipo }}">
     <svg viewBox="0 0 24 24" width="{{ ic }}" height="{{ ic }}" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4Z"/></svg>
     <span>Facebook</span></a>
-  <a class="pt pt-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener"
+  <a class="pt pt-instagram" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener"
      aria-label="Compartilhar no Instagram: {{ titulo }}" title="Instagram"
      data-instagram data-titulo="{{ titulo }}" data-texto="{{ texto }}"
      data-url="{{ url | utm('instagram', 'share_button', campanha) }}"

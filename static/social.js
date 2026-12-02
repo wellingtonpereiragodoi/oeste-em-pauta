@@ -116,24 +116,41 @@
   });
 
   /* ---------- Instagram: não existe link de compartilhar pela web ----------
-     Celular: abre a gaveta nativa, onde o Instagram aparece (Stories/Direct/Feed).
-     Computador: copia o link e deixa o link abrir o Instagram numa aba nova, para colar no Direct ou Story. */
+     Celular: copia o link e abre o app do Instagram direto na caixa de mensagens (Direct),
+     sem passar pelo menu do aparelho. Android usa intent:// (se o app não estiver instalado,
+     cai no instagram.com); iPhone usa instagram:// e, se nada abrir, vai para o instagram.com.
+     Computador: copia o link e o próprio link abre o Instagram numa aba nova. */
+  var ua = navigator.userAgent || "";
+  var android = /android/i.test(ua);
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var IG_WEB = "https://www.instagram.com/direct/inbox/";
+  function abrirAppInstagram() {
+    if (android) {
+      location.href = "intent://instagram.com/direct/inbox/#Intent;scheme=https;package=com.instagram.android;" +
+        "S.browser_fallback_url=" + encodeURIComponent(IG_WEB) + ";end";
+      return;
+    }
+    var saiu = false;
+    function marcar() { if (document.hidden) saiu = true; }
+    document.addEventListener("visibilitychange", marcar);
+    location.href = "instagram://direct-inbox";
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", marcar);
+      if (!saiu && !document.hidden) location.href = IG_WEB;
+    }, 1600);
+  }
   document.querySelectorAll("[data-instagram]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
-      var url = a.getAttribute("data-url");
       var d = dadosDoElemento(a);
-      if (navigator.share) {
-        ev.preventDefault();
-        var dados = { title: a.getAttribute("data-titulo"), url: url };
-        var texto = a.getAttribute("data-texto");
-        if (texto) dados.text = texto;
-        navigator.share(dados).then(function () { rastrear(d[0], d[1]); }).catch(function () {});
-        return;
-      }
-      copiar(url).then(function () {
-        avisar(a, "Link copiado! Cole no Direct, no Story ou na bio do Instagram.");
-      }, function () {});
       rastrear(d[0], d[1]);
+      var celular = android || ios;
+      if (celular) ev.preventDefault();
+      copiar(a.getAttribute("data-url")).then(function () {
+        avisar(a, celular ? "Link copiado! Abrindo o Instagram: é só colar no Direct ou no Story."
+                          : "Link copiado! Cole no Direct, no Story ou na bio do Instagram.");
+      }, function () {}).then(function () {
+        if (celular) setTimeout(abrirAppInstagram, 500);
+      });
     });
   });
 

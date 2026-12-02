@@ -23,7 +23,7 @@
       "noticias": [
         {
           "id": "59b841de6c9b",
-          "titulo": "Informações, estatísticas e curiosidades",
+          "titulo": "Palmeiras x Coritiba: informações, estatísticas e curiosidades",
           "link": "https://www.palmeiras.com.br/pt-br/noticias/palmeiras-x-coritiba-informacoes-estatisticas-e-curiosidades-4/",
           "resumo": "",
           "publicado_em": null,
@@ -795,17 +795,6 @@
           "competicao": "Brasileirão 2026",
           "local": "Arena da Baixada",
           "fonte": "https://www.saopaulofc.net/"
-        },
-        {
-          "data": "2026-12-02T21:30:00-03:00",
-          "hora_definida": true,
-          "mandante": "Athletico Paranaense",
-          "visitante": "São Paulo",
-          "placar_mandante": null,
-          "placar_visitante": null,
-          "competicao": "Duelo será disputado nesta  (), às , na Arena da Baixada, pelo Brasileirão",
-          "local": "",
-          "fonte": "https://www.saopaulofc.net/"
         }
       ],
       "proximos_jogos": [
@@ -818,17 +807,6 @@
           "placar_visitante": null,
           "competicao": "Brasileirão 2026",
           "local": "Arena da Baixada",
-          "fonte": "https://www.saopaulofc.net/"
-        },
-        {
-          "data": "2026-12-02T21:30:00-03:00",
-          "hora_definida": true,
-          "mandante": "Athletico Paranaense",
-          "visitante": "São Paulo",
-          "placar_mandante": null,
-          "placar_visitante": null,
-          "competicao": "Duelo será disputado nesta  (), às , na Arena da Baixada, pelo Brasileirão",
-          "local": "",
           "fonte": "https://www.saopaulofc.net/"
         }
       ],

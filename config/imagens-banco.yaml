@@ -1,6 +1,6 @@
 # Banco de imagens do Oeste em Pauta — registro de origem, autor e licença de cada foto.
 #
-# Só entram fotos de licença livre do Wikimedia Commons (domínio público, CC0, CC BY, CC BY-SA).
+# Só entram fotos de licença livre do Wikimedia Commons (domínio público, CC0, CC BY, CC BY-SA, "Attribution").
 # Para incluir uma foto: adicione um item com "origem" (página do arquivo no Commons), "temas",
 # "descricao" e, se for o caso, "cidade" ou o tema do clube (futebol-palmeiras...). Depois rode
 # o workflow "Banco de imagens": ele baixa a foto e preenche autor/licença sozinho.
@@ -19,16 +19,26 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:IBPA_8372_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_já_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_8372_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_j%C3%A1_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
   temas:
   - saude
   descricao: Painel de chamada de pacientes em pronto atendimento
-  recusada: 'licença não livre: Attribution'
-- origem: https://commons.wikimedia.org/wiki/File:IBPA_8383_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_já_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
+  arquivo: static/imagens/banco/saude/saude-ibpa-8372-pronto-atendimento-da-lomba-do-pinheiro-.jpg
+  autor: Cristine Rochol/PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_8383_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_j%C3%A1_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
   temas:
   - saude
   descricao: Pulseira de identificação de paciente
-  recusada: 'licença não livre: Attribution'
+  arquivo: static/imagens/banco/saude/saude-ibpa-8383-pronto-atendimento-da-lomba-do-pinheiro-.jpg
+  autor: Cristine Rochol/PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:UPA_Gama_-_Unidade_de_Pronto_Atendimento_Fachada.jpg
   temas:
   - saude
@@ -447,16 +457,26 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:IBPA_17909_-_Nesta_quinta-feira_(11),_os_caminhões_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_17909_-_Nesta_quinta-feira_(11),_os_caminh%C3%B5es_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
   temas:
   - ambiente
   descricao: Material reciclável separado em cooperativa
-  recusada: 'licença não livre: Attribution'
-- origem: https://commons.wikimedia.org/wiki/File:IBPA_17915_-_Nesta_quinta-feira_(11),_os_caminhões_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
+  arquivo: static/imagens/banco/ambiente/ambiente-ibpa-17909-nesta-quinta-feira-11-os-caminh-es-da-c.jpg
+  autor: Joel Vargas / PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_17915_-_Nesta_quinta-feira_(11),_os_caminh%C3%B5es_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
   temas:
   - ambiente
   descricao: Caminhão da coleta seletiva
-  recusada: 'licença não livre: Attribution'
+  arquivo: static/imagens/banco/ambiente/ambiente-ibpa-17915-nesta-quinta-feira-11-os-caminh-es-da-c.jpg
+  autor: Joel Vargas / PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:2%C2%B0_Passeio_Cicl%C3%ADstico_da_Avia%C3%A7%C3%A3o_Naval_em_comemora%C3%A7%C3%A3o_aos_seus_108_anos_-_2024_(53918662829).jpg
   temas:
   - esporte
@@ -560,16 +580,26 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:IBPA_6419_-_Ação_do_PROCON_no_Aeroporto_-_2017-07-28_-_Divulgação-PMPA.jpg
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_6419_-_A%C3%A7%C3%A3o_do_PROCON_no_Aeroporto_-_2017-07-28_-_Divulga%C3%A7%C3%A3o-PMPA.jpg
   temas:
   - consumidor
   descricao: Fiscais do Procon em ação
-  recusada: 'licença não livre: Attribution'
-- origem: https://commons.wikimedia.org/wiki/File:IBPA_2899_-_Procon_Móvel_-_-_2017-03-20_-_Eduardo_Beleske-PMPA.jpg
+  arquivo: static/imagens/banco/consumidor/consumidor-ibpa-6419-a-o-do-procon-no-aeroporto-2017-07-28-di.jpg
+  autor: Divulgação / PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_2899_-_Procon_M%C3%B3vel_-_-_2017-03-20_-_Eduardo_Beleske-PMPA.jpg
   temas:
   - consumidor
   descricao: Procon móvel
-  recusada: 'licença não livre: Attribution'
+  arquivo: static/imagens/banco/consumidor/consumidor-ibpa-2899-procon-m-vel-2017-03-20-eduardo-beleske-.jpg
+  autor: Eduardo Beleske / PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Downtown_Alphaville_from_Barueri_Shopping.jpg
   temas:
   - cidade
@@ -1660,17 +1690,32 @@ imagens:
   temas:
   - defesa-civil
   descricao: Viaturas da Defesa Civil
-  recusada: 'licença não livre: Attribution'
+  arquivo: static/imagens/banco/defesa-civil/defesa-civil-ibpa-133617-porto-alegre-rs-brasil-a-prefeitura-an.jpg
+  autor: Cesar Lopes / PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_133618_-_Porto_Alegre,_RS,_Brasil_-_A_Prefeitura_antecipou_para_-_2024-05-02_-_Cesar_Lopes-PMPA.JPG
   temas:
   - defesa-civil
   descricao: Frota de viaturas da Defesa Civil
-  recusada: 'licença não livre: Attribution'
-- origem: https://commons.wikimedia.org/wiki/File:IBPA_134116_-_Resgate_dos_moradores_dos_bairros_Humaitá_e_Sarandi_no_Viaduto_-_2024-05-05_-_Giulian_Serafim-PMPA.jpg
+  arquivo: static/imagens/banco/defesa-civil/defesa-civil-ibpa-133618-porto-alegre-rs-brasil-a-prefeitura-an.jpg
+  autor: Cesar Lopes / PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_134116_-_Resgate_dos_moradores_dos_bairros_Humait%C3%A1_e_Sarandi_no_Viaduto_-_2024-05-05_-_Giulian_Serafim-PMPA.jpg
   temas:
   - defesa-civil
   descricao: Resgate em rua alagada
-  recusada: 'licença não livre: Attribution'
+  arquivo: static/imagens/banco/defesa-civil/defesa-civil-ibpa-134116-resgate-dos-moradores-dos-bairros-huma.jpg
+  autor: Giulian Serafim / PMPA
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Fachada_principal_da_Escola_Estadual_Amadeu_Amaral.jpg
   temas:
   - educacao
@@ -1821,7 +1866,12 @@ imagens:
   temas:
   - saude
   descricao: Fachada de hospital
-  recusada: 'licença não livre: Attribution'
+  arquivo: static/imagens/banco/saude/saude-fachada-do-hospital-nossa-senhora-auxiliadora-cara.jpg
+  autor: Frazoni
+  licenca: Attribution
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Bandeir%C3%A3o_da_Torcida_Camisa_12_-_Corinthians.jpg
   temas:
   - futebol-corinthians

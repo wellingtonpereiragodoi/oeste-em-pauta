@@ -710,6 +710,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-705057.jpg
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(1).jpg
   temas:
   - cidade
@@ -720,6 +721,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-4587a0.jpg
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(7).jpg
   temas:
   - cidade
@@ -730,6 +732,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-a41a98.jpg
 - origem: https://commons.wikimedia.org/wiki/File:Osasco_municipio.jpg
   temas:
   - cidade
@@ -1450,6 +1453,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/transito/transito-bus-to-s-o-bernardo-do-campo-from-congon-9373ab.jpg
 - origem: https://commons.wikimedia.org/wiki/File:Bus_to_s%C3%A3o_bernardo_do_campo_from_congonhas_airport,_s%C3%A3o_paulo_._050ex1_2.jpg
   temas:
   - transito
@@ -1459,6 +1463,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/transito/transito-bus-to-s-o-bernardo-do-campo-from-congon-dbba7d.jpg
 - origem: https://commons.wikimedia.org/wiki/File:Passaro_Marrom_-_92.612_-_Flickr_-_Rafael_Delazari.jpg
   temas:
   - transito
@@ -1803,6 +1808,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/ambiente/barueri-2017-06-07-amplia-o-da-ete-barueri-proje-69580b.jpg
 - origem: https://commons.wikimedia.org/wiki/File:(2017.06.07)_Amplia%C3%A7%C3%A3o_da_ETE_Barueri_Projeto_Tiet%C3%AA_(34775438820).jpg
   temas:
   - ambiente
@@ -1813,6 +1819,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/ambiente/barueri-2017-06-07-amplia-o-da-ete-barueri-proje-a68c03.jpg
 - origem: https://commons.wikimedia.org/wiki/File:(2020.03.26)_Limpeza_Do_Piscin%C3%A3o_Barueri_Mirim_-_Vit%C3%A1polis_Elvira_(49701988676).jpg
   temas:
   - obras
@@ -1823,6 +1830,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/obras/barueri-2020-03-26-limpeza-do-piscin-o-barueri-m-39eb33.jpg
 - origem: https://commons.wikimedia.org/wiki/File:(2020.03.26)_Limpeza_Do_Piscin%C3%A3o_Barueri_Mirim_-_Vit%C3%A1polis_Elvira_(49702305957).jpg
   temas:
   - obras
@@ -1833,6 +1841,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  arquivo: static/imagens/banco/obras/barueri-2020-03-26-limpeza-do-piscin-o-barueri-m-a5848f.jpg
 - origem: https://commons.wikimedia.org/wiki/File:Conjunto_habitacional_popular_-_CDHU_-_S%C3%A3o_Paulo,_Brasil.jpg
   temas:
   - habitacao

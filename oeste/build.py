@@ -202,7 +202,7 @@ def construir() -> int:
             continue
         try:
             foto = next((n["imagem"] for n in p["noticias"] if (n.get("imagem") or {}).get("tipo") == "banco"), None)
-            arq = cartao.gerar(SAIDA / "static" / "og" / f"{p['slug']}.jpg", p["titulo"], p["data_curta"], foto)
+            arq = cartao.gerar(SAIDA / "static" / "og" / f"{p['slug']}.jpg", p["data"], foto)
             versao_og = hashlib.sha1(arq.read_bytes()).hexdigest()[:10]
             p["og_imagem"] = social.url_absoluta(site, f"static/og/{p['slug']}.jpg?v={versao_og}")
             p["og_arquivo"] = arq

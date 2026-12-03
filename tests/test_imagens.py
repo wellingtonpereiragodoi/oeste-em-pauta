@@ -128,3 +128,9 @@ def test_banco_recusa_licenca_nao_livre():
     for fechada in ("CC BY-NC 2.0", "CC BY-ND 4.0", "All rights reserved", "Fair use", "Attribution-NonCommercial"):
         assert not banco_imagens.LIVRES.search(fechada), fechada
     assert banco_imagens.titulo_do_arquivo("https://commons.wikimedia.org/wiki/File:Upa_(4387655306).jpg") == "File:Upa (4387655306).jpg"
+
+
+def test_banco_nomes_diferentes_para_fotos_da_mesma_serie():
+    a = banco_imagens.nome_arquivo({"origem": "https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(1).jpg", "temas": ["cidade"], "cidade": "Barueri"})
+    b = banco_imagens.nome_arquivo({"origem": "https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(2).jpg", "temas": ["cidade"], "cidade": "Barueri"})
+    assert a != b and a.startswith("static/imagens/banco/cidade/barueri-")

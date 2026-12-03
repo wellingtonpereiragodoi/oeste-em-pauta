@@ -705,7 +705,6 @@ imagens:
   - cidade
   cidade: Barueri
   descricao: Avenida em Alphaville
-  arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-panoramio-.jpg
   autor: Gervacio Rosales
   licenca: CC BY 3.0
   licenca_url: https://creativecommons.org/licenses/by/3.0
@@ -716,7 +715,6 @@ imagens:
   - cidade
   cidade: Barueri
   descricao: Calçada arborizada em Alphaville
-  arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-panoramio-.jpg
   autor: Gervacio Rosales
   licenca: CC BY 3.0
   licenca_url: https://creativecommons.org/licenses/by/3.0
@@ -727,7 +725,6 @@ imagens:
   - cidade
   cidade: Barueri
   descricao: Rua de Alphaville
-  arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-panoramio-.jpg
   autor: Gervacio Rosales
   licenca: CC BY 3.0
   licenca_url: https://creativecommons.org/licenses/by/3.0
@@ -1448,7 +1445,6 @@ imagens:
   temas:
   - transito
   descricao: Ônibus intermunicipal da EMTU
-  arquivo: static/imagens/banco/transito/transito-bus-to-s-o-bernardo-do-campo-from-congonhas-airpor.jpg
   autor: Tgasrio
   licenca: CC0
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
@@ -1458,7 +1454,6 @@ imagens:
   temas:
   - transito
   descricao: Micro-ônibus intermunicipal da EMTU
-  arquivo: static/imagens/banco/transito/transito-bus-to-s-o-bernardo-do-campo-from-congonhas-airpor.jpg
   autor: Tgasrio
   licenca: CC0
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
@@ -1803,7 +1798,6 @@ imagens:
   - ambiente
   cidade: Barueri
   descricao: Estação de tratamento de esgoto em Barueri
-  arquivo: static/imagens/banco/ambiente/barueri-2017-06-07-amplia-o-da-ete-barueri-projeto-tiet-34.jpg
   autor: Prefeitura de Itapevi from Itapevi, Brasil
   licenca: CC BY 2.0
   licenca_url: https://creativecommons.org/licenses/by/2.0
@@ -1814,7 +1808,6 @@ imagens:
   - ambiente
   cidade: Barueri
   descricao: Tanques da estação de tratamento de Barueri
-  arquivo: static/imagens/banco/ambiente/barueri-2017-06-07-amplia-o-da-ete-barueri-projeto-tiet-34.jpg
   autor: Prefeitura de Itapevi from Itapevi, Brasil
   licenca: CC BY 2.0
   licenca_url: https://creativecommons.org/licenses/by/2.0
@@ -1825,7 +1818,6 @@ imagens:
   - obras
   cidade: Barueri
   descricao: Limpeza de piscinão em Barueri
-  arquivo: static/imagens/banco/obras/barueri-2020-03-26-limpeza-do-piscin-o-barueri-mirim-vit-p.jpg
   autor: Prefeitura de Itapevi from Itapevi, Brasil
   licenca: CC BY 2.0
   licenca_url: https://creativecommons.org/licenses/by/2.0
@@ -1836,7 +1828,6 @@ imagens:
   - obras
   cidade: Barueri
   descricao: Máquina na limpeza de piscinão em Barueri
-  arquivo: static/imagens/banco/obras/barueri-2020-03-26-limpeza-do-piscin-o-barueri-mirim-vit-p.jpg
   autor: Prefeitura de Itapevi from Itapevi, Brasil
   licenca: CC BY 2.0
   licenca_url: https://creativecommons.org/licenses/by/2.0

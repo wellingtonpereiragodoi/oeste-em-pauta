@@ -13,6 +13,7 @@ Roda no GitHub Actions (workflow "Banco de imagens"); a rede do Claude na nuvem 
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import io
 import re
@@ -82,8 +83,11 @@ def recortar(conteudo: bytes, foco: float = 0.5) -> Image.Image:
 def nome_arquivo(item: dict) -> str:
     base = item.get("cidade") or item["temas"][0]
     pasta = item["temas"][0]
-    slug = re.sub(r"[^a-z0-9]+", "-", titulo_do_arquivo(item["origem"])[5:].lower()).strip("-")[:50]
-    return f"static/imagens/banco/{pasta}/{re.sub(r'[^a-z0-9]+', '-', base.lower())}-{slug}.jpg"
+    titulo = titulo_do_arquivo(item["origem"])
+    slug = re.sub(r"[^a-z0-9]+", "-", titulo[5:].lower()).strip("-")[:40].strip("-")
+    # o código no fim evita que arquivos de nome parecido (fotos da mesma série) se sobrescrevam
+    codigo = hashlib.sha1(titulo.encode()).hexdigest()[:6]
+    return f"static/imagens/banco/{pasta}/{re.sub(r'[^a-z0-9]+', '-', base.lower())}-{slug}-{codigo}.jpg"
 
 
 def atualizar(todas: bool = False) -> int:

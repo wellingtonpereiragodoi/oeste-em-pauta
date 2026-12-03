@@ -19,6 +19,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_8372_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_j%C3%A1_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
   temas:
   - saude
@@ -29,6 +30,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_8383_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_j%C3%A1_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
   temas:
   - saude
@@ -39,6 +41,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:UPA_Gama_-_Unidade_de_Pronto_Atendimento_Fachada.jpg
   temas:
   - saude
@@ -49,6 +52,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Unidade_B%C3%A1sica_de_Sa%C3%BAde_Jos%C3%A9_Vicente_Soares_Filho.jpg
   temas:
   - saude
@@ -59,6 +63,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Unidade_B%C3%A1sica_de_Sa%C3%BAde_Jos%C3%A9_Vicente_Soares_Filho_4.jpg
   temas:
   - saude
@@ -69,16 +74,18 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Unidade_B%C3%A1sica_de_Sa%C3%BAde_Jardim_Panor%C3%A2mico.JPG
   temas:
   - saude
   descricao: Unidade Básica de Saúde de bairro
   arquivo: static/imagens/banco/saude/saude-unidade-b-sica-de-sa-de-jardim-panor-mico-jpg.jpg
-  autor: Paulo RS Menezes
+  autor: Paulo rsmenezes
   licenca: CC BY-SA 3.0 br
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0/br/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: Paulo RS Menezes
 - origem: https://commons.wikimedia.org/wiki/File:Campanha_de_Vacina%C3%A7%C3%A3o_MCTIC_(49938241263).jpg
   temas:
   - saude
@@ -89,6 +96,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Campanha_de_Vacina%C3%A7%C3%A3o_MCTIC_(49938242278).jpg
   temas:
   - saude
@@ -99,6 +107,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Campanha_de_Vacina%C3%A7%C3%A3o_MCTIC_(49939056052).jpg
   temas:
   - saude
@@ -109,6 +118,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:SAMU_de_Campo_Maior,_Piau%C3%AD.JPG
   temas:
   - saude
@@ -119,6 +129,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Unidade_de_Suporte_Avan%C3%A7ado_SAMU_Catanduva_nova_vers%C3%A3o.jpg
   temas:
   - saude
@@ -129,6 +140,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Visita_%C3%A0_FATEC_e_ETEC_de_Guarulhos_(43729703955).jpg
   temas:
   - cursos
@@ -139,6 +151,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Visita_%C3%A0_FATEC_e_ETEC_de_Guarulhos_(44588774042).jpg
   temas:
   - cursos
@@ -150,6 +163,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Visita_%C3%A0_FATEC_e_ETEC_de_Guarulhos_(44588772432).jpg
   temas:
   - cursos
@@ -160,6 +174,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Visita_%C3%A0_FATEC_e_ETEC_de_Guarulhos_(43729700785).jpg
   temas:
   - cursos
@@ -170,6 +185,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Visita_%C3%A0_FATEC_e_ETEC_de_Guarulhos_(44588779432).jpg
   temas:
   - cursos
@@ -181,6 +197,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Carteira_de_trabalho_de_2003.jpg
   temas:
   - empregos
@@ -191,6 +208,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:A_Consolida%C3%A7%C3%A3o_das_Leis_do_Trabalho_e_a_garantia_de_direitos_trabalhistas_mediante_a_Carteira_de_Trabalho.png
   temas:
   - empregos
@@ -201,6 +219,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Imagem_aerea_Rodovia_Castelo_Branco_com_transito.jpg
   temas:
   - transito
@@ -211,6 +230,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:RODOVIA_CASTELO_BRANCO_BAIRRO_PINHAL_BOITUVA-SP_-_panoramio.jpg
   temas:
   - transito
@@ -221,6 +241,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: James Martins
 - origem: https://commons.wikimedia.org/wiki/File:Rodovia_Raposo_Tavares.jpg
   temas:
   - transito
@@ -231,6 +252,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.5/br/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Raposo_Tavares_SP-270_-_021206_REFON.jpg
   temas:
   - transito
@@ -241,6 +263,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.5
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Rod._Raposo_Tavares,_km_76_-_Alum%C3%ADnio_SP_(5224994086).jpg
   temas:
   - transito
@@ -251,6 +274,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:T%C3%BAnel_no_Rodoanel_M%C3%A1rio_Covas_-_panoramio.jpg
   temas:
   - transito
@@ -261,6 +285,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: enioprado
 - origem: https://commons.wikimedia.org/wiki/File:Rodoanel_Mario_Covas6.JPG
   temas:
   - transito
@@ -272,6 +297,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Rodoanel_Mario_Covas7.JPG
   temas:
   - transito
@@ -282,6 +308,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Rodoanel_Mario_Covas3.JPG
   temas:
   - transito
@@ -292,6 +319,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Linha_8_da_CPTM_01.jpg
   temas:
   - transito
@@ -302,6 +330,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Quermesse_da_Par%C3%B3quia_S%C3%A3o_Paulo_da_Cruz_-_Igreja_do_Calv%C3%A1rio_2023.jpg
   temas:
   - eventos
@@ -312,6 +341,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Bandeirinhas_-_Quermesse_da_Par%C3%B3quia_S%C3%A3o_Paulo_da_Cruz_-_Igreja_do_Calv%C3%A1rio_2023.jpg
   temas:
   - eventos
@@ -322,6 +352,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Urna_eletr%C3%B4nica_brasileira_UE2020.jpg
   temas:
   - politica
@@ -332,6 +363,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Brazilian_DRE_voting_machine_for_2022_elections.jpg
   temas:
   - politica
@@ -342,6 +374,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Urna_Eletr%C3%B4nica_Brasileira.jpg
   temas:
   - politica
@@ -352,6 +385,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Parque_Municipal_Joaquim_Amaral_Amando_de_Barros,_Botucatu,_S%C3%A3o_Paulo,_Brasil.jpg
   temas:
   - ambiente
@@ -362,6 +396,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Lago-municipal-casa-papai-noel-parque.jpg
   temas:
   - ambiente
@@ -372,6 +407,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Lago-municipal.jpg
   temas:
   - ambiente
@@ -382,6 +418,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Outra_vista_do_lago_-_panoramio.jpg
   temas:
   - ambiente
@@ -392,6 +429,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: rodrigodemarque
 - origem: https://commons.wikimedia.org/wiki/File:Rio_Tiet%C3%AA_-_Estrada_p-_Aparecidinha_-_panoramio.jpg
   temas:
   - ambiente
@@ -402,6 +440,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: itoninho
 - origem: https://commons.wikimedia.org/wiki/File:Rio_Tiet%C3%AA_-_Vis%C3%A3o_da_Estrada_p-_Aparecidinha_-_panoramio.jpg
   temas:
   - ambiente
@@ -412,6 +451,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: itoninho
 - origem: https://commons.wikimedia.org/wiki/File:Rio_Tiet%C3%AA_em_Pirapora_do_Bom_Jesus._-_panoramio.jpg
   temas:
   - cidade
@@ -424,6 +464,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: joao batista Shimoto
 - origem: https://commons.wikimedia.org/wiki/File:Barragem_de_Pirapora_do_Bom_Jesus.jpg
   temas:
   - cidade
@@ -435,6 +476,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Rio_Tiet%C3%AA_que_passa_por_Pirapora._-_panoramio.jpg
   temas:
   - cidade
@@ -446,6 +488,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: joao batista Shimoto
 - origem: https://commons.wikimedia.org/wiki/File:Rio_Tiet%C3%AA_-_panoramio.jpg
   temas:
   - cidade
@@ -457,6 +500,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: BêS
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_17909_-_Nesta_quinta-feira_(11),_os_caminh%C3%B5es_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
   temas:
   - ambiente
@@ -467,6 +511,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_17915_-_Nesta_quinta-feira_(11),_os_caminh%C3%B5es_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
   temas:
   - ambiente
@@ -477,6 +522,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:2%C2%B0_Passeio_Cicl%C3%ADstico_da_Avia%C3%A7%C3%A3o_Naval_em_comemora%C3%A7%C3%A3o_aos_seus_108_anos_-_2024_(53918662829).jpg
   temas:
   - esporte
@@ -487,6 +533,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Corrida_S%C3%A3o_Silvestre_2012.jpg
   temas:
   - esporte
@@ -497,6 +544,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:94%C2%AA_Corrida_Internacional_de_S%C3%A3o_Silvestre_2018_(46689199272).jpg
   temas:
   - esporte
@@ -507,6 +555,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Gin%C3%A1sio_Poliesportivo_da_Parangaba_02.jpg
   temas:
   - esporte
@@ -517,6 +566,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Gin%C3%A1sio_Poliesportivo_SBC.jpg
   temas:
   - esporte
@@ -527,6 +577,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_Sabar%C3%A1_-_palco.jpg
   temas:
   - cultura
@@ -538,6 +589,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Palco_do_Teatro_Arthur_Azevedo.jpg
   temas:
   - cultura
@@ -549,6 +601,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Plateia_e_palco_do_Teatro_Arthur_Azevedo.jpg
   temas:
   - cultura
@@ -560,6 +613,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Biblioteca_P%C3%BAblica_Retiro_in_Madrid,_Spain_01b.jpg
   temas:
   - cultura
@@ -570,6 +624,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Ablitas_-_Biblioteca_P%C3%BAblica_1.jpg
   temas:
   - cultura
@@ -580,6 +635,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_6419_-_A%C3%A7%C3%A3o_do_PROCON_no_Aeroporto_-_2017-07-28_-_Divulga%C3%A7%C3%A3o-PMPA.jpg
   temas:
   - consumidor
@@ -590,6 +646,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_2899_-_Procon_M%C3%B3vel_-_-_2017-03-20_-_Eduardo_Beleske-PMPA.jpg
   temas:
   - consumidor
@@ -600,6 +657,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Downtown_Alphaville_from_Barueri_Shopping.jpg
   temas:
   - cidade
@@ -611,6 +669,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Barueri_S%C3%A3o_Paulo.JPG
   temas:
   - cidade
@@ -622,6 +681,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Barueri_atlantica.jpg
   temas:
   - cidade
@@ -634,6 +694,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Barueri_sao_paulo_20180303_155802.jpg
   temas:
   - cidade
@@ -645,6 +706,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Barueri_sao_paulo_20180303_160147.jpg
   temas:
   - cidade
@@ -656,6 +718,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Barueri_sao_paulo_20180303_153338.jpg
   temas:
   - cidade
@@ -667,6 +730,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Barueri_SP.jpg
   temas:
   - cidade
@@ -678,6 +742,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Barueri.JPG
   temas:
   - cidade
@@ -689,6 +754,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Skyline.jpg
   temas:
   - cidade
@@ -700,6 +766,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(2).jpg
   temas:
   - cidade
@@ -711,6 +778,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-705057.jpg
+  atribuicao: Gervacio Rosales
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(1).jpg
   temas:
   - cidade
@@ -722,6 +790,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-4587a0.jpg
+  atribuicao: Gervacio Rosales
 - origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(7).jpg
   temas:
   - cidade
@@ -733,6 +802,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/cidade/barueri-alphaville-industrial-barueri-sp-brazil-a41a98.jpg
+  atribuicao: Gervacio Rosales
 - origem: https://commons.wikimedia.org/wiki/File:Osasco_municipio.jpg
   temas:
   - cidade
@@ -744,6 +814,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Caio_Badner_-_Osasco.JPG
   temas:
   - cidade
@@ -755,6 +826,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Arco_de_Osasco_-_Natal.jpg
   temas:
   - natal
@@ -766,6 +838,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Osasco,_S%C3%A3o_Paulo,_Brazil_(8122072200).jpg
   temas:
   - cidade
@@ -777,6 +850,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Osasco,_S%C3%A3o_Paulo,_Brazil_(8122059825).jpg
   temas:
   - cidade
@@ -788,6 +862,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Osasco,_S%C3%A3o_Paulo,_Brazil_(8122053849).jpg
   temas:
   - cidade
@@ -799,6 +874,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Borbolet%C3%A1rio_de_Osasco_-_panoramio.jpg
   temas:
   - cidade
@@ -811,6 +887,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: BêS
 - origem: https://commons.wikimedia.org/wiki/File:CarapicuibaCentro.jpg
   temas:
   - cidade
@@ -822,6 +899,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Parque_dos_Paturis-_Carapicu%C3%ADba_(2018).jpg
   temas:
   - cidade
@@ -834,6 +912,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:PlazaShoppingCarapicuiba.jpg
   temas:
   - cidade
@@ -845,6 +924,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:(2021.07.09)_Panor%C3%A2micas_da_Cidade,_Pr%C3%A9dio_da_Prefeitura_de_Itapevi_e_arredores_(51299927844).jpg
   temas:
   - cidade
@@ -856,6 +936,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Centro_de_Itapevi.jpg
   temas:
   - cidade
@@ -867,6 +948,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:2023-04-28_Paix%C3%A3o_de_Cristo_em_Itapevi_36.jpg
   temas:
   - eventos
@@ -878,6 +960,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Parque_Jandira_1.JPG
   temas:
   - natal
@@ -889,6 +972,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Parque_Jandira_4.JPG
   temas:
   - natal
@@ -900,6 +984,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Estacion_jandira.jpg
   temas:
   - cidade
@@ -912,6 +997,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Templo_budista_Zu_Lai,_em_Cotia,_Estado_de_S%C3%A3o_Paulo,_Brasil.jpg
   temas:
   - cidade
@@ -923,6 +1009,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Centro_de_Cotia_02.jpg
   temas:
   - cidade
@@ -934,17 +1021,19 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Vista_de_Cotia.JPG
   temas:
   - cidade
   cidade: Cotia
   descricao: Vista de Cotia
   arquivo: static/imagens/banco/cidade/cotia-vista-de-cotia-jpg.jpg
-  autor: Victor de Andrade Lopes
+  autor: Victor Lopes
   licenca: CC BY-SA 3.0
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: Victor de Andrade Lopes
 - origem: https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_da_Matriz,_Cotia_04.jpg
   temas:
   - cidade
@@ -956,6 +1045,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:C%C3%A2mara_Municipal_de_Cotia_01.jpg
   temas:
   - politica
@@ -967,6 +1057,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Igreja_de_Nossa_Senhora_do_Monte_Serrate,_Cotia_03.jpg
   temas:
   - cidade
@@ -978,6 +1069,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Jordan%C3%A9sia-Cajamar-SP.jpg
   temas:
   - cidade
@@ -989,6 +1081,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Fazenda_Japiap%C3%A9,_Cajamar._-_panoramio.jpg
   temas:
   - cidade
@@ -1000,6 +1093,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: joao batista Shimoto
 - origem: https://commons.wikimedia.org/wiki/File:Restaurante_Japiap%C3%A9,_Cajamar._-_panoramio.jpg
   temas:
   - cidade
@@ -1011,6 +1105,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: joao batista Shimoto
 - origem: https://commons.wikimedia.org/wiki/File:Estrada_dos_romeiros,_regi%C3%A3o_de_Cajamar._-_panoramio.jpg
   temas:
   - cidade
@@ -1022,6 +1117,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: joao batista Shimoto
 - origem: https://commons.wikimedia.org/wiki/File:Logistica-cajamar.jpg
   temas:
   - cidade
@@ -1034,6 +1130,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Portal_dos_Ip%C3%AAs_Cajamar_2021.jpg
   temas:
   - cidade
@@ -1045,6 +1142,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Centro_de_Santana_de_Parna%C3%ADba_05.jpg
   temas:
   - cidade
@@ -1056,6 +1154,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Centro_de_Santana_de_Parna%C3%ADba_02.jpg
   temas:
   - cidade
@@ -1067,6 +1166,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Centro_de_Santana_de_Parna%C3%ADba_17.jpg
   temas:
   - cidade
@@ -1283,6 +1383,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Morumbi,_2018.jpg
   temas:
   - futebol-sao-paulo
@@ -1293,6 +1394,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Estadio_Morumbi_2014.jpg
   temas:
   - futebol-sao-paulo
@@ -1303,6 +1405,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_C%C3%ADcero_Pompeu_de_Toledo_(Est%C3%A1dio_do_Morumbi)Jo%C3%A3o_Batista_Vilanova_Artigas_(5878448046).jpg
   temas:
   - futebol-sao-paulo
@@ -1313,6 +1416,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Vila_Belmiro_pre-match_Santos_vs_Gr%C3%AAmio_2021.jpg
   temas:
   - futebol-santos
@@ -1323,6 +1427,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Urbano_Caldeira_(Vila_Belmiro)_-_vista_interna.jpg
   temas:
   - futebol-santos
@@ -1333,6 +1438,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Urbano_Caldeira_-_Vila_Belmiro.jpg
   temas:
   - futebol-santos
@@ -1343,6 +1449,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Vila_Belmiro._-_panoramio.jpg
   temas:
   - futebol-santos
@@ -1353,6 +1460,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: enioprado
 - origem: https://commons.wikimedia.org/wiki/File:Patinhas_esteve_aqui_-_Vila_Belmiro_8_-_panoramio.jpg
   temas:
   - futebol-santos
@@ -1363,6 +1471,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: Renato Patinhas
 - origem: https://commons.wikimedia.org/wiki/File:Memorial_das_Conquistas_-_Santos_Futebol_Clube_46.jpg
   temas:
   - futebol-santos
@@ -1373,6 +1482,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Young_Man_on_a_Job_Interview_(26931177139).jpg
   temas:
   - empregos
@@ -1383,6 +1493,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Young_Woman_in_an_Interview.jpg
   temas:
   - empregos
@@ -1393,6 +1504,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Young_Man_in_a_Interview.jpg
   temas:
   - empregos
@@ -1403,6 +1515,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Job_Fair_in_Sofia_-_2015.jpg
   temas:
   - empregos
@@ -1413,6 +1526,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Road_Paving_Work.jpg
   temas:
   - obras
@@ -1423,6 +1537,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Traffic_signs_during_re-paving_of_a_road_in_Brastad.jpg
   temas:
   - obras
@@ -1434,6 +1549,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:CAIO_Induscar_Millennium_II_MB_O500MA_-_Samba%C3%ADba_Transportes_Urbanos_-_SP_-_2_1551.jpg
   temas:
   - transito
@@ -1444,6 +1560,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Bus_to_s%C3%A3o_bernardo_do_campo_from_congonhas_airport,_s%C3%A3o_paulo_._050ex1.jpg
   temas:
   - transito
@@ -1454,6 +1571,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/transito/transito-bus-to-s-o-bernardo-do-campo-from-congon-9373ab.jpg
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Bus_to_s%C3%A3o_bernardo_do_campo_from_congonhas_airport,_s%C3%A3o_paulo_._050ex1_2.jpg
   temas:
   - transito
@@ -1464,6 +1582,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/transito/transito-bus-to-s-o-bernardo-do-campo-from-congon-dbba7d.jpg
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Passaro_Marrom_-_92.612_-_Flickr_-_Rafael_Delazari.jpg
   temas:
   - transito
@@ -1474,6 +1593,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:%C3%81rvore_de_Natal_da_Lagoa_(2).jpg
   temas:
   - natal
@@ -1484,6 +1604,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Caetit%C3%A9_Cathedral_Christmas_lights_2022.jpg
   temas:
   - natal
@@ -1494,6 +1615,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Ilumina%C3%A7%C3%A3o_de_natal_em_Andrel%C3%A2ndia_(2).jpg
   temas:
   - natal
@@ -1504,6 +1626,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Arvore-natalina-001.jpg
   temas:
   - natal
@@ -1514,6 +1637,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Ilumina%C3%A7%C3%A3o_de_natal_em_Andrel%C3%A2ndia_(4).jpg
   temas:
   - natal
@@ -1524,6 +1648,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Ilumina%C3%A7%C3%A3o_de_natal_em_Andrel%C3%A2ndia_(3).jpg
   temas:
   - natal
@@ -1534,6 +1659,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Ilumina%C3%A7%C3%A3o_de_natal_em_Andrel%C3%A2ndia.jpg
   temas:
   - natal
@@ -1544,6 +1670,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Beach-Please-2022-crowd-stage-lights-night-performance.jpg
   temas:
   - eventos
@@ -1554,6 +1681,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:A_large_crowd_enjoys_a_music_concert_illuminated_by_colorful_lights_and_a_stunning_stage_display.jpg
   temas:
   - eventos
@@ -1564,6 +1692,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:DSC_6184_A_large_crowd_gathers_on_the_beachfront_at_night_colorful_stage_lights_and_city_high-rises_glowing_in_the_background_as_people_enjoy_an_outdoor_concert_or_festival.jpg
   temas:
   - eventos
@@ -1574,6 +1703,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Enjoying_a_live_rock_concert_at_an_outdoor_venue_with_vibrant_lights_and_enthusiastic_fans.jpg
   temas:
   - eventos
@@ -1584,6 +1714,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Sala_de_Exibi%C3%A7%C3%A3o_CMM.jpg
   temas:
   - eventos
@@ -1595,6 +1726,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Cinemark_Salvador_Shopping_Sala_XD_04.jpg
   temas:
   - eventos
@@ -1606,6 +1738,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:C%C3%A3o_vira-lata_adotado_passeando_na_pra%C3%A7a.jpg
   temas:
   - animais
@@ -1616,6 +1749,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Vira-lata_Social-anal%C3%B3gico_(3084200705).jpg
   temas:
   - animais
@@ -1626,6 +1760,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Caramelo_dog_59.jpg
   temas:
   - animais
@@ -1636,6 +1771,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Filhotes_de_Cachorro_Sem_Ra%C3%A7a_Definida.jpg
   temas:
   - animais
@@ -1646,6 +1782,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Brazilian_Mongrel_Gog.jpg
   temas:
   - animais
@@ -1656,6 +1793,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg
   temas:
   - animais
@@ -1666,6 +1804,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog_with_a_stethoscope._(51687314898).jpg
   temas:
   - animais
@@ -1676,6 +1815,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Defesa_Civil_combate_inc%C3%AAndio_em_S%C3%A3o_Paulo_(50326766292).jpg
   temas:
   - defesa-civil
@@ -1686,6 +1826,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_133617_-_Porto_Alegre,_RS,_Brasil_-_A_Prefeitura_antecipou_para_-_2024-05-02_-_Cesar_Lopes-PMPA.JPG
   temas:
   - defesa-civil
@@ -1696,6 +1837,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:IBPA_133618_-_Porto_Alegre,_RS,_Brasil_-_A_Prefeitura_antecipou_para_-_2024-05-02_-_Cesar_Lopes-PMPA.JPG
   temas:
   - defesa-civil
@@ -1706,6 +1848,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Fachada_principal_da_Escola_Estadual_Amadeu_Amaral.jpg
   temas:
   - educacao
@@ -1716,6 +1859,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Fachada_lateral_da_Escola_Estadual_Amadeu_Amaral.jpg
   temas:
   - educacao
@@ -1726,6 +1870,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Escola_Estadual_Capistrano_de_Abreu_(fachada).jpg
   temas:
   - educacao
@@ -1736,6 +1881,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Escola_Estadual_Rodrigues_Alves_02.jpg
   temas:
   - educacao
@@ -1746,6 +1892,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Escola_Estadual_Rodrigues_Alves_01.jpg
   temas:
   - educacao
@@ -1756,6 +1903,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Detalhes_da_fachada_principal_da_E.E._Amadeu_Amaral.jpg
   temas:
   - educacao
@@ -1766,6 +1914,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Centro_de_Eventos_de_Barueri_01.jpg
   temas:
   - eventos
@@ -1777,6 +1926,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Centro_de_Eventos_de_Barueri_02.jpg
   temas:
   - cidade
@@ -1788,6 +1938,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:(2017.06.07)_Amplia%C3%A7%C3%A3o_da_ETE_Barueri_Projeto_Tiet%C3%AA_(34316906604).jpg
   temas:
   - saneamento
@@ -1799,6 +1950,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/ambiente/barueri-2017-06-07-amplia-o-da-ete-barueri-proje-69580b.jpg
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:(2017.06.07)_Amplia%C3%A7%C3%A3o_da_ETE_Barueri_Projeto_Tiet%C3%AA_(34775438820).jpg
   temas:
   - saneamento
@@ -1810,6 +1962,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/ambiente/barueri-2017-06-07-amplia-o-da-ete-barueri-proje-a68c03.jpg
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:(2020.03.26)_Limpeza_Do_Piscin%C3%A3o_Barueri_Mirim_-_Vit%C3%A1polis_Elvira_(49701988676).jpg
   temas:
   - obras
@@ -1821,6 +1974,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/obras/barueri-2020-03-26-limpeza-do-piscin-o-barueri-m-39eb33.jpg
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:(2020.03.26)_Limpeza_Do_Piscin%C3%A3o_Barueri_Mirim_-_Vit%C3%A1polis_Elvira_(49702305957).jpg
   temas:
   - obras
@@ -1832,6 +1986,7 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   arquivo: static/imagens/banco/obras/barueri-2020-03-26-limpeza-do-piscin-o-barueri-m-a5848f.jpg
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Conjunto_habitacional_popular_-_CDHU_-_S%C3%A3o_Paulo,_Brasil.jpg
   temas:
   - habitacao
@@ -1842,6 +1997,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Fachada_Hospital_Paulistano.jpg
   temas:
   - saude
@@ -1852,6 +2008,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Fachada_do_Hospital_Nossa_Senhora_Auxiliadora,_Caratinga_MG.jpg
   temas:
   - saude
@@ -1862,6 +2019,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Bandeir%C3%A3o_da_Torcida_Camisa_12_-_Corinthians.jpg
   temas:
   - futebol-corinthians
@@ -1872,6 +2030,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Torcida_Organizada_(17181074509).jpg
   temas:
   - futebol-corinthians
@@ -1882,6 +2041,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Torcida_Corinthians_(17341332156).jpg
   temas:
   - futebol-corinthians
@@ -1892,6 +2052,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Torcida_do_Corinthians,_no_%C3%BAltimo_jogo_oficial_no_Est%C3%A1dio_do_Pacaembu..jpg
   temas:
   - futebol-corinthians
@@ -1902,6 +2063,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Academia_de_Futebol_da_S._E._Palmeiras.jpg
   temas:
   - futebol-palmeiras
@@ -1912,6 +2074,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Sao_paulo_and_america_de_cali_-_recopa_sudamericana_of_2006_-_01.jpg
   temas:
   - futebol-sao-paulo
@@ -1922,6 +2085,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Sao_paulo_e_atletico_paranaense_-_copa_libertadores_de_2005_-_01.jpg
   temas:
   - futebol-sao-paulo
@@ -1932,6 +2096,7 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Torcida_do_Santos_na_Vila_Belmiro_(44009435844).jpg
   temas:
   - futebol-santos
@@ -1942,6 +2107,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Torcida_do_Santos_na_Vila_Belmiro_(44726853001).jpg
   temas:
   - futebol-santos
@@ -1952,6 +2118,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Soccer_ball_on_grass.jpg
   temas:
   - futebol
@@ -1962,6 +2129,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Adidas_soccer_ball_on_a_grass_pitch_(Unsplash).jpg
   temas:
   - futebol
@@ -1972,6 +2140,7 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Soccer_Ball_(27181880724).jpg
   temas:
   - futebol
@@ -1982,6 +2151,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Soccer_Ball_(33246801238).jpg
   temas:
   - futebol
@@ -1992,6 +2162,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/2.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Line_of_shopping_carts.jpg
   temas:
   - consumidor
@@ -2002,6 +2173,7 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Xinyihua_shopping_cart.jpg
   temas:
   - consumidor
@@ -2012,3 +2184,4 @@ imagens:
   licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+  atribuicao: ''

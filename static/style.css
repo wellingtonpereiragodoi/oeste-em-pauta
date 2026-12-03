@@ -574,3 +574,26 @@ a.saiba-mais:focus-visible { outline: 2px solid var(--grafite); outline-offset: 
 .jogos-resultado a { font-weight: 700; color: var(--tinta); }
 .jogos-fonte { grid-column: 1 / -1; font-size: .78rem; color: var(--suave); margin: 4px 0 0; }
 .futebol-aviso { color: var(--suave); margin: 24px 0 40px; }
+
+/* foto do card (prefeitura liberada, banco de imagens livres ou arte padrão) */
+.card-foto {
+  position: relative; margin: -16px -18px 14px; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 9px 9px 0 0; background: var(--grafite);
+}
+.card-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-foto figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 5px; text-align: right;
+  font-size: .66rem; line-height: 1.35; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+}
+.card-foto figcaption a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); }
+.card-foto.sem-foto figcaption { display: none; }
+.futebol-clube .card .card-foto { margin-top: -16px; border-radius: 0; }
+
+/* página de créditos das imagens */
+.creditos-lista { list-style: none; padding: 0; display: grid; gap: 12px; }
+.creditos-lista li { display: flex; gap: 12px; align-items: flex-start; font-size: .85rem; }
+.creditos-lista img { flex: none; width: 120px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+.creditos-lista span { overflow-wrap: anywhere; }
+.creditos-lista li { border-left: 0; padding-left: 0; margin: 0; }
+/* foto da prefeitura: mostrada inteira, sem recorte (os termos de uso não permitem alterar a foto) */
+.card-foto-fonte img { object-fit: contain; }

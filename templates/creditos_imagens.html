@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Créditos das imagens · {{ site.nome }}{% endblock %}
+{% block descricao %}De onde vêm as fotos usadas no {{ site.nome }}: autores e licenças.{% endblock %}
+{% block conteudo %}
+<section class="cabeca-lista">
+  <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a> · Institucional</p>
+  <h1>Créditos das imagens</h1>
+</section>
+<div class="texto creditos">
+  <p>O {{ site.nome }} não copia fotos de jornais nem de outros sites de notícia. As imagens dos cards vêm de três lugares:</p>
+  <ol>
+    <li><strong>Fotos das prefeituras</strong>, quando a notícia é do site da própria prefeitura e o site permite a reprodução, sempre com o crédito “Foto: Prefeitura de …”.
+      {% if prefeituras %}Hoje: {{ prefeituras | join(", ") }}.{% else %}Por enquanto nenhuma prefeitura está liberada.{% endif %}</li>
+    <li><strong>Banco de imagens livres</strong>: fotos do Wikimedia Commons em domínio público ou licença Creative Commons (CC0, CC BY, CC BY-SA), usadas como
+      <em>imagem ilustrativa</em> do tema (saúde, educação, trânsito, futebol…). Elas não mostram o fato noticiado. Foram recortadas e reduzidas para o site.</li>
+    <li><strong>Arte da marca</strong> {{ site.nome }}, quando não há foto adequada.</li>
+  </ol>
+  <p>Autor ou dono de alguma imagem e quer corrigir o crédito ou pedir a retirada? Escreva para <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
+
+  {% if banco %}
+  <h2>Banco de imagens ({{ banco | length }} fotos)</h2>
+  <ul class="creditos-lista">
+    {% for i in banco | sort(attribute="arquivo") %}
+    <li><img src="{{ raiz }}{{ i.arquivo }}" alt="" loading="lazy" width="160" height="90">
+      <span><strong>{{ i.descricao }}</strong><br>
+      Foto: {{ i.autor }}{% if i.atribuicao and i.atribuicao != i.autor %} ({{ i.atribuicao }}){% endif %} · <a href="{{ i.origem }}" target="_blank" rel="noopener">{{ i.acervo or "Wikimedia Commons" }}</a> ·
+      {% if i.licenca_url %}<a href="{{ i.licenca_url }}" target="_blank" rel="noopener license">{{ i.licenca }}</a>{% else %}{{ i.licenca }}{% endif %}{% if i.alterada %} · {{ i.alterada }}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endblock %}

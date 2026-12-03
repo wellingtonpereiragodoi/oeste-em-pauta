@@ -46,8 +46,24 @@ def ler_rss(fonte: dict, conteudo: bytes, fuso) -> list[dict]:
         if e.get("published_parsed") or e.get("updated_parsed"):
             t = e.get("published_parsed") or e.get("updated_parsed")
             publicado = datetime(*t[:6], tzinfo=timezone.utc).astimezone(fuso)
-        itens.append({"titulo": titulo, "link": link, "resumo": resumo, "publicado": publicado})
+        itens.append({"titulo": titulo, "link": link, "resumo": resumo, "publicado": publicado,
+                      "imagem": imagem_do_rss(e, link)})
     return itens
+
+
+def imagem_do_rss(e, base: str) -> str:
+    """Foto de destaque do item do feed (media:content, enclosure ou 1ª imagem do conteúdo)."""
+    for m in (e.get("media_content") or []) + (e.get("media_thumbnail") or []):
+        if m.get("url") and m.get("medium", "image") == "image":
+            return urljoin(base, m["url"])
+    for enc in e.get("enclosures") or []:
+        if enc.get("type", "").startswith("image/") and enc.get("href"):
+            return urljoin(base, enc["href"])
+    for bloco in [c.get("value", "") for c in e.get("content") or []] + [e.get("summary", "")]:
+        img = BeautifulSoup(bloco or "", "html.parser").find("img", src=True)
+        if img:
+            return urljoin(base, img["src"])
+    return ""
 
 
 def ler_wordpress(fonte: dict, conteudo: bytes, fuso) -> list[dict]:
@@ -64,7 +80,9 @@ def ler_wordpress(fonte: dict, conteudo: bytes, fuso) -> list[dict]:
         if p.get("date"):
             publicado = datetime.fromisoformat(p["date"]).replace(tzinfo=fuso)
         resumo = limpar_html(p.get("excerpt", {}).get("rendered", ""))
-        itens.append({"titulo": titulo, "link": link, "resumo": resumo, "publicado": publicado})
+        og = (p.get("yoast_head_json") or {}).get("og_image") or [{}]
+        imagem = p.get("jetpack_featured_media_url") or og[0].get("url") or ""
+        itens.append({"titulo": titulo, "link": link, "resumo": resumo, "publicado": publicado, "imagem": imagem})
     return itens
 
 
@@ -120,7 +138,13 @@ def ler_html(fonte: dict, html: str, fuso) -> list[dict]:
                     publicado = datetime(ano, mes, int(m["dia"]), 12, tzinfo=fuso)
                     if publicado > hoje + timedelta(days=1):  # "DEZ 30" lido em janeiro
                         publicado = publicado.replace(year=ano - 1)
-            por_link[link] = {"titulo": titulo, "link": link, "resumo": "", "publicado": publicado}
+            por_link[link] = {"titulo": titulo, "link": link, "resumo": "", "publicado": publicado,
+                              "imagem": (atual or {}).get("imagem", "")}
+        # foto da notícia na lista (o mesmo link pode vir primeiro só com o título)
+        img = a.find("img")
+        src = (img.get("data-src") or img.get("src") or "").strip() if img else ""
+        if src and not src.startswith("data:") and not por_link[link]["imagem"]:
+            por_link[link]["imagem"] = urljoin(fonte["url"], src)
 
     itens = []
     for item in por_link.values():
@@ -181,6 +205,8 @@ def enriquecer(item: dict, fonte: dict, site: dict, momento: datetime) -> dict |
         "cidades": cidades,
         "editoria": editoria,
         "publicado_em": publicado.isoformat() if publicado else None,
+        # só o endereço da foto (o site usa a foto apenas de fontes liberadas em config/imagens.yaml)
+        **({"imagem": item["imagem"]} if item.get("imagem", "").startswith("https://") else {}),
         "coletado_em": momento.isoformat(timespec="seconds"),
     }
 

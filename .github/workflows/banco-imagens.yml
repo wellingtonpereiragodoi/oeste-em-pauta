@@ -1,0 +1,44 @@
+name: Banco de imagens
+
+# Baixa do Wikimedia Commons as fotos listadas em config/imagens-banco.yaml (só licença livre),
+# recorta/reduz e grava o autor e a licença de cada uma. Roda quando a lista muda num branch
+# (por exemplo, no branch de um Pull Request) ou à mão, em Actions → Banco de imagens → Run workflow.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [config/imagens-banco.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banco-imagens-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Baixar fotos que faltam
+        run: python -m oeste.banco_imagens
+      - name: Salvar no branch
+        if: always()
+        run: |
+          git config user.name "oeste-em-pauta-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add config/imagens-banco.yaml static/imagens/banco/
+          if git diff --cached --quiet; then
+            echo "Nada novo."
+          else
+            git commit -m "Banco de imagens: fotos baixadas do Wikimedia Commons"
+            git pull --rebase
+            git push
+          fi

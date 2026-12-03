@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-03T18:41:24-03:00",
+  "atualizado_em": "2026-12-03T18:42:46-03:00",
   "clubes": [
     {
       "id": "corinthians",
@@ -9,6 +9,15 @@
       "status": "ge: 83; Lance: 8; UOL: 3; Estadão: 3",
       "status_jogos": "https://www.corinthians.com.br/: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/",
       "noticias": [
+        {
+          "id": "fd966d146163",
+          "titulo": "Yuri Alberto pede rescisão de contrato com o Corinthians",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/yuri-alberto-rescisao-corinthians.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:42:46-03:00"
+        },
         {
           "id": "a522c9fd5ba2",
           "titulo": "Da torcida à base: como o Corinthians utiliza a inteligência artificial no clube",
@@ -40,15 +49,6 @@
           "id": "2b1ec9be3e69",
           "titulo": "Corinthians: Raniele pede seriedade a nova diretoria e vê 'herança maldita'",
           "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/raniele-alerta-nova-diretoria-do-corinthians-sobre-heranca-maldita.ghtm",
-          "fonte": "UOL",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-03T18:41:24-03:00"
-        },
-        {
-          "id": "d6c5e1f643a2",
-          "titulo": "Corinthians vai para cima de Diego Cerri, executivo do Red Bull Bragantino",
-          "link": "https://www.uol.com.br/esporte/colunas/samir-carvalho/2026/12/03/corinthians-vai-para-cima-de-diego-cerri-executivo-do-red-bull-bragantino.htm",
           "fonte": "UOL",
           "resumo": "",
           "publicado_em": null,
@@ -475,6 +475,10 @@
         "https://estadao.com.br/esportes/futebol/gabi-zanotti-corinthians-feminina-desabafa-cortes-triste-ficando-para-tras-npres": {
           "visto_em": "2026-12-03T18:41:24-03:00",
           "fonte": "Estadão"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/yuri-alberto-rescisao-corinthians.ghtm": {
+          "visto_em": "2026-12-03T18:42:46-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [],

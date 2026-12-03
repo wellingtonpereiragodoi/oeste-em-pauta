@@ -30,11 +30,11 @@ from .util import RAIZ
 
 API = "https://commons.wikimedia.org/w/api.php"
 LARGURA, ALTURA = 960, 540
-LIVRES = re.compile(r"^(cc0|public domain|domínio público|pd\b|pd-|cc[ -]by(-sa)?[ -]\d)", re.I)
+LIVRES = re.compile(r"^(cc0|public domain|domínio público|pd\b|pd-|cc[ -]by(-sa)?[ -]\d|attribution$)", re.I)
 CABECALHO = """\
 # Banco de imagens do Oeste em Pauta — registro de origem, autor e licença de cada foto.
 #
-# Só entram fotos de licença livre do Wikimedia Commons (domínio público, CC0, CC BY, CC BY-SA).
+# Só entram fotos de licença livre do Wikimedia Commons (domínio público, CC0, CC BY, CC BY-SA, "Attribution").
 # Para incluir uma foto: adicione um item com "origem" (página do arquivo no Commons), "temas",
 # "descricao" e, se for o caso, "cidade" ou o tema do clube (futebol-palmeiras...). Depois rode
 # o workflow "Banco de imagens": ele baixa a foto e preenche autor/licença sozinho.

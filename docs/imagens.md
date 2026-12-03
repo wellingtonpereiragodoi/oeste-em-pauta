@@ -7,7 +7,7 @@ A escolha é automática, em `oeste/imagens.py`, nesta ordem:
    (`liberado: true` em `config/imagens.yaml`). O coletor guarda só o endereço da foto; o site mostra a foto
    inteira (sem recorte) com o crédito "Foto: Prefeitura de X". Se a foto sair do ar, entra a arte da marca.
 2. **Banco de imagens livres** (`config/imagens-banco.yaml` + `static/imagens/banco/`): fotos do Wikimedia Commons
-   em domínio público ou Creative Commons (CC0, CC BY, CC BY-SA), escolhidas pelo **tema** da notícia (saúde,
+   em domínio público, Creative Commons (CC0, CC BY, CC BY-SA) ou "Attribution" (uso livre citando o autor), escolhidas pelo **tema** da notícia (saúde,
    educação, trânsito, obras, Natal…) e pela **cidade**. Aparecem como "Imagem ilustrativa" com autor, acervo e
    licença (com link). Notícias vizinhas não repetem a foto, e a foto de uma notícia não muda depois de publicada.
 3. **Arte da marca** (`static/imagens/padrao/`, grafite + coral), uma por editoria, quando não há foto adequada.

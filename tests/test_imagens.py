@@ -123,8 +123,8 @@ def test_site_mostra_imagem_e_creditos(pasta_temporaria):  # noqa: F811
 
 
 def test_banco_recusa_licenca_nao_livre():
-    for livre in ("CC BY-SA 4.0", "CC BY 2.0", "CC0", "Public domain", "CC BY-SA 3.0 br"):
+    for livre in ("CC BY-SA 4.0", "CC BY 2.0", "CC0", "Public domain", "CC BY-SA 3.0 br", "Attribution"):
         assert banco_imagens.LIVRES.search(livre), livre
-    for fechada in ("CC BY-NC 2.0", "CC BY-ND 4.0", "All rights reserved", "Fair use"):
+    for fechada in ("CC BY-NC 2.0", "CC BY-ND 4.0", "All rights reserved", "Fair use", "Attribution-NonCommercial"):
         assert not banco_imagens.LIVRES.search(fechada), fechada
     assert banco_imagens.titulo_do_arquivo("https://commons.wikimedia.org/wiki/File:Upa_(4387655306).jpg") == "File:Upa (4387655306).jpg"

@@ -134,3 +134,9 @@ def test_banco_nomes_diferentes_para_fotos_da_mesma_serie():
     a = banco_imagens.nome_arquivo({"origem": "https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(1).jpg", "temas": ["cidade"], "cidade": "Barueri"})
     b = banco_imagens.nome_arquivo({"origem": "https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(2).jpg", "temas": ["cidade"], "cidade": "Barueri"})
     assert a != b and a.startswith("static/imagens/banco/cidade/barueri-")
+
+
+def test_editoria_vem_antes_do_texto():
+    cfg = {**CFG, "tema_por_editoria": {"cursos-gratuitos": "cursos"}}
+    # o texto fala em "exame", mas a notícia é de cursos: vale a editoria
+    assert imagens.tema_da_noticia("Locais de prova do Vestibulinho saem hoje", "exame de seleção", "cursos-gratuitos", cfg) == "cursos"

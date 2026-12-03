@@ -23,6 +23,7 @@ from .util import RAIZ, carregar_yaml, normalizar
 ARQ_CONFIG = RAIZ / "config" / "imagens.yaml"
 ARQ_BANCO = RAIZ / "config" / "imagens-banco.yaml"
 PASTA_PADRAO = "static/imagens/padrao"
+RECENTES = 8  # quantas fotos usadas por último ficam de fora da próxima escolha
 
 
 def config() -> dict:
@@ -42,15 +43,19 @@ def _tem(termo: str, texto: str) -> bool:
 
 
 def tema_da_noticia(titulo: str, texto: str, editoria: str, cfg: dict | None = None) -> str | None:
-    """Primeiro tema (na ordem de config/imagens.yaml) cujas palavras aparecem no título;
-    se nenhum bater no título, procura no título + texto."""
+    """Tema da foto: 1) primeiro tema (na ordem de config/imagens.yaml) cujas palavras aparecem no
+    título; 2) o tema da editoria (vagas, cursos, eventos, política); 3) palavras no texto."""
     cfg = cfg if cfg is not None else config()
     temas = cfg.get("temas", {})
-    for alvo in (normalizar(titulo), normalizar(f"{titulo} {texto}")):
+
+    def procurar(alvo: str) -> str | None:
         for tema, palavras in temas.items():
             if any(_tem(normalizar(p), alvo) for p in palavras):
                 return tema
-    return cfg.get("tema_por_editoria", {}).get(editoria)
+        return None
+
+    return (procurar(normalizar(titulo)) or cfg.get("tema_por_editoria", {}).get(editoria)
+            or procurar(normalizar(f"{titulo} {texto}")))
 
 
 def _ordem(chave: str, itens: list[dict]) -> list[dict]:
@@ -88,13 +93,29 @@ class Escolhedor:
         self.prefeituras = {nome: dados for nome, dados in (self.cfg.get("prefeituras") or {}).items()
                             if dados.get("liberado")}
         self.contador: dict[str, int] = {}
+        self.recentes: list[str] = []  # últimas fotos usadas: notícias vizinhas não repetem
 
-    def _do_grupo(self, chave: str, itens: list[dict]) -> dict | None:
+    def _do_grupo(self, chave: str, itens: list[dict], repetir: bool = False) -> dict | None:
         if not itens:
             return None
         n = self.contador.get(chave, 0)
-        self.contador[chave] = n + 1
-        return _ordem(chave, itens)[n % len(itens)]
+        ordem = _ordem(chave, itens)
+        for passo in range(len(ordem)):
+            img = ordem[(n + passo) % len(ordem)]
+            if repetir or img["arquivo"] not in self.recentes:
+                self.contador[chave] = n + passo + 1
+                self.recentes = (self.recentes + [img["arquivo"]])[-RECENTES:]
+                return img
+        return None
+
+    def _primeira(self, grupos: list[tuple[str, list[dict]]]) -> dict | None:
+        """Primeira foto dos grupos (na ordem) que não foi usada há pouco; se todas foram, repete."""
+        for repetir in (False, True):
+            for chave, itens in grupos:
+                img = self._do_grupo(chave, itens, repetir)
+                if img:
+                    return img
+        return None
 
     def foto_fonte(self, fontes: list[dict]) -> dict | None:
         for f in fontes:
@@ -123,18 +144,13 @@ class Escolhedor:
             grupos = do_tema + da_cidade + geral
         else:
             grupos = do_tema + geral + da_cidade
-        for chave, itens in grupos:
-            img = self._do_grupo(chave, itens)
-            if img:
-                return credito_banco(img)
-        return arte_padrao(editoria_slug)
+        img = self._primeira(grupos)
+        return credito_banco(img) if img else arte_padrao(editoria_slug)
 
     def para_clube(self, clube_id: str) -> dict:
-        for chave in (f"futebol-{clube_id}", "futebol"):
-            img = self._do_grupo(chave, [i for i in self.banco if chave in i.get("temas", [])])
-            if img:
-                return credito_banco(img)
-        return arte_padrao("futebol")
+        img = self._primeira([(chave, [i for i in self.banco if chave in i.get("temas", [])])
+                              for chave in (f"futebol-{clube_id}", "futebol")])
+        return credito_banco(img) if img else arte_padrao("futebol")
 
 
 def _chave_link(url: str) -> str:

@@ -8,8 +8,8 @@
   {% else %}
   <img src="{{ raiz }}{{ img.src }}" alt="{% if img.ilustrativa and img.alt %}Imagem ilustrativa: {{ img.alt }}{% endif %}" loading="lazy" decoding="async" width="960" height="540">
   {% if img.tipo == "banco" %}
-  <figcaption>Imagem ilustrativa · Foto: <a href="{{ img.origem }}" target="_blank" rel="noopener">{{ img.autor | truncate(48, true, "…") }}</a>
-    / {{ img.acervo }}{% if img.licenca %} · {% if img.licenca_url %}<a href="{{ img.licenca_url }}" target="_blank" rel="noopener license">{{ img.licenca }}</a>{% else %}{{ img.licenca }}{% endif %}{% endif %}</figcaption>
+  <figcaption>Imagem ilustrativa · Foto: <a href="{{ img.origem }}" target="_blank" rel="noopener">{{ img.autor | truncate(36, true, "…") }}</a>
+    ({{ img.acervo }}{% if img.licenca %}, {% if img.licenca_url %}<a href="{{ img.licenca_url }}" target="_blank" rel="noopener license">{{ img.licenca }}</a>{% else %}{{ img.licenca }}{% endif %}{% endif %})</figcaption>
   {% endif %}
   {% endif %}
 </figure>

@@ -23,7 +23,7 @@
     {% for i in banco | sort(attribute="arquivo") %}
     <li><img src="{{ raiz }}{{ i.arquivo }}" alt="" loading="lazy" width="160" height="90">
       <span><strong>{{ i.descricao }}</strong><br>
-      Foto: {{ i.autor }} · <a href="{{ i.origem }}" target="_blank" rel="noopener">{{ i.acervo or "Wikimedia Commons" }}</a> ·
+      Foto: {{ i.autor }}{% if i.atribuicao and i.atribuicao != i.autor %} ({{ i.atribuicao }}){% endif %} · <a href="{{ i.origem }}" target="_blank" rel="noopener">{{ i.acervo or "Wikimedia Commons" }}</a> ·
       {% if i.licenca_url %}<a href="{{ i.licenca_url }}" target="_blank" rel="noopener license">{{ i.licenca }}</a>{% else %}{{ i.licenca }}{% endif %}{% if i.alterada %} · {{ i.alterada }}{% endif %}</span></li>
     {% endfor %}
   </ul>

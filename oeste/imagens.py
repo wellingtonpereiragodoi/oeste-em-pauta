@@ -70,6 +70,7 @@ def credito_banco(img: dict) -> dict:
         "alt": img.get("descricao", ""),
         "ilustrativa": True,
         "autor": img.get("autor", ""),
+        "atribuicao": img.get("atribuicao", ""),
         "licenca": img.get("licenca", ""),
         "licenca_url": img.get("licenca_url", ""),
         "origem": img.get("origem", ""),

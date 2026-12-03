@@ -70,8 +70,10 @@ def dados_commons(sessao: requests.Session, origem: str) -> dict:
         "pagina": info.get("descriptionurl", origem),
         "licenca": meta.get("LicenseShortName", ""),
         "licenca_url": meta.get("LicenseUrl", ""),
-        # "Attribution" é o texto de crédito pedido pelo autor; sem ele, vale o nome do autor
-        "autor": (meta.get("Attribution") or meta.get("Artist") or "Autor desconhecido")[:160],
+        # nome curto do autor (vai no card) e o texto de crédito pedido pelo autor, se houver
+        # (vai na página de créditos)
+        "autor": (meta.get("Artist") or meta.get("Credit") or "Autor desconhecido")[:120],
+        "atribuicao": meta.get("Attribution", "")[:300],
     }
 
 
@@ -98,10 +100,15 @@ def atualizar(todas: bool = False) -> int:
     erros = 0
     for item in itens:
         destino = item.get("arquivo") or nome_arquivo(item)
-        if not todas and item.get("arquivo") and (RAIZ / destino).exists():
+        ja_baixada = item.get("arquivo") and (RAIZ / destino).exists()
+        if not todas and ja_baixada and "atribuicao" in item:
             continue
         try:
             info = dados_commons(sessao, item["origem"])
+            if not todas and ja_baixada:  # só atualiza autor/licença (registro antigo)
+                item.update({k: info[k] for k in ("autor", "atribuicao", "licenca", "licenca_url")})
+                print(f"metadados {destino}")
+                continue
             if not LIVRES.search(info["licenca"]):
                 item["recusada"] = f"licença não livre: {info['licenca']}"
                 print(f"RECUSADA {item['origem']}: {info['licenca']}")
@@ -111,7 +118,7 @@ def atualizar(todas: bool = False) -> int:
             img = recortar(r.content, float(item.get("foco", 0.5)))
             (RAIZ / destino).parent.mkdir(parents=True, exist_ok=True)
             img.save(RAIZ / destino, "JPEG", quality=80, optimize=True, progressive=True)
-            item.update({"arquivo": destino, "autor": info["autor"], "licenca": info["licenca"],
+            item.update({"arquivo": destino, "autor": info["autor"], "atribuicao": info["atribuicao"], "licenca": info["licenca"],
                          "licenca_url": info["licenca_url"], "origem": info["pagina"],
                          "acervo": "Wikimedia Commons", "alterada": "recortada e reduzida"})
             item.pop("recusada", None)

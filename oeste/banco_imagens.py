@@ -63,7 +63,7 @@ def dados_commons(sessao: requests.Session, origem: str) -> dict:
     r.raise_for_status()
     pagina = next(iter(r.json()["query"]["pages"].values()))
     info = pagina["imageinfo"][0]
-    meta = {k: limpar(v.get("value", "")) for k, v in info.get("extmetadata", {}).items()}
+    meta = {k: limpar(str(v.get("value", ""))) for k, v in info.get("extmetadata", {}).items()}
     return {
         "url": info.get("thumburl") or info["url"],
         "pagina": info.get("descriptionurl", origem),

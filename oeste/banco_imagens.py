@@ -57,11 +57,21 @@ def titulo_do_arquivo(origem: str) -> str:
     return m[1]
 
 
+def pedir(sessao: requests.Session, url: str, **kw) -> requests.Response:
+    """GET com paciência: o Commons responde 429 quando o robô pede rápido demais."""
+    for tentativa in range(4):
+        r = sessao.get(url, **kw)
+        if r.status_code != 429:
+            break
+        time.sleep(min(int(r.headers.get("Retry-After", "0") or 0) or 15 * (tentativa + 1), 60))
+    r.raise_for_status()
+    return r
+
+
 def dados_commons(sessao: requests.Session, origem: str) -> dict:
-    r = sessao.get(API, params={"action": "query", "format": "json", "titles": titulo_do_arquivo(origem),
+    r = pedir(sessao, API, params={"action": "query", "format": "json", "titles": titulo_do_arquivo(origem),
                                 "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
                                 "iiurlwidth": 1920}, timeout=30)
-    r.raise_for_status()
     pagina = next(iter(r.json()["query"]["pages"].values()))
     info = pagina["imageinfo"][0]
     meta = {k: limpar(str(v.get("value", ""))) for k, v in info.get("extmetadata", {}).items()}
@@ -113,8 +123,7 @@ def atualizar(todas: bool = False) -> int:
                 item["recusada"] = f"licença não livre: {info['licenca']}"
                 print(f"RECUSADA {item['origem']}: {info['licenca']}")
                 continue
-            r = sessao.get(info["url"], timeout=60)
-            r.raise_for_status()
+            r = pedir(sessao, info["url"], timeout=60)
             img = recortar(r.content, float(item.get("foco", 0.5)))
             (RAIZ / destino).parent.mkdir(parents=True, exist_ok=True)
             img.save(RAIZ / destino, "JPEG", quality=80, optimize=True, progressive=True)
@@ -126,7 +135,7 @@ def atualizar(todas: bool = False) -> int:
         except Exception as e:  # uma foto com problema não impede as outras
             erros += 1
             print(f"ERRO {item.get('origem')}: {e}")
-        time.sleep(0.5)
+        time.sleep(1.5)
     dados["imagens"] = itens
     ARQ_BANCO.write_text(CABECALHO + yaml.safe_dump(dados, allow_unicode=True, sort_keys=False, width=200),
                          encoding="utf-8")

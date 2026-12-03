@@ -828,3 +828,17 @@ def test_futebol_gemini_escolhe_e_reescreve(pasta_futebol, monkeypatch):
     pagina = (pasta_futebol / "_site" / "futebol.html").read_text(encoding="utf-8")
     assert "Santos mantém patrocinador em 2027" in pagina and "O clube renovou o acordo." in pagina
     assert "Patrocínio renovado" not in pagina
+
+
+def test_instagram_slides_escuros_com_capa_completa():
+    from oeste import instagram
+
+    assert instagram._separar_cidade("OSASCO — Feirão de empregos") == ("OSASCO", "Feirão de empregos")
+    assert instagram._nome_cidade("CARAPICUÍBA") == "Carapicuíba"
+    total = 3
+    for n, texto in enumerate(["RESUMO DO DIA — 02/12\nManchete do dia", "COTIA — Vacinação no sábado",
+                               "Siga @oesteempauta2026"], 1):
+        img = instagram.desenhar_slide(texto, n, total)
+        assert img.size == (instagram.LARGURA, instagram.ALTURA)
+        # fundo grafite no rodapé (nada de slide branco)
+        assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60

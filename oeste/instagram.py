@@ -127,52 +127,201 @@ def _rodape(img, desenho, n: int, total: int, escuro: bool):
                  fill=BRANCO if escuro else SECUNDARIO)
 
 
-def desenhar_slide(texto: str, n: int, total: int):
+CIDADES = ["Santana de Parnaíba", "Pirapora do Bom Jesus", "Barueri", "Osasco", "Carapicuíba",
+           "Itapevi", "Jandira", "Cotia", "Cajamar"]
+FOTO_ALT = 700  # altura da faixa de foto nos slides de notícia
+
+
+def _separar_cidade(texto: str) -> tuple[str, str]:
+    """"CIDADE — texto" → ("CIDADE", "texto"); sem cidade → ("", texto)."""
+    if m := re.match(r"^([A-ZÀ-Ü][A-ZÀ-Ü\s']{1,40})\s+[—–-]\s+(.*)$", texto, flags=re.S):
+        return m[1].strip(), m[2].strip()
+    return "", texto
+
+
+def _nome_cidade(cidade: str) -> str | None:
+    from oeste.util import normalizar
+
+    alvo = normalizar(cidade)
+    return next((c for c in CIDADES if normalizar(c) == alvo), None)
+
+
+def _cobrir(foto, largura: int, altura: int):
+    """Recorta a foto no centro para preencher largura × altura (como object-fit: cover)."""
+    from PIL import Image
+
+    escala = max(largura / foto.width, altura / foto.height)
+    foto = foto.resize((round(foto.width * escala), round(foto.height * escala)), Image.LANCZOS)
+    x, y = (foto.width - largura) // 2, (foto.height - altura) // 2
+    return foto.crop((x, y, x + largura, y + altura))
+
+
+def _degrade(img, y0: int, y1: int, cor=GRAFITE, de: int = 0, ate: int = 255):
+    """Escurece a imagem de y0 a y1, indo de transparente (`de`) até a cor sólida (`ate`)."""
+    from PIL import Image, ImageDraw
+
+    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    r, g, b = (int(cor[i:i + 2], 16) for i in (1, 3, 5))
+    for y in range(y0, y1):
+        a = int(de + (ate - de) * ((y - y0) / max(1, y1 - y0)) ** 1.4)
+        d.line([(0, y), (img.width, y)], fill=(r, g, b, a))
+    img.paste(Image.alpha_composite(img.convert("RGBA"), camada).convert("RGB"))
+
+
+def _credito(desenho, foto: dict | None, y: int):
+    """Crédito da foto do banco (exigido pelas licenças CC BY/BY-SA)."""
+    if not foto or foto.get("tipo") != "banco":
+        return
+    partes = ["Imagem ilustrativa", foto.get("autor") or foto.get("atribuicao"), foto.get("licenca")]
+    texto = " · ".join(p for p in partes if p)[:90]
+    f = _fonte(20)
+    x = LARGURA - 40 - f.getlength(texto)
+    desenho.rounded_rectangle([x - 12, y - 6, LARGURA - 28, y + 28], radius=8, fill=GRAFITE)
+    desenho.text((x, y), texto, font=f, fill="#C9CCD3")
+
+
+class _Fotos:
+    """Escolhe a foto de cada slide no banco de imagens (mesma regra das notícias do site)."""
+
+    def __init__(self):
+        try:
+            from oeste import imagens
+            self.escolhedor = imagens.Escolhedor(fotos_fontes={})
+        except Exception:  # sem banco/config: slides sem foto
+            self.escolhedor = None
+
+    def para(self, texto: str, cidade: str) -> dict | None:
+        if not self.escolhedor:
+            return None
+        nome = _nome_cidade(cidade) if cidade else None
+        foto = self.escolhedor.para_noticia({"titulo": texto, "texto": "", "cidades": [nome] if nome else []}, "geral")
+        return foto if foto.get("tipo") == "banco" else None
+
+    def capa(self, cidade: str = "") -> dict | None:
+        """Foto geral de uma cidade (a da primeira notícia, se houver)."""
+        if not self.escolhedor:
+            return None
+        nome = _nome_cidade(cidade) if cidade else None
+        da_cidade = [i for i in self.escolhedor.banco if "cidade" in i.get("temas", [])]
+        grupos = [(f"capa|{nome}", [i for i in da_cidade if i.get("cidade") == nome])] if nome else []
+        foto = self.escolhedor._primeira(grupos + [("capa", da_cidade)])
+        from oeste import imagens
+        return imagens.credito_banco(foto) if foto else None
+
+
+def _abrir_foto(foto: dict | None):
+    from PIL import Image
+
+    if not foto:
+        return None
+    try:
+        return Image.open(RAIZ / foto["src"]).convert("RGB")
+    except OSError:
+        return None
+
+
+def _tarja(desenho, texto: str, x: int, y: int, tamanho: int = 34) -> int:
+    f = _fonte(tamanho, True)
+    w = f.getlength(texto)
+    desenho.rounded_rectangle([x, y, x + w + 44, y + tamanho + 30], radius=10, fill=CORAL)
+    desenho.text((x + 22, y + 11), texto, font=f, fill=BRANCO)
+    return y + tamanho + 30
+
+
+def _capa(texto: str, n: int, total: int, foto: dict | None):
     from PIL import Image, ImageDraw
 
     margem = 80
-    largura_texto = LARGURA - 2 * margem
-    if n == 1:  # capa escura
-        img = Image.new("RGB", (LARGURA, ALTURA), GRAFITE)
-        d = ImageDraw.Draw(img)
-        d.rectangle([0, 0, LARGURA, 18], fill=CORAL)
-        linhas = [l for l in texto.split("\n") if l.strip()]
-        chapeu = linhas[0] if linhas else "RESUMO DO DIA"
-        data = linhas[1] if len(linhas) > 1 else ""
-        manchete = " ".join(linhas[2:]) if len(linhas) > 2 else ""
-        d.rectangle([margem, 200, margem + 16, 300], fill=CORAL)
-        d.text((margem + 44, 196), chapeu.upper(), font=_fonte(64, True), fill=BRANCO)
-        d.text((margem + 44, 276), data, font=_fonte(36), fill="#C9CCD3")
-        if manchete:
-            _texto_que_cabe(d, manchete, margem, 420, largura_texto, 640, 76, 44, True, BRANCO, 1.3)
-        _rodape(img, d, n, total, escuro=True)
-        return img
-
-    if n == total and re.search(r"\bsiga\b", texto, flags=re.I):  # chamada final, escura
-        img = Image.new("RGB", (LARGURA, ALTURA), GRAFITE)
-        d = ImageDraw.Draw(img)
-        d.rectangle([0, 0, LARGURA, 18], fill=CORAL)
-        d.rectangle([margem, 420, margem + 16, 520], fill=CORAL)
-        _texto_que_cabe(d, texto, margem + 44, 420, largura_texto - 44, 500, 68, 40, True, BRANCO, 1.3)
-        _rodape(img, d, n, total, escuro=True)
-        return img
-
-    img = Image.new("RGB", (LARGURA, ALTURA), GELO)
+    img = Image.new("RGB", (LARGURA, ALTURA), GRAFITE)
+    if (f := _abrir_foto(foto)) is not None:
+        img.paste(_cobrir(f, LARGURA, ALTURA), (0, 0))
+        _degrade(img, 0, ALTURA, de=150, ate=255)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, LARGURA, 18], fill=CORAL)
-    d.rounded_rectangle([48, 90, LARGURA - 48, ALTURA - 210], radius=36, fill=BRANCO)
-    y = 170
-    # "CIDADE — texto": a cidade vira uma tarja coral
-    if m := re.match(r"^([A-ZÀ-Ü][A-ZÀ-Ü\s']{1,40})\s+[—–-]\s+(.*)$", texto, flags=re.S):
-        cidade, texto = m[1].strip(), m[2].strip()
-        f = _fonte(36, True)
-        w = f.getlength(cidade)
-        d.rounded_rectangle([margem + 24, y, margem + 24 + w + 48, y + 66], radius=12, fill=CORAL)
-        d.text((margem + 48, y + 12), cidade, font=f, fill=BRANCO)
-        y += 120
-    _texto_que_cabe(d, texto, margem + 24, y, largura_texto - 48, ALTURA - 260 - y, 66, 34, False, GRAFITE, 1.4)
-    _rodape(img, d, n, total, escuro=False)
+
+    linhas = [l.strip() for l in texto.split("\n") if l.strip()]
+    primeira = linhas[0] if linhas else "RESUMO DO DIA"
+    resto = linhas[1:]
+    # "RESUMO DO DIA — 02/12" na mesma linha: separa chapéu e data
+    if m := re.match(r"^(.*?)\s+[—–-]\s+(\d{1,2}/\d{1,2}(?:/\d{2,4})?)$", primeira):
+        chapeu, data = m[1], m[2]
+    elif resto and re.fullmatch(r"\d{1,2}/\d{1,2}(?:/\d{2,4})?", resto[0]):
+        chapeu, data, resto = primeira, resto[0], resto[1:]
+    else:
+        chapeu, data = primeira, ""
+    manchete = " ".join(resto)
+
+    y = 230
+    y = _tarja(d, chapeu.upper(), margem, y, 40) + 28
+    if data:
+        d.text((margem, y), data, font=_fonte(96, True), fill=BRANCO)
+        y += 150
+    d.rectangle([margem, y, margem + 120, y + 8], fill=CORAL)
+    y += 60
+    if manchete:
+        _texto_que_cabe(d, manchete, margem, y, LARGURA - 2 * margem, ALTURA - 300 - y, 72, 44, True, BRANCO, 1.3)
+    d.text((margem, ALTURA - 250), "Arraste para o lado  »", font=_fonte(32), fill="#C9CCD3")
+    _credito(d, foto, ALTURA - 190)
+    _rodape(img, d, n, total, escuro=True)
     return img
+
+
+def _final(texto: str, n: int, total: int):
+    from PIL import Image, ImageDraw
+
+    margem = 80
+    img = Image.new("RGB", (LARGURA, ALTURA), GRAFITE)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, LARGURA, 18], fill=CORAL)
+    try:
+        simbolo = Image.open(RAIZ / "static/marca/simbolo-negativo.png").convert("RGBA")
+        simbolo = simbolo.resize((300, round(300 * simbolo.height / simbolo.width)), Image.LANCZOS)
+        img.paste(simbolo, (margem - 10, 170), simbolo)
+    except OSError:
+        pass
+    titulo = _fonte(84, True)
+    d.text((margem, 400), "Oeste em Pauta", font=titulo, fill=BRANCO)
+    d.text((margem + titulo.getlength("Oeste em Pauta "), 400), "SP", font=titulo, fill=CORAL)
+    d.rectangle([margem, 540, margem + 120, 548], fill=CORAL)
+    _texto_que_cabe(d, texto, margem, 600, LARGURA - 2 * margem, 520, 60, 36, False, "#E6E8EC", 1.4)
+    _rodape(img, d, n, total, escuro=True)
+    return img
+
+
+def _noticia(texto: str, n: int, total: int, foto: dict | None):
+    from PIL import Image, ImageDraw
+
+    margem = 80
+    img = Image.new("RGB", (LARGURA, ALTURA), GRAFITE)
+    cidade, texto = _separar_cidade(texto)
+    if (f := _abrir_foto(foto)) is not None:
+        img.paste(_cobrir(f, LARGURA, FOTO_ALT), (0, 0))
+        _degrade(img, FOTO_ALT - 320, FOTO_ALT, de=0, ate=255)
+        topo_texto = FOTO_ALT - 90
+    else:  # sem foto: faixa grafite com o símbolo do mapa ao fundo
+        d0 = ImageDraw.Draw(img)
+        d0.rectangle([0, 0, LARGURA, 420], fill=GRAFITE_2)
+        topo_texto = 260
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, LARGURA, 18], fill=CORAL)
+    _credito(d, foto, 40)
+    y = topo_texto
+    if cidade:
+        y = _tarja(d, cidade, margem, y) + 36
+    _texto_que_cabe(d, texto, margem, y, LARGURA - 2 * margem, ALTURA - 190 - y, 60, 34, True, BRANCO, 1.3)
+    _rodape(img, d, n, total, escuro=True)
+    return img
+
+
+def desenhar_slide(texto: str, n: int, total: int, fotos: "_Fotos | None" = None, cidade_capa: str = ""):
+    fotos = fotos or _Fotos()
+    if n == 1:
+        return _capa(texto, n, total, fotos.capa(cidade_capa))
+    if n == total and re.search(r"\bsiga\b", texto, flags=re.I):
+        return _final(texto, n, total)
+    cidade, resto = _separar_cidade(texto)
+    return _noticia(texto, n, total, fotos.para(resto, cidade))
 
 
 def gerar(dia: str) -> list[Path]:
@@ -180,9 +329,11 @@ def gerar(dia: str) -> list[Path]:
     pasta = RAIZ / "static" / "instagram" / dia
     pasta.mkdir(parents=True, exist_ok=True)
     arquivos = []
+    fotos = _Fotos()
+    cidade_capa = next((c for c in (_separar_cidade(t)[0] for t in slides[1:]) if c), "")
     for n, texto in enumerate(slides, 1):
         destino = pasta / f"{n:02d}.jpg"
-        desenhar_slide(texto, n, len(slides)).save(destino, "JPEG", quality=90, optimize=True)
+        desenhar_slide(texto, n, len(slides), fotos, cidade_capa).save(destino, "JPEG", quality=90, optimize=True)
         arquivos.append(destino)
     print(f"{len(arquivos)} imagens em {pasta.relative_to(RAIZ)}")
     return arquivos

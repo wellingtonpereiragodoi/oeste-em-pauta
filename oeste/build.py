@@ -17,7 +17,7 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import futebol, social
+from . import futebol, imagens, social
 from .classify import EDITORIAS
 from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, ler_json, normalizar
 
@@ -116,9 +116,10 @@ def agrupar_por_dia(noticias: list[dict]) -> list[dict]:
     return sorted(dias.values(), key=lambda d: d["data"], reverse=True)
 
 
-def dados_futebol(site: dict) -> dict:
+def dados_futebol(site: dict, escolhedor: imagens.Escolhedor | None = None) -> dict:
     """Notícias aprovadas da seção Futebol (conteudo/futebol.json, que entra pelo PR do dia)."""
     dados = ler_json(futebol.ARQ_PUBLICADO, {})
+    escolhedor = escolhedor or imagens.Escolhedor()
     agora_ = datetime.now(fuso(site))
     limite = futebol.max_por_clube()
     for c in dados.get("clubes", []):
@@ -130,6 +131,7 @@ def dados_futebol(site: dict) -> dict:
         for n in c["noticias"]:
             d = datetime.fromisoformat(n.get("publicado_em") or n["visto_em"]).astimezone(fuso(site))
             n["data_curta"] = f"{d.day} {MESES[d.month - 1]}"
+            n["imagem"] = escolhedor.para_clube(c["id"])
         # o site é estático: jogo que já passou quando o site foi gerado sai da lista
         proximos = []
         for j in c.get("proximos_jogos", []):
@@ -163,6 +165,11 @@ def construir() -> int:
         posts.append(p)
         noticias.extend(p["noticias"])
     posts.sort(key=lambda p: p["data"], reverse=True)
+    # imagem de cada notícia (da mais antiga para a mais nova: a escolha de uma notícia antiga
+    # não muda quando entram notícias novas)
+    escolhedor = imagens.Escolhedor()
+    for n in noticias:
+        n["imagem"] = escolhedor.para_noticia(n, slug(n["editoria"]))
     noticias.sort(key=lambda n: n["data"], reverse=True)
     hora_pub = datetime.min.time().replace(hour=7)
     com_pagina = set(site.get("cidades", {}))  # só cidades com página própria viram etiqueta/link
@@ -222,7 +229,10 @@ def construir() -> int:
     gravar("sobre.html", "sobre.html", fontes=fontes, clubes=[c for c in futebol.config_futebol().get("clubes", []) if c.get("ativo", True)])
     gravar("anuncie.html", "anuncie.html")
     gravar("busca.html", "busca.html")
-    gravar("futebol.html", "futebol.html", atual="futebol", futebol=dados_futebol(site))
+    gravar("futebol.html", "futebol.html", atual="futebol", futebol=dados_futebol(site, escolhedor))
+    # créditos de todas as fotos do banco de imagens (registro público de autor e licença)
+    gravar("creditos-imagens.html", "creditos_imagens.html", banco=escolhedor.banco,
+           prefeituras=[nome for nome, d in (escolhedor.cfg.get("prefeituras") or {}).items() if d.get("liberado")])
     # página de "link na bio" (Instagram, TikTok, Facebook, YouTube): oesteempauta.com/links
     gravar("links.html", "links.html")
     # /redes é um apelido de /links (o _redirects vale na Cloudflare; o redes.html cobre outros servidores)

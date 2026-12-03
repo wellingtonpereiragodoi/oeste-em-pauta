@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_imagem.html" import foto %}
 {% block titulo %}Futebol · {{ site.nome }}{% endblock %}
 {% block descricao %}As principais notícias de Corinthians, Palmeiras, São Paulo e Santos, reunidas do ge, Lance, UOL e Estadão.{% endblock %}
 {% block conteudo %}
@@ -46,6 +47,7 @@
     <div class="cards">
       {% for n in c.noticias %}
       <article class="card">
+        {{ foto(n.imagem, raiz) }}
         <p class="card-meta"><span class="card-ed">{{ c.nome }}</span> · {{ n.data_curta }}</p>
         <h3>{{ n.titulo }}</h3>
         {% if n.texto or n.resumo %}<p>{{ n.texto or n.resumo }}</p>{% endif %}

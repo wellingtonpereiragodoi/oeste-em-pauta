@@ -1,0 +1,16 @@
+{# Foto do card: prefeitura (liberada), banco de imagens livres (ilustrativa) ou arte padrão da marca #}
+{% macro foto(img, raiz) %}{% if img %}
+<figure class="card-foto card-foto-{{ img.tipo }}">
+  {% if img.tipo == "fonte" %}
+  <img src="{{ img.src }}" alt="" loading="lazy" decoding="async" width="960" height="540" referrerpolicy="no-referrer"
+       onerror="this.onerror=null;this.src='{{ raiz }}static/imagens/padrao/geral.svg';this.parentNode.classList.add('sem-foto')">
+  <figcaption>{{ img.credito }}</figcaption>
+  {% else %}
+  <img src="{{ raiz }}{{ img.src }}" alt="{% if img.ilustrativa and img.alt %}Imagem ilustrativa: {{ img.alt }}{% endif %}" loading="lazy" decoding="async" width="960" height="540">
+  {% if img.tipo == "banco" %}
+  <figcaption>Imagem ilustrativa · Foto: <a href="{{ img.origem }}" target="_blank" rel="noopener">{{ img.autor | truncate(48, true, "…") }}</a>
+    / {{ img.acervo }}{% if img.licenca %} · {% if img.licenca_url %}<a href="{{ img.licenca_url }}" target="_blank" rel="noopener license">{{ img.licenca }}</a>{% else %}{{ img.licenca }}{% endif %}{% endif %}</figcaption>
+  {% endif %}
+  {% endif %}
+</figure>
+{% endif %}{% endmacro %}

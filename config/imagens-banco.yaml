@@ -1,0 +1,860 @@
+# Banco de imagens do Oeste em Pauta — registro de origem, autor e licença de cada foto.
+#
+# Só entram fotos de licença livre do Wikimedia Commons (domínio público, CC0, CC BY, CC BY-SA).
+# Para incluir uma foto: adicione um item com "origem" (página do arquivo no Commons), "temas",
+# "descricao" e, se for o caso, "cidade" ou o tema do clube (futebol-palmeiras...). Depois rode
+# o workflow "Banco de imagens": ele baixa a foto e preenche autor/licença sozinho.
+# Para tirar uma foto: apague o item e o arquivo em static/imagens/banco/.
+#
+# Temas: os de config/imagens.yaml, mais politica, empregos, cursos, eventos, cidade (foto geral
+# da cidade, com "cidade"), futebol (genérica) e futebol-<clube>.
+imagens:
+- origem: https://commons.wikimedia.org/wiki/File:Upa_(4387655306).jpg
+  temas:
+  - saude
+  descricao: Unidade de Pronto Atendimento vista de cima
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_8372_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_já_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
+  temas:
+  - saude
+  descricao: Painel de chamada de pacientes em pronto atendimento
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_8383_-_Pronto_Atendimento_da_Lomba_do_Pinheiro_já_opera_com_a_chamada_-_2017-10-03_-_Cristine_Rochol-PMPA.jpg
+  temas:
+  - saude
+  descricao: Pulseira de identificação de paciente
+- origem: https://commons.wikimedia.org/wiki/File:UPA_Gama_-_Unidade_de_Pronto_Atendimento_Fachada.jpg
+  temas:
+  - saude
+  descricao: Fachada de uma UPA 24h
+- origem: https://commons.wikimedia.org/wiki/File:Unidade_Básica_de_Saúde_José_Vicente_Soares_Filho.jpg
+  temas:
+  - saude
+  descricao: Unidade Básica de Saúde
+- origem: https://commons.wikimedia.org/wiki/File:Unidade_Básica_de_Saúde_José_Vicente_Soares_Filho_4.jpg
+  temas:
+  - saude
+  descricao: Entrada de Unidade Básica de Saúde
+- origem: https://commons.wikimedia.org/wiki/File:Unidade_Básica_de_Saúde_Jardim_Panorâmico.JPG
+  temas:
+  - saude
+  descricao: Unidade Básica de Saúde de bairro
+- origem: https://commons.wikimedia.org/wiki/File:Campanha_de_Vacinação_MCTIC_(49938241263).jpg
+  temas:
+  - saude
+  descricao: Profissionais de saúde preparando vacinas
+- origem: https://commons.wikimedia.org/wiki/File:Campanha_de_Vacinação_MCTIC_(49938242278).jpg
+  temas:
+  - saude
+  descricao: Profissional de saúde com dose de vacina
+- origem: https://commons.wikimedia.org/wiki/File:Campanha_de_Vacinação_MCTIC_(49939056052).jpg
+  temas:
+  - saude
+  descricao: Posto de vacinação em tenda
+- origem: https://commons.wikimedia.org/wiki/File:SAMU_de_Campo_Maior,_Piauí.JPG
+  temas:
+  - saude
+  descricao: Ambulância do SAMU 192
+- origem: https://commons.wikimedia.org/wiki/File:Unidade_de_Suporte_Avançado_SAMU_Catanduva_nova_versão.jpg
+  temas:
+  - saude
+  descricao: Ambulância de suporte avançado do SAMU
+- origem: https://commons.wikimedia.org/wiki/File:Visita_à_FATEC_e_ETEC_de_Guarulhos_(43729703955).jpg
+  temas:
+  - cursos
+  descricao: Prédio de Fatec e Etec
+- origem: https://commons.wikimedia.org/wiki/File:Visita_à_FATEC_e_ETEC_de_Guarulhos_(44588774042).jpg
+  temas:
+  - cursos
+  - educacao
+  descricao: Corredor de escola técnica
+- origem: https://commons.wikimedia.org/wiki/File:Visita_à_FATEC_e_ETEC_de_Guarulhos_(44588772432).jpg
+  temas:
+  - cursos
+  descricao: Biblioteca de escola técnica
+- origem: https://commons.wikimedia.org/wiki/File:Visita_à_FATEC_e_ETEC_de_Guarulhos_(43729700785).jpg
+  temas:
+  - cursos
+  descricao: Fachada de unidade Etec/Fatec
+- origem: https://commons.wikimedia.org/wiki/File:Visita_à_FATEC_e_ETEC_de_Guarulhos_(44588779432).jpg
+  temas:
+  - cursos
+  - educacao
+  descricao: Entrada de escola técnica
+- origem: https://commons.wikimedia.org/wiki/File:Carteira_de_trabalho_de_2003.jpg
+  temas:
+  - empregos
+  descricao: Carteira de Trabalho e Previdência Social
+- origem: https://commons.wikimedia.org/wiki/File:A_Consolidação_das_Leis_do_Trabalho_e_a_garantia_de_direitos_trabalhistas_mediante_a_Carteira_de_Trabalho.png
+  temas:
+  - empregos
+  descricao: Ilustração da carteira de trabalho e da CLT
+- origem: https://commons.wikimedia.org/wiki/File:Imagem_aerea_Rodovia_Castelo_Branco_com_transito.jpg
+  temas:
+  - transito
+  descricao: Vista aérea da Rodovia Castello Branco
+- origem: https://commons.wikimedia.org/wiki/File:RODOVIA_CASTELO_BRANCO_BAIRRO_PINHAL_BOITUVA-SP_-_panoramio.jpg
+  temas:
+  - transito
+  descricao: Rodovia Castello Branco
+- origem: https://commons.wikimedia.org/wiki/File:Rodovia_Raposo_Tavares.jpg
+  temas:
+  - transito
+  descricao: Rodovia Raposo Tavares
+- origem: https://commons.wikimedia.org/wiki/File:Raposo_Tavares_SP-270_-_021206_REFON.jpg
+  temas:
+  - transito
+  descricao: Placa da Rodovia Raposo Tavares (SP-270)
+- origem: https://commons.wikimedia.org/wiki/File:Rod._Raposo_Tavares,_km_76_-_Alumínio_SP_(5224994086).jpg
+  temas:
+  - transito
+  descricao: Rodovia Raposo Tavares na altura do km 76
+- origem: https://commons.wikimedia.org/wiki/File:Túnel_no_Rodoanel_Mário_Covas_-_panoramio.jpg
+  temas:
+  - transito
+  descricao: Túnel do Rodoanel Mário Covas
+- origem: https://commons.wikimedia.org/wiki/File:Rodoanel_Mario_Covas6.JPG
+  temas:
+  - transito
+  - obras
+  descricao: Rodoanel Mário Covas visto de cima
+- origem: https://commons.wikimedia.org/wiki/File:Rodoanel_Mario_Covas7.JPG
+  temas:
+  - transito
+  descricao: Viaduto do Rodoanel Mário Covas
+- origem: https://commons.wikimedia.org/wiki/File:Rodoanel_Mario_Covas3.JPG
+  temas:
+  - transito
+  descricao: Rodoanel Mário Covas
+- origem: https://commons.wikimedia.org/wiki/File:Linha_8_da_CPTM_01.jpg
+  temas:
+  - transito
+  descricao: Trens da Linha 8-Diamante da CPTM
+- origem: https://commons.wikimedia.org/wiki/File:Quermesse_da_Paróquia_São_Paulo_da_Cruz_-_Igreja_do_Calvário_2023.jpg
+  temas:
+  - eventos
+  descricao: Bandeirinhas de festa junina
+- origem: https://commons.wikimedia.org/wiki/File:Bandeirinhas_-_Quermesse_da_Paróquia_São_Paulo_da_Cruz_-_Igreja_do_Calvário_2023.jpg
+  temas:
+  - eventos
+  descricao: Bandeirinhas coloridas em quermesse
+- origem: https://commons.wikimedia.org/wiki/File:Urna_eletrônica_brasileira_UE2020.jpg
+  temas:
+  - politica
+  descricao: Urna eletrônica brasileira
+- origem: https://commons.wikimedia.org/wiki/File:Brazilian_DRE_voting_machine_for_2022_elections.jpg
+  temas:
+  - politica
+  descricao: Eleitor votando em urna eletrônica
+- origem: https://commons.wikimedia.org/wiki/File:Urna_Eletrônica_Brasileira.jpg
+  temas:
+  - politica
+  descricao: Urna eletrônica da Justiça Eleitoral
+- origem: https://commons.wikimedia.org/wiki/File:Parque_Municipal_Joaquim_Amaral_Amando_de_Barros,_Botucatu,_São_Paulo,_Brasil.jpg
+  temas:
+  - ambiente
+  descricao: Lago com chafariz em parque municipal
+- origem: https://commons.wikimedia.org/wiki/File:Lago-municipal-casa-papai-noel-parque.jpg
+  temas:
+  - ambiente
+  descricao: Lago de parque municipal
+- origem: https://commons.wikimedia.org/wiki/File:Lago-municipal.jpg
+  temas:
+  - ambiente
+  descricao: Lago e área verde de parque
+- origem: https://commons.wikimedia.org/wiki/File:Outra_vista_do_lago_-_panoramio.jpg
+  temas:
+  - ambiente
+  descricao: Gramado e árvores em parque
+- origem: https://commons.wikimedia.org/wiki/File:Rio_Tietê_-_Estrada_p-_Aparecidinha_-_panoramio.jpg
+  temas:
+  - ambiente
+  descricao: Rio Tietê entre morros
+- origem: https://commons.wikimedia.org/wiki/File:Rio_Tietê_-_Visão_da_Estrada_p-_Aparecidinha_-_panoramio.jpg
+  temas:
+  - ambiente
+  descricao: Rio Tietê visto da estrada
+- origem: https://commons.wikimedia.org/wiki/File:Rio_Tietê_em_Pirapora_do_Bom_Jesus._-_panoramio.jpg
+  temas:
+  - cidade
+  - ambiente
+  cidade: Pirapora do Bom Jesus
+  descricao: Rio Tietê em Pirapora do Bom Jesus
+- origem: https://commons.wikimedia.org/wiki/File:Barragem_de_Pirapora_do_Bom_Jesus.jpg
+  temas:
+  - cidade
+  cidade: Pirapora do Bom Jesus
+  descricao: Barragem de Pirapora do Bom Jesus
+- origem: https://commons.wikimedia.org/wiki/File:Rio_Tietê_que_passa_por_Pirapora._-_panoramio.jpg
+  temas:
+  - cidade
+  cidade: Pirapora do Bom Jesus
+  descricao: Rio Tietê e casario de Pirapora do Bom Jesus
+- origem: https://commons.wikimedia.org/wiki/File:Rio_Tietê_-_panoramio.jpg
+  temas:
+  - cidade
+  cidade: Pirapora do Bom Jesus
+  descricao: Casas coloridas à beira do Tietê em Pirapora
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_17909_-_Nesta_quinta-feira_(11),_os_caminhões_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
+  temas:
+  - ambiente
+  descricao: Material reciclável separado em cooperativa
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_17915_-_Nesta_quinta-feira_(11),_os_caminhões_da_Coleta_Seletiva_-_2018-10-11_-_Joel_Vargas-PMPA.jpg
+  temas:
+  - ambiente
+  descricao: Caminhão da coleta seletiva
+- origem: https://commons.wikimedia.org/wiki/File:2°_Passeio_Ciclístico_da_Aviação_Naval_em_comemoração_aos_seus_108_anos_-_2024_(53918662829).jpg
+  temas:
+  - esporte
+  descricao: Passeio ciclístico
+- origem: https://commons.wikimedia.org/wiki/File:Corrida_São_Silvestre_2012.jpg
+  temas:
+  - esporte
+  descricao: Largada de corrida de rua em São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:94ª_Corrida_Internacional_de_São_Silvestre_2018_(46689199272).jpg
+  temas:
+  - esporte
+  descricao: Corredores em prova de rua
+- origem: https://commons.wikimedia.org/wiki/File:Ginásio_Poliesportivo_da_Parangaba_02.jpg
+  temas:
+  - esporte
+  descricao: Ginásio poliesportivo
+- origem: https://commons.wikimedia.org/wiki/File:Ginásio_Poliesportivo_SBC.jpg
+  temas:
+  - esporte
+  descricao: Fachada de ginásio poliesportivo
+- origem: https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_Sabará_-_palco.jpg
+  temas:
+  - cultura
+  - eventos
+  descricao: Plateia e palco de teatro municipal
+- origem: https://commons.wikimedia.org/wiki/File:Palco_do_Teatro_Arthur_Azevedo.jpg
+  temas:
+  - cultura
+  - eventos
+  descricao: Palco de teatro
+- origem: https://commons.wikimedia.org/wiki/File:Plateia_e_palco_do_Teatro_Arthur_Azevedo.jpg
+  temas:
+  - cultura
+  - eventos
+  descricao: Plateia e palco de teatro
+- origem: https://commons.wikimedia.org/wiki/File:Biblioteca_Pública_Retiro_in_Madrid,_Spain_01b.jpg
+  temas:
+  - cultura
+  descricao: Biblioteca pública
+- origem: https://commons.wikimedia.org/wiki/File:Ablitas_-_Biblioteca_Pública_1.jpg
+  temas:
+  - cultura
+  descricao: Fachada de biblioteca pública
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_6419_-_Ação_do_PROCON_no_Aeroporto_-_2017-07-28_-_Divulgação-PMPA.jpg
+  temas:
+  - consumidor
+  descricao: Fiscais do Procon em ação
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_2899_-_Procon_Móvel_-_-_2017-03-20_-_Eduardo_Beleske-PMPA.jpg
+  temas:
+  - consumidor
+  descricao: Procon móvel
+- origem: https://commons.wikimedia.org/wiki/File:Downtown_Alphaville_from_Barueri_Shopping.jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Prédios de Alphaville vistos de Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Barueri_São_Paulo.JPG
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Vista de Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Barueri_atlantica.jpg
+  temas:
+  - cidade
+  - ambiente
+  cidade: Barueri
+  descricao: Mata Atlântica em Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Barueri_sao_paulo_20180303_155802.jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Rua de Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Barueri_sao_paulo_20180303_160147.jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Fonte em praça de Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Barueri_sao_paulo_20180303_153338.jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Avenida arborizada em Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Alphaville_Barueri_SP.jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Prédios de Alphaville, em Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Alphaville_Barueri.JPG
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Alphaville, Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Alphaville_Skyline.jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Alphaville ao entardecer
+- origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(2).jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Avenida em Alphaville
+- origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(1).jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Calçada arborizada em Alphaville
+- origem: https://commons.wikimedia.org/wiki/File:Alphaville_Industrial,_Barueri_-_SP,_Brazil_-_panoramio_(7).jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Rua de Alphaville
+- origem: https://commons.wikimedia.org/wiki/File:Osasco_municipio.jpg
+  temas:
+  - cidade
+  cidade: Osasco
+  descricao: Prédio histórico no centro de Osasco
+- origem: https://commons.wikimedia.org/wiki/File:Caio_Badner_-_Osasco.JPG
+  temas:
+  - cidade
+  cidade: Osasco
+  descricao: Vista do centro de Osasco
+- origem: https://commons.wikimedia.org/wiki/File:Arco_de_Osasco_-_Natal.jpg
+  temas:
+  - natal
+  cidade: Osasco
+  descricao: Arco de Osasco iluminado para o Natal
+- origem: https://commons.wikimedia.org/wiki/File:Osasco,_São_Paulo,_Brazil_(8122072200).jpg
+  temas:
+  - cidade
+  cidade: Osasco
+  descricao: Vista aérea de Osasco
+- origem: https://commons.wikimedia.org/wiki/File:Osasco,_São_Paulo,_Brazil_(8122059825).jpg
+  temas:
+  - cidade
+  cidade: Osasco
+  descricao: Bairros de Osasco vistos do alto
+- origem: https://commons.wikimedia.org/wiki/File:Osasco,_São_Paulo,_Brazil_(8122053849).jpg
+  temas:
+  - cidade
+  cidade: Osasco
+  descricao: Panorama de Osasco
+- origem: https://commons.wikimedia.org/wiki/File:Borboletário_de_Osasco_-_panoramio.jpg
+  temas:
+  - cidade
+  - ambiente
+  cidade: Osasco
+  descricao: Borboletário de Osasco
+- origem: https://commons.wikimedia.org/wiki/File:CarapicuibaCentro.jpg
+  temas:
+  - cidade
+  cidade: Carapicuíba
+  descricao: Centro de Carapicuíba visto de cima
+- origem: https://commons.wikimedia.org/wiki/File:Parque_dos_Paturis-_Carapicuíba_(2018).jpg
+  temas:
+  - cidade
+  - ambiente
+  cidade: Carapicuíba
+  descricao: Parque dos Paturis, em Carapicuíba
+- origem: https://commons.wikimedia.org/wiki/File:PlazaShoppingCarapicuiba.jpg
+  temas:
+  - cidade
+  cidade: Carapicuíba
+  descricao: Shopping em Carapicuíba
+- origem: https://commons.wikimedia.org/wiki/File:(2021.07.09)_Panorâmicas_da_Cidade,_Prédio_da_Prefeitura_de_Itapevi_e_arredores_(51299927844).jpg
+  temas:
+  - cidade
+  cidade: Itapevi
+  descricao: Vista aérea de Itapevi
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Itapevi.jpg
+  temas:
+  - cidade
+  cidade: Itapevi
+  descricao: Centro de Itapevi
+- origem: https://commons.wikimedia.org/wiki/File:2023-04-28_Paixão_de_Cristo_em_Itapevi_36.jpg
+  temas:
+  - eventos
+  cidade: Itapevi
+  descricao: Encenação da Paixão de Cristo em Itapevi
+- origem: https://commons.wikimedia.org/wiki/File:Parque_Jandira_1.JPG
+  temas:
+  - natal
+  cidade: Jandira
+  descricao: Decoração de Natal em parque de Jandira
+- origem: https://commons.wikimedia.org/wiki/File:Parque_Jandira_4.JPG
+  temas:
+  - natal
+  cidade: Jandira
+  descricao: Enfeites de Natal em Jandira
+- origem: https://commons.wikimedia.org/wiki/File:Estacion_jandira.jpg
+  temas:
+  - cidade
+  - transito
+  cidade: Jandira
+  descricao: Estação de trem de Jandira
+- origem: https://commons.wikimedia.org/wiki/File:Templo_budista_Zu_Lai,_em_Cotia,_Estado_de_São_Paulo,_Brasil.jpg
+  temas:
+  - cidade
+  cidade: Cotia
+  descricao: Templo Zu Lai, em Cotia
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Cotia_02.jpg
+  temas:
+  - cidade
+  cidade: Cotia
+  descricao: Centro histórico de Cotia
+- origem: https://commons.wikimedia.org/wiki/File:Vista_de_Cotia.JPG
+  temas:
+  - cidade
+  cidade: Cotia
+  descricao: Vista de Cotia
+- origem: https://commons.wikimedia.org/wiki/File:Praça_da_Matriz,_Cotia_04.jpg
+  temas:
+  - cidade
+  cidade: Cotia
+  descricao: Praça da Matriz de Cotia
+- origem: https://commons.wikimedia.org/wiki/File:Câmara_Municipal_de_Cotia_01.jpg
+  temas:
+  - politica
+  cidade: Cotia
+  descricao: Câmara Municipal de Cotia
+- origem: https://commons.wikimedia.org/wiki/File:Igreja_de_Nossa_Senhora_do_Monte_Serrate,_Cotia_03.jpg
+  temas:
+  - cidade
+  cidade: Cotia
+  descricao: Igreja de Nossa Senhora do Monte Serrate, em Cotia
+- origem: https://commons.wikimedia.org/wiki/File:Jordanésia-Cajamar-SP.jpg
+  temas:
+  - cidade
+  cidade: Cajamar
+  descricao: Vista aérea de Jordanésia, em Cajamar
+- origem: https://commons.wikimedia.org/wiki/File:Fazenda_Japiapé,_Cajamar._-_panoramio.jpg
+  temas:
+  - cidade
+  cidade: Cajamar
+  descricao: Fazenda Japiapé, em Cajamar
+- origem: https://commons.wikimedia.org/wiki/File:Restaurante_Japiapé,_Cajamar._-_panoramio.jpg
+  temas:
+  - cidade
+  cidade: Cajamar
+  descricao: Área verde em Cajamar
+- origem: https://commons.wikimedia.org/wiki/File:Estrada_dos_romeiros,_região_de_Cajamar._-_panoramio.jpg
+  temas:
+  - cidade
+  cidade: Cajamar
+  descricao: Estrada dos Romeiros, em Cajamar
+- origem: https://commons.wikimedia.org/wiki/File:Logistica-cajamar.jpg
+  temas:
+  - cidade
+  - empregos
+  cidade: Cajamar
+  descricao: Centros logísticos em Cajamar
+- origem: https://commons.wikimedia.org/wiki/File:Portal_dos_Ipês_Cajamar_2021.jpg
+  temas:
+  - cidade
+  cidade: Cajamar
+  descricao: Bairro de Cajamar
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Santana_de_Parnaíba_05.jpg
+  temas:
+  - cidade
+  cidade: Santana de Parnaíba
+  descricao: Casario colonial de Santana de Parnaíba
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Santana_de_Parnaíba_02.jpg
+  temas:
+  - cidade
+  cidade: Santana de Parnaíba
+  descricao: Rua do centro histórico de Santana de Parnaíba
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Santana_de_Parnaíba_17.jpg
+  temas:
+  - cidade
+  cidade: Santana de Parnaíba
+  descricao: Centro histórico de Santana de Parnaíba
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Santana_de_Parnaíba_04.jpg
+  temas:
+  - cidade
+  cidade: Santana de Parnaíba
+  descricao: Sobrado no centro de Santana de Parnaíba
+- origem: https://commons.wikimedia.org/wiki/File:Webysther_20190718092638_-_Santana_de_Parnaíba.jpg
+  temas:
+  - cidade
+  cidade: Santana de Parnaíba
+  descricao: Vista aérea de Santana de Parnaíba e do Rio Tietê
+- origem: https://commons.wikimedia.org/wiki/File:Pirapora_do_Bom_Jesus.jpg
+  temas:
+  - cidade
+  cidade: Pirapora do Bom Jesus
+  descricao: Pirapora do Bom Jesus e o Santuário
+- origem: https://commons.wikimedia.org/wiki/File:Morro_da_Cruz_-_Pirapora_do_Bom_Jesus.jpg
+  temas:
+  - cidade
+  cidade: Pirapora do Bom Jesus
+  descricao: Morro da Cruz, em Pirapora do Bom Jesus
+- origem: https://commons.wikimedia.org/wiki/File:Pirapora_do_Bom_Jesus._-_panoramio.jpg
+  temas:
+  - cidade
+  cidade: Pirapora do Bom Jesus
+  descricao: Estrada de acesso a Pirapora do Bom Jesus
+- origem: https://commons.wikimedia.org/wiki/File:ARENA_CORINTHIANS.jpg
+  temas:
+  - futebol-corinthians
+  descricao: Vista aérea da arena do Corinthians, em Itaquera
+- origem: https://commons.wikimedia.org/wiki/File:Arena_Corinthians_(Inside_view_seating).jpg
+  temas:
+  - futebol-corinthians
+  descricao: Arquibancadas da arena do Corinthians
+- origem: https://commons.wikimedia.org/wiki/File:Arena_Corinthians_Lighting.JPG
+  temas:
+  - futebol-corinthians
+  descricao: Jogo na arena do Corinthians
+- origem: https://commons.wikimedia.org/wiki/File:Arena_Corinthians_Pitch.jpg
+  temas:
+  - futebol-corinthians
+  descricao: Gramado da arena do Corinthians
+- origem: https://commons.wikimedia.org/wiki/File:Arena_Corinthians_West_Building.jpg
+  temas:
+  - futebol-corinthians
+  descricao: Arena do Corinthians ao pôr do sol
+- origem: https://commons.wikimedia.org/wiki/File:Arena_Corinthians_2.jpg
+  temas:
+  - futebol-corinthians
+  descricao: Arena do Corinthians iluminada
+- origem: https://commons.wikimedia.org/wiki/File:Allianz_Parque_-_Cobertura.jpg
+  temas:
+  - futebol-palmeiras
+  descricao: Cobertura do estádio do Palmeiras
+- origem: https://commons.wikimedia.org/wiki/File:Allianz_Parque_Inauguração.JPG
+  temas:
+  - futebol-palmeiras
+  descricao: Estádio do Palmeiras em noite de jogo
+- origem: https://commons.wikimedia.org/wiki/File:Allianz_Parque_Copinha.jpg
+  temas:
+  - futebol-palmeiras
+  descricao: Jogo no estádio do Palmeiras
+- origem: https://commons.wikimedia.org/wiki/File:Allianz_Parque_-_Vista_da_Arquibancada_Superior.jpg
+  temas:
+  - futebol-palmeiras
+  descricao: Gramado do estádio do Palmeiras
+- origem: https://commons.wikimedia.org/wiki/File:Allianz_Parque_2025.jpg
+  temas:
+  - futebol-palmeiras
+  descricao: Torcida no estádio do Palmeiras
+- origem: https://commons.wikimedia.org/wiki/File:Allianz_Parque_2020.jpg
+  temas:
+  - futebol-palmeiras
+  descricao: Arquibancada do estádio do Palmeiras
+- origem: https://commons.wikimedia.org/wiki/File:Allianz_Parque_2024_2.jpg
+  temas:
+  - futebol-palmeiras
+  descricao: Fachada do estádio do Palmeiras à noite
+- origem: https://commons.wikimedia.org/wiki/File:Estádio_do_Morumbi.jpg
+  temas:
+  - futebol-sao-paulo
+  descricao: Vista aérea do Morumbi
+- origem: https://commons.wikimedia.org/wiki/File:Estádio_do_Morumbi_em_2023.jpg
+  temas:
+  - futebol-sao-paulo
+  descricao: Estádio do Morumbi
+- origem: https://commons.wikimedia.org/wiki/File:Estádio_do_Morumbi,_2018.jpg
+  temas:
+  - futebol-sao-paulo
+  descricao: Morumbi iluminado à noite
+- origem: https://commons.wikimedia.org/wiki/File:Estadio_Morumbi_2014.jpg
+  temas:
+  - futebol-sao-paulo
+  descricao: Gramado e arquibancadas do Morumbi
+- origem: https://commons.wikimedia.org/wiki/File:Estádio_Cícero_Pompeu_de_Toledo_(Estádio_do_Morumbi)João_Batista_Vilanova_Artigas_(5878448046).jpg
+  temas:
+  - futebol-sao-paulo
+  descricao: Morumbi ao entardecer
+- origem: https://commons.wikimedia.org/wiki/File:Vila_Belmiro_pre-match_Santos_vs_Grêmio_2021.jpg
+  temas:
+  - futebol-santos
+  descricao: Vila Belmiro antes de um jogo do Santos
+- origem: https://commons.wikimedia.org/wiki/File:Estádio_Urbano_Caldeira_(Vila_Belmiro)_-_vista_interna.jpg
+  temas:
+  - futebol-santos
+  descricao: Gramado da Vila Belmiro
+- origem: https://commons.wikimedia.org/wiki/File:Estádio_Urbano_Caldeira_-_Vila_Belmiro.jpg
+  temas:
+  - futebol-santos
+  descricao: Arquibancada da Vila Belmiro com as letras SFC
+- origem: https://commons.wikimedia.org/wiki/File:Vila_Belmiro._-_panoramio.jpg
+  temas:
+  - futebol-santos
+  descricao: Vila Belmiro
+- origem: https://commons.wikimedia.org/wiki/File:Patinhas_esteve_aqui_-_Vila_Belmiro_8_-_panoramio.jpg
+  temas:
+  - futebol-santos
+  descricao: Vila Belmiro vista da arquibancada
+- origem: https://commons.wikimedia.org/wiki/File:Memorial_das_Conquistas_-_Santos_Futebol_Clube_46.jpg
+  temas:
+  - futebol-santos
+  descricao: Troféus no Memorial das Conquistas do Santos
+- origem: https://commons.wikimedia.org/wiki/File:Young_Man_on_a_Job_Interview_(26931177139).jpg
+  temas:
+  - empregos
+  descricao: Entrevista de emprego
+- origem: https://commons.wikimedia.org/wiki/File:Young_Woman_in_an_Interview.jpg
+  temas:
+  - empregos
+  descricao: Candidata em entrevista de emprego
+- origem: https://commons.wikimedia.org/wiki/File:Young_Man_in_a_Interview.jpg
+  temas:
+  - empregos
+  descricao: Candidato em entrevista de emprego
+- origem: https://commons.wikimedia.org/wiki/File:Job_Fair_in_Sofia_-_2015.jpg
+  temas:
+  - empregos
+  descricao: Feira de empregos vista de cima
+- origem: https://commons.wikimedia.org/wiki/File:Road_Paving_Work.jpg
+  temas:
+  - obras
+  descricao: Trabalhadores aplicando asfalto em rua
+- origem: https://commons.wikimedia.org/wiki/File:Traffic_signs_during_re-paving_of_a_road_in_Brastad.jpg
+  temas:
+  - obras
+  - transito
+  descricao: Sinalização de obra de recapeamento
+- origem: https://commons.wikimedia.org/wiki/File:CAIO_Induscar_Millennium_II_MB_O500MA_-_Sambaíba_Transportes_Urbanos_-_SP_-_2_1551.jpg
+  temas:
+  - transito
+  descricao: Ônibus articulado em São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:Bus_to_são_bernardo_do_campo_from_congonhas_airport,_são_paulo_._050ex1.jpg
+  temas:
+  - transito
+  descricao: Ônibus intermunicipal da EMTU
+- origem: https://commons.wikimedia.org/wiki/File:Bus_to_são_bernardo_do_campo_from_congonhas_airport,_são_paulo_._050ex1_2.jpg
+  temas:
+  - transito
+  descricao: Micro-ônibus intermunicipal da EMTU
+- origem: https://commons.wikimedia.org/wiki/File:Passaro_Marrom_-_92.612_-_Flickr_-_Rafael_Delazari.jpg
+  temas:
+  - transito
+  descricao: Ônibus metropolitano na Grande São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:Árvore_de_Natal_da_Lagoa_(2).jpg
+  temas:
+  - natal
+  descricao: Árvore de Natal iluminada sobre a água
+- origem: https://commons.wikimedia.org/wiki/File:Caetité_Cathedral_Christmas_lights_2022.jpg
+  temas:
+  - natal
+  descricao: Rua com decoração de Natal iluminada
+- origem: https://commons.wikimedia.org/wiki/File:Iluminação_de_natal_em_Andrelândia_(2).jpg
+  temas:
+  - natal
+  descricao: Árvore de Natal de luzes azuis
+- origem: https://commons.wikimedia.org/wiki/File:Arvore-natalina-001.jpg
+  temas:
+  - natal
+  descricao: Árvore de Natal de luzes em praça
+- origem: https://commons.wikimedia.org/wiki/File:Iluminação_de_natal_em_Andrelândia_(4).jpg
+  temas:
+  - natal
+  descricao: Decoração de Natal em praça à noite
+- origem: https://commons.wikimedia.org/wiki/File:Iluminação_de_natal_em_Andrelândia_(3).jpg
+  temas:
+  - natal
+  descricao: Renas iluminadas de Natal
+- origem: https://commons.wikimedia.org/wiki/File:Iluminação_de_natal_em_Andrelândia.jpg
+  temas:
+  - natal
+  descricao: Fachada com luzes de Natal
+- origem: https://commons.wikimedia.org/wiki/File:Beach-Please-2022-crowd-stage-lights-night-performance.jpg
+  temas:
+  - eventos
+  descricao: Show com luzes e público
+- origem: https://commons.wikimedia.org/wiki/File:A_large_crowd_enjoys_a_music_concert_illuminated_by_colorful_lights_and_a_stunning_stage_display.jpg
+  temas:
+  - eventos
+  descricao: Público em show ao ar livre
+- origem: https://commons.wikimedia.org/wiki/File:DSC_6184_A_large_crowd_gathers_on_the_beachfront_at_night_colorful_stage_lights_and_city_high-rises_glowing_in_the_background_as_people_enjoy_an_outdoor_concert_or_festival.jpg
+  temas:
+  - eventos
+  descricao: Multidão em evento ao ar livre à noite
+- origem: https://commons.wikimedia.org/wiki/File:Enjoying_a_live_rock_concert_at_an_outdoor_venue_with_vibrant_lights_and_enthusiastic_fans.jpg
+  temas:
+  - eventos
+  descricao: Banda se apresentando em palco
+- origem: https://commons.wikimedia.org/wiki/File:Sala_de_Exibição_CMM.jpg
+  temas:
+  - eventos
+  - cultura
+  descricao: Sala de cinema
+- origem: https://commons.wikimedia.org/wiki/File:Cinemark_Salvador_Shopping_Sala_XD_04.jpg
+  temas:
+  - eventos
+  - cultura
+  descricao: Poltronas de sala de cinema
+- origem: https://commons.wikimedia.org/wiki/File:Cão_vira-lata_adotado_passeando_na_praça.jpg
+  temas:
+  - animais
+  descricao: Cão vira-lata adotado
+- origem: https://commons.wikimedia.org/wiki/File:Vira-lata_Social-analógico_(3084200705).jpg
+  temas:
+  - animais
+  descricao: Cão vira-lata descansando
+- origem: https://commons.wikimedia.org/wiki/File:Caramelo_dog_59.jpg
+  temas:
+  - animais
+  descricao: Cão caramelo
+- origem: https://commons.wikimedia.org/wiki/File:Filhotes_de_Cachorro_Sem_Raça_Definida.jpg
+  temas:
+  - animais
+  descricao: Filhotes de cachorro
+- origem: https://commons.wikimedia.org/wiki/File:Brazilian_Mongrel_Gog.jpg
+  temas:
+  - animais
+  descricao: Cão sem raça definida na grama
+- origem: https://commons.wikimedia.org/wiki/File:Dog_portrait_with_a_veterinarian_in_blue_uniform_holding_a_stethoscope_-_51647083727.jpg
+  temas:
+  - animais
+  descricao: Cachorro em consulta veterinária
+- origem: https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog_with_a_stethoscope._(51687314898).jpg
+  temas:
+  - animais
+  descricao: Veterinária examinando cachorro
+- origem: https://commons.wikimedia.org/wiki/File:Defesa_Civil_combate_incêndio_em_São_Paulo_(50326766292).jpg
+  temas:
+  - defesa-civil
+  descricao: Equipes de emergência em estrada de terra
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_133617_-_Porto_Alegre,_RS,_Brasil_-_A_Prefeitura_antecipou_para_-_2024-05-02_-_Cesar_Lopes-PMPA.JPG
+  temas:
+  - defesa-civil
+  descricao: Viaturas da Defesa Civil
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_133618_-_Porto_Alegre,_RS,_Brasil_-_A_Prefeitura_antecipou_para_-_2024-05-02_-_Cesar_Lopes-PMPA.JPG
+  temas:
+  - defesa-civil
+  descricao: Frota de viaturas da Defesa Civil
+- origem: https://commons.wikimedia.org/wiki/File:IBPA_134116_-_Resgate_dos_moradores_dos_bairros_Humaitá_e_Sarandi_no_Viaduto_-_2024-05-05_-_Giulian_Serafim-PMPA.jpg
+  temas:
+  - defesa-civil
+  descricao: Resgate em rua alagada
+- origem: https://commons.wikimedia.org/wiki/File:Fachada_principal_da_Escola_Estadual_Amadeu_Amaral.jpg
+  temas:
+  - educacao
+  descricao: Fachada de escola estadual em São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:Fachada_lateral_da_Escola_Estadual_Amadeu_Amaral.jpg
+  temas:
+  - educacao
+  descricao: Muro e prédio de escola estadual
+- origem: https://commons.wikimedia.org/wiki/File:Escola_Estadual_Capistrano_de_Abreu_(fachada).jpg
+  temas:
+  - educacao
+  descricao: Escola estadual com muro grafitado
+- origem: https://commons.wikimedia.org/wiki/File:Escola_Estadual_Rodrigues_Alves_02.jpg
+  temas:
+  - educacao
+  descricao: Prédio de escola estadual
+- origem: https://commons.wikimedia.org/wiki/File:Escola_Estadual_Rodrigues_Alves_01.jpg
+  temas:
+  - educacao
+  descricao: Escola estadual vista da rua
+- origem: https://commons.wikimedia.org/wiki/File:Detalhes_da_fachada_principal_da_E.E._Amadeu_Amaral.jpg
+  temas:
+  - educacao
+  descricao: Fachada de escola
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Eventos_de_Barueri_01.jpg
+  temas:
+  - eventos
+  cidade: Barueri
+  descricao: Centro de Eventos de Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Centro_de_Eventos_de_Barueri_02.jpg
+  temas:
+  - cidade
+  cidade: Barueri
+  descricao: Entrada do Centro de Eventos de Barueri
+- origem: https://commons.wikimedia.org/wiki/File:(2017.06.07)_Ampliação_da_ETE_Barueri_Projeto_Tietê_(34316906604).jpg
+  temas:
+  - ambiente
+  cidade: Barueri
+  descricao: Estação de tratamento de esgoto em Barueri
+- origem: https://commons.wikimedia.org/wiki/File:(2017.06.07)_Ampliação_da_ETE_Barueri_Projeto_Tietê_(34775438820).jpg
+  temas:
+  - ambiente
+  cidade: Barueri
+  descricao: Tanques da estação de tratamento de Barueri
+- origem: https://commons.wikimedia.org/wiki/File:(2020.03.26)_Limpeza_Do_Piscinão_Barueri_Mirim_-_Vitápolis_Elvira_(49701988676).jpg
+  temas:
+  - obras
+  cidade: Barueri
+  descricao: Limpeza de piscinão em Barueri
+- origem: https://commons.wikimedia.org/wiki/File:(2020.03.26)_Limpeza_Do_Piscinão_Barueri_Mirim_-_Vitápolis_Elvira_(49702305957).jpg
+  temas:
+  - obras
+  cidade: Barueri
+  descricao: Máquina na limpeza de piscinão em Barueri
+- origem: https://commons.wikimedia.org/wiki/File:Conjunto_habitacional_popular_-_CDHU_-_São_Paulo,_Brasil.jpg
+  temas:
+  - habitacao
+  descricao: Conjunto habitacional da CDHU
+- origem: https://commons.wikimedia.org/wiki/File:Fachada_Hospital_Paulistano.jpg
+  temas:
+  - saude
+  descricao: Prédio de hospital em São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:Fachada_do_Hospital_Nossa_Senhora_Auxiliadora,_Caratinga_MG.jpg
+  temas:
+  - saude
+  descricao: Fachada de hospital
+- origem: https://commons.wikimedia.org/wiki/File:Bandeirão_da_Torcida_Camisa_12_-_Corinthians.jpg
+  temas:
+  - futebol-corinthians
+  descricao: Bandeirão da torcida do Corinthians
+- origem: https://commons.wikimedia.org/wiki/File:Torcida_Organizada_(17181074509).jpg
+  temas:
+  - futebol-corinthians
+  descricao: Torcida do Corinthians na arquibancada
+- origem: https://commons.wikimedia.org/wiki/File:Torcida_Corinthians_(17341332156).jpg
+  temas:
+  - futebol-corinthians
+  descricao: Mosaico da torcida do Corinthians
+- origem: https://commons.wikimedia.org/wiki/File:Torcida_do_Corinthians,_no_último_jogo_oficial_no_Estádio_do_Pacaembu..jpg
+  temas:
+  - futebol-corinthians
+  descricao: Torcida do Corinthians no estádio
+- origem: https://commons.wikimedia.org/wiki/File:Academia_de_Futebol_da_S._E._Palmeiras.jpg
+  temas:
+  - futebol-palmeiras
+  descricao: Campo de treino da Academia de Futebol do Palmeiras
+- origem: https://commons.wikimedia.org/wiki/File:Sao_paulo_and_america_de_cali_-_recopa_sudamericana_of_2006_-_01.jpg
+  temas:
+  - futebol-sao-paulo
+  descricao: Morumbi iluminado em noite de jogo
+- origem: https://commons.wikimedia.org/wiki/File:Sao_paulo_e_atletico_paranaense_-_copa_libertadores_de_2005_-_01.jpg
+  temas:
+  - futebol-sao-paulo
+  descricao: Torcida do São Paulo no Morumbi
+- origem: https://commons.wikimedia.org/wiki/File:Torcida_do_Santos_na_Vila_Belmiro_(44009435844).jpg
+  temas:
+  - futebol-santos
+  descricao: Torcida do Santos na Vila Belmiro
+- origem: https://commons.wikimedia.org/wiki/File:Torcida_do_Santos_na_Vila_Belmiro_(44726853001).jpg
+  temas:
+  - futebol-santos
+  descricao: Arquibancada cheia na Vila Belmiro
+- origem: https://commons.wikimedia.org/wiki/File:Soccer_ball_on_grass.jpg
+  temas:
+  - futebol
+  descricao: Bola de futebol no gramado
+- origem: https://commons.wikimedia.org/wiki/File:Adidas_soccer_ball_on_a_grass_pitch_(Unsplash).jpg
+  temas:
+  - futebol
+  descricao: Bola em campo de futebol
+- origem: https://commons.wikimedia.org/wiki/File:Soccer_Ball_(27181880724).jpg
+  temas:
+  - futebol
+  descricao: Bola na marca do escanteio
+- origem: https://commons.wikimedia.org/wiki/File:Soccer_Ball_(33246801238).jpg
+  temas:
+  - futebol
+  descricao: Bola de futebol na grama
+- origem: https://commons.wikimedia.org/wiki/File:Line_of_shopping_carts.jpg
+  temas:
+  - consumidor
+  descricao: Carrinhos de supermercado enfileirados
+- origem: https://commons.wikimedia.org/wiki/File:Xinyihua_shopping_cart.jpg
+  temas:
+  - consumidor
+  descricao: Carrinhos de compras

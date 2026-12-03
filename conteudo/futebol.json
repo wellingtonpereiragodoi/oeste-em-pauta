@@ -1,14 +1,37 @@
 {
-  "atualizado_em": "2026-12-02T18:52:00-03:00",
+  "atualizado_em": "2026-12-03T18:42:46-03:00",
   "clubes": [
     {
       "id": "corinthians",
       "nome": "Corinthians",
       "site": "https://www.corinthians.com.br",
       "calendario": "https://www.corinthians.com.br/",
-      "status": "https://www.corinthians.com.br/feed: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/feed; https://www.corinthians.com.br/noticias: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/noticias",
+      "status": "ge: 83; Lance: 8; UOL: 3; Estadão: 3",
       "status_jogos": "https://www.corinthians.com.br/: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/",
-      "noticias": [],
+      "noticias": [
+        {
+          "id": "fd966d146163",
+          "titulo": "Yuri Alberto solicita rescisão contratual com o Corinthians",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/yuri-alberto-rescisao-corinthians.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:42:46-03:00",
+          "titulo_original": "Yuri Alberto pede rescisão de contrato com o Corinthians",
+          "texto": "O atacante pediu o fim de seu contrato com a equipe alvinegra."
+        },
+        {
+          "id": "a522c9fd5ba2",
+          "titulo": "Corinthians adota inteligência artificial na base e na relação com a torcida",
+          "link": "https://www.lance.com.br/corinthians/da-torcida-a-base-como-o-corinthians-utiliza-a-inteligencia-artificial-no-clube.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "titulo_original": "Da torcida à base: como o Corinthians utiliza a inteligência artificial no clube",
+          "texto": "O clube utiliza ferramentas tecnológicas modernas em diversas áreas da sua estrutura."
+        }
+      ],
       "jogos": [],
       "proximos_jogos": [],
       "ultimo_resultado": null
@@ -18,38 +41,33 @@
       "nome": "Palmeiras",
       "site": "https://www.palmeiras.com.br",
       "calendario": "https://www.palmeiras.com.br/calendario/",
-      "status": "18 lidas em https://www.palmeiras.com.br/",
-      "status_jogos": "3 jogo(s)",
+      "status": "ge: 86; Lance: 8; UOL: 1; Estadão: 4",
+      "status_jogos": "2 jogo(s)",
       "noticias": [
         {
-          "id": "59b841de6c9b",
-          "titulo": "Palmeiras x Coritiba: informações, estatísticas e curiosidades",
-          "link": "https://www.palmeiras.com.br/pt-br/noticias/palmeiras-x-coritiba-informacoes-estatisticas-e-curiosidades-4/",
+          "id": "90a487f44698",
+          "titulo": "Palmeiras deve utilizar time reserva contra o Coritiba pelo Brasileirão",
+          "link": "https://www.lance.com.br/palmeiras/palmeiras-treina-e-deve-usar-time-alternativo-contra-o-coritiba-no-brasileirao.html",
+          "fonte": "Lance",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-02T18:52:00-03:00"
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "titulo_original": "Palmeiras treina e terá time alternativo contra o Coritiba no Brasileirão",
+          "texto": "O elenco realizou treinamentos e a comissão técnica pretende poupar titulares no torneio nacional."
         },
         {
-          "id": "58a0647e38cf",
-          "titulo": "Evangelista revela conversa com Marcos: 'Nossas mães estão comemorando juntas'",
-          "link": "https://www.palmeiras.com.br/pt-br/noticias/evangelista-revela-conversa-com-idolo-marcos-nossas-maes-estao-comemorando-essa-taca-juntas/",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-02T18:52:00-03:00"
+          "id": "bfcb8853c5cd",
+          "titulo": "Palmeiras inicia treinos para a final da Copa do Brasil sem Piquerez",
+          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/escalacao-palmeiras-comeca-preparativos-para-final-da-copa-do-brasil-sem-piquerez.ghtml",
+          "fonte": "ge",
+          "resumo": "Caio se derrete pelo Palmeiras: \"É o time da temporada\" O Palmeiras iniciou os preparativos para a final da Copa do Brasil na manhã desta quinta-feira, na Academia de Futebol. O time enfrenta domingo, às 16h (de Brasília), o Grêmio, no…",
+          "publicado_em": "2026-12-03T16:29:56-03:00",
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "titulo_original": "Escalação: Palmeiras começa preparativos para final da Copa do Brasil sem Piquerez",
+          "texto": "A equipe começou a se preparar para a decisão diante do Grêmio sem a presença do lateral."
         }
       ],
       "jogos": [
-        {
-          "data": "2026-12-02T21:30:00-03:00",
-          "hora_definida": true,
-          "mandante": "Palmeiras",
-          "visitante": "Coritiba",
-          "placar_mandante": null,
-          "placar_visitante": null,
-          "competicao": "Brasileirão Série A 2026",
-          "local": "NUBANK PARQUE",
-          "fonte": "https://www.palmeiras.com.br/"
-        },
         {
           "data": "2026-12-06T16:00:00-03:00",
           "hora_definida": true,
@@ -58,7 +76,7 @@
           "placar_mandante": null,
           "placar_visitante": null,
           "competicao": "Copa do Brasil",
-          "local": "Mané Garrincha",
+          "local": "MANé GARRINCHA",
           "fonte": "https://www.palmeiras.com.br/"
         },
         {
@@ -75,17 +93,6 @@
       ],
       "proximos_jogos": [
         {
-          "data": "2026-12-02T21:30:00-03:00",
-          "hora_definida": true,
-          "mandante": "Palmeiras",
-          "visitante": "Coritiba",
-          "placar_mandante": null,
-          "placar_visitante": null,
-          "competicao": "Brasileirão Série A 2026",
-          "local": "NUBANK PARQUE",
-          "fonte": "https://www.palmeiras.com.br/"
-        },
-        {
           "data": "2026-12-06T16:00:00-03:00",
           "hora_definida": true,
           "mandante": "Grêmio",
@@ -93,7 +100,7 @@
           "placar_mandante": null,
           "placar_visitante": null,
           "competicao": "Copa do Brasil",
-          "local": "Mané Garrincha",
+          "local": "MANé GARRINCHA",
           "fonte": "https://www.palmeiras.com.br/"
         },
         {
@@ -115,24 +122,30 @@
       "nome": "São Paulo",
       "site": "https://www.saopaulofc.net",
       "calendario": "https://www.saopaulofc.net/calendario-de-jogos/",
-      "status": "10 lidas em https://www.saopaulofc.net/feed/",
-      "status_jogos": "61 jogo(s)",
+      "status": "ge: 79; Lance: 8; UOL: 1; Estadão: 0",
+      "status_jogos": "60 jogo(s)",
       "noticias": [
         {
-          "id": "60db103c14bb",
-          "titulo": "Nota de pesar – Palhinha",
-          "link": "https://www.saopaulofc.net/nota-de-pesar-palhinha/",
-          "resumo": "O São Paulo Futebol Clube, com imensa tristeza, informa e lamenta o falecimento de Jorge Ferreira da Silva, o Palhinha, ocorrido na manhã desta quarta-feira, dia 2 de dezembro de 2026, em Guarantã (SP). O ex-atleta tinha 58 anos de idade…",
-          "publicado_em": "2026-12-02T15:52:54-03:00",
-          "visto_em": "2026-12-02T18:41:42-03:00"
+          "id": "efdeb932fb09",
+          "titulo": "Terceira passagem de Dorival no São Paulo é marcada por retrospecto negativo",
+          "link": "https://www.lance.com.br/sao-paulo/terceira-passagem-de-dorival-pelo-sao-paulo-termina-com-marca-negativa-veja-numeros.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "titulo_original": "Terceira passagem de Dorival pelo São Paulo termina com marca negativa; veja números",
+          "texto": "O treinador encerrou sua nova fase no comando do clube com números desfavoráveis."
         },
         {
-          "id": "0ac23f9b616a",
-          "titulo": "Pela rodada de encerramento do Brasileirão, Tricolor visita o Athletico Paranaense",
-          "link": "https://www.saopaulofc.net/pela-rodada-de-encerramento-do-brasileirao-tricolor-visita-o-athletico-paranaense/",
-          "resumo": "Em duelo válido pela rodada de encerramento do Campeonato Brasileiro de 2026, o Tricolor visitará o Athletico Paranaense na noite desta quarta-feira (02/12), às 21h30, na Arena da Baixada. O São Paulo é o 11º colocado no Brasileirão, com…",
-          "publicado_em": "2026-12-02T00:18:23-03:00",
-          "visto_em": "2026-12-02T08:49:24-03:00"
+          "id": "a2dde25496ac",
+          "titulo": "Calleri encerra temporada como artilheiro do São Paulo e interrompe marca de Luciano",
+          "link": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/03/calleri-quebra-sequencia-de-luciano-e-volta-a-ser-artilheiro-do-sao-paulo-depois-de-tres-anos.ghtml",
+          "fonte": "ge",
+          "resumo": "Aos 38 min do 1º tempo - gol de dentro da área de Calleri do São Paulo contra o Remo Jonathan Calleri terminou a temporada 2026 como artilheiro do São Paulo quebrando uma sequência de três anos com Luciano sendo o maior goleador do time. O…",
+          "publicado_em": "2026-12-03T16:11:27-03:00",
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "titulo_original": "Calleri quebra sequência de Luciano e volta a ser artilheiro do São Paulo depois de três anos",
+          "texto": "O atacante argentino voltou a ser o principal marcador da equipe ao fim de um ciclo de três anos."
         }
       ],
       "jogos": [
@@ -768,8 +781,8 @@
           "hora_definida": true,
           "mandante": "Botafogo",
           "visitante": "São Paulo",
-          "placar_mandante": null,
-          "placar_visitante": null,
+          "placar_mandante": 1,
+          "placar_visitante": 1,
           "competicao": "Brasileirão 2026",
           "local": "Nilton Santos",
           "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
@@ -790,30 +803,18 @@
           "hora_definida": true,
           "mandante": "Athletico-PR",
           "visitante": "São Paulo",
-          "placar_mandante": null,
-          "placar_visitante": null,
+          "placar_mandante": 1,
+          "placar_visitante": 1,
           "competicao": "Brasileirão 2026",
           "local": "Arena da Baixada",
-          "fonte": "https://www.saopaulofc.net/"
+          "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
         }
       ],
-      "proximos_jogos": [
-        {
-          "data": "2026-12-02T21:30:00-03:00",
-          "hora_definida": true,
-          "mandante": "Athletico-PR",
-          "visitante": "São Paulo",
-          "placar_mandante": null,
-          "placar_visitante": null,
-          "competicao": "Brasileirão 2026",
-          "local": "Arena da Baixada",
-          "fonte": "https://www.saopaulofc.net/"
-        }
-      ],
+      "proximos_jogos": [],
       "ultimo_resultado": {
-        "texto": "São Paulo 3 x 1 Remo",
+        "texto": "Athletico-PR 1 x 1 São Paulo",
         "competicao": "Brasileirão 2026",
-        "data": "2026-11-26T20:00:00-03:00",
+        "data": "2026-12-02T21:30:00-03:00",
         "link": "https://www.saopaulofc.net/calendario-de-jogos/"
       }
     },
@@ -822,12 +823,36 @@
       "nome": "Santos",
       "site": "https://www.santosfc.com.br",
       "calendario": "https://www.santosfc.com.br/",
-      "status": "https://www.santosfc.com.br/feed/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/feed/; https://www.santosfc.com.br/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt; https://www.santosfc.com.br/noticias/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/noticias/",
+      "status": "ge: 6; Lance: 7; UOL: 1; Estadão: 1",
       "status_jogos": "https://www.santosfc.com.br/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/",
-      "noticias": [],
+      "noticias": [
+        {
+          "id": "8c9f3691e30f",
+          "titulo": "Santos adia decisões estratégicas para depois da eleição para presidente",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/santos-entra-em-ferias-e-adia-decisoes-para-depois-da-eleicao-presidencial.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "titulo_original": "Santos adia decisões para depois da eleição presidencial",
+          "texto": "A diretoria do clube optou por suspender definições importantes até a realização do pleito."
+        },
+        {
+          "id": "78c976c11c75",
+          "titulo": "Cuca evita confirmar continuidade no comando técnico do Santos",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/cuca-fala-em-dever-cumprido-e-despista-sobre-ficar-no-santos-nao-quero-pensar-agora.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "titulo_original": "Cuca despista sobre ficar no Santos: \"Não quero pensar agora\"",
+          "texto": "O treinador afirmou que prefere não avaliar seu futuro no clube neste momento."
+        }
+      ],
       "jogos": [],
       "proximos_jogos": [],
       "ultimo_resultado": null
     }
-  ]
+  ],
+  "gerado_por": "gemini"
 }

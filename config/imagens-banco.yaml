@@ -1525,17 +1525,6 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   atribuicao: ''
-- origem: https://commons.wikimedia.org/wiki/File:Young_Man_in_a_Interview.jpg
-  temas:
-  - empregos
-  descricao: Candidato em entrevista de emprego
-  arquivo: static/imagens/banco/empregos/empregos-young-man-in-a-interview-jpg.jpg
-  autor: '"Young Man in a Interview" by Amtec Photos is licensed under CC BY-SA 2.0 / Amtec Creative Commons'
-  licenca: CC BY-SA 2.0
-  licenca_url: https://creativecommons.org/licenses/by-sa/2.0
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
-  atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Job_Fair_in_Sofia_-_2015.jpg
   temas:
   - empregos

@@ -116,7 +116,8 @@
   });
 
   /* ---------- Instagram: não existe link de compartilhar pela web ----------
-     Celular: copia o link e abre o app do Instagram direto na caixa de mensagens (Direct),
+     Celular com menu de compartilhar do sistema: abre esse menu com o link (o Instagram recebe
+     o link já com a prévia). Sem esse menu: copia o link e abre o app do Instagram no Direct,
      sem passar pelo menu do aparelho. Android usa intent:// (se o app não estiver instalado,
      cai no instagram.com); iPhone usa instagram:// e, se nada abrir, vai para o instagram.com.
      Computador: copia o link e o próprio link abre o Instagram numa aba nova. */
@@ -144,6 +145,16 @@
       var d = dadosDoElemento(a);
       rastrear(d[0], d[1]);
       var celular = android || ios;
+      // celular com menu de compartilhar do sistema: o link vai junto para o Instagram (Direct
+      // ou Story) já com a prévia (imagem, título e endereço); o leitor só escolhe o Instagram
+      if (celular && navigator.share) {
+        ev.preventDefault();
+        var dados = { title: a.getAttribute("data-titulo"), url: a.getAttribute("data-url") };
+        var texto = a.getAttribute("data-texto");
+        if (texto) dados.text = texto;
+        navigator.share(dados).catch(function () { /* leitor fechou a gaveta */ });
+        return;
+      }
       if (celular) ev.preventDefault();
       copiar(a.getAttribute("data-url")).then(function () {
         avisar(a, celular ? "Link copiado! Abrindo o Instagram: é só colar no Direct ou no Story."

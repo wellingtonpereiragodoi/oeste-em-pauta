@@ -1,5 +1,123 @@
 [
   {
+    "id": "51451b468622",
+    "titulo": "Doação de sangue ganha campanha no Parque Dom José",
+    "link": "https://folhadealphaville.com.br/saude/2026/12/03/doacao-de-sangue-ganha-campanha-no-parque-dom-jose.html",
+    "resumo": "O Parque Municipal Dom José, em Barueri, recebe até 7 de dezembro uma campanha de conscientização sobre a doação de sangue. A ação busca incentivar a população a colaborar com o estoque dos hemocentros.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T14:10:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/ab41dab5-be3a-478f-9e8b-ea94fd592d75/conversions/sampi-b01241db2424671b-large.jpg",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
+    "id": "3fc69989d466",
+    "titulo": "Linha 22-Marrom tem última audiência pública nesta quinta; veja como assistir",
+    "link": "https://jornaldebarueri.com.br/regiao/linha-22-marrom-tem-ultima-audiencia-publica-nesta-quinta-veja-como-assistir",
+    "resumo": "Encontro sobre o projeto que liga Cotia e Osasco à capital começa às 17h no Butantã e terá transmissão pelo YouTube",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Osasco",
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-03T14:34:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/oxggoz1c42b_1796319305296.webp",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
+    "id": "615202316d1b",
+    "titulo": "Mutirão contra a dengue visita três bairros de Barueri no dia 12",
+    "link": "https://jornaldebarueri.com.br/saude/mutirao-contra-a-dengue-visita-tres-bairros-de-barueri-no-dia-12",
+    "resumo": "Agentes vão ao Parque Imperial pela manhã e ao Jardim Califórnia e à Vila Universal à tarde; veja as ruas atendidas",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T14:04:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/qursb7bur1r_1796231142098.webp",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
+    "id": "4a4b4c26166c",
+    "titulo": "Com unidade no Shopping Tamboré, Patties resgata visual dos anos 90 em combo com Coca-Cola",
+    "link": "https://jornaldebarueri.com.br/gastronomia/com-unidade-no-shopping-tambore-patties-resgata-visual-dos-anos-90-em-combo-com-coca-cola",
+    "resumo": "Novidade chega às lojas e aos canais de entrega nesta quinta-feira (3), com opções de sanduíche original, cheeseburger ou vegetariano",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T12:55:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/uxczzjy77ja_1796313876208.webp",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
+    "id": "bb6eb02aa629",
+    "titulo": "Confira as próximas etapas do concurso público para contratação de 5.000 professores no estado de SP",
+    "link": "https://www.agenciasp.sp.gov.br/educacao/confira-as-proximas-etapas-do-concurso-publico-da-educacao-de-sp-para-contratacao-de-5-000-professores/",
+    "resumo": "Candidatos podem se inscrever pelo site da FGV até 15 de fevereiro de 2027; primeiro resultado para dos pedidos de isenção da taxa serão divulgados em 6 de janeiro",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-03T13:29:43-03:00",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
+    "id": "122c1cde2129",
+    "titulo": "Educação de Cotia cumpre todas as exigências do MEC e recebe recursos extras para 2027",
+    "link": "https://cotia.sp.gov.br/educacao-de-cotia-cumpre-todas-as-exigencias-do-mec-e-recebe-recursos-extras-para-2027/",
+    "resumo": "Cotia alcançou um feito inédito para a educação ao cumprir, pela primeira vez na história, as cinco condicionalidades exigidas pelo Fundeb-VAAR(Fundo de Manutenção e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação e Valor Aluno Ano por Resultado de Redução de Desigualdades), do Governo Federal. O resultado mostra que o trabalho realizado…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T17:12:23-03:00",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
+    "id": "ca2594b42f87",
+    "titulo": "19ª Campanha Fique Sabendo oferece testes gratuitos de HIV e sífilis em Cotia",
+    "link": "https://cotia.sp.gov.br/19a-campanha-fique-sabendo-oferece-testes-gratuitos-de-hiv-e-sifilis-em-cotia/",
+    "resumo": "A Prefeitura de Cotia, por meio da Secretaria Municipal de Saúde, realiza nesta sexta-feira (4/12) e na segunda-feira (7/12) as últimas ações da 19ª Campanha Fique Sabendo. A mobilização oferece testes rápidos de HIV e sífilis e é aberta à população em geral, com atenção especial às pessoas mais vulneráveis à exposição a essas infecções.…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-03T15:26:14-03:00",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
+    "id": "d05d311d4b90",
+    "titulo": "Calçadão de Carapicuíba recebe iluminação especial de Natal e avança na revitalização",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11372/calcadao-de-carapicuiba-recebe-iluminacao-especial-de-natal-e-avanca-na-revitalizacao/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/f7e22cc4c7f3539c12d325612382c24a.jpg",
+    "coletado_em": "2026-12-03T18:40:46-03:00"
+  },
+  {
     "id": "9cc7a8d63b9b",
     "titulo": "MP investiga Celso Furlan, irmão do ex-prefeito de Barueri, por recebimento de Porsche blindado, Audi e dinheiro vivo",
     "link": "https://folhadealphaville.com.br/2026/12/03/mp-investiga-celso-furlan-irmao-do-ex-prefeito-de-barueri-por-recebimento-de-porsche-blindado-audi-e-dinheiro-vivo.html",

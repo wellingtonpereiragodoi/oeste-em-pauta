@@ -1,58 +1,58 @@
 {
-  "atualizado_em": "2026-12-03T12:54:09-03:00",
+  "atualizado_em": "2026-12-03T18:41:24-03:00",
   "clubes": [
     {
       "id": "corinthians",
       "nome": "Corinthians",
       "site": "https://www.corinthians.com.br",
       "calendario": "https://www.corinthians.com.br/",
-      "status": "ge: 83; Lance: 8; UOL: 2; Estadão: 2",
+      "status": "ge: 83; Lance: 8; UOL: 3; Estadão: 3",
       "status_jogos": "https://www.corinthians.com.br/: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/",
       "noticias": [
         {
-          "id": "6f3115e8984d",
-          "titulo": "Seedorf vence desconfiança e mostra qualidade e capacidade de gestão em oito jogos no Corinthians",
-          "link": "https://ge.globo.com/blogs/painel-tatico/post/2026/12/03/seedorf-vence-desconfianca-e-mostra-qualidade-e-capacidade-de-gestao-em-oito-jogos-no-corinthians.ghtml",
-          "fonte": "ge",
-          "resumo": "Remo 0 x 3 Corinthians | Melhores momentos | 38ª rodada | Brasileirão 2026 O anúncio de Clarence Seedorf como novo técnico do Corinthians gerou desconfiança. O holandês estava sem comandar uma equipe desde 2019 e tinha um histórico…",
-          "publicado_em": "2026-12-03T12:44:08-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
-        },
-        {
-          "id": "bf213543f199",
-          "titulo": "Efeito Seedorf: Corinthians faz campanha de G-4 com novo treinador para se salvar no Brasileirão",
-          "link": "https://www.estadao.com.br/esportes/futebol/efeito-seedorf-corinthians-faz-campanha-de-g-4-com-novo-treinador-para-se-salvar-no-brasileirao-npres/",
-          "fonte": "Estadão",
+          "id": "a522c9fd5ba2",
+          "titulo": "Da torcida à base: como o Corinthians utiliza a inteligência artificial no clube",
+          "link": "https://www.lance.com.br/corinthians/da-torcida-a-base-como-o-corinthians-utiliza-a-inteligencia-artificial-no-clube.html",
+          "fonte": "Lance",
           "resumo": "",
-          "publicado_em": "2026-12-03T11:39:14-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
         },
         {
-          "id": "774103fccaec",
-          "titulo": "Bastidores: Seedorf colocou troféus e manequim all-black no vestiário do Corinthians para motivar time",
-          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/03/bastidores-seedorf-colocou-trofeus-e-manequim-all-black-no-vestiario-do-corinthians-para-motivar-time.ghtml",
-          "fonte": "ge",
-          "resumo": "Filosofia de Seedorf: como técnico recuperou a confiança do Corinthians O técnico Clarence Seedorf modificou o vestiário do Corinthians na Neo Química Arena para motivar o elenco na luta contra o rebaixamento. O Timão garantiu a…",
-          "publicado_em": "2026-12-03T11:00:00-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
+          "id": "b67130852070",
+          "titulo": "Lateral pode ter feito seu último jogo pelo Corinthians contra o Remo",
+          "link": "https://www.lance.com.br/corinthians/lateral-pode-ter-feito-seu-ultimo-jogo-pelo-corinthians-contra-o-remo.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
         },
         {
-          "id": "54f4c48051cf",
-          "titulo": "Corinthians abre 2027 com reunião, chance de desmanche e cobrança: \"Resolver o que é nosso de direito\"",
-          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/03/corinthians-abre-2027-com-reuniao-chance-de-desmanche-e-cobranca-resolver-o-que-e-nosso-de-direito.ghtml",
-          "fonte": "ge",
-          "resumo": "Remo 0 x 3 Corinthians | Melhores momentos | 38ª rodada | Brasileirão 2026 Remo 0 x 3 Corinthians | Melhores momentos | 38ª rodada | Brasileirão 2026 Encerrada a campanha no Campeonato Brasileiro, o Corinthians inicia nesta quinta-feira o…",
-          "publicado_em": "2026-12-03T08:13:31-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
+          "id": "aff0adcd474c",
+          "titulo": "Gabi Zanotti cobra mudanças no Corinthians: 'Está ficando para trás'",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/gabi-zanotti-cobra-mudancas-no-corinthians-esta-ficando-para-tras.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
         },
         {
-          "id": "afd105e5d39c",
-          "titulo": "Análise: Corinthians se garante na Série A e mostra repertório com Seedorf",
-          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/03/analise-corinthians-se-garante-na-serie-a-e-mostra-repertorio-com-seedorf.ghtml",
-          "fonte": "ge",
-          "resumo": "Remo 0 x 3 Corinthians | Melhores momentos | 38ª rodada | Brasileirão 2026 Clarence Seedorf assumiu o Corinthians em situação dramática e fez o que os seus antecessores, Dorival Júnior e Fernando Diniz, não conseguiram: deu jeito no time e…",
-          "publicado_em": "2026-12-03T08:11:29-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
+          "id": "2b1ec9be3e69",
+          "titulo": "Corinthians: Raniele pede seriedade a nova diretoria e vê 'herança maldita'",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/raniele-alerta-nova-diretoria-do-corinthians-sobre-heranca-maldita.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
+        {
+          "id": "d6c5e1f643a2",
+          "titulo": "Corinthians vai para cima de Diego Cerri, executivo do Red Bull Bragantino",
+          "link": "https://www.uol.com.br/esporte/colunas/samir-carvalho/2026/12/03/corinthians-vai-para-cima-de-diego-cerri-executivo-do-red-bull-bragantino.htm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
         }
       ],
       "memoria": {
@@ -435,6 +435,46 @@
         "https://estadao.com.br/esportes/futebol/corinthians-e-gremio-ainda-podem-ser-rebaixados-por-transfer-bans-entenda-a-situacao-dos-clubes": {
           "visto_em": "2026-12-03T12:54:09-03:00",
           "fonte": "Estadão"
+        },
+        "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/03/seedorf-faz-balanco-de-trabalho-no-corinthians-em-2026-so-quem-viveu-sabe-o-quanto-foi-dificil.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/03/raniele-diz-que-torcida-evitou-queda-do-corinthians-e-faz-alerta-sobre-heranca-maldita.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/03/jogadores-do-corinthians-gritam-salario-em-video-no-vestiario-depois-da-vitoria-sobre-o-remo.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://lance.com.br/corinthians/da-torcida-a-base-como-o-corinthians-utiliza-a-inteligencia-artificial-no-clube.html": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Lance"
+        },
+        "https://lance.com.br/corinthians/lateral-pode-ter-feito-seu-ultimo-jogo-pelo-corinthians-contra-o-remo.html": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Lance"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/gabi-zanotti-cobra-mudancas-no-corinthians-esta-ficando-para-tras.ghtm": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "UOL"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/raniele-alerta-nova-diretoria-do-corinthians-sobre-heranca-maldita.ghtm": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "UOL"
+        },
+        "https://uol.com.br/esporte/colunas/samir-carvalho/2026/12/03/corinthians-vai-para-cima-de-diego-cerri-executivo-do-red-bull-bragantino.htm": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "UOL"
+        },
+        "https://estadao.com.br/esportes/futebol/jogadores-corinthians-cobram-salarios-diretoria-video-apagado-npres": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Estadão"
+        },
+        "https://estadao.com.br/esportes/futebol/gabi-zanotti-corinthians-feminina-desabafa-cortes-triste-ficando-para-tras-npres": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Estadão"
         }
       },
       "jogos": [],
@@ -446,53 +486,53 @@
       "nome": "Palmeiras",
       "site": "https://www.palmeiras.com.br",
       "calendario": "https://www.palmeiras.com.br/calendario/",
-      "status": "ge: 86; Lance: 7; UOL: 1; Estadão: 1",
+      "status": "ge: 86; Lance: 8; UOL: 1; Estadão: 4",
       "status_jogos": "2 jogo(s)",
       "noticias": [
         {
-          "id": "98a918317744",
-          "titulo": "Abel Ferreira personaliza capacete com escudo do Palmeiras e frase de Senna para correr em Portugal",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/abel-ferreira-personaliza-capacete-com-escudo-do-palmeiras-e-frase-de-senna-para-correr-em-portugal.ghtml",
-          "fonte": "ge",
-          "resumo": "Conheça o capacete que Abel personalizou com referências ao Palmeiras e a Ayrton Senna Entre centenas de capacetes expostos na icônica oficina Sid Special Paint, na Avenida Washington Luís, em São Paulo, um desenho chama a atenção pelo…",
-          "publicado_em": "2026-12-03T11:00:01-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
+          "id": "90a487f44698",
+          "titulo": "Palmeiras treina e terá time alternativo contra o Coritiba no Brasileirão",
+          "link": "https://www.lance.com.br/palmeiras/palmeiras-treina-e-deve-usar-time-alternativo-contra-o-coritiba-no-brasileirao.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
         },
         {
-          "id": "29251ebe780d",
-          "titulo": "Palmeiras fica próximo de mudança no patrocinador máster da camisa; veja valores",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/palmeiras-fica-proximo-de-mudanca-no-patrocinador-master-da-camisa-veja-valores.ghtml",
-          "fonte": "ge",
-          "resumo": "Aos 49 min do 2º tempo - gol de pênalti de Andreas Pereira do Palmeiras contra o Coritiba O Palmeiras está próximo de realizar uma mudança no patrocínio máster do uniforme, com a saída da Sportingbet, ao menos do espaço principal, e a…",
-          "publicado_em": "2026-12-03T08:00:00-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
+          "id": "04842b519e82",
+          "titulo": "Rival do Palmeiras joga, vence e viaja para Intercontinental no Qatar",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/toluca-rival-palmeiras-vitoria-viagem-qatar.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
         },
         {
-          "id": "410c43bec14b",
-          "titulo": "A Leila é pop: como presidente furou a bolha do Palmeiras e conquistou fãs além do futebol",
-          "link": "https://www.estadao.com.br/esportes/futebol/a-leila-e-pop-como-presidente-furou-a-bola-do-palmeiras-e-conquistou-fas-alem-do-futebol/",
+          "id": "bfcb8853c5cd",
+          "titulo": "Escalação: Palmeiras começa preparativos para final da Copa do Brasil sem Piquerez",
+          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/escalacao-palmeiras-comeca-preparativos-para-final-da-copa-do-brasil-sem-piquerez.ghtml",
+          "fonte": "ge",
+          "resumo": "Caio se derrete pelo Palmeiras: \"É o time da temporada\" O Palmeiras iniciou os preparativos para a final da Copa do Brasil na manhã desta quinta-feira, na Academia de Futebol. O time enfrenta domingo, às 16h (de Brasília), o Grêmio, no…",
+          "publicado_em": "2026-12-03T16:29:56-03:00",
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
+        {
+          "id": "517d556bb570",
+          "titulo": "Pouca tela e óculos para induzir sono: Palmeiras traça plano de adaptação ao Catar após final",
+          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/pouca-tela-e-oculos-para-induzir-sono-palmeiras-traca-plano-de-adaptacao-ao-catar-apos-final.ghtml",
+          "fonte": "ge",
+          "resumo": "Caio se derrete pelo Palmeiras: \"É o time da temporada\" O Palmeiras definiu sua logística para a disputa da Copa Intercontinental. A delegação embarca de Brasília ao Catar às 13h (de Brasília) de segunda-feira e terá um protocolo de…",
+          "publicado_em": "2026-12-03T15:12:44-03:00",
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
+        {
+          "id": "6855e86741e9",
+          "titulo": "Martinelli admite negociação anterior, mas desconversa sobre novo interesse do Palmeiras",
+          "link": "https://www.estadao.com.br/esportes/futebol/martinelli-admite-negociacao-anterior-mas-desconversa-sobre-novo-interesse-do-palmeiras/",
           "fonte": "Estadão",
           "resumo": "",
-          "publicado_em": "2026-12-03T08:00:00-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
-        },
-        {
-          "id": "8ea4975cabca",
-          "titulo": "Abel explica testes no Palmeiras antes de novas decisões: \"Escolher os que vão entrar no domingo\"",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/abel-explica-testes-no-palmeiras-antes-de-novas-decisoes-escolher-os-que-vao-entrar-no-domingo.ghtml",
-          "fonte": "ge",
-          "resumo": "Veja a entrevista coletiva de Abel Ferreira após Palmeiras x Coritiba pelo Brasileirão O Palmeiras aproveitou a última rodada do Campeonato Brasileiro, diante do Coritiba, no Nubank Parque, para dar oportunidade aos reservas e a jogadores…",
-          "publicado_em": "2026-12-03T06:00:00-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
-        },
-        {
-          "id": "1e04c7823ee8",
-          "titulo": "Análise: Palmeiras faz testes e tem despedida do Brasileiro em ritmo de treino de olho em outra final",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/analise-palmeiras-faz-testes-e-tem-despedida-do-brasileiro-em-ritmo-de-treino-de-olho-em-outra-final.ghtml",
-          "fonte": "ge",
-          "resumo": "Veja a entrevista coletiva de Abel Ferreira após Palmeiras x Coritiba pelo Brasileirão A despedida do Palmeiras do Campeonato Brasileiro serviu como um treino para aqueles que não devem ser titulares na final da Copa do Brasil, domingo…",
-          "publicado_em": "2026-12-03T04:00:01-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
+          "publicado_em": "2026-12-03T14:17:42-03:00",
+          "visto_em": "2026-12-03T18:41:24-03:00"
         }
       ],
       "memoria": {
@@ -875,6 +915,34 @@
         "https://estadao.com.br/esportes/futebol/a-leila-e-pop-como-presidente-furou-a-bola-do-palmeiras-e-conquistou-fas-alem-do-futebol": {
           "visto_em": "2026-12-03T12:54:09-03:00",
           "fonte": "Estadão"
+        },
+        "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/escalacao-palmeiras-comeca-preparativos-para-final-da-copa-do-brasil-sem-piquerez.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/pouca-tela-e-oculos-para-induzir-sono-palmeiras-traca-plano-de-adaptacao-ao-catar-apos-final.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://lance.com.br/palmeiras/palmeiras-treina-e-deve-usar-time-alternativo-contra-o-coritiba-no-brasileirao.html": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Lance"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/toluca-rival-palmeiras-vitoria-viagem-qatar.ghtm": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "UOL"
+        },
+        "https://estadao.com.br/esportes/futebol/martinelli-admite-negociacao-anterior-mas-desconversa-sobre-novo-interesse-do-palmeiras": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Estadão"
+        },
+        "https://estadao.com.br/esportes/futebol/bola-de-prata-2026-tem-dominio-de-flamengo-e-palmeiras-veja-a-selecao": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Estadão"
+        },
+        "https://estadao.com.br/esportes/futebol/palmeiras-encaminha-novo-patrocinio-master-que-pode-render-r-120-milhoes": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Estadão"
         }
       },
       "jogos": [
@@ -932,9 +1000,27 @@
       "nome": "São Paulo",
       "site": "https://www.saopaulofc.net",
       "calendario": "https://www.saopaulofc.net/calendario-de-jogos/",
-      "status": "ge: 78; Lance: 8; UOL: 0; Estadão: 0",
+      "status": "ge: 79; Lance: 8; UOL: 1; Estadão: 0",
       "status_jogos": "60 jogo(s)",
       "noticias": [
+        {
+          "id": "efdeb932fb09",
+          "titulo": "Terceira passagem de Dorival pelo São Paulo termina com marca negativa; veja números",
+          "link": "https://www.lance.com.br/sao-paulo/terceira-passagem-de-dorival-pelo-sao-paulo-termina-com-marca-negativa-veja-numeros.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
+        {
+          "id": "a2dde25496ac",
+          "titulo": "Calleri quebra sequência de Luciano e volta a ser artilheiro do São Paulo depois de três anos",
+          "link": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/03/calleri-quebra-sequencia-de-luciano-e-volta-a-ser-artilheiro-do-sao-paulo-depois-de-tres-anos.ghtml",
+          "fonte": "ge",
+          "resumo": "Aos 38 min do 1º tempo - gol de dentro da área de Calleri do São Paulo contra o Remo Jonathan Calleri terminou a temporada 2026 como artilheiro do São Paulo quebrando uma sequência de três anos com Luciano sendo o maior goleador do time. O…",
+          "publicado_em": "2026-12-03T16:11:27-03:00",
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
         {
           "id": "9b7c570fa43e",
           "titulo": "Rafael desabafa ao avaliar o ano do São Paulo e afirma: \"Espero estar aqui no ano que vem\"",
@@ -945,6 +1031,15 @@
           "visto_em": "2026-12-03T12:54:09-03:00"
         },
         {
+          "id": "61e916eacaa7",
+          "titulo": "São Paulo: time feminino planeja reforços, e campeãs despistam sobre futuro",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/sao-paulo-quer-elenco-feminino-ainda-mais-competitivo-para-2027.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T06:41:24-03:00"
+        },
+        {
           "id": "4b39d5233c44",
           "titulo": "Análise: garotos vão bem contra adversário difícil e indicam caminho do São Paulo para 2027",
           "link": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/03/analise-garotos-vao-bem-contra-adversario-dificil-e-indicam-caminho-do-sao-paulo-para-2027.ghtml",
@@ -952,33 +1047,6 @@
           "resumo": "Athletico-PR 1 x 1 São Paulo | Melhores momentos | 38ª rodada | Brasileirão 2026 O São Paulo não foi brilhante no empate por 1 a 1 com o Athletico-PR, na última rodada do Brasileirão, em Curitiba, mas a atuação indicou um caminho para…",
           "publicado_em": "2026-12-03T04:00:01-03:00",
           "visto_em": "2026-12-03T12:54:09-03:00"
-        },
-        {
-          "id": "b861bb4c2a33",
-          "titulo": "Dorival se despede do São Paulo após empate com Athletico: \"Que o próximo treinador seja feliz\"",
-          "link": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/03/dorival-se-despede-do-sao-paulo-apos-empate-com-athletico-que-o-proximo-treinador-seja-feliz.ghtml",
-          "fonte": "ge",
-          "resumo": "Athletico-PR 1 x 1 São Paulo | Melhores momentos | 38ª rodada | Brasileirão 2026 Dorival Júnior não é mais técnico do São Paulo. Ele já havia anunciado que comandaria o clube pela última vez contra o Athletico-PR e se despediu no empate…",
-          "publicado_em": "2026-12-03T01:23:42-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
-        },
-        {
-          "id": "26af19457ee8",
-          "titulo": "Rafael faz pedido ao futuro presidente do São Paulo após temporada difícil",
-          "link": "https://www.lance.com.br/sao-paulo/rafael-faz-pedido-ao-futuro-presidente-do-sao-paulo-apos-temporada-dificil.html",
-          "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-03T00:54:09-03:00"
-        },
-        {
-          "id": "1c41aa09b4b2",
-          "titulo": "Palhinha, ídolo do São Paulo e campeão mundial, morre aos 58 anos em acidente de carro",
-          "link": "https://www.lance.com.br/sao-paulo/palhinha-idolo-do-sao-paulo-e-campeao-mundial-morre-aos-58-anos-em-acidente-de-carro.html",
-          "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-03T00:54:09-03:00"
         }
       ],
       "memoria": {
@@ -1325,6 +1393,18 @@
         "https://lance.com.br/sao-paulo/conselho-define-data-da-eleicao-presidencial-do-sao-paulo-veja-detalhes.html": {
           "visto_em": "2026-12-03T00:54:09-03:00",
           "fonte": "Lance"
+        },
+        "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/03/calleri-quebra-sequencia-de-luciano-e-volta-a-ser-artilheiro-do-sao-paulo-depois-de-tres-anos.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://lance.com.br/sao-paulo/terceira-passagem-de-dorival-pelo-sao-paulo-termina-com-marca-negativa-veja-numeros.html": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "Lance"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/sao-paulo-quer-elenco-feminino-ainda-mais-competitivo-para-2027.ghtm": {
+          "visto_em": "2026-12-03T06:41:24-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [
@@ -1960,8 +2040,8 @@
           "hora_definida": true,
           "mandante": "Botafogo",
           "visitante": "São Paulo",
-          "placar_mandante": null,
-          "placar_visitante": null,
+          "placar_mandante": 1,
+          "placar_visitante": 1,
           "competicao": "Brasileirão 2026",
           "local": "Nilton Santos",
           "fonte": "https://www.saopaulofc.net/calendario-de-jogos/"
@@ -2002,9 +2082,45 @@
       "nome": "Santos",
       "site": "https://www.santosfc.com.br",
       "calendario": "https://www.santosfc.com.br/",
-      "status": "ge: 2; Lance: 7; UOL: 0; Estadão: 2",
+      "status": "ge: 6; Lance: 7; UOL: 1; Estadão: 1",
       "status_jogos": "https://www.santosfc.com.br/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/",
       "noticias": [
+        {
+          "id": "8c9f3691e30f",
+          "titulo": "Santos adia decisões para depois da eleição presidencial",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/santos-entra-em-ferias-e-adia-decisoes-para-depois-da-eleicao-presidencial.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
+        {
+          "id": "78c976c11c75",
+          "titulo": "Cuca despista sobre ficar no Santos: \"Não quero pensar agora\"",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/cuca-fala-em-dever-cumprido-e-despista-sobre-ficar-no-santos-nao-quero-pensar-agora.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
+        {
+          "id": "557f507c349e",
+          "titulo": "Torcedor do Santos morre após confronto com torcida do Botafogo",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/torcedor-do-santos-morre-apos-confronto-com-torcida-do-botafogo-na-rodovia-dos-imigrantes.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
+        {
+          "id": "e5b1da8add7c",
+          "titulo": "Análise: Neymar e amigos mudam patamar do Santos",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/analise-neymar-e-amigos-mudam-patamar-do-santos-que-fecha-2026-sonhando-com-2027.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-03T18:41:24-03:00"
+        },
         {
           "id": "490a0c70f760",
           "titulo": "Estátuas de ídolos do Botafogo amanhecem pichadas com a letra ‘B’ no estádio Nilton Santos",
@@ -2013,42 +2129,6 @@
           "resumo": "",
           "publicado_em": "2026-12-03T11:27:19-03:00",
           "visto_em": "2026-12-03T12:54:09-03:00"
-        },
-        {
-          "id": "cd554757676a",
-          "titulo": "Neymar brinca sobre permanência no Santos e Gabigol provoca botafoguenses: ‘Vão voltar chorando’",
-          "link": "https://www.estadao.com.br/esportes/futebol/neymar-brinca-sobre-permanencia-no-santos-e-gabigol-provoca-botafogo-vao-voltar-chorando/",
-          "fonte": "Estadão",
-          "resumo": "",
-          "publicado_em": "2026-12-03T01:31:51-03:00",
-          "visto_em": "2026-12-03T12:54:09-03:00"
-        },
-        {
-          "id": "d4b620f50e81",
-          "titulo": "Neymar vai renovar? Veja o que diz o pai e diretor do Santos",
-          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/pai-de-neymar-diz-que-chance-de-camisa-10-nao-renovar-com-o-santos-e-zero-mato-ele.ghtml",
-          "fonte": "ge",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-03T00:54:09-03:00"
-        },
-        {
-          "id": "bdfa961aa4f3",
-          "titulo": "Neymar Pai, CEO do Santos, diz que é 'zero' a chance de Neymar não ficar no clube",
-          "link": "https://www.lance.com.br/santos/neymar-pai-ceo-do-santos-diz-que-e-zero-a-chance-de-neymar-nao-ficar-no-clube.html",
-          "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-03T00:54:09-03:00"
-        },
-        {
-          "id": "d8196af14e3a",
-          "titulo": "Análise: Santos goleia, termina ano com Libertadores e tem em campo a grande alegria para o torcedor",
-          "link": "https://www.lance.com.br/santos/analise-santos-goleia-termina-ano-com-libertadores-e-tem-em-campo-a-grande-alegria-para-o-torcedor.html",
-          "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-03T00:54:09-03:00"
         }
       ],
       "memoria": {
@@ -2095,6 +2175,30 @@
         "https://estadao.com.br/esportes/futebol/neymar-brinca-sobre-permanencia-no-santos-e-gabigol-provoca-botafogo-vao-voltar-chorando": {
           "visto_em": "2026-12-03T12:54:09-03:00",
           "fonte": "Estadão"
+        },
+        "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/santos-entra-em-ferias-e-adia-decisoes-para-depois-da-eleicao-presidencial.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/cuca-fala-em-dever-cumprido-e-despista-sobre-ficar-no-santos-nao-quero-pensar-agora.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/torcedor-do-santos-morre-apos-confronto-com-torcida-do-botafogo-na-rodovia-dos-imigrantes.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/analise-neymar-e-amigos-mudam-patamar-do-santos-que-fecha-2026-sonhando-com-2027.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/02/atuacoes-do-santos-cebolinha-faz-tres-e-diogenes-fecha-o-gol-contra-o-botafogo-de-suas-notas.ghtml": {
+          "visto_em": "2026-12-03T18:41:24-03:00",
+          "fonte": "ge"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/gabigol-santos-postagem.ghtm": {
+          "visto_em": "2026-12-03T06:41:24-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [],

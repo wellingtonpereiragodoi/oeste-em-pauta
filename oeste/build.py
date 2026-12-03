@@ -17,12 +17,13 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import futebol, imagens, social
+from . import cartao, futebol, imagens, social
 from .classify import EDITORIAS
 from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, ler_json, normalizar
 
 SAIDA = RAIZ / "_site"
 OG_PADRAO = "{url}/static/marca/og-padrao.jpg"
+CARTOES_MAX = 90  # cartão próprio de compartilhamento para os resumos mais recentes
 DIAS_SEMANA = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
@@ -194,6 +195,19 @@ def construir() -> int:
     for pasta in ("posts", "editoria", "cidade"):
         (SAIDA / pasta).mkdir(parents=True)
     shutil.copytree(RAIZ / "static", SAIDA / "static")
+    # cartão de compartilhamento de cada resumo (prévia do link nas redes) com a manchete do dia;
+    # se der erro (fonte/foto), o post continua com a imagem padrão da marca
+    for p in posts[:CARTOES_MAX]:
+        if p["imagem"]:
+            continue
+        try:
+            foto = next((n["imagem"] for n in p["noticias"] if (n.get("imagem") or {}).get("tipo") == "banco"), None)
+            arq = cartao.gerar(SAIDA / "static" / "og" / f"{p['slug']}.jpg", p["titulo"], p["data_curta"], foto)
+            versao_og = hashlib.sha1(arq.read_bytes()).hexdigest()[:10]
+            p["og_imagem"] = social.url_absoluta(site, f"static/og/{p['slug']}.jpg?v={versao_og}")
+            p["og_arquivo"] = arq
+        except Exception as erro:  # noqa: BLE001
+            print(f"Aviso: cartão de {p['slug']} não gerado ({erro}); usando a imagem padrão.")
     # ícones na raiz, onde navegadores e o WhatsApp procuram por padrão
     for nome in ("favicon.ico", "apple-touch-icon.png"):
         shutil.copy(RAIZ / "static" / "marca" / nome, SAIDA / nome)
@@ -268,7 +282,7 @@ def construir() -> int:
     for p in posts:
         local = SAIDA / p["imagem"].lstrip("/") if p["imagem"] and not p["imagem"].startswith("http") else None
         if not p["imagem"]:
-            local = og
+            local = p.get("og_arquivo") or og
         p["imagem_bytes"] = local.stat().st_size if local and local.exists() else 0
     for nome in ("rss.xml", "feed.xml"):
         (SAIDA / nome).write_text(env.get_template("feed.xml").render(

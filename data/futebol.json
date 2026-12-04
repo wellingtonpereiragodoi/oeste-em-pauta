@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-04T18:41:26-03:00",
+  "atualizado_em": "2026-12-04T18:42:42-03:00",
   "clubes": [
     {
       "id": "corinthians",
@@ -587,6 +587,15 @@
           "visto_em": "2026-12-04T18:41:26-03:00"
         },
         {
+          "id": "57323751c7e0",
+          "titulo": "Kate Tapia não renova contrato e deixará Palmeiras ao fim do ano",
+          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/kate-tapia-nao-renova-contrato-e-deixara-palmeiras-ao-fim-do-ano.ghtml",
+          "fonte": "ge",
+          "resumo": "Goleira Tapia, do Palmeiras, já foi zagueira e venceu até a depressão A goleira Kate Tapia não renovou o contrato com o Palmeiras e deve deixar as Palestrinas ao fim desta temporada, depois de quatro anos no clube. Ela não treinou nesta…",
+          "publicado_em": "2026-12-04T18:39:40-03:00",
+          "visto_em": "2026-12-04T18:42:42-03:00"
+        },
+        {
           "id": "a517ba6ac907",
           "titulo": "Palmeiras acumula R$ 1,01 bilhão de receita em 2026, mas tem déficit antes de premiações",
           "link": "https://www.estadao.com.br/esportes/futebol/palmeiras-acumula-1-bilhao-receita-deficit-antes-de-premiacoes-npres/",
@@ -611,15 +620,6 @@
           "fonte": "Lance",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "bae9ef3413e5",
-          "titulo": "Grêmio x Palmeiras: final da Copa do Brasil terá câmera acoplada ao árbitro como novidade",
-          "link": "https://www.estadao.com.br/esportes/futebol/gremio-x-palmeiras-final-da-copa-do-brasil-tera-camera-acoplada-ao-arbitro-como-novidade/",
-          "fonte": "Estadão",
-          "resumo": "",
-          "publicado_em": "2026-12-04T13:38:02-03:00",
           "visto_em": "2026-12-04T14:59:16-03:00"
         }
       ],
@@ -1099,6 +1099,10 @@
         "https://estadao.com.br/esportes/futebol/palmeiras-acumula-1-bilhao-receita-deficit-antes-de-premiacoes-npres": {
           "visto_em": "2026-12-04T18:41:26-03:00",
           "fonte": "Estadão"
+        },
+        "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/kate-tapia-nao-renova-contrato-e-deixara-palmeiras-ao-fim-do-ano.ghtml": {
+          "visto_em": "2026-12-04T18:42:42-03:00",
+          "fonte": "ge"
         }
       },
       "jogos": [

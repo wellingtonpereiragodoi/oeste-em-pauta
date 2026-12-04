@@ -1,0 +1,328 @@
+[
+  {
+    "id": "afe502801c4e",
+    "titulo": "Barueri tem sexta firme, e chuva volta no sábado (5) com máxima de 18°C",
+    "link": "https://jornaldebarueri.com.br/noticias/barueri-tem-sexta-firme-e-chuva-volta-no-sabado-5-com-maxima-de-18c-0412",
+    "resumo": "Sexta seca, de 15°C a 23°C; sábado tem chuva e máxima de só 18°C em Barueri.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T05:45:10-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/9d38jtbehtr_1787230681062.webp",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "8cbe7d1c9cf5",
+    "titulo": "Barueri oferece palestra gratuita sobre a reforma tributária para MEIs e empresas",
+    "link": "https://jornaldebarueri.com.br/cotidiano/barueri-oferece-palestra-gratuita-sobre-a-reforma-tributaria-para-meis-e-empresas",
+    "resumo": "Encontro on-line será na segunda-feira (7), das 19h às 21h, com inscrições gratuitas",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T19:03:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/lknnh5h77rm_1796249152247.webp",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "cc8c492384a6",
+    "titulo": "Do Jardim Califórnia ao palco: a trajetória do rapper Vulgo Invasor em Barueri",
+    "link": "https://jornaldebarueri.com.br/cultura/do-jardim-california-ao-palco-a-trajetoria-do-rapper-vulgo-invasor-em-barueri",
+    "resumo": "MC começou em um festival escolar em 2008 e participa de show gratuito de Sasquat no dia 12 de dezembro",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-03T14:00:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/i5ejp1rxy9d_1796317305846.webp",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "dab4cdf96eca",
+    "titulo": "Simone Mendes atrai multidão na abertura do Natal Mágico Osasco 2026",
+    "link": "https://osasco.sp.gov.br/simone-mendes-atrai-multidao-na-abertura-do-natal-magico-osasco-2026/",
+    "resumo": "Texto: Elisangela Silva Fotos: Fernanda Cazarini, David Mazzo e Jorge Alexandre Drone: Caio Henrique, Claudio Junior e William Vieira A magia do Natal tomou conta de Osasco na noite de sábado, 28/11, com a inauguração do Natal Mágico Osasco. A iniciativa é da Prefeitura, por meio do Fundo Social de Solidariedade, que preparou uma programação…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-30T16:00:45-03:00",
+    "imagem": "https://osasco.sp.gov.br/wp-content/uploads/2026/11/jorgealexandre_finais_natal_mgico_de_oz_28-11-2026-26-1-scaled-200x300.jpg",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "116239c60430",
+    "titulo": "Osasco compartilha experiência em segurança alimentar no 3º Fórum Regional do Pacto de Milão, em Curitiba",
+    "link": "https://osasco.sp.gov.br/osasco-compartilha-experiencia-em-seguranca-alimentar-no-3o-forum-regional-do-pacto-de-milao-em-curitiba/",
+    "resumo": "Município apresentou iniciativas de políticas públicas e cooperação metropolitana em encontro internacional que reuniu representantes de cidades sul-americanas e organismos internacionais Imagens: Divulgação Osasco participou, entre os dias 17 e 19 de novembro, do 3º Fórum Regional do Pacto de Milão sobre Política de Alimentação Urbana (MUFPP) na América do Sul, realizado em Curitiba…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-30T15:59:01-03:00",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "b4fe14f55b0e",
+    "titulo": "Passeio ao Parque Maeda reúne cerca de 1.200 idosos de Osasco",
+    "link": "https://osasco.sp.gov.br/passeio-ao-parque-maeda-reune-cerca-de-1-200-idosos-de-osasco/",
+    "resumo": "Texto: Rogério Novaes Imagens: David Mazzo Um dia de lazer, diversão e convivência marcou a excursão ao Parque Maeda, em Itu, no interior de São Paulo, promovida pela Prefeitura de Osasco, por meio da Secretaria de Assistência Social (SAS), na sexta-feira, 27/11. A iniciativa reuniu cerca de 1.200 idosos atendidos pelas unidades socioassistenciais do município…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-30T13:33:38-03:00",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "e5670a3c7db8",
+    "titulo": "Processo Seletivo Simplificado para Contratação de Auxiliares de Classe e Professores – Edital nº 01/2026 -SME",
+    "link": "https://cotia.sp.gov.br/processo-seletivo-simplificado-para-contratacao-de-auxiliares-de-classe-e-professores-edital-no-01-2026-sme/",
+    "resumo": "Confira AQUI o Termo de Homologação do Processo Seletivo Simplificado para Contratação de Auxiliares de Classe e Professores – Edital nº 01/2026 -SME [02.12.2026] Confira AQUI a Retificação da Lista Final de Candidatos Classificados, após Recurso – Professor de Educação Básica II – no Processo Seletivo Simplificado para Contratação de Auxiliares de Classe e Professores…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-02T17:15:35-03:00",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "e9cf7ae71cc3",
+    "titulo": "Pacientes de Cotia poderão fazer hemodiálise sem sair da cidade",
+    "link": "https://cotia.sp.gov.br/pacientes-de-cotia-poderao-fazer-hemodialise-sem-sair-da-cidade/",
+    "resumo": "A Prefeitura de Cotia, por meio da Secretaria de Saúde, concluiu a contratação de uma empresa especializada para realização de hemodiálise. Com a assinatura do contrato, pacientes do Sistema Único de Saúde (SUS) de Cotia poderão realizar o tratamento no próprio município. A contratação prevê cerca de 50 vagas e a realização de até 8.700…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-11-30T12:07:44-03:00",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "13b4cfaf3de5",
+    "titulo": "Prefeitura promove 2 forum sobre autismo na arena de eventos",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/prefeitura-promove-2-forum-sobre-autismo-na-arena-de-eventos",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22218598",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "9f0b7a07a353",
+    "titulo": "Prefeitura entrega gratuitamente 280 oculos de grau a populacao",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/prefeitura-entrega-gratuitamente-280-oculos-de-grau-a-populacao",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22218419",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "172761dc3ae1",
+    "titulo": "Alfabetiza juntos encerra o ano com reconhecimento de boas praticas de alfabetizacao",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/alfabetiza-juntos-encerra-o-ano-com-reconhecimento-de-boas-praticas-de-alfabetizacao",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22217807",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "f46d816130cc",
+    "titulo": "Professores conquistam 1 2 e 3 lugares em premiacao nacional de educacao",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/professores-conquistam-1-2-e-3-lugares-em-premiacao-nacional-de-educacao",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22218914",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "8788b948c056",
+    "titulo": "1 festival de ginastica ritmica encanta publico na arena de eventos",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/1-festival-de-ginastica-ritmica-encanta-publico-na-arena-de-eventos",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22218121",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "cc4b0dded0d3",
+    "titulo": "Finais do futsal são marcadas por grandes disputas e festa das torcidas",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/finais-do-futsal-sao-marcadas-por-grandes-disputas-e-festa-das-torcidas",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22217939",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "79a51b918c73",
+    "titulo": "Alunos do Estação Cidadania apresentam repertório musical no Cineteatro",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/alunos-do-estacao-cidadania-apresentam-repertorio-musical-no-cineteatro",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22218018",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "e04d5f6d9451",
+    "titulo": "CCAM Colinas encerra o ano com apresentações de dança, teatro e música",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/ccam-colinas-encerra-o-ano-com-apresentacoes-de-danca-teatro-e-musica",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22218262",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "3961aedb86d4",
+    "titulo": "Educação de Barueri está entre as 10 melhores do Estado em alfabetização",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/04-12-2026-educacao-de-barueri-esta-entre-as-10-melhores-do-estado-em-alfabetizacao",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/04-12-2026-educacao-de-barueri-esta-entre-as-10-melhores-do-estado-em-alfabetizacao-0-639319122015979917.jpg",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "f64bec3f605c",
+    "titulo": "Emeief Anna Irene Mazaro de Freitas encerra programa da Justiça com diversas atividades",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/04-12-2026-emeief-anna-irene-mazaro-de-freitas-encerra-programa-da-justica-com-diversas-atividades",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/04-12-2026-emeief-anna-irene-mazaro-de-freitas-encerra-programa-da-justica-com-diversas-atividades-0-639319125539637861.jpg",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "ba86448f512b",
+    "titulo": "Alterações no trânsito para a São Silveira começam no sábado, dia 12",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/04-12-2026-alteracoes-no-transito-para-a-sao-silveira-comecam-no-sabado-dia-12",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/04-12-2026-alteracoes-no-transito-para-a-sao-silveira-comecam-no-sabado-dia-12-0-639319130480021689.jpg",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "2dffa5ccf413",
+    "titulo": "Projeto Ecoviver leva teatro e educação ambiental ao Parque Dom José",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/30-11-2026-projeto-ecoviver-leva-teatro-e-educacao-ambiental-ao-parque-dom-jose",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-30T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/30-11-2026-projeto-ecoviver-leva-teatro-e-educacao-ambiental-ao-parque-dom-jose-0-639313944702310645.jpg",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "34fb76607a17",
+    "titulo": "Campanha Fique Sabendo: Prefeitura realiza ação de prevenção a ISTs e testagem gratuita no dia 4 de dezembro",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11368/campanha-fique-sabendo-prefeitura-realiza-acao-de-prevencao-a-ists-e-testagem-gratuita-no-dia-4-de-dezembro/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-30T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/70d90c4808f4380f3d5b2e2ff0399bbe.jpg",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  },
+  {
+    "id": "4c379238d2a9",
+    "titulo": "Programa Hiperdia promove visita cultural ao Museu da Língua Portuguesa",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11369/programa-hiperdia-promove-visita-cultural-ao-museu-da-lingua-portuguesa/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-11-30T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/f37d2f101c553ba5201c023884c4bf1f.jpg",
+    "coletado_em": "2026-12-04T06:10:04-03:00"
+  }
+]

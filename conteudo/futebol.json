@@ -1,35 +1,35 @@
 {
-  "atualizado_em": "2026-12-03T18:42:46-03:00",
+  "atualizado_em": "2026-12-04T18:42:42-03:00",
   "clubes": [
     {
       "id": "corinthians",
       "nome": "Corinthians",
       "site": "https://www.corinthians.com.br",
       "calendario": "https://www.corinthians.com.br/",
-      "status": "ge: 83; Lance: 8; UOL: 3; Estadão: 3",
+      "status": "ge: 86; Lance: 7; UOL: 2; Estadão: 0",
       "status_jogos": "https://www.corinthians.com.br/: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/",
       "noticias": [
         {
-          "id": "fd966d146163",
-          "titulo": "Yuri Alberto solicita rescisão contratual com o Corinthians",
-          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/03/yuri-alberto-rescisao-corinthians.ghtm",
-          "fonte": "UOL",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-03T18:42:46-03:00",
-          "titulo_original": "Yuri Alberto pede rescisão de contrato com o Corinthians",
-          "texto": "O atacante pediu o fim de seu contrato com a equipe alvinegra."
-        },
-        {
-          "id": "a522c9fd5ba2",
-          "titulo": "Corinthians usa inteligência artificial da base à torcida",
-          "link": "https://www.lance.com.br/corinthians/da-torcida-a-base-como-o-corinthians-utiliza-a-inteligencia-artificial-no-clube.html",
+          "id": "f866533501f1",
+          "titulo": "Hugo Souza garante permanência no Corinthians e comenta sobre Yuri Alberto",
+          "link": "https://www.lance.com.br/corinthians/hugo-souza-descarta-saida-do-corinthians-e-comenta-situacao-de-yuri-alberto.html",
           "fonte": "Lance",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-03T18:41:24-03:00",
-          "titulo_original": "Da torcida à base: como o Corinthians utiliza a inteligência artificial no clube",
-          "texto": "O clube utiliza ferramentas tecnológicas modernas em diversas áreas da sua estrutura."
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "titulo_original": "Hugo Souza descarta saída do Corinthians e comenta situação de Yuri Alberto",
+          "texto": "O goleiro Hugo Souza descartou sua saída da equipe e comentou os desdobramentos sobre a situação do atacante Yuri Alberto."
+        },
+        {
+          "id": "41d9e316a209",
+          "titulo": "Marcos critica atitude de Yuri Alberto no Corinthians",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/marcos-critica-postura-de-yuri-alberto-no-corinthians-so-grana.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "titulo_original": "Marcos critica postura de Yuri Alberto no Corinthians: 'Só grana'",
+          "texto": "Marcos criticou o posicionamento do centroavante alvinegro e disse que o atleta pensou apenas no lado financeiro."
         }
       ],
       "jogos": [],
@@ -41,30 +41,30 @@
       "nome": "Palmeiras",
       "site": "https://www.palmeiras.com.br",
       "calendario": "https://www.palmeiras.com.br/calendario/",
-      "status": "ge: 86; Lance: 8; UOL: 1; Estadão: 4",
+      "status": "ge: 88; Lance: 3; UOL: 0; Estadão: 3",
       "status_jogos": "2 jogo(s)",
       "noticias": [
         {
-          "id": "90a487f44698",
-          "titulo": "Palmeiras deve utilizar time reserva contra o Coritiba pelo Brasileirão",
-          "link": "https://www.lance.com.br/palmeiras/palmeiras-treina-e-deve-usar-time-alternativo-contra-o-coritiba-no-brasileirao.html",
+          "id": "63d0e8314dac",
+          "titulo": "Leila Pereira lidera busca por reforços no mercado para o Palmeiras",
+          "link": "https://www.lance.com.br/palmeiras/leila-assume-protagonismo-no-mercado-e-palmeiras-aguarda-finais-por-reforcos.html",
           "fonte": "Lance",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-03T18:41:24-03:00",
-          "titulo_original": "Palmeiras treina e terá time alternativo contra o Coritiba no Brasileirão",
-          "texto": "O elenco realizou treinamentos e a comissão técnica pretende poupar titulares no torneio nacional."
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "titulo_original": "Leila assume protagonismo no mercado, e Palmeiras aguarda finais por reforços",
+          "texto": "A presidente palmeirense assumiu a frente nas negociações do clube, que aguarda o encerramento de decisões para fechar contratações."
         },
         {
-          "id": "bfcb8853c5cd",
-          "titulo": "Palmeiras inicia treinos para a final da Copa do Brasil sem Piquerez",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/03/escalacao-palmeiras-comeca-preparativos-para-final-da-copa-do-brasil-sem-piquerez.ghtml",
+          "id": "57323751c7e0",
+          "titulo": "Goleira Kate Tapia não renova e deixará o Palmeiras ao fim da temporada",
+          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/kate-tapia-nao-renova-contrato-e-deixara-palmeiras-ao-fim-do-ano.ghtml",
           "fonte": "ge",
-          "resumo": "Caio se derrete pelo Palmeiras: \"É o time da temporada\" O Palmeiras iniciou os preparativos para a final da Copa do Brasil na manhã desta quinta-feira, na Academia de Futebol. O time enfrenta domingo, às 16h (de Brasília), o Grêmio, no…",
-          "publicado_em": "2026-12-03T16:29:56-03:00",
-          "visto_em": "2026-12-03T18:41:24-03:00",
-          "titulo_original": "Escalação: Palmeiras começa preparativos para final da Copa do Brasil sem Piquerez",
-          "texto": "A equipe começou a se preparar para a decisão diante do Grêmio sem a presença do lateral."
+          "resumo": "Goleira Tapia, do Palmeiras, já foi zagueira e venceu até a depressão A goleira Kate Tapia não renovou o contrato com o Palmeiras e deve deixar as Palestrinas ao fim desta temporada, depois de quatro anos no clube. Ela não treinou nesta…",
+          "publicado_em": "2026-12-04T18:39:40-03:00",
+          "visto_em": "2026-12-04T18:42:42-03:00",
+          "titulo_original": "Kate Tapia não renova contrato e deixará Palmeiras ao fim do ano",
+          "texto": "Após quatro temporadas na equipe feminina, a goleira Kate Tapia deixará o clube ao término de seu contrato."
         }
       ],
       "jogos": [
@@ -122,30 +122,30 @@
       "nome": "São Paulo",
       "site": "https://www.saopaulofc.net",
       "calendario": "https://www.saopaulofc.net/calendario-de-jogos/",
-      "status": "ge: 79; Lance: 8; UOL: 1; Estadão: 0",
+      "status": "ge: 79; Lance: 8; UOL: 3; Estadão: 1",
       "status_jogos": "60 jogo(s)",
       "noticias": [
         {
-          "id": "efdeb932fb09",
-          "titulo": "Terceira passagem de Dorival no São Paulo é marcada por retrospecto negativo",
-          "link": "https://www.lance.com.br/sao-paulo/terceira-passagem-de-dorival-pelo-sao-paulo-termina-com-marca-negativa-veja-numeros.html",
+          "id": "476382ea31b8",
+          "titulo": "Rômulo elogia trabalho de Guanaes no Mirassol como opção para o São Paulo",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/trabalho-do-guanaes-no-mirassol-o-credencia-para-o-sao-paulo-de-hoje-diz-romulo.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "titulo_original": "Rômulo: Trabalho do Guanaes no Mirassol o credencia para São Paulo de hoje",
+          "texto": "Rômulo avaliou que o desempenho de Guanaes à frente do Mirassol o credencia para assumir o comando tricolor."
+        },
+        {
+          "id": "1f019cd8f2ad",
+          "titulo": "São Paulo detalha finanças e Lucas aguarda definição sobre o futuro",
+          "link": "https://www.lance.com.br/sao-paulo/massis-explica-cenario-financeiro-do-sao-paulo-e-lucas-aguarda-conversa-sobre-futuro.html",
           "fonte": "Lance",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-03T18:41:24-03:00",
-          "titulo_original": "Terceira passagem de Dorival pelo São Paulo termina com marca negativa; veja números",
-          "texto": "O treinador encerrou sua nova fase no comando do clube com números desfavoráveis."
-        },
-        {
-          "id": "a2dde25496ac",
-          "titulo": "Calleri termina 2026 como artilheiro do São Paulo",
-          "link": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/03/calleri-quebra-sequencia-de-luciano-e-volta-a-ser-artilheiro-do-sao-paulo-depois-de-tres-anos.ghtml",
-          "fonte": "ge",
-          "resumo": "Aos 38 min do 1º tempo - gol de dentro da área de Calleri do São Paulo contra o Remo Jonathan Calleri terminou a temporada 2026 como artilheiro do São Paulo quebrando uma sequência de três anos com Luciano sendo o maior goleador do time. O…",
-          "publicado_em": "2026-12-03T16:11:27-03:00",
-          "visto_em": "2026-12-03T18:41:24-03:00",
-          "titulo_original": "Calleri quebra sequência de Luciano e volta a ser artilheiro do São Paulo depois de três anos",
-          "texto": "O atacante argentino voltou a ser o maior goleador do time, posto que Luciano ocupava havia três anos."
+          "visto_em": "2026-12-04T14:59:16-03:00",
+          "titulo_original": "Massis explica cenário financeiro do São Paulo, e Lucas aguarda conversa sobre futuro",
+          "texto": "Massis explicou a situação financeira são-paulina, enquanto Lucas espera uma conversa para definir se continua no clube."
         }
       ],
       "jogos": [
@@ -823,30 +823,30 @@
       "nome": "Santos",
       "site": "https://www.santosfc.com.br",
       "calendario": "https://www.santosfc.com.br/",
-      "status": "ge: 6; Lance: 7; UOL: 1; Estadão: 1",
+      "status": "ge: 3; Lance: 7; UOL: 1; Estadão: 0",
       "status_jogos": "https://www.santosfc.com.br/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/",
       "noticias": [
         {
-          "id": "8c9f3691e30f",
-          "titulo": "Santos adia decisões para depois da eleição presidencial do clube",
-          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/santos-entra-em-ferias-e-adia-decisoes-para-depois-da-eleicao-presidencial.ghtml",
+          "id": "3f661257d282",
+          "titulo": "Levantamento mostra quanto o Santos arrecadou em premiações em 2026",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/04/santos-fecha-2026-com-quase-r-60-milhoes-em-premiacoes-veja-raio-x.ghtml",
           "fonte": "ge",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-03T18:41:24-03:00",
-          "titulo_original": "Santos adia decisões para depois da eleição presidencial",
-          "texto": "A diretoria deixou definições importantes para depois do pleito, enquanto o elenco entra em férias."
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "titulo_original": "Raio-x: saiba quanto o Santos arrecadou com prêmios em 2026",
+          "texto": "Raio-x do ge aponta que o Peixe encerra a temporada com quase R$ 60 milhões recebidos em prêmios pelas competições disputadas."
         },
         {
-          "id": "78c976c11c75",
-          "titulo": "Cuca evita confirmar continuidade no comando técnico do Santos",
-          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/03/cuca-fala-em-dever-cumprido-e-despista-sobre-ficar-no-santos-nao-quero-pensar-agora.ghtml",
+          "id": "3fe15ac6a52c",
+          "titulo": "Neymar publica foto com Ganso e alimenta especulações no Santos",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/04/ganso-no-santos-neymar-posta-foto-com-meia-e-brinca-mais-um-avenger.ghtml",
           "fonte": "ge",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-03T18:41:24-03:00",
-          "titulo_original": "Cuca despista sobre ficar no Santos: \"Não quero pensar agora\"",
-          "texto": "O treinador afirmou que prefere não avaliar seu futuro no clube neste momento."
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "titulo_original": "Ganso no Santos? Neymar posta foto: \"Mais um Avenger\"",
+          "texto": "O atacante Neymar compartilhou uma imagem ao lado do meia Ganso com legenda que sugere um possível reencontro no clube."
         }
       ],
       "jogos": [],

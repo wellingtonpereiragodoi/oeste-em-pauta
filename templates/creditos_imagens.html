@@ -12,7 +12,7 @@
     <li><strong>Fotos das prefeituras</strong>, quando a notícia é do site da própria prefeitura e o site permite a reprodução, sempre com o crédito “Foto: Prefeitura de …”.
       {% if prefeituras %}Hoje: {{ prefeituras | join(", ") }}.{% else %}Por enquanto nenhuma prefeitura está liberada.{% endif %}</li>
     <li><strong>Banco de imagens livres</strong>: fotos do Wikimedia Commons em domínio público ou licença Creative Commons (CC0, CC BY, CC BY-SA), usadas como
-      <em>imagem ilustrativa</em> do tema (saúde, educação, trânsito, futebol…). Elas não mostram o fato noticiado. Foram recortadas e reduzidas para o site.</li>
+      “imagem ilustrativa” do tema (saúde, educação, trânsito, futebol…). Elas não mostram o fato noticiado. Foram recortadas e reduzidas para o site.</li>
     <li><strong>Arte da marca</strong> {{ site.nome }}, quando não há foto adequada.</li>
   </ol>
   <p>Autor ou dono de alguma imagem e quer corrigir o crédito ou pedir a retirada? Escreva para <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>

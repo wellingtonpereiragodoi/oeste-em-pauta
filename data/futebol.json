@@ -1,58 +1,58 @@
 {
-  "atualizado_em": "2026-12-04T14:59:16-03:00",
+  "atualizado_em": "2026-12-04T18:41:26-03:00",
   "clubes": [
     {
       "id": "corinthians",
       "nome": "Corinthians",
       "site": "https://www.corinthians.com.br",
       "calendario": "https://www.corinthians.com.br/",
-      "status": "ge: 86; Lance: 8; UOL: 1; Estadão: 3",
+      "status": "ge: 86; Lance: 7; UOL: 2; Estadão: 0",
       "status_jogos": "https://www.corinthians.com.br/: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/",
       "noticias": [
         {
-          "id": "df7f16aeeca9",
-          "titulo": "Yuri está errado em pedir rescisão no Corinthians? Colunistas analisam",
-          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/o-corinthians-e-que-nao-esta-entrando-bem-nessa-historia-diz-juca-sobre-yuri.ghtm",
+          "id": "f866533501f1",
+          "titulo": "Hugo Souza descarta saída do Corinthians e comenta situação de Yuri Alberto",
+          "link": "https://www.lance.com.br/corinthians/hugo-souza-descarta-saida-do-corinthians-e-comenta-situacao-de-yuri-alberto.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "b37d960026dd",
+          "titulo": "O último desejo de Sócrates: o domingo que marcou a história do Corinthians",
+          "link": "https://www.lance.com.br/corinthians/o-ultimo-desejo-de-socrates-o-domingo-que-marcou-a-historia-do-corinthians.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "41d9e316a209",
+          "titulo": "Marcos critica postura de Yuri Alberto no Corinthians: 'Só grana'",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/marcos-critica-postura-de-yuri-alberto-no-corinthians-so-grana.ghtm",
           "fonte": "UOL",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
+          "visto_em": "2026-12-04T18:41:26-03:00"
         },
         {
-          "id": "2e01afb89d4a",
-          "titulo": "Yuri Alberto desperta interesse de West Ham e Atalanta enquanto tenta rescisão com o Corinthians",
-          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/na-justica-contra-o-corinthians-yuri-alberto-desperta-interesse-de-west-ham-e-atalanta.ghtml",
-          "fonte": "ge",
-          "resumo": "Yuri Alberto pede rescisão de contrato com Corinthians por atrasos de salários Yuri Alberto está na mira de três clubes europeus. O West Ham, que disputa a segunda divisão da Inglaterra, e a Atalanta, da Itália, são dois dos interessados…",
-          "publicado_em": "2026-12-04T13:49:09-03:00",
-          "visto_em": "2026-12-04T14:59:16-03:00"
+          "id": "e1f3c5e84003",
+          "titulo": "Debandada no Corinthians? Elenco espera repercussão do caso Yuri, diz Samir",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/debandada-no-corinthians-jogadores-aguardam-repercussao-do-caso-yuri-diz-samir.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
         },
         {
-          "id": "91943b5a7a41",
-          "titulo": "Carrillo fica fora de treino do Corinthians e não deve renovar; Yuri é desfalque novamente",
-          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/carrillo-fica-fora-de-treino-do-corinthians-e-nao-deve-renovar-yuri-e-desfalque-novamente.ghtml",
+          "id": "8072e2f4c263",
+          "titulo": "Hugo defende Yuri e não descarta novas saídas no Corinthians: \"Ninguém trabalha de graça\"",
+          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/hugo-defende-yuri-e-nao-descarta-novas-saidas-no-corinthians-ninguem-trabalha-de-graca.ghtml",
           "fonte": "ge",
-          "resumo": "Yuri Alberto pede rescisão de contrato com o Corinthians por atrasos salariais Yuri Alberto e André Carrillo não compareceram ao treinamento do Corinthians, nesta sexta-feira, no CT Joaquim Grava. O atacante ficou fora das atividades pelo…",
-          "publicado_em": "2026-12-04T12:28:14-03:00",
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "4f4901e9249f",
-          "titulo": "Contratações do Corinthians para 2027: veja quem chega, quem fica e quem vai embora",
-          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/contratacoes-do-corinthians-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
-          "fonte": "ge",
-          "resumo": "Presidente eleito do Corinthians visita o CT e se reúne com Seedorf e jogadores O mercado de transferências do Corinthians promete ser agitado. Em grave crise financeira, o Timão teme sofrer um desmanche por causa dos quatro meses de…",
-          "publicado_em": "2026-12-04T11:39:24-03:00",
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "7e18ae4e60dd",
-          "titulo": "Avaí tem William Batista, técnico do sub-20 do Corinthians, como alvo para 2027",
-          "link": "https://ge.globo.com/sc/futebol/times/avai/noticia/2026/12/04/avai-tem-william-batista-tecnico-do-sub-20-do-corinthians-como-alvo-para-2027.ghtml",
-          "fonte": "ge",
-          "resumo": "Ari Barros é apresentado no Avaí e fala de elenco para 2027 O Avaí tem William Batista como um dos principais nomes para assumir o comando técnico da equipe na temporada de 2027. Atualmente no sub-20 do Corinthians, o treinador de 33 anos…",
-          "publicado_em": "2026-12-04T07:37:05-03:00",
-          "visto_em": "2026-12-04T14:59:16-03:00"
+          "resumo": "Hugo Souza defende Yuri Alberto após pedido de rescisão com o Corinthians Hugo Souza diz entender a decisão de Yuri Alberto de pedir rescisão unilateral do contrato com o Corinthians pelos atrasos nos pagamentos de salários e direitos de…",
+          "publicado_em": "2026-12-04T17:42:45-03:00",
+          "visto_em": "2026-12-04T18:41:26-03:00"
         }
       ],
       "memoria": {
@@ -535,6 +535,34 @@
         "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/o-corinthians-e-que-nao-esta-entrando-bem-nessa-historia-diz-juca-sobre-yuri.ghtm": {
           "visto_em": "2026-12-04T14:59:16-03:00",
           "fonte": "UOL"
+        },
+        "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/hugo-defende-yuri-e-nao-descarta-novas-saidas-no-corinthians-ninguem-trabalha-de-graca.ghtml": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/socrates-brasileiro-oito-motivos-para-assistir-a-serie-de-walter-salles-sobre-o-idolo-do-corinthians.ghtml": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/aguero-revela-conversas-com-memphis-depay-do-corinthians-para-leva-lo-ao-independiente.ghtml": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "ge"
+        },
+        "https://lance.com.br/corinthians/hugo-souza-descarta-saida-do-corinthians-e-comenta-situacao-de-yuri-alberto.html": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "Lance"
+        },
+        "https://lance.com.br/corinthians/o-ultimo-desejo-de-socrates-o-domingo-que-marcou-a-historia-do-corinthians.html": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "Lance"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/marcos-critica-postura-de-yuri-alberto-no-corinthians-so-grana.ghtm": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "UOL"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/debandada-no-corinthians-jogadores-aguardam-repercussao-do-caso-yuri-diz-samir.ghtm": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [],
@@ -546,9 +574,36 @@
       "nome": "Palmeiras",
       "site": "https://www.palmeiras.com.br",
       "calendario": "https://www.palmeiras.com.br/calendario/",
-      "status": "ge: 87; Lance: 5; UOL: 0; Estadão: 3",
+      "status": "ge: 88; Lance: 3; UOL: 0; Estadão: 3",
       "status_jogos": "2 jogo(s)",
       "noticias": [
+        {
+          "id": "63d0e8314dac",
+          "titulo": "Leila assume protagonismo no mercado, e Palmeiras aguarda finais por reforços",
+          "link": "https://www.lance.com.br/palmeiras/leila-assume-protagonismo-no-mercado-e-palmeiras-aguarda-finais-por-reforcos.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "a517ba6ac907",
+          "titulo": "Palmeiras acumula R$ 1,01 bilhão de receita em 2026, mas tem déficit antes de premiações",
+          "link": "https://www.estadao.com.br/esportes/futebol/palmeiras-acumula-1-bilhao-receita-deficit-antes-de-premiacoes-npres/",
+          "fonte": "Estadão",
+          "resumo": "",
+          "publicado_em": "2026-12-04T18:16:32-03:00",
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "a97fb8b58cae",
+          "titulo": "Grêmio x Palmeiras: veja como está novo gramado do Mané Garrincha para final da Copa do Brasil",
+          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/gremio-x-palmeiras-veja-como-esta-novo-gramado-do-mane-garrincha-para-final-da-copa-do-brasil.ghtml",
+          "fonte": "ge",
+          "resumo": "Camila Alves mostra detalhes do Mané Garrincha, palco da decisão da Copa do Brasil 2026 O gramado do Mané Garrincha não é mais o mesmo. Ao longo das últimas semanas, passou por uma troca completa visando a decisão da Copa do Brasil de…",
+          "publicado_em": "2026-12-04T17:06:57-03:00",
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
         {
           "id": "f274ae95d391",
           "titulo": "Palmeiras monta esquema especial, e Leila Pereira busca título que falta",
@@ -565,33 +620,6 @@
           "fonte": "Estadão",
           "resumo": "",
           "publicado_em": "2026-12-04T13:38:02-03:00",
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "ec47c9b8e95e",
-          "titulo": "Samuel Lino sobra, e Seleção do Cartola 2026 tem trio do Flamengo e quarteto do Palmeiras",
-          "link": "https://ge.globo.com/cartola/noticia/2026/12/04/samuel-lino-sobra-e-selecao-do-cartola-2026-tem-trio-do-flamengo-e-quarteto-do-palmeiras.ghtml",
-          "fonte": "ge",
-          "resumo": "Melhor do mês: Samuel Lino, do Flamengo, é o maior pontuador de novembro no Cartola A seleção geral do Cartola 2026 está fechada, e a edição do game foi comandada por Flamengo e Palmeiras. Montada no 4-3-3, a escalação ideal do ano soma…",
-          "publicado_em": "2026-12-04T12:19:01-03:00",
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "ef0cea2141a5",
-          "titulo": "Contratações do Palmeiras para 2027: veja quem chega, quem fica e quem vai embora",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/contratacoes-do-palmeiras-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
-          "fonte": "ge",
-          "resumo": "Leila Pereira explica como se manter em alto nível no Brasileirão O Palmeiras já começa a desenhar o planejamento para a temporada de 2027. O clube tem a possibilidade de encerrar o atual ano com até quatro títulos, feito inédito desde a…",
-          "publicado_em": "2026-12-04T11:34:46-03:00",
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "5a7fe9541524",
-          "titulo": "Palmeiras bate R$ 1 bilhão em receita acumulada até outubro: veja balanço financeiro",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/palmeiras-bate-r-1-bilhao-em-receita-acumulada-ate-outubro-veja-balanco-financeiro.ghtml",
-          "fonte": "ge",
-          "resumo": "Top 5 gols do Palmeiras no Brasileirão 2026 O Palmeiras atingiu R$ 1,17 bilhão em receita acumulada até outubro de 2026, somando as receitas operacionais líquidas (de R$ 1,01 bilhão) e as financeiras (R$ 157,6 milhões). Os valores estão no…",
-          "publicado_em": "2026-12-04T11:23:54-03:00",
           "visto_em": "2026-12-04T14:59:16-03:00"
         }
       ],
@@ -1059,6 +1087,18 @@
         "https://estadao.com.br/esportes/futebol/gremio-x-palmeiras-final-da-copa-do-brasil-tera-camera-acoplada-ao-arbitro-como-novidade": {
           "visto_em": "2026-12-04T14:59:16-03:00",
           "fonte": "Estadão"
+        },
+        "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/gremio-x-palmeiras-veja-como-esta-novo-gramado-do-mane-garrincha-para-final-da-copa-do-brasil.ghtml": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "ge"
+        },
+        "https://lance.com.br/palmeiras/leila-assume-protagonismo-no-mercado-e-palmeiras-aguarda-finais-por-reforcos.html": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "Lance"
+        },
+        "https://estadao.com.br/esportes/futebol/palmeiras-acumula-1-bilhao-receita-deficit-antes-de-premiacoes-npres": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "Estadão"
         }
       },
       "jogos": [
@@ -1116,9 +1156,36 @@
       "nome": "São Paulo",
       "site": "https://www.saopaulofc.net",
       "calendario": "https://www.saopaulofc.net/calendario-de-jogos/",
-      "status": "ge: 79; Lance: 8; UOL: 3; Estadão: 0",
+      "status": "ge: 79; Lance: 8; UOL: 3; Estadão: 1",
       "status_jogos": "60 jogo(s)",
       "noticias": [
+        {
+          "id": "823d8853f427",
+          "titulo": "Rafinha ameaça agredir jornalista após reportagem sobre contratação do São Paulo",
+          "link": "https://www.lance.com.br/sao-paulo/rafinha-ameaca-agredir-jornalista-apos-reportagem-sobre-contratacao-do-sao-paulo.html",
+          "fonte": "Lance",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "476382ea31b8",
+          "titulo": "Rômulo: Trabalho do Guanaes no Mirassol o credencia para São Paulo de hoje",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/trabalho-do-guanaes-no-mirassol-o-credencia-para-o-sao-paulo-de-hoje-diz-romulo.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "285b2b71c414",
+          "titulo": "Rafinha, ex-São Paulo, é processado por intimidação e ameaça de agressão a jornalista",
+          "link": "https://www.estadao.com.br/esportes/futebol/rafinha-ex-sao-paulo-e-processado-por-intimidacao-e-ameaca-de-agressao-por-jornalista/",
+          "fonte": "Estadão",
+          "resumo": "",
+          "publicado_em": "2026-12-04T15:55:15-03:00",
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
         {
           "id": "1f019cd8f2ad",
           "titulo": "Massis explica cenário financeiro do São Paulo, e Lucas aguarda conversa sobre futuro",
@@ -1135,33 +1202,6 @@
           "fonte": "UOL",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "88c23a7c5b1a",
-          "titulo": "Arnaldo: Técnicos cotados no Flamengo são os mesmos que o São Paulo sonda",
-          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/arnaldo-ribeiro-tecnicos-cotados-no-flamengo-sao-os-mesmos-que-o-sao-paulo-sonda.ghtm",
-          "fonte": "UOL",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "33093b6f1cbf",
-          "titulo": "Conselheiros do São Paulo pressionam contra ex-CBF na administração",
-          "link": "https://www.uol.com.br/esporte/colunas/gabriel-sa/2026/12/04/conselheiros-do-sao-paulo-pressionam-contra-ex-cbf-na-administracao.htm",
-          "fonte": "UOL",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "bf2cb53149c7",
-          "titulo": "Contratações do São Paulo para 2027: veja quem chega, quem fica e quem vai embora",
-          "link": "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/04/contratacoes-do-sao-paulo-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
-          "fonte": "ge",
-          "resumo": "São Paulo procura Alessandro Brito para cargo de executivo O São Paulo termina a temporada de 2026 repleto de indefinições e incertezas, desde a diretoria até o elenco. Candidato único, Marcelo Portugal Gouvêa aguarda o rito eleitoral para…",
-          "publicado_em": "2026-12-04T11:31:00-03:00",
           "visto_em": "2026-12-04T14:59:16-03:00"
         }
       ],
@@ -1569,6 +1609,22 @@
         "https://uol.com.br/esporte/colunas/gabriel-sa/2026/12/04/conselheiros-do-sao-paulo-pressionam-contra-ex-cbf-na-administracao.htm": {
           "visto_em": "2026-12-04T14:59:16-03:00",
           "fonte": "UOL"
+        },
+        "https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/12/04/rafinha-ameaca-agredir-jornalista-por-materia-sobre-lesao-de-buta-veja-video.ghtml": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "ge"
+        },
+        "https://lance.com.br/sao-paulo/rafinha-ameaca-agredir-jornalista-apos-reportagem-sobre-contratacao-do-sao-paulo.html": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "Lance"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/trabalho-do-guanaes-no-mirassol-o-credencia-para-o-sao-paulo-de-hoje-diz-romulo.ghtm": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "UOL"
+        },
+        "https://estadao.com.br/esportes/futebol/rafinha-ex-sao-paulo-e-processado-por-intimidacao-e-ameaca-de-agressao-por-jornalista": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "Estadão"
         }
       },
       "jogos": [
@@ -2246,23 +2302,41 @@
       "nome": "Santos",
       "site": "https://www.santosfc.com.br",
       "calendario": "https://www.santosfc.com.br/",
-      "status": "ge: 4; Lance: 7; UOL: 0; Estadão: 0",
+      "status": "ge: 3; Lance: 7; UOL: 1; Estadão: 0",
       "status_jogos": "https://www.santosfc.com.br/: erro 403 Client Error: Forbidden for url: https://www.santosfc.com.br/",
       "noticias": [
+        {
+          "id": "3f661257d282",
+          "titulo": "Raio-x: saiba quanto o Santos arrecadou com prêmios em 2026",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/04/santos-fecha-2026-com-quase-r-60-milhoes-em-premiacoes-veja-raio-x.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "3fe15ac6a52c",
+          "titulo": "Ganso no Santos? Neymar posta foto: \"Mais um Avenger\"",
+          "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/04/ganso-no-santos-neymar-posta-foto-com-meia-e-brinca-mais-um-avenger.ghtml",
+          "fonte": "ge",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
+        {
+          "id": "089eed9230a6",
+          "titulo": "Ganso de volta ao Santos? 'Eu quero e já falei para ele', diz Neymar",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/neymar-ganso-santos.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T18:41:26-03:00"
+        },
         {
           "id": "15009dae13b3",
           "titulo": "Contratações do Santos para 2027: veja quem chega, quem fica e quem vai embora",
           "link": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/04/contratacoes-do-santos-para-2027-veja-quem-chega-quem-fica-e-quem-vai-embora.ghtml",
           "fonte": "ge",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "fe53f1ef3afe",
-          "titulo": "Neymar posta foto ao lado de Ganso e brinca com possível retorno ao Santos",
-          "link": "https://www.lance.com.br/santos/neymar-posta-foto-ao-lado-de-ganso-e-brinca-com-possivel-retorno-ao-santos.html",
-          "fonte": "Lance",
           "resumo": "",
           "publicado_em": null,
           "visto_em": "2026-12-04T14:59:16-03:00"
@@ -2275,24 +2349,6 @@
           "resumo": "",
           "publicado_em": null,
           "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "af964eba0267",
-          "titulo": "Neymar lidera arrancada do Santos e participa de um terço dos gols na reta final do Brasileirão",
-          "link": "https://www.lance.com.br/santos/neymar-lidera-arrancada-do-santos-e-participa-de-um-terco-dos-gols-na-reta-final-do-brasileirao.html",
-          "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "64744fc7e278",
-          "titulo": "Presidente do Cruzeiro revela desejo de Gabigol de ficar no Santos, mas exige venda definitiva",
-          "link": "https://www.lance.com.br/santos/presidente-do-cruzeiro-revela-desejo-de-gabigol-de-ficar-no-santos-mas-exige-venda-definitiva.html",
-          "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T06:10:43-03:00"
         }
       ],
       "memoria": {
@@ -2383,6 +2439,18 @@
         "https://lance.com.br/santos/neymar-lidera-arrancada-do-santos-e-participa-de-um-terco-dos-gols-na-reta-final-do-brasileirao.html": {
           "visto_em": "2026-12-04T14:59:16-03:00",
           "fonte": "Lance"
+        },
+        "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/04/santos-fecha-2026-com-quase-r-60-milhoes-em-premiacoes-veja-raio-x.ghtml": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "ge"
+        },
+        "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/04/ganso-no-santos-neymar-posta-foto-com-meia-e-brinca-mais-um-avenger.ghtml": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "ge"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/neymar-ganso-santos.ghtm": {
+          "visto_em": "2026-12-04T18:41:26-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [],

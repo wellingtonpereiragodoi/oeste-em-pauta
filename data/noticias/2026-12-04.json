@@ -1,5 +1,216 @@
 [
   {
+    "id": "ca460aeedb00",
+    "titulo": "TorresmoFest chega ao Shopping Tamboré com entrada gratuita",
+    "link": "https://folhadealphaville.com.br/2026/12/04/torresmofest-chega-ao-shopping-tambore-com-entrada-gratuita.html",
+    "resumo": "O Shopping Tamboré recebe a edição especial Nostalgia do TorresmoFest até domingo (6). Evento reúne mais de 20 expositores, pratos à base de carne suína e tributos musicais ao vivo com entrada gratuita.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T18:00:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/34fcdcd6-b92b-4145-8cba-6e8f4108ec89/conversions/sampi-c3e1b1b3eaaf72a2-large.jpg",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "9c19d50d73c6",
+    "titulo": "Alphaville, desde 1973: como um polo empresarial virou endereço para morar",
+    "link": "https://jornaldebarueri.com.br/cultura/alphaville-1973-de-polo-empresarial-a-endereco-residencial",
+    "resumo": "O bairro nasceu para receber empresas às margens da Castello Branco. As casas vieram depois, e mudaram o destino do projeto",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T16:02:48-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/alphaville/edicao-reservada/historia-alphaville-20261204.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "fb85a4d86eba",
+    "titulo": "Atletas de Barueri que levaram o nome da cidade ao pódio em 2026",
+    "link": "https://jornaldebarueri.com.br/esportes/atletas-de-barueri-que-levaram-o-nome-da-cidade-ao-podio-em-2026",
+    "resumo": "Título mundial no jiu-jítsu, ouro sul-americano na esgrima, convocação para a seleção de bocha e nove medalhas no kung fu: veja os atletas de Barueri que brilharam.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T15:42:07-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/pe4r22xr0yq_1795107251047.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "b63820318df1",
+    "titulo": "As obras que mudaram Barueri em 2026, das marginais ao pronto-socorro",
+    "link": "https://jornaldebarueri.com.br/obras/as-obras-que-mudaram-barueri-em-2026-das-marginais-ao-pronto-socorro",
+    "resumo": "Novas marginais da Castello, avenida até Carapicuíba, pronto-socorro 24 horas e radioterapia pelo SUS: veja as obras entregues em Barueri em 2026 e as que seguem.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri",
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T15:41:46-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/3hjuzmzm0m_1782849715276.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "3871ce9428c1",
+    "titulo": "Flávio Bolsonaro teve 17 mil votos a mais que Lula em Barueri no 1º turno",
+    "link": "https://jornaldebarueri.com.br/eleicoes/flavio-bolsonaro-teve-17-mil-votos-a-mais-que-lula-em-barueri-no-1-turno",
+    "resumo": "No 1º turno da eleição presidencial, Flávio Bolsonaro somou 106.619 votos em Barueri, ou 48,66% dos válidos, contra 89.466 de Lula, que teve 40,83% na cidade.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-04T15:41:24-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/w22lttm7lf_1792589289128.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "e761168705d9",
+    "titulo": "Jogador do São Paulo atropelou e matou idoso em Alphaville em agosto",
+    "link": "https://jornaldebarueri.com.br/seguranca/jogador-do-sao-paulo-atropelou-e-matou-idoso-em-alphaville-em-agosto",
+    "resumo": "O lateral Nicolas Bosshardt, de 19 anos, atropelou Paulo Rodrigues, de 84, na Alameda Rio Negro. Ele foi solto com a CNH suspensa e o caso segue em apuração.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T15:41:06-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/5sargl1pqz8_1779282885346.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "cf4906a7405a",
+    "titulo": "Operação Efeito Colateral prendeu 4 por desvio de remédios em Barueri",
+    "link": "https://jornaldebarueri.com.br/seguranca/operacao-efeito-colateral-prendeu-4-por-desvio-de-remedios-em-barueri",
+    "resumo": "Em março, a Polícia Civil prendeu quatro suspeitos de desviar medicamentos do estoque do Sameb para revenda. O prejuízo estimado é de cerca de R$ 1 milhão.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T15:40:49-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/media/portals/jb/2025/11/Hospital_Barueri",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "bff237b527f5",
+    "titulo": "Cassação de Piteri: o caso que marcou 2026 na Prefeitura de Barueri",
+    "link": "https://jornaldebarueri.com.br/politica/cassacao-de-piteri-o-caso-que-marcou-2026-na-prefeitura-de-barueri",
+    "resumo": "O TRE-SP manteve a cassação do prefeito Beto Piteri e da vice Cláudia Marques, mas os dois seguem no cargo à espera do TSE. Veja as etapas do caso em 2026.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-04T15:40:33-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/0804czlfh3k3_1793108113646.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "6ae941fdcb1e",
+    "titulo": "Arena Barueri virou casa do Palmeiras campeão paulista em 2026",
+    "link": "https://jornaldebarueri.com.br/esportes/arena-barueri-virou-casa-do-palmeiras-campeao-paulista-em-2026",
+    "resumo": "Com o Allianz Parque fechado, o Palmeiras jogou o Paulistão 2026 em Barueri, bateu o recorde de público da Arena e venceu ali a ida da final do estadual.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T15:40:15-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/xq3r5wbg9ed_1796214413632.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "7447a561406f",
+    "titulo": "Barueri ganhou 17,6 mil novos negócios em 2026, mostram dados da Receita",
+    "link": "https://jornaldebarueri.com.br/negocios/barueri-ganhou-17-mil-novos-negocios-em-2026-mostram-dados-da-receita",
+    "resumo": "Levantamento do Jornal de Barueri nos dados abertos da Receita Federal mostra 17.618 novos CNPJs na cidade até 15 de novembro, com Alphaville no topo.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T15:31:42-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/ssex7jbnaq_1784207785634.webp",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "ac509b979311",
+    "titulo": "Dezembro em Barueri: Natal Encantado e muitas outras atrações para você aproveitar!",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/04-12-2026-dezembro-em-barueri-natal-encantado-e-muitas-outras-atracoes-para-voce-aproveitar",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/04-12-2026-dezembro-em-barueri-natal-encantado-e-muitas-outras-atracoes-para-voce-aproveitar-0-639319957085148733.jpg",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "15c814c4daa8",
+    "titulo": "Brinquedos de Natal: alegria para as crianças de Barueri",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/04-12-2026-brinquedos-de-natal-alegria-para-as-criancas-de-barueri",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/04-12-2026-brinquedos-de-natal-alegria-para-as-criancas-de-barueri-0-639319961080955383.jpg",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "8b3bc8de5175",
+    "titulo": "Passeio Ciclístico Conecta Barueri: avenidas terão interdições neste domingo (6)",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/04-12-2026-passeio-ciclistico-conecta-barueri-avenidas-terao-interdicoes-neste-domingo-6",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/04-12-2026-passeio-ciclistico-conecta-barueri-avenidas-terao-interdicoes-neste-domingo-6-0-639319984208413513.jpg",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
+    "id": "bba80d11bade",
+    "titulo": "Barueri inaugura decoração de Natal neste sábado (5)",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/04-12-2026-barueri-inaugura-decoracao-de-natal-neste-sabado-5",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/04-12-2026-barueri-inaugura-decoracao-de-natal-neste-sabado-5-0-639320001763515677.jpg",
+    "coletado_em": "2026-12-04T18:40:50-03:00"
+  },
+  {
     "id": "f2b9b6436b95",
     "titulo": "Blue Tree Wellness realiza primeira edição em Alphaville",
     "link": "https://folhadealphaville.com.br/2026/12/04/blue-tree-wellness-realiza-primeira-edicao-em-alphaville.html",

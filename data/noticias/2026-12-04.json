@@ -1,5 +1,247 @@
 [
   {
+    "id": "f2b9b6436b95",
+    "titulo": "Blue Tree Wellness realiza primeira edição em Alphaville",
+    "link": "https://folhadealphaville.com.br/2026/12/04/blue-tree-wellness-realiza-primeira-edicao-em-alphaville.html",
+    "resumo": "O hotel Blue Tree Premium Alphaville recebe no domingo (6) a primeira edição do Blue Tree Wellness, evento focado em saúde, atividades físicas e bem-estar para todas as idades.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T11:30:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/ee05d778-2f25-4248-a604-c0855b01c72b/conversions/sampi-142ea279b19e139e-large.jpg",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "bac41607ba2b",
+    "titulo": "Conecta Bike Barueri realiza passeio no Parque da Juventude",
+    "link": "https://folhadealphaville.com.br/2026/12/04/conecta-bike-barueri-realiza-passeio-no-parque-da-juventude.html",
+    "resumo": "A Prefeitura de Barueri realiza neste domingo (6) o Passeio Ciclístico Conecta Barueri no Parque da Juventude. O evento gratuito antecede a implantação do programa Conecta Bike Barueri, que disponibilizará 160 bicicletas para a população.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T10:20:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/af8e5605-4f10-4fd2-894e-3fedd5d647e6/conversions/sampi-70731e52bb532b05-large.jpg",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "3baf6ee1761d",
+    "titulo": "Barueri fica entre as 10 melhores em alfabetização de SP",
+    "link": "https://folhadealphaville.com.br/2026/12/04/barueri-fica-entre-as-10-melhores-em-alfabetizacao-de-sp.html",
+    "resumo": "Barueri conquistou o troféu Município Nota 10 na Alfabetização ao atingir 66% de estudantes alfabetizados no 2º ano do Ensino Fundamental. O prêmio do Governo de SP contemplou as dez cidades de médio e grande porte com melhores desempenhos.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T09:20:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/20b71747-25b6-4c3c-9c8b-7af8d991c624/conversions/sampi-14ea21ed2262844e-large.jpg",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "476f2c72ba42",
+    "titulo": "Castello Branco terá bloqueios para instalar pórticos",
+    "link": "https://folhadealphaville.com.br/2026/12/04/castello-branco-tera-bloqueios-para-instalar-porticos.html",
+    "resumo": "A rodovia Castello Branco terá bloqueios noturnos em Itapevi e na divisa entre Barueri e Osasco para a instalação de pórticos do pedágio eletrônico Siga Fácil.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri",
+      "Osasco",
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T09:15:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/ca2855ef-88e9-4118-b48b-be74cdebe037/conversions/sampi-e697bbb25ceb3cc0-large.jpg",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "a756deb15987",
+    "titulo": "Papai Noel enfrenta criminosos em “Noite Ainda Mais Infeliz”, em cartaz em Barueri",
+    "link": "https://jornaldebarueri.com.br/cultura/papai-noel-enfrenta-criminosos-em-noite-ainda-mais-infeliz-em-cartaz-em-barueri",
+    "resumo": "Filme reúne David Harbour e Kristen Bell sob a direção de Tommy Wirkola",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-04T13:18:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/0etugu9fs77v_1796401666634.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "e8cf16a86ecb",
+    "titulo": "Ecovias Raposo Castello recebe certificação por uso de asfalto com pneus reciclados",
+    "link": "https://jornaldebarueri.com.br/meio-ambiente/ecovias-raposo-castello-recebe-certificacao-por-uso-de-asfalto-com-pneus-reciclados",
+    "resumo": "Concessionária que administra trecho da Castello Branco em Barueri informa aplicação do material em 52 quilômetros de faixas",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:56:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/pzwkz2ofq7n_1787580083901.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "7917798ab6ec",
+    "titulo": "Após operação do Gaeco, Piteri anuncia novas licitações e diz que servidores foram afastados",
+    "link": "https://jornaldebarueri.com.br/seguranca/apos-operacao-do-gaeco-piteri-anuncia-novas-licitacoes-e-diz-que-servidores-foram-afastados",
+    "resumo": "Prefeito de Barueri afirma ter determinado a abertura de sindicância; comunicado não identifica os servidores nem detalha os contratos",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-04T12:55:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/0804czlfh3k3_1793108113646.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "e9030ee77d46",
+    "titulo": "Ambev abre seleção para vagas em Barueri, Carapicuíba e Osasco",
+    "link": "https://jornaldebarueri.com.br/emprego-e-carreira/ambev-abre-selecao-para-vagas-em-barueri-carapicuiba-e-osasco",
+    "resumo": "Oportunidades são nas áreas de distribuição, armazém e vendas; empresa também recebe cadastros para futuras contratações",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri",
+      "Osasco",
+      "Carapicuíba"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-04T12:39:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/khgb2m3cdl_1780928483871.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "7d5c57b0c738",
+    "titulo": "Assaí anuncia vagas de emprego em Barueri para atendimento, caixa e reposição",
+    "link": "https://jornaldebarueri.com.br/emprego-e-carreira/assai-anuncia-vagas-de-emprego-em-barueri-para-atendimento-caixa-e-reposicao",
+    "resumo": "Lista reúne 13 anúncios, incluindo oportunidades para aprendizes, auxiliar de cozinha e empacotador; candidaturas são feitas pela internet",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-04T12:03:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/media/portals/jb/2024/09/assa_",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "9e62f085f232",
+    "titulo": "Barueri tem previsão de chuva e queda de temperatura neste fim de semana",
+    "link": "https://jornaldebarueri.com.br/noticias/barueri-tem-previsao-de-chuva-e-queda-de-temperatura-neste-fim-de-semana",
+    "resumo": "Termômetros devem variar entre 16°C e 21°C no sábado (5); domingo (6) terá máxima de 19°C e possibilidade de trovoadas",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T10:25:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/0jynp50c1ua_1782738217633.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "6d8b8502e2a1",
+    "titulo": "Corrida São Silveira muda o trânsito em Barueri a partir do dia 12; veja os desvios",
+    "link": "https://jornaldebarueri.com.br/cotidiano/corrida-sao-silveira-muda-o-transito-em-barueri-a-partir-do-dia-12-veja-os-desvios",
+    "resumo": "Bloqueios começam ao meio-dia de sábado no Jardim Silveira; no domingo, atingem o entorno da Vila Militar das 5h às 13h",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T08:21:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/5xges77itbn_1796383351502.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "8cb25a9b4182",
+    "titulo": "Morar em Santana de Parnaíba: Centro histórico, Fazendinha ou lado de Alphaville?",
+    "link": "https://jornaldebarueri.com.br/imoveis/morar-em-santana-de-parnaiba-centro-fazendinha-alphaville",
+    "resumo": "A mesma cidade reúne casario tombado, bairros de casas e condomínios vizinhos a Barueri. Veja o perfil de cada região antes de escolher onde alugar",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Santana de Parnaíba",
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T08:00:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/xoe9lyj9fm_1795712253987.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "b5129713593d",
+    "titulo": "Castello Branco terá bloqueio no km 21 para instalação de pórtico de pedágio",
+    "link": "https://jornaldebarueri.com.br/cotidiano/castello-branco-tera-bloqueio-no-km-21-entre-barueri-e-osasco-na-madrugada-de-domingo",
+    "resumo": "Faixas fecham às 22h de sábado (5) e o bloqueio total está previsto para as 2h de domingo (6), no sentido capital; a cobrança começa em 2027, segundo a Ecovias",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T06:50:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/ost4cmxl0hd_1796377830732.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "922723b8e7aa",
+    "titulo": "Alunos de Barueri simulam júri sobre racismo algorítmico",
+    "link": "https://jornaldebarueri.com.br/educacao/alunos-de-barueri-simulam-juri-sobre-racismo-algoritmico",
+    "resumo": "Estudantes do 9º ano analisaram um caso fictício de demissão após falha no reconhecimento facial",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T06:35:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/qq3u1sfimyg_1796376934068.webp",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "e7ceb6d07561",
+    "titulo": "Seis linhas de ônibus terão itinerário alterado a partir de terça-feira (8)",
+    "link": "https://cotia.sp.gov.br/seis-linhas-de-onibus-terao-itinerario-alterado-a-partir-de-terca-feira-8/",
+    "resumo": "A partir da próxima terça-feira (8), cinco linhas intermunicipais e uma municipal terão mudanças no itinerário de saída do Terminal de Cotia. A medida será adotada em caráter de teste pela Secretaria de Planejamento, Transportes e Mobilidade para reduzir o tempo de viagem. Com a alteração, os ônibus deixarão de passar pela marginal da Rodovia…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:33:45-03:00",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
+    "id": "5d8288886839",
+    "titulo": "Prefeitura de Carapicuíba prorroga período de retirada do Cartão Pesagem da 2ª Vigência de 2026",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11373/prefeitura-de-carapicuiba-prorroga-periodo-de-retirada-do-cartao-pesagem-da-2-vigencia-de-2026/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/c5b7325c32ff2e82eea3214f371ca1c2.jpg",
+    "coletado_em": "2026-12-04T14:58:36-03:00"
+  },
+  {
     "id": "afe502801c4e",
     "titulo": "Barueri tem sexta firme, e chuva volta no sábado (5) com máxima de 18°C",
     "link": "https://jornaldebarueri.com.br/noticias/barueri-tem-sexta-firme-e-chuva-volta-no-sabado-5-com-maxima-de-18c-0412",

@@ -25,6 +25,34 @@ fontes:
     filtrar_regiao: true
     ativo: true
 
+  - id: visao-oeste
+    nome: Visão Oeste
+    tipo: rss
+    url: https://visaooeste.com.br/feed/   # robots.txt bloqueia só os feeds de categoria (/*/feed/)
+    filtrar_regiao: true
+    ativo: true
+
+  - id: destaque-regional
+    nome: Destaque Regional
+    tipo: rss
+    url: https://destaqueregional.com.br/feed/   # antigo Cajamar Notícias: Cajamar, Pirapora e Santana
+    filtrar_regiao: true
+    ativo: true
+
+  - id: giro-sa
+    nome: Giro S/A
+    tipo: rss
+    url: https://girosa.com.br/feed/
+    filtrar_regiao: true
+    ativo: true
+
+  - id: jornal-digital-regiao-oeste
+    nome: Jornal Digital da Região Oeste
+    tipo: rss
+    url: https://jornaldigitaldaregiaooeste.com.br/feed/   # tem muita notícia nacional; o filtro deixa só a região
+    filtrar_regiao: true
+    ativo: true
+
   # ---------- Fontes estaduais (só cursos e vagas) ----------
   # so_editorias: só entram notícias classificadas nessas editorias (o resto é ignorado)
   # abrangencia: rótulo usado quando a notícia não cita nenhuma cidade da região

@@ -70,6 +70,11 @@ ignorar_titulos:
   - "edital de convocacao"
   - "assembleia geral"
   - "^publicidade legal"
+  # boletins automáticos de tempo e horóscopo (Visão Oeste publica dezenas por dia)
+  - "horoscopo"
+  - "\\bsigno"
+  - "previsao do tempo"
+  - "(sabado|domingo|segunda|terca|quarta|quinta|sexta)(-feira)? (de|com) (garoa|chuva|frio|calor|nuvens|temperatura)"
 
 # Gemini
 gemini:

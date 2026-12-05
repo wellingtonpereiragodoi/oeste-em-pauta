@@ -476,6 +476,20 @@ def test_instagram_slides_escuros_com_capa_completa():
         assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60
 
 
+def test_minha_cidade_lista_as_mais_recentes_de_cada_cidade():
+    from oeste.build import minha_cidade
+
+    noticias = [
+        {"titulo": f"N{i}", "cidades": ["Cotia"] if i % 2 else ["Osasco"], "editoria": "Cursos Gratuitos",
+         "data_curta": "1 dez 2026", "post": "2026-12-01"} for i in range(10)
+    ]
+    cidades = [{"nome": "Cotia", "slug": "cotia"}, {"nome": "Jandira", "slug": "jandira"}]
+    saida = minha_cidade(cidades, noticias)
+    assert [n["t"] for n in saida["cotia"]["itens"]] == ["N1", "N3", "N5", "N7"]
+    assert saida["cotia"]["itens"][0]["es"] == "cursos-gratuitos"
+    assert saida["jandira"] == {"nome": "Jandira", "itens": []}
+
+
 def test_leia_tambem_prefere_mesma_cidade_e_nao_repete_o_dia():
     from datetime import date
     from oeste.build import leia_tambem

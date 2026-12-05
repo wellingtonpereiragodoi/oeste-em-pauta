@@ -133,6 +133,17 @@ def destaques_do_dia(post: dict | None, total: int = 6) -> list[dict]:
     return escolhidas
 
 
+def minha_cidade(cidades: list[dict], noticias: list[dict], total: int = 4) -> dict:
+    """{slug da cidade: {"nome", "itens": [notícias mais recentes]}} para o bloco "Minha cidade" da capa."""
+    saida = {}
+    for c in cidades:
+        itens = [n for n in noticias if c["nome"] in n["cidades"]][:total]
+        saida[c["slug"]] = {"nome": c["nome"], "itens": [
+            {"t": n["titulo"], "e": n["editoria"], "es": slug(n["editoria"]), "d": n["data_curta"], "p": n["post"]}
+            for n in itens]}
+    return saida
+
+
 def leia_tambem(post: dict, noticias: list[dict], total: int = 6) -> list[dict]:
     """Notícias de outros dias para o fim do resumo: primeiro as das mesmas cidades, depois as das
     mesmas editorias; entre as empatadas, as mais recentes. Nunca repete título nem o próprio dia."""
@@ -281,6 +292,10 @@ def construir() -> int:
     indice = [{"t": n["titulo"], "x": n["texto"], "c": [c for c in n["cidades"] if c in com_pagina], "e": n["editoria"], "d": n["data_curta"],
                "p": n["post"], "f": n["fontes"][0]["nome"] if n["fontes"] else ""} for n in noticias]
     (SAIDA / "busca.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
+    # "Minha cidade": as 4 notícias mais recentes de cada cidade, que a capa mostra primeiro
+    # para quem escolheu a cidade (a escolha fica só no navegador do leitor)
+    (SAIDA / "minha-cidade.json").write_text(json.dumps(minha_cidade(cidades, noticias), ensure_ascii=False),
+                                              encoding="utf-8")
 
     # Feed RSS do próprio site: serve para ferramentas de newsletter (Beehiiv, Substack,
     # Mailchimp) e de agendamento nas redes (Meta Business Suite, Buffer, IFTTT, Zapier...).

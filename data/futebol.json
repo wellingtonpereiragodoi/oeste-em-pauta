@@ -1,14 +1,32 @@
 {
-  "atualizado_em": "2026-12-04T18:42:42-03:00",
+  "atualizado_em": "2026-12-04T22:48:48-03:00",
   "clubes": [
     {
       "id": "corinthians",
       "nome": "Corinthians",
       "site": "https://www.corinthians.com.br",
       "calendario": "https://www.corinthians.com.br/",
-      "status": "ge: 86; Lance: 7; UOL: 2; Estadão: 0",
+      "status": "ge: 86; Lance: 7; UOL: 1; Estadão: 0",
       "status_jogos": "https://www.corinthians.com.br/: erro 405 Client Error: Not Allowed for url: https://www.corinthians.com.br/",
       "noticias": [
+        {
+          "id": "f407bf040d6c",
+          "titulo": "Alicia Klein: Corinthians descobriu que ações têm consequências",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/alicia-corinthians-descobriu-que-acoes-tem-consequencias.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T22:48:48-03:00"
+        },
+        {
+          "id": "1d7db214c906",
+          "titulo": "Corinthians anuncia saída de Vic Albuquerque, maior artilheira da história das Brabas",
+          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/corinthians-anuncia-saida-de-vic-albuquerque-maior-artilheira-da-historia-das-brabas.ghtml",
+          "fonte": "ge",
+          "resumo": "Presidente do Corinthians, Osmar Stabile fala sobre transfer ban e risco de perda de ponto O Corinthians anunciou a saída da meia-atacante Vic Albuquerque. Com contrato até 31 de dezembro, a jogadora encerra sua segunda passagem pelo clube…",
+          "publicado_em": "2026-12-04T20:32:07-03:00",
+          "visto_em": "2026-12-04T22:48:48-03:00"
+        },
         {
           "id": "f866533501f1",
           "titulo": "Hugo Souza descarta saída do Corinthians e comenta situação de Yuri Alberto",
@@ -34,24 +52,6 @@
           "fonte": "UOL",
           "resumo": "",
           "publicado_em": null,
-          "visto_em": "2026-12-04T18:41:26-03:00"
-        },
-        {
-          "id": "e1f3c5e84003",
-          "titulo": "Debandada no Corinthians? Elenco espera repercussão do caso Yuri, diz Samir",
-          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/debandada-no-corinthians-jogadores-aguardam-repercussao-do-caso-yuri-diz-samir.ghtm",
-          "fonte": "UOL",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T18:41:26-03:00"
-        },
-        {
-          "id": "8072e2f4c263",
-          "titulo": "Hugo defende Yuri e não descarta novas saídas no Corinthians: \"Ninguém trabalha de graça\"",
-          "link": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/hugo-defende-yuri-e-nao-descarta-novas-saidas-no-corinthians-ninguem-trabalha-de-graca.ghtml",
-          "fonte": "ge",
-          "resumo": "Hugo Souza defende Yuri Alberto após pedido de rescisão com o Corinthians Hugo Souza diz entender a decisão de Yuri Alberto de pedir rescisão unilateral do contrato com o Corinthians pelos atrasos nos pagamentos de salários e direitos de…",
-          "publicado_em": "2026-12-04T17:42:45-03:00",
           "visto_em": "2026-12-04T18:41:26-03:00"
         }
       ],
@@ -563,6 +563,14 @@
         "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/debandada-no-corinthians-jogadores-aguardam-repercussao-do-caso-yuri-diz-samir.ghtm": {
           "visto_em": "2026-12-04T18:41:26-03:00",
           "fonte": "UOL"
+        },
+        "https://ge.globo.com/futebol/times/corinthians/noticia/2026/12/04/corinthians-anuncia-saida-de-vic-albuquerque-maior-artilheira-da-historia-das-brabas.ghtml": {
+          "visto_em": "2026-12-04T22:48:48-03:00",
+          "fonte": "ge"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/alicia-corinthians-descobriu-que-acoes-tem-consequencias.ghtm": {
+          "visto_em": "2026-12-04T22:48:48-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [],
@@ -574,9 +582,27 @@
       "nome": "Palmeiras",
       "site": "https://www.palmeiras.com.br",
       "calendario": "https://www.palmeiras.com.br/calendario/",
-      "status": "ge: 88; Lance: 3; UOL: 0; Estadão: 3",
+      "status": "ge: 87; Lance: 3; UOL: 1; Estadão: 2",
       "status_jogos": "2 jogo(s)",
       "noticias": [
+        {
+          "id": "70c3c2416424",
+          "titulo": "Galo faz no fim, bate Palmeiras nos pênaltis e fatura Copa do Brasil sub-20",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/palmeiras-x-atletico-mg-final-copa-do-brasil-sub-20.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T22:48:48-03:00"
+        },
+        {
+          "id": "f201d667fc6a",
+          "titulo": "Escalação do Palmeiras: Abel comanda treino com desfalques e dúvidas para final da Copa do Brasil",
+          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/escalacao-do-palmeiras-abel-comanda-treino-com-desfalques-e-duvidas-para-final-da-copa-do-brasil.ghtml",
+          "fonte": "ge",
+          "resumo": "Voz do Setorista: escalação do Palmeiras deve ter mudança contra o Grêmio O Palmeiras realizou nesta sexta-feira o penúltimo treinamento em São Paulo antes de viajar para Brasília, onde disputará a final da Copa do Brasil. No domingo, dia…",
+          "publicado_em": "2026-12-04T18:52:26-03:00",
+          "visto_em": "2026-12-04T22:48:48-03:00"
+        },
         {
           "id": "63d0e8314dac",
           "titulo": "Leila assume protagonismo no mercado, e Palmeiras aguarda finais por reforços",
@@ -591,7 +617,7 @@
           "titulo": "Kate Tapia não renova contrato e deixará Palmeiras ao fim do ano",
           "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/kate-tapia-nao-renova-contrato-e-deixara-palmeiras-ao-fim-do-ano.ghtml",
           "fonte": "ge",
-          "resumo": "Goleira Tapia, do Palmeiras, já foi zagueira e venceu até a depressão A goleira Kate Tapia não renovou o contrato com o Palmeiras e deve deixar as Palestrinas ao fim desta temporada, depois de quatro anos no clube. Ela não treinou nesta…",
+          "resumo": "Kate Tapia não ficará no Palmeiras para temporada de 2027 A goleira Kate Tapia não renovou o contrato com o Palmeiras e deve deixar as Palestrinas ao fim desta temporada, depois de quatro anos no clube. Ela não treinou nesta sexta-feira…",
           "publicado_em": "2026-12-04T18:39:40-03:00",
           "visto_em": "2026-12-04T18:42:42-03:00"
         },
@@ -603,24 +629,6 @@
           "resumo": "",
           "publicado_em": "2026-12-04T18:16:32-03:00",
           "visto_em": "2026-12-04T18:41:26-03:00"
-        },
-        {
-          "id": "a97fb8b58cae",
-          "titulo": "Grêmio x Palmeiras: veja como está novo gramado do Mané Garrincha para final da Copa do Brasil",
-          "link": "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/gremio-x-palmeiras-veja-como-esta-novo-gramado-do-mane-garrincha-para-final-da-copa-do-brasil.ghtml",
-          "fonte": "ge",
-          "resumo": "Camila Alves mostra detalhes do Mané Garrincha, palco da decisão da Copa do Brasil 2026 O gramado do Mané Garrincha não é mais o mesmo. Ao longo das últimas semanas, passou por uma troca completa visando a decisão da Copa do Brasil de…",
-          "publicado_em": "2026-12-04T17:06:57-03:00",
-          "visto_em": "2026-12-04T18:41:26-03:00"
-        },
-        {
-          "id": "f274ae95d391",
-          "titulo": "Palmeiras monta esquema especial, e Leila Pereira busca título que falta",
-          "link": "https://www.lance.com.br/palmeiras/palmeiras-monta-esquema-especial-para-finais-e-leila-busca-titulo-que-falta-em-sua-gestao.html",
-          "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
         }
       ],
       "memoria": {
@@ -1103,6 +1111,14 @@
         "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/kate-tapia-nao-renova-contrato-e-deixara-palmeiras-ao-fim-do-ano.ghtml": {
           "visto_em": "2026-12-04T18:42:42-03:00",
           "fonte": "ge"
+        },
+        "https://ge.globo.com/futebol/times/palmeiras/noticia/2026/12/04/escalacao-do-palmeiras-abel-comanda-treino-com-desfalques-e-duvidas-para-final-da-copa-do-brasil.ghtml": {
+          "visto_em": "2026-12-04T22:48:48-03:00",
+          "fonte": "ge"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/palmeiras-x-atletico-mg-final-copa-do-brasil-sub-20.ghtm": {
+          "visto_em": "2026-12-04T22:48:48-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [
@@ -1164,6 +1180,15 @@
       "status_jogos": "60 jogo(s)",
       "noticias": [
         {
+          "id": "ae6269c2a3b8",
+          "titulo": "Rafinha ameaça colunista do UOL de agressão após jogo do São Paulo",
+          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/colunista-do-uol-processa-rafinha-apos-ameacas-de-agressao.ghtm",
+          "fonte": "UOL",
+          "resumo": "",
+          "publicado_em": null,
+          "visto_em": "2026-12-04T22:48:48-03:00"
+        },
+        {
           "id": "823d8853f427",
           "titulo": "Rafinha ameaça agredir jornalista após reportagem sobre contratação do São Paulo",
           "link": "https://www.lance.com.br/sao-paulo/rafinha-ameaca-agredir-jornalista-apos-reportagem-sobre-contratacao-do-sao-paulo.html",
@@ -1195,15 +1220,6 @@
           "titulo": "Massis explica cenário financeiro do São Paulo, e Lucas aguarda conversa sobre futuro",
           "link": "https://www.lance.com.br/sao-paulo/massis-explica-cenario-financeiro-do-sao-paulo-e-lucas-aguarda-conversa-sobre-futuro.html",
           "fonte": "Lance",
-          "resumo": "",
-          "publicado_em": null,
-          "visto_em": "2026-12-04T14:59:16-03:00"
-        },
-        {
-          "id": "8fecf9fc0ff5",
-          "titulo": "Fortaleza anuncia saída do CEO Pedro Martins, nome cotado no São Paulo",
-          "link": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/fortaleza-anuncia-saida-do-ceo-pedro-martins-que-negocia-com-o-sao-paulo.htm",
-          "fonte": "UOL",
           "resumo": "",
           "publicado_em": null,
           "visto_em": "2026-12-04T14:59:16-03:00"
@@ -1629,6 +1645,10 @@
         "https://estadao.com.br/esportes/futebol/rafinha-ex-sao-paulo-e-processado-por-intimidacao-e-ameaca-de-agressao-por-jornalista": {
           "visto_em": "2026-12-04T18:41:26-03:00",
           "fonte": "Estadão"
+        },
+        "https://uol.com.br/esporte/futebol/ultimas-noticias/2026/12/04/colunista-do-uol-processa-rafinha-apos-ameacas-de-agressao.ghtm": {
+          "visto_em": "2026-12-04T22:48:48-03:00",
+          "fonte": "UOL"
         }
       },
       "jogos": [

@@ -1,5 +1,51 @@
 [
   {
+    "id": "f4c630656bb6",
+    "titulo": "Barueri oferece 60 vagas gratuitas no Núcleo de Teatro para 2027",
+    "link": "https://jornaldebarueri.com.br/cotidiano/barueri-oferece-60-vagas-gratuitas-no-nucleo-de-teatro-para-2027",
+    "resumo": "Inscrições vão até 17 de janeiro; há turmas à tarde e à noite na Praça das Artes",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-04T19:30:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/dpwzkp1nr2k_1796423492027.webp",
+    "coletado_em": "2026-12-04T22:48:08-03:00"
+  },
+  {
+    "id": "dd7a49688c16",
+    "titulo": "A praia que Alphaville vai ganhar",
+    "link": "https://jornaldebarueri.com.br/esportes/reserva-beach-club-a-praia-que-alphaville-vai-ganhar",
+    "resumo": "A maior praia artificial do país, ondas de até 2,10 metros e um clube de tênis com Ronaldo entre os sócios: o Reserva Beach Club começa a abrir no primeiro semestre de 2027, entre Barueri e Santana de Parnaíba.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Santana de Parnaíba",
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T19:07:29-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/alphaville/editoria/capa-aerea2.webp",
+    "coletado_em": "2026-12-04T22:48:08-03:00"
+  },
+  {
+    "id": "aea17388cb35",
+    "titulo": "O bem-estar de 2027 em nove ideias",
+    "link": "https://jornaldebarueri.com.br/saude/bem-estar-2027-nove-tendencias-global-wellness-summit",
+    "resumo": "Menos aplicativo, mais presença. Longevidade feminina, pele que envelhece bem e casas que cuidam da saúde: o que o Global Wellness Summit aponta para os próximos anos e como isso chega à rotina de Alphaville.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T19:07:29-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/alphaville/editoria/bem-caminhada.webp",
+    "coletado_em": "2026-12-04T22:48:08-03:00"
+  },
+  {
     "id": "ca460aeedb00",
     "titulo": "TorresmoFest chega ao Shopping Tamboré com entrada gratuita",
     "link": "https://folhadealphaville.com.br/2026/12/04/torresmofest-chega-ao-shopping-tambore-com-entrada-gratuita.html",

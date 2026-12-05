@@ -23,7 +23,29 @@
     {{ post.html | safe }}
   </div>
   {% include "_compartilhar.html" %}
+  {% if leia %}
+  <section class="leia" aria-labelledby="leia-titulo">
+    <h2 class="secao-titulo" id="leia-titulo">Leia também</h2>
+    <ul class="leia-itens">
+      {% for n in leia %}
+      <li class="ed-{{ slug(n.editoria) }}">
+        <a href="{{ n.post }}.html" data-evento="leia_tambem" data-item="{{ n.post }}" data-posicao="{{ loop.index }}">
+          <span class="leia-meta"><span class="card-ed">{{ n.editoria }}</span>{% if n.cidades %} {{ n.cidades | join(", ") }}{% endif %} · {{ n.data_curta }}</span>
+          <strong>{{ n.titulo }}</strong>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if anterior or proximo %}
+  <nav class="resumos-vizinhos" aria-label="Outros resumos">
+    {% if anterior %}<a href="{{ anterior.slug }}.html" rel="prev" data-evento="navegar_resumo" data-item="anterior"><small>← Resumo anterior</small>{{ anterior.data_curta }}</a>{% else %}<span></span>{% endif %}
+    {% if proximo %}<a class="prox" href="{{ proximo.slug }}.html" rel="next" data-evento="navegar_resumo" data-item="proximo"><small>Próximo resumo →</small>{{ proximo.data_curta }}</a>{% endif %}
+  </nav>
+  {% endif %}
   {% set local_siga = "fim_da_materia" %}{% include "_siga.html" %}
+  {% set local_newsletter = "fim_do_resumo" %}{% include "_newsletter.html" %}
   <p class="aviso">Resumo produzido a partir das fontes indicadas em cada notícia e revisado antes da publicação.
     Encontrou um erro? Escreva para <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
 </article>

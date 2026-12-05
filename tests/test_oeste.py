@@ -489,3 +489,111 @@ def test_push_monta_aviso_do_resumo_e_nao_envia_sem_chave(monkeypatch, capsys):
     assert social.push_app_id({}) == ""
     monkeypatch.setenv("ONESIGNAL_APP_ID", "8E0F2E3A-1111-4222-8333-123456789ABC")
     assert social.push_app_id({}) == "8e0f2e3a-1111-4222-8333-123456789abc"
+
+
+def test_newsletter_monta_email_do_rascunho(tmp_path, monkeypatch):
+    from oeste import newsletter
+
+    pasta = tmp_path / "2026-12-04"
+    pasta.mkdir()
+    (pasta / "newsletter.md").write_text(
+        "**Assunto:** Vagas e eventos da região\n\nOlá!\n\n## Empregos\n\n- **Vagas no Assaí** (Barueri) — 13 vagas. "
+        "*Fonte: [Jornal de Barueri](https://jornaldebarueri.com.br/x)*\n\n---\nLeia no site: https://oesteempauta.com/posts/2026-12-04.html\n",
+        encoding="utf-8")
+    monkeypatch.setattr(newsletter, "PASTA_RASCUNHOS", tmp_path)
+    assunto, corpo = newsletter.montar_html("2026-12-04", util.config_site())
+    assert assunto == "Vagas e eventos da região"
+    assert "Vagas no Assaí" in corpo and "https://jornaldebarueri.com.br/x" in corpo
+    assert "{{ unsubscribe }}" in corpo and "Leia no site:" not in corpo
+    assert "/posts/2026-12-04.html?utm_source=newsletter" in corpo
+
+
+def test_newsletter_sem_chaves_nao_envia(monkeypatch, capsys):
+    from oeste import newsletter
+
+    for v in ("BREVO_API_KEY", "BREVO_LISTA_ID", "BREVO_REMETENTE"):
+        monkeypatch.delenv(v, raising=False)
+    assert newsletter.enviar("2026-12-04") == 0
+    assert "não configurados" in capsys.readouterr().out
+
+
+def test_fundo_social_so_aproveita_inscricoes_em_cursos():
+    fonte = FONTES["fundo-social-sp"]
+    site = util.config_site()
+    agora = datetime(2026, 12, 5, 10, tzinfo=FUSO)
+    curso = {"titulo": "Fundo Social de SP abre inscrições para cursos gratuitos de panificação",
+             "resumo": "São 600 vagas na Escola de Qualificação.", "link": "https://www.fundosocial.sp.gov.br/a/",
+             "publicado": agora}
+    entrega = {"titulo": "Fundo Social de SP equipa Fundos Sociais Municipais com veículos 0 km",
+               "resumo": "Entrega de 92 picapes.", "link": "https://www.fundosocial.sp.gov.br/b/", "publicado": agora}
+    nova = collect.enriquecer(curso, fonte, site, agora)
+    assert nova["editoria"] == "cursos" and nova["cidades"] == ["Estado de SP"]
+    assert collect.enriquecer(entrega, fonte, site, agora) is None
+
+
+def test_fotos_leves_gera_webp_nos_tres_tamanhos(tmp_path):
+    from PIL import Image
+
+    Image.new("RGB", (960, 540), "red").save(tmp_path / "foto.jpg")
+    assert build.fotos_leves(tmp_path) == 3
+    for largura in (480, 720, 960):
+        with Image.open(tmp_path / f"foto-{largura}.webp") as im:
+            assert im.size[0] == largura
+
+
+def test_servicos_uteis_tem_so_links_https():
+    import yaml
+    from oeste.util import RAIZ
+
+    dados = yaml.safe_load((RAIZ / "config" / "servicos.yaml").read_text(encoding="utf-8"))
+    sites = [s["site"] for s in dados["transporte"] if s.get("site")] + [p["site"] for p in dados["prefeituras"].values()]
+    assert sites and all(s.startswith("https://") for s in sites)
+    assert set(dados["prefeituras"]) == set(util.config_site()["cidades"])
+
+
+def test_agenda_da_semana_pega_so_os_ultimos_7_dias():
+    from datetime import date
+    from oeste.build import agenda_da_semana
+
+    def n(titulo, editoria, dia):
+        return {"titulo": titulo, "editoria": editoria, "data": date(2026, 12, dia), "cidades": []}
+
+    secoes = agenda_da_semana([
+        n("Vagas no Assaí", "Empregos", 10), n("Vagas antigas", "Empregos", 3),
+        n("Curso de informática", "Cursos gratuitos", 4), n("Show", "Eventos", 9), n("Obra", "Geral", 10),
+        n("Vagas no Assaí", "Empregos", 9),  # repetida
+    ])
+    assert [s["ancora"] for s in secoes] == ["empregos", "cursos", "eventos"]
+    assert [[x["titulo"] for x in s["itens"]] for s in secoes] == [["Vagas no Assaí"], ["Curso de informática"], ["Show"]]
+
+
+def test_minha_cidade_lista_as_mais_recentes_de_cada_cidade():
+    from oeste.build import minha_cidade
+
+    noticias = [
+        {"titulo": f"N{i}", "cidades": ["Cotia"] if i % 2 else ["Osasco"], "editoria": "Cursos Gratuitos",
+         "data_curta": "1 dez 2026", "post": "2026-12-01"} for i in range(10)
+    ]
+    cidades = [{"nome": "Cotia", "slug": "cotia"}, {"nome": "Jandira", "slug": "jandira"}]
+    saida = minha_cidade(cidades, noticias)
+    assert [n["t"] for n in saida["cotia"]["itens"]] == ["N1", "N3", "N5", "N7"]
+    assert saida["cotia"]["itens"][0]["es"] == "cursos-gratuitos"
+    assert saida["jandira"] == {"nome": "Jandira", "itens": []}
+
+
+def test_leia_tambem_prefere_mesma_cidade_e_nao_repete_o_dia():
+    from datetime import date
+    from oeste.build import leia_tambem
+
+    def n(titulo, post, cidades, editoria, dia):
+        return {"titulo": titulo, "post": post, "cidades": cidades, "editoria": editoria, "data": date(2026, 12, dia)}
+
+    atual = {"slug": "2026-12-04", "noticias": [n("Vagas em Cotia", "2026-12-04", ["Cotia"], "Empregos", 4)]}
+    todas = atual["noticias"] + [
+        n("Show em Osasco", "2026-12-03", ["Osasco"], "Eventos", 3),
+        n("Curso em Cotia", "2026-12-01", ["Cotia"], "Cursos Gratuitos", 1),
+        n("Vagas em Osasco", "2026-12-02", ["Osasco"], "Empregos", 2),
+        n("Vagas em Cotia", "2026-12-03", ["Cotia"], "Empregos", 3),  # título repetido: fica de fora
+    ]
+    titulos = [x["titulo"] for x in leia_tambem(atual, todas)]
+    assert titulos == ["Curso em Cotia", "Vagas em Osasco"]

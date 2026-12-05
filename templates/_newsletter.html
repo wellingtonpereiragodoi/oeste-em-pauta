@@ -1,0 +1,11 @@
+{# Inscrição na newsletter diária (Brevo). Só aparece quando newsletter_inscricao está preenchido em config/site.yaml. #}
+{% if site.newsletter_inscricao %}
+<aside class="newsletter" aria-labelledby="newsletter-titulo-{{ local_newsletter }}">
+  <div>
+    <p class="newsletter-selo">Newsletter grátis</p>
+    <h2 id="newsletter-titulo-{{ local_newsletter }}">Receba o resumo da Região Oeste no seu e-mail, todo fim de tarde</h2>
+    <p>Vagas, cursos gratuitos, eventos e o que mudou nas 9 cidades. Um e-mail por dia, sem spam; cancele quando quiser.</p>
+  </div>
+  <a class="botao" href="{{ site.newsletter_inscricao }}" target="_blank" rel="noopener" data-evento="newsletter_inscricao" data-item="{{ local_newsletter }}">Quero receber</a>
+</aside>
+{% endif %}

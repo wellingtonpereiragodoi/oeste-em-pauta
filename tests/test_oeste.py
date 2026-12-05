@@ -474,3 +474,13 @@ def test_instagram_slides_escuros_com_capa_completa():
         assert img.size == (instagram.LARGURA, instagram.ALTURA)
         # fundo grafite no rodapé (nada de slide branco)
         assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60
+
+
+def test_fotos_leves_gera_webp_nos_tres_tamanhos(tmp_path):
+    from PIL import Image
+
+    Image.new("RGB", (960, 540), "red").save(tmp_path / "foto.jpg")
+    assert build.fotos_leves(tmp_path) == 3
+    for largura in (480, 720, 960):
+        with Image.open(tmp_path / f"foto-{largura}.webp") as im:
+            assert im.size[0] == largura

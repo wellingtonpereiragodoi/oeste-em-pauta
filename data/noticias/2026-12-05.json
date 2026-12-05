@@ -1,5 +1,58 @@
 [
   {
+    "id": "2c7bc12a489d",
+    "titulo": "O silêncio que valeu ouro em Tóquio",
+    "link": "https://jornaldebarueri.com.br/cultura/fernando-guiguet-presence-in-silence-ouro-tokyo-foto-awards",
+    "resumo": "Morador de Barueri desde 2009, o magistrado e fotógrafo Fernando Dominguez Guiguet conquistou a medalha de ouro no Tokyo International Foto Awards 2026 com Presence in Silence, série de 20 imagens em preto e branco.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-05T18:40:47-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/4sjjoe0us7q_1796464195954.webp",
+    "coletado_em": "2026-12-05T18:40:45-03:00"
+  },
+  {
+    "id": "3af93471987a",
+    "titulo": "Educação de Osasco premia professores por projetos inovadores na rede municipal",
+    "link": "https://visaooeste.com.br/educacao-de-osasco-premia-professores-por-projetos-inovadores-na-rede-municipal/",
+    "resumo": "A edição 2026 do Prêmio Professor Inovador de Osasco reconheceu 15 professores por projetos voltados à melhoria do ensino municipal, com premiações de até R$ 15 mil.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-05T15:35:44-03:00",
+    "coletado_em": "2026-12-05T18:40:45-03:00"
+  },
+  {
+    "id": "de19924d7641",
+    "titulo": "Governo de SP estreia ouvidoria itinerante na Praça da República neste domingo",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/governo-de-sp-estreia-ouvidoria-itinerante-na-praca-da-republica-neste-domingo/",
+    "resumo": "A população paulista passa a contar, a partir deste domingo (6), com uma nova ferramenta de aproximação com a gestão pública. O Governo do Estado, por meio da Controladoria Geral do Estado (CGE SP), inaugura o programa <strong>Pode Falar</strong>, uma iniciativa de ouvidoria itinerante projetada para descentralizar os serviços e estimular a participação ativa da […] A postagem Governo de SP…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-05T16:18:46-03:00",
+    "coletado_em": "2026-12-05T18:40:45-03:00"
+  },
+  {
+    "id": "47091f1a3e43",
+    "titulo": "Cuidados com a Hidratação na Terceira Idade Exigem Atenção Redobrada no Verão e Fim de Ano",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/cuidados-com-a-hidratacao-na-terceira-idade-exigem-atencao-redobrada-no-verao-e-fim-de-ano/",
+    "resumo": "A combinação entre as altas temperaturas do verão, intensificadas pelas mudanças climáticas globais, e as festividades de fim de ano impõe um alerta severo para a saúde da população idosa. Especialistas apontam que a manutenção dos níveis adequados de água no organismo deixa de ser um mero hábito saudável e passa a ser uma necessidade […] A postagem Cuidados com a Hidratação na Terceira Idade…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-05T15:14:49-03:00",
+    "coletado_em": "2026-12-05T18:40:45-03:00"
+  },
+  {
     "id": "e63561129ae1",
     "titulo": "Beto Piteri determina novas licitações após denúncias",
     "link": "https://folhadealphaville.com.br/politica/2026/12/05/beto-piteri-determina-novas-licitacoes-apos-denuncias.html",

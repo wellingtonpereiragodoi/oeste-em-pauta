@@ -474,3 +474,17 @@ def test_instagram_slides_escuros_com_capa_completa():
         assert img.size == (instagram.LARGURA, instagram.ALTURA)
         # fundo grafite no rodapé (nada de slide branco)
         assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60
+
+
+def test_fundo_social_so_aproveita_inscricoes_em_cursos():
+    fonte = FONTES["fundo-social-sp"]
+    site = util.config_site()
+    agora = datetime(2026, 12, 5, 10, tzinfo=FUSO)
+    curso = {"titulo": "Fundo Social de SP abre inscrições para cursos gratuitos de panificação",
+             "resumo": "São 600 vagas na Escola de Qualificação.", "link": "https://www.fundosocial.sp.gov.br/a/",
+             "publicado": agora}
+    entrega = {"titulo": "Fundo Social de SP equipa Fundos Sociais Municipais com veículos 0 km",
+               "resumo": "Entrega de 92 picapes.", "link": "https://www.fundosocial.sp.gov.br/b/", "publicado": agora}
+    nova = collect.enriquecer(curso, fonte, site, agora)
+    assert nova["editoria"] == "cursos" and nova["cidades"] == ["Estado de SP"]
+    assert collect.enriquecer(entrega, fonte, site, agora) is None

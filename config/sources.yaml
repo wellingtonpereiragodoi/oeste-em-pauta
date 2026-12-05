@@ -75,6 +75,17 @@ fontes:
     abrangencia: Estado de SP
     ativo: true
 
+  - id: fundo-social-sp
+    nome: Fundo Social de São Paulo
+    tipo: rss
+    url: https://www.fundosocial.sp.gov.br/feed/   # robots.txt só bloqueia /wp-admin/ (conferido em 05/12/2026)
+    so_editorias: [cursos]
+    # cursos de qualificação gratuitos (Escola de Qualificação, carretas, Padarias Artesanais...):
+    # só entra o que é oportunidade para o leitor se inscrever
+    exigir_termos: [inscri, vagas, gratuito, gratuitos, matricula]
+    abrangencia: Estado de SP
+    ativo: true
+
   # ---------- Prefeituras com RSS ----------
   - id: pref-osasco
     nome: Prefeitura de Osasco

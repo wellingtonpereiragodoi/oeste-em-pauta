@@ -298,7 +298,7 @@ def construir() -> int:
                    for a in (RAIZ / "static" / "marca").iterdir() if a.is_file()})
     comum = {"versao": versao, "site": site, "ano": datetime.now(fuso(site)).year, "editorias": editorias, "cidades": cidades,
              "slug": slug, "redes": redes, "rede": {r["chave"]: r for r in redes},
-             "metricas": social.metricas(site), "videos": social.videos(site),
+             "metricas": social.metricas(site), "videos": social.videos(site), "push_app_id": social.push_app_id(site),
              "og_padrao": OG_PADRAO.format(url=site["url"].rstrip("/")),
              "ld_organizacao": social.json_ld(social.organizacao(site)),
              "ultimo_post": posts[0] if posts else None}
@@ -384,6 +384,10 @@ def construir() -> int:
         (SAIDA / nome).write_text(env.get_template("feed.xml").render(
             **comum, posts=posts[:20], feed_url=f"{site['url'].rstrip('/')}/{nome}",
             atualizado=format_datetime(datetime.now(fuso(site)))), encoding="utf-8")
+    if comum["push_app_id"]:
+        # o OneSignal procura o service worker na raiz do site
+        (SAIDA / "OneSignalSDKWorker.js").write_text(
+            'importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");\n', encoding="utf-8")
     (SAIDA / ".nojekyll").write_text("")
     print(f"Site gerado em {SAIDA} com {len(posts)} post(s).")
     return 0

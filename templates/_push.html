@@ -1,0 +1,26 @@
+{# Notificação no navegador (OneSignal). Só entra quando há App ID (ONESIGNAL_APP_ID na Cloudflare ou
+   onesignal_app_id no config/site.yaml). O pedido aparece só na 2ª página vista, depois de 15 s. #}
+{% if push_app_id %}
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.init({
+        appId: "{{ push_app_id }}",
+        promptOptions: { slidedown: { prompts: [{
+          type: "push", autoPrompt: true, delay: { pageViews: 2, timeDelay: 15 },
+          text: { actionMessage: "Quer um aviso no celular quando sair o resumo do dia da Região Oeste?",
+                  acceptButton: "Quero receber", cancelButton: "Agora não" }
+        }] } }
+      });
+      OneSignal.Notifications.addEventListener("permissionChange", function (aceitou) {
+        if (window.oepRastrear) window.oepRastrear(aceitou ? "push_aceitou" : "push_recusou", {});
+      });
+      document.querySelectorAll("[data-push]").forEach(function (b) {
+        if (OneSignal.Notifications.permission) { b.hidden = true; return; }
+        b.hidden = false;
+        b.addEventListener("click", function () { OneSignal.Slidedown.promptPush({ force: true }); });
+      });
+    });
+  </script>
+{% endif %}

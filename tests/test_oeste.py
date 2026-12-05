@@ -476,6 +476,21 @@ def test_instagram_slides_escuros_com_capa_completa():
         assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60
 
 
+def test_push_monta_aviso_do_resumo_e_nao_envia_sem_chave(monkeypatch, capsys):
+    from oeste import push, social
+
+    dia = sorted(util.PASTA_POSTS.glob("*.md"))[-1].stem
+    msg = push.mensagem(dia, util.config_site())
+    assert msg["web_url"].endswith(f"/posts/{dia}.html?utm_source=push&utm_medium=notificacao&utm_campaign=resumo_{dia}")
+    assert msg["idempotency_key"] == push.mensagem(dia, util.config_site())["idempotency_key"]
+    monkeypatch.delenv("ONESIGNAL_API_KEY", raising=False)
+    assert push.enviar(dia) == 0 and "não configurados" in capsys.readouterr().out
+    monkeypatch.setenv("ONESIGNAL_APP_ID", "nao-e-um-id")
+    assert social.push_app_id({}) == ""
+    monkeypatch.setenv("ONESIGNAL_APP_ID", "8E0F2E3A-1111-4222-8333-123456789ABC")
+    assert social.push_app_id({}) == "8e0f2e3a-1111-4222-8333-123456789abc"
+
+
 def test_newsletter_monta_email_do_rascunho(tmp_path, monkeypatch):
     from oeste import newsletter
 

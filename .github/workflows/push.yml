@@ -1,0 +1,72 @@
+name: Notificação do resumo
+
+# Roda quando o Pull Request do resumo do dia recebe Merge: espera a página do resumo entrar no ar
+# na Cloudflare e avisa os inscritos (OneSignal). Precisa dos secrets ONESIGNAL_APP_ID e ONESIGNAL_API_KEY.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "conteudo/posts/*.md"
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Dia do resumo (AAAA-MM-DD). Vazio = hoje."
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push-resumo
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Qual dia avisar
+        id: dia
+        env:
+          DIA_MANUAL: ${{ inputs.dia }}
+          ANTES: ${{ github.event.before }}
+          TEM_CHAVE: ${{ secrets.ONESIGNAL_API_KEY != '' }}
+        run: |
+          dia="$DIA_MANUAL"
+          if [ -z "$dia" ] && [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then
+            dia=$(git diff --name-only "$ANTES" HEAD -- 'conteudo/posts/*.md' | sed -E 's#.*/([0-9-]{10})\.md#\1#' | sort | tail -1)
+          fi
+          [ -z "$dia" ] && dia=$(TZ=America/Sao_Paulo date +%F)
+          echo "dia=$dia" >> "$GITHUB_OUTPUT"
+          [ "$TEM_CHAVE" = "true" ] || { echo "Sem ONESIGNAL_API_KEY: notificação desligada."; echo "pular=sim" >> "$GITHUB_OUTPUT"; }
+
+      - name: Esperar a Cloudflare publicar o resumo
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          url="https://oesteempauta.com/posts/${{ steps.dia.outputs.dia }}.html"
+          for i in $(seq 1 60); do
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' "$url?v=$i" || true)
+            echo "Tentativa $i: $codigo"
+            [ "$codigo" = "200" ] && exit 0
+            sleep 15
+          done
+          echo "O resumo não apareceu em $url depois de 15 minutos."; exit 1
+
+      - name: Enviar a notificação
+        if: steps.dia.outputs.pular != 'sim'
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: python -m oeste.push "${{ steps.dia.outputs.dia }}"

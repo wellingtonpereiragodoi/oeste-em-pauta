@@ -15,6 +15,9 @@ contato: contato@oesteempauta.com
 # Vazio = o botão não aparece.
 whatsapp_anuncie: "5511998186752"
 
+# Notificação no navegador (OneSignal → Settings → Keys & IDs → OneSignal App ID).
+# De preferência na variável ONESIGNAL_APP_ID da Cloudflare Pages, que vence este valor. Vazio = desligado.
+onesignal_app_id: ""
 # Página de inscrição da newsletter diária (formulário do Brevo: Contatos → Formulários → Compartilhar → link).
 # Vazio = o convite para a newsletter não aparece no site.
 newsletter_inscricao: ""

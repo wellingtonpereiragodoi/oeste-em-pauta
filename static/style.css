@@ -165,6 +165,27 @@ a.etiqueta:hover { border-color: currentColor; }
 }
 .busca input:focus { outline: none; border-color: var(--acento); }
 
+/* Agenda da semana */
+.agenda-intro { color: var(--suave); margin: 0 0 14px; }
+.agenda-atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.agenda-atalhos a {
+  font-size: .86rem; font-weight: 600; text-decoration: none; color: var(--cor); background: var(--cor-fundo);
+  border-radius: 99px; padding: 6px 13px;
+}
+.agenda-atalhos b { font-weight: 800; margin-left: 2px; }
+.agenda-filtro { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 600; }
+.agenda-filtro select {
+  font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 6px 10px;
+}
+.agenda-chamada {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 6px; padding: 16px 20px;
+  background: var(--grafite); color: #fff; border-radius: 12px; text-decoration: none;
+}
+.agenda-chamada strong { display: block; font: 900 1.1rem var(--serif); color: #fff; margin-bottom: 2px; }
+.agenda-chamada span { font-size: .9rem; color: #d7dae1; }
+.agenda-chamada b { font-size: 1.4rem; color: var(--coral); }
+.agenda-chamada:hover { background: var(--grafite-2); color: #fff; }
+
 /* post */
 .post { padding: 32px 0 24px; max-width: 760px; }
 .post h1 { font: 700 2.2rem/1.2 var(--serif); margin: 8px 0 14px; }

@@ -294,4 +294,38 @@
       dica.hidden = false;
     });
   });
+  /* ---------- Agenda da semana: filtro por cidade (começa na "minha cidade", se o leitor escolheu uma) ---------- */
+  var filtroAgenda = document.querySelector("[data-agenda-filtro]");
+  if (filtroAgenda) {
+    var selAgenda = filtroAgenda.querySelector("[data-agenda-cidade]");
+    var aplicarAgenda = function () {
+      var cidade = selAgenda.value;
+      document.querySelectorAll("[data-agenda-secao]").forEach(function (secao) {
+        var algum = false;
+        secao.querySelectorAll(".card").forEach(function (c) {
+          var ok = !cidade || (c.getAttribute("data-cidades") || "").split("|").indexOf(cidade) >= 0;
+          c.hidden = !ok; if (ok) algum = true;
+        });
+        secao.hidden = !algum;
+        var vazio = secao.nextElementSibling;
+        if (vazio && vazio.hasAttribute("data-agenda-vazio")) vazio.hidden = algum;
+      });
+    };
+    try {
+      var salva = JSON.parse(localStorage.getItem("oep_minha_cidade") || "null");
+      if (salva) {
+        var opcao = selAgenda.querySelector('option[data-slug="' + salva.slug + '"]');
+        if (opcao) selAgenda.value = opcao.value;
+      }
+    } catch (e) {}
+    selAgenda.addEventListener("change", function () {
+      rastrear("agenda_filtro", { item_id: selAgenda.value || "todas" });
+      aplicarAgenda();
+    });
+    document.querySelectorAll("[data-agenda-todas]").forEach(function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); selAgenda.value = ""; aplicarAgenda(); });
+    });
+    filtroAgenda.hidden = false;
+    aplicarAgenda();
+  }
 })();

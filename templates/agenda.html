@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Agenda da semana: vagas, cursos gratuitos e eventos · {{ site.nome }}{% endblock %}
+{% block descricao %}Vagas de emprego, cursos gratuitos e eventos dos últimos 7 dias na Região Oeste da Grande SP, por cidade.{% endblock %}
+{% block conteudo %}
+<section class="cabeca-lista">
+  <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a> · Agenda da semana</p>
+  <h1>Vagas, cursos e eventos da semana</h1>
+  <p class="agenda-intro">Tudo o que saiu nos últimos 7 dias nas 9 cidades da região. Atualizado todo dia com o resumo das 18h40.</p>
+  <nav class="agenda-atalhos" aria-label="Seções da agenda">
+    {% for s in secoes %}<a class="ed-{{ slug(s.editoria) }}" href="#{{ s.ancora }}">{{ s.titulo }} <b>{{ s.itens | length }}</b></a>{% endfor %}
+  </nav>
+  <div class="agenda-filtro" data-agenda-filtro hidden>
+    <label for="agenda-cidade">Cidade:</label>
+    <select id="agenda-cidade" data-agenda-cidade>
+      <option value="">Todas as cidades</option>
+      {% for c in cidades %}<option value="{{ c.nome }}" data-slug="{{ c.slug }}">{{ c.nome }}</option>{% endfor %}
+    </select>
+  </div>
+</section>
+
+{% for s in secoes %}
+  <h2 class="secao-titulo" id="{{ s.ancora }}">{{ s.titulo }}</h2>
+  {% if s.itens %}
+  <div class="cards" data-agenda-secao>
+    {% for n in s.itens %}{% include "_noticia.html" %}{% endfor %}
+  </div>
+  <p class="vazio" data-agenda-vazio hidden>Nada nesta cidade nos últimos 7 dias. <a href="#" data-agenda-todas>Ver todas as cidades</a></p>
+  {% else %}
+  <p class="vazio">Nada publicado nos últimos 7 dias. Volte amanhã!</p>
+  {% endif %}
+{% endfor %}
+{% endblock %}

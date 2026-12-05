@@ -1,0 +1,44 @@
+**Assunto:** Desfile de Natal, vagas de emprego e cursos gratuitos na região
+
+Olá! O fim de semana chegou com muitas opções de lazer, cursos gratuitos e oportunidades de trabalho na Região Oeste. Separamos os principais destaques para você se planejar e não perder nada.
+
+## Política
+
+- **Barueri anuncia novas licitações e abre sindicância após denúncias** (Barueri) — O prefeito Beto Piteri determinou a realização de novas licitações e o afastamento de servidores municipais após denúncias envolvendo contratos públicos. *Fonte: [Folha de Alphaville](https://folhadealphaville.com.br/politica/2026/12/05/beto-piteri-determina-novas-licitacoes-apos-denuncias.html)*
+- **Metrô estuda alterações em futura estação em Osasco** (Osasco) — Após manifestações de moradores em audiência pública, a empresa avalia alternativas para o terreno da Estação Santa Maria, na Linha 22-Marrom. *Fonte: [Visão Oeste](https://visaooeste.com.br/moradores-registram-protestos-e-metro-avalia-mudar-projeto-da-estacao-santa-maria-em-osasco/)*
+
+## Empregos
+
+- **Eurofarma abre seleção para vagas operacionais em Itapevi** (Itapevi) — A empresa oferece oportunidades para atuar em seu restaurante interno nas funções de cozinheiro, oficial de cozinha e serviços gerais. *Fonte: [Visão Oeste](https://visaooeste.com.br/eurofarma-faz-selecao-para-vagas-de-emprego-em-itapevi/)*
+- **Grupo de alimentação oferece 49 vagas para jovem aprendiz na região** (Barueri, Osasco, Cotia) — As oportunidades são destinadas a jovens de 18 a 21 anos em Osasco, Barueri e Cotia, com processo seletivo marcado para terça-feira, dia 8. *Fonte: [Visão Oeste](https://visaooeste.com.br/grupo-bffc-abre-49-vagas-de-jovem-aprendiz-com-vagas-na-regiao-processo-seletivo-e-nesta-terca-feira-8/)*
+- **Programa de tecnologia oferece 40 vagas de formação em Barueri** (Barueri) — O curso presencial Fourcamp 2027 capacita desenvolvedores de software em Alphaville e não exige experiência prévia na área. *Fonte: [Visão Oeste](https://visaooeste.com.br/fourcamp-2027-abre-40-vagas-para-formacao-em-desenvolvimento-de-software-em-barueri/)*
+- **Itapevi reajusta valor de bolsas e prepara novo processo seletivo** (Itapevi) — A prefeitura anunciou aumento de até 80% nos valores das bolsas de estágio e confirmou a abertura de nova seleção para estudantes. *Fonte: [Prefeitura de Itapevi](https://noticias.itapevi.sp.gov.br/teco-reajusta-bolsas-de-estagio-em-ate-80-e-anuncia-novo-processo-seletivo-em-itapevi/?utm_source=rss&utm_medium=rss&utm_campaign=teco-reajusta-bolsas-de-estagio-em-ate-80-e-anuncia-novo-processo-seletivo-em-itapevi)*
+- **Portal do Trabalhador realiza seleção para postos de logística** (Osasco, Cajamar) — A unidade de Osasco promoveu atendimento para preencher vagas de auxiliar operacional e de estoque com atuação em Cajamar. *Fonte: [Visão Oeste](https://visaooeste.com.br/portal-do-trabalhador-de-osasco-realiza-processos-seletivos-para-vagas-em-cajamar-nesta-sexta-feira-4/)*
+- **Jandira realiza processo seletivo para ajudante geral** (Jandira) — A Casa do Trabalhador sediou a seleção presencial para contratação efetiva de profissional na área de perfurações. *Fonte: [Visão Oeste](https://visaooeste.com.br/prefeitura-de-jandira-promove-processo-seletivo-da-inova-perfuracoes-ltda-para-ajudante-geral/)*
+
+## Cursos gratuitos
+
+- **Senai de Santana de Parnaíba abre curso gratuito de Excel com IA** (Santana de Parnaíba) — A unidade da Fazendinha oferece capacitação gratuita para desenvolver habilidades em planilhas com auxílio de inteligência artificial. *Fonte: [Destaque Regional](https://destaqueregional.com.br/senai-fazendinha-tem-curso-gratuito-de-excel-basico-com-ia-ainda-em-2026/)*
+- **Cajamar oferece aulas gratuitas de balé para crianças** (Cajamar) — As oficinas culturais do município promovem turmas infantis gratuitas na Praça de Esportes e Cultura para estimular a coordenação e a dança. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/03/oficinas-culturais-de-cajamar-oferecem-aulas-gratuitas-de-bale-infantil-na-pec/)*
+- **Barueri abre 60 vagas gratuitas para cursos de teatro** (Barueri) — As inscrições para as turmas de 2027 do Núcleo de Teatro vão até 17 de janeiro, com aulas no período da tarde e da noite na Praça das Artes. *Fonte: [Jornal de Barueri](https://jornaldebarueri.com.br/cotidiano/barueri-oferece-60-vagas-gratuitas-no-nucleo-de-teatro-para-2027)*
+- **Cajamar recebe inscrições para turmas de Educação de Jovens e Adultos** (Cajamar) — Moradores a partir de 15 anos que desejam concluir o Ensino Fundamental podem se matricular gratuitamente para o primeiro semestre de 2027. *Fonte: [Destaque Regional](https://destaqueregional.com.br/cajamar-ja-esta-com-matriculas-abertas-para-a-educacao-de-jovens-e-adultos/) · [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/03/cajamar-ja-esta-com-matriculas-abertas-para-a-educacao-de-jovens-e-adultos/)*
+
+## Eventos
+
+- **Cajamar abre votação para concurso de decoração natalina** (Cajamar) — A população pode escolher as melhores decorações de casas e comércios no concurso Natal Iluminado 2026 até o dia 16 de dezembro pelo aplicativo da prefeitura. *Fonte: [Destaque Regional](https://destaqueregional.com.br/cajamar-abre-votacao-do-concurso-natal-iluminado-2026/)*
+- **Santana de Parnaíba prepara desfile natalino 'O Quebra-Nozes'** (Santana de Parnaíba) — Entre 10 e 13 de dezembro, o centro histórico recebe parada com carros alegóricos, iluminação especial e atrações para toda a família. *Fonte: [Jornal Digital da Região Oeste](https://jornaldigitaldaregiaooeste.com.br/santana-de-parnaiba-tera-desfile-natalino-com-o-tema-o-quebra-nozes-de-10-a-13-de-dezembro/)*
+- **CEU José Saramago recebe peça 'O Mágico de Oz' em Osasco** (Osasco) — A apresentação gratuita de teatro e circo acontece neste sábado, dia 5, às 17h, encenada por aprendizes da comunidade. *Fonte: [Visão Oeste](https://visaooeste.com.br/ceu-jose-saramago-em-osasco-recebe-espetaculo-magico-de-oz-neste-sabado-5/)*
+- **Sesi Osasco apresenta espetáculo gratuito 'Um Passeio no Bosque'** (Osasco) — A peça retrata encontros entre diplomatas durante a Guerra Fria e tem sessões neste fim de semana, com reserva online de ingressos. *Fonte: [Visão Oeste](https://visaooeste.com.br/espetaculo-um-passeio-no-bosque-chega-ao-sesi-osasco-nos-dias-4-e-5-de-dezembro-com-entrada-gratuita/)*
+- **Escola de Dança de Itapevi faz apresentações neste sábado** (Itapevi) — Os espetáculos de encerramento dos alunos ocorrem no Ginásio de Esportes para convidados e familiares. *Fonte: [Visão Oeste](https://visaooeste.com.br/prefeitura-de-itapevi-realiza-espetaculos-da-escola-municipal-livre-de-danca-neste-sabado-5/)*
+
+## Geral
+
+- **Ginastas de Osasco conquistam título no Campeonato Brasileiro** (Osasco) — A equipe osasquense conquistou o título na categoria Trio Infantil no Campeonato Brasileiro de Conjuntos e Trios de Ginástica Rítmica – Ilona Peuker. *Fonte: [Visão Oeste](https://visaooeste.com.br/osasquenses-conquistam-titulo-no-campeonato-brasileiro-de-ginastica-ritmica/)*
+- **Obras de duplicação da Rodovia Bunjiro Nakao atingem 53% de conclusão** (Cotia) — As intervenções no trecho de 23,7 quilômetros entre Cotia e Ibiúna seguem em andamento para melhorar a mobilidade regional. *Fonte: [Jornal Digital da Região Oeste](https://jornaldigitaldaregiaooeste.com.br/duplicacao-da-rodovia-bunjiro-nakao-ultrapassa-metade-da-execucao-e-promove-avancos-na-mobilidade-de-sp/)*
+- **Bazar solidário oferece peças a R$ 2 em Osasco** (Osasco) — A Casa de Assistência de Idosos Francisco de Assis realiza a venda de roupas e calçados entre 7 e 12 de dezembro na Vila Osasco. *Fonte: [Visão Oeste](https://visaooeste.com.br/bazar-solidario-em-osasco-tera-roupas-e-calcados-por-r-2/)*
+- **Educadores de Osasco recebem prêmio por projetos de inovação** (Osasco) — A prefeitura premiou 15 professores da rede municipal que desenvolveram iniciativas de destaque para a melhoria do ensino. *Fonte: [Visão Oeste](https://visaooeste.com.br/educacao-de-osasco-premia-professores-por-projetos-inovadores-na-rede-municipal/)*
+- **Fotógrafo morador de Barueri ganha prêmio internacional em Tóquio** (Barueri) — O magistrado Fernando Dominguez Guiguet conquistou a medalha de ouro no Tokyo International Foto Awards 2026 com ensaio em preto e branco. *Fonte: [Jornal de Barueri](https://jornaldebarueri.com.br/cultura/fernando-guiguet-presence-in-silence-ouro-tokyo-foto-awards)*
+- **Governo de SP inicia serviço de ouvidoria itinerante no domingo** — Notícia para todo o estado de SP: o projeto 'Pode Falar' começa os atendimentos à população na Praça da República, na capital. *Fonte: [Jornal Digital da Região Oeste](https://jornaldigitaldaregiaooeste.com.br/governo-de-sp-estreia-ouvidoria-itinerante-na-praca-da-republica-neste-domingo/)*
+
+---
+Leia no site: https://oesteempauta.com/posts/2026-12-05.html

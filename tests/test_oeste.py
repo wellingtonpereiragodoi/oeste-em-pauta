@@ -488,3 +488,21 @@ def test_minha_cidade_lista_as_mais_recentes_de_cada_cidade():
     assert [n["t"] for n in saida["cotia"]["itens"]] == ["N1", "N3", "N5", "N7"]
     assert saida["cotia"]["itens"][0]["es"] == "cursos-gratuitos"
     assert saida["jandira"] == {"nome": "Jandira", "itens": []}
+
+
+def test_leia_tambem_prefere_mesma_cidade_e_nao_repete_o_dia():
+    from datetime import date
+    from oeste.build import leia_tambem
+
+    def n(titulo, post, cidades, editoria, dia):
+        return {"titulo": titulo, "post": post, "cidades": cidades, "editoria": editoria, "data": date(2026, 12, dia)}
+
+    atual = {"slug": "2026-12-04", "noticias": [n("Vagas em Cotia", "2026-12-04", ["Cotia"], "Empregos", 4)]}
+    todas = atual["noticias"] + [
+        n("Show em Osasco", "2026-12-03", ["Osasco"], "Eventos", 3),
+        n("Curso em Cotia", "2026-12-01", ["Cotia"], "Cursos Gratuitos", 1),
+        n("Vagas em Osasco", "2026-12-02", ["Osasco"], "Empregos", 2),
+        n("Vagas em Cotia", "2026-12-03", ["Cotia"], "Empregos", 3),  # título repetido: fica de fora
+    ]
+    titulos = [x["titulo"] for x in leia_tambem(atual, todas)]
+    assert titulos == ["Curso em Cotia", "Vagas em Osasco"]

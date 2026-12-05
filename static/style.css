@@ -177,6 +177,29 @@ a.etiqueta:hover { border-color: currentColor; }
 .texto li p { margin: 0; }
 .texto li em { display: block; font-size: .85rem; color: var(--suave); font-style: normal; margin-top: 2px; }
 .texto li em a { color: var(--suave); }
+/* "Leia também" e navegação entre resumos, no fim de cada resumo */
+.leia .secao-titulo { margin-top: 40px; }
+.leia-itens { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.leia-itens a {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px 14px; border-radius: 10px; text-decoration: none;
+  background: var(--papel); border: 1px solid var(--linha); border-left: 3px solid var(--cor, var(--coral)); color: var(--tinta);
+  box-shadow: var(--sombra-card); transition: border-color .2s, transform .2s;
+}
+.leia-itens a:hover { transform: translateY(-1px); border-color: var(--cor, var(--coral)); }
+.leia-itens strong { font: 700 .98rem/1.3 var(--serif); }
+.leia-meta { font-size: .75rem; color: var(--suave); }
+.leia-meta .card-ed {
+  display: inline-block; color: var(--cor, var(--coral-escuro)); background: var(--cor-fundo, var(--acento-claro)); font-size: .66rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px; border-radius: 4px; margin-right: 2px;
+}
+.resumos-vizinhos { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 8px; }
+.resumos-vizinhos a {
+  display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel);
+  text-decoration: none; color: var(--tinta); font-weight: 700;
+}
+.resumos-vizinhos a:hover { border-color: var(--coral); }
+.resumos-vizinhos .prox { text-align: right; margin-left: auto; }
+.resumos-vizinhos small { font-weight: 600; color: var(--suave); font-size: .75rem; }
 .aviso { margin-top: 32px; font-size: .85rem; color: var(--suave); background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; }
 
 /* botões de compartilhar (resumo e cada notícia): discretos, ícones pequenos com as cores de cada rede.

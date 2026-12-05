@@ -112,6 +112,15 @@
       <p>Correções ou pedidos de remoção: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>
         · <a href="{{ raiz }}sobre.html">Política editorial</a> · <a href="{{ raiz }}futebol.html">Futebol</a> · <a href="{{ raiz }}arquivo.html">Arquivo</a> · <a href="{{ raiz }}anuncie.html">Anuncie</a> · <a href="{{ raiz }}creditos-imagens.html">Créditos das imagens</a>
         · <a href="{{ raiz }}links.html">Links</a> · <a href="{{ raiz }}rss.xml">RSS</a> · © {{ ano }}</p>
+      {# avisos que antes ficavam no carrossel do topo: agora discretos, no fim da página #}
+      {% set zap_anuncie = "https://wa.me/" ~ site.whatsapp_anuncie ~ "?text=" ~ (("Olá, quero anunciar no " ~ site.nome) | urlencode) if site.whatsapp_anuncie else "" %}
+      <div class="rodape-extra" data-instalar-bloco>
+        <p><a href="{{ raiz }}index.html#cidades" data-evento="rodape" data-item="cidades">Receba as notícias da sua cidade</a>
+          {% if ultimo_post %}· <a href="{{ raiz }}posts/{{ ultimo_post.slug }}.html" data-evento="rodape" data-item="resumo">Resumo do dia ({{ ultimo_post.data_curta }})</a>{% endif %}
+          · <button class="rodape-instalar" type="button" data-instalar data-evento="rodape" data-item="instalar_app">Instalar o app no celular</button>
+          · Anuncie aqui: {% if zap_anuncie %}<a href="{{ zap_anuncie }}" target="_blank" rel="noopener" data-evento="rodape" data-item="anuncie_whatsapp">WhatsApp</a> ou {% endif %}<a href="mailto:{{ site.contato }}?subject=Quero%20anunciar%20no%20{{ site.nome | urlencode }}" data-evento="rodape" data-item="anuncie_email">e-mail</a></p>
+        <p class="rodape-dica" data-instalar-dica hidden role="status"></p>
+      </div>
     </div>
   </footer>
 {% endblock %}

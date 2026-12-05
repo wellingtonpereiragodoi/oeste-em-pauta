@@ -387,13 +387,15 @@ def test_site_social_completo(pasta_temporaria, monkeypatch):
     assert '<category domain="https://oesteempauta.com/cidade">Barueri</category>' in rss
     # fonte: nome como crédito e o link no "Saiba mais →"
     assert '<span class="fonte-nome">Jornal de Barueri</span> <a class="saiba-mais" href="https://jornal.exemplo/vagas"' in post
-    assert "Saiba mais →</a>" in (site / "index.html").read_text()
-    # home: banner em carrossel (cidade, resumo, app, anuncie) no lugar do bloco de resumo
+    assert "Saiba mais em Jornal de Barueri →</a>" in (site / "index.html").read_text()
+    # home: carrossel com as notícias em destaque; avisos (cidade, resumo, app, anuncie) discretos no rodapé
     home = (site / "index.html").read_text()
-    assert "data-carrossel" in home and 'href="posts/2026-11-24.html"' in home
+    assert "data-carrossel" in home and 'href="posts/2026-11-24.html"' in home and "banner-noticia" in home
+    assert "rodape-extra" in home and "Escolher minha cidade" not in home
     assert 'static/style.css?v=' in home and 'static/social.js?v=' in home
     assert "data-instalar" in home and "https://wa.me/" in home and "Resumo mais recente" not in home
-    assert home.count("t.me/share/url") == home.count('class="card ') and "data-instagram" in home
+    assert home.count("t.me/share/url") == home.count('class="card ')
+    assert home.count('class="banner-slide banner-noticia') >= 1
     # cada resumo tem o próprio cartão de compartilhamento (1200x630) com a manchete
     assert '<enclosure url="https://oesteempauta.com/static/og/2026-11-24.jpg?v=' in rss
     assert '<meta property="og:image" content="https://oesteempauta.com/static/og/2026-11-24.jpg?v=' in post

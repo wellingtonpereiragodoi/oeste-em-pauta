@@ -272,7 +272,8 @@
   window.addEventListener("beforeinstallprompt", function (ev) { ev.preventDefault(); pedidoInstalar = ev; });
   var instalado = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
   document.querySelectorAll("[data-instalar]").forEach(function (b) {
-    var dica = b.closest(".banner-texto") && b.closest(".banner-texto").querySelector("[data-instalar-dica]");
+    var bloco = b.closest("[data-instalar-bloco]");
+    var dica = bloco && bloco.querySelector("[data-instalar-dica]");
     if (instalado) {
       b.hidden = true;
       if (dica) { dica.hidden = false; dica.textContent = "Você já está usando o app. Obrigado!"; }
@@ -281,7 +282,7 @@
     b.addEventListener("click", function () {
       if (pedidoInstalar) {
         pedidoInstalar.prompt();
-        pedidoInstalar.userChoice.then(function (r) { if (r.outcome === "accepted") rastrear("instalar_app", { local: "banner" }); });
+        pedidoInstalar.userChoice.then(function (r) { if (r.outcome === "accepted") rastrear("instalar_app", { local: "rodape" }); });
         pedidoInstalar = null;
         return;
       }

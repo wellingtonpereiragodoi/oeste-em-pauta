@@ -155,6 +155,36 @@ def agenda_da_semana(noticias: list[dict], dias: int = 7) -> list[dict]:
     return secoes
 
 
+def minha_cidade(cidades: list[dict], noticias: list[dict], total: int = 4) -> dict:
+    """{slug da cidade: {"nome", "itens": [notícias mais recentes]}} para o bloco "Minha cidade" da capa."""
+    saida = {}
+    for c in cidades:
+        itens = [n for n in noticias if c["nome"] in n["cidades"]][:total]
+        saida[c["slug"]] = {"nome": c["nome"], "itens": [
+            {"t": n["titulo"], "e": n["editoria"], "es": slug(n["editoria"]), "d": n["data_curta"], "p": n["post"]}
+            for n in itens]}
+    return saida
+
+
+def leia_tambem(post: dict, noticias: list[dict], total: int = 6) -> list[dict]:
+    """Notícias de outros dias para o fim do resumo: primeiro as das mesmas cidades, depois as das
+    mesmas editorias; entre as empatadas, as mais recentes. Nunca repete título nem o próprio dia."""
+    cidades = {c for n in post["noticias"] for c in n["cidades"]}
+    editorias = {n["editoria"] for n in post["noticias"]}
+    vistos = {normalizar(n["titulo"]) for n in post["noticias"]}
+    candidatas = []
+    for n in noticias:
+        chave = normalizar(n["titulo"])
+        if n["post"] == post["slug"] or chave in vistos:
+            continue
+        vistos.add(chave)
+        pontos = 2 * len(cidades & set(n["cidades"])) + (1 if n["editoria"] in editorias else 0)
+        if pontos:
+            candidatas.append((pontos, n["data"], n))
+    candidatas.sort(key=lambda c: (min(c[0], 3), c[1]), reverse=True)
+    return [n for _, _, n in candidatas[:total]]
+
+
 def construir() -> int:
     site = config_site()
     env = Environment(
@@ -244,9 +274,12 @@ def construir() -> int:
     ids_destaques = {id(n) for n in destaques}
     ultimas = [n for n in noticias if id(n) not in ids_destaques][:6]
     gravar("index.html", "index.html", posts=posts, destaques=destaques, ultimas=ultimas)
-    for p in posts:
+    for i, p in enumerate(posts):
         ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
-        gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld)
+        # "Leia também" e navegação entre resumos: o leitor segue no site depois do fim do resumo
+        gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld,
+               leia=leia_tambem(p, noticias), anterior=posts[i + 1] if i + 1 < len(posts) else None,
+               proximo=posts[i - 1] if i > 0 else None)
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
     # Agenda da semana: vagas, cursos gratuitos e eventos dos últimos 7 dias, com filtro por cidade
@@ -283,6 +316,10 @@ def construir() -> int:
     indice = [{"t": n["titulo"], "x": n["texto"], "c": [c for c in n["cidades"] if c in com_pagina], "e": n["editoria"], "d": n["data_curta"],
                "p": n["post"], "f": n["fontes"][0]["nome"] if n["fontes"] else ""} for n in noticias]
     (SAIDA / "busca.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
+    # "Minha cidade": as 4 notícias mais recentes de cada cidade, que a capa mostra primeiro
+    # para quem escolheu a cidade (a escolha fica só no navegador do leitor)
+    (SAIDA / "minha-cidade.json").write_text(json.dumps(minha_cidade(cidades, noticias), ensure_ascii=False),
+                                              encoding="utf-8")
 
     # Feed RSS do próprio site: serve para ferramentas de newsletter (Beehiiv, Substack,
     # Mailchimp) e de agendamento nas redes (Meta Business Suite, Buffer, IFTTT, Zapier...).

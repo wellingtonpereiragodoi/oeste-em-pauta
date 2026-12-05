@@ -1,7 +1,7 @@
 """Baixa as fotos do banco de imagens (config/imagens-banco.yaml) do Wikimedia Commons.
 
 Cada item da lista tem a página do arquivo no Commons ("origem"), os temas e, se for o caso,
-a cidade ou o clube. Este script:
+a cidade. Este script:
   - confere na API do Commons se a licença é livre (domínio público, CC0, CC BY ou CC BY-SA);
   - grava autor, licença e link da licença no próprio yaml (é o registro de origem de cada foto);
   - recorta em 16:9, reduz para 960x540 e salva em static/imagens/banco/<tema>/.
@@ -37,12 +37,12 @@ CABECALHO = """\
 #
 # Só entram fotos de licença livre do Wikimedia Commons (domínio público, CC0, CC BY, CC BY-SA, "Attribution").
 # Para incluir uma foto: adicione um item com "origem" (página do arquivo no Commons), "temas",
-# "descricao" e, se for o caso, "cidade" ou o tema do clube (futebol-palmeiras...). Depois rode
+# "descricao" e, se for o caso, "cidade". Depois rode
 # o workflow "Banco de imagens": ele baixa a foto e preenche autor/licença sozinho.
 # Para tirar uma foto: apague o item e o arquivo em static/imagens/banco/.
 #
 # Temas: os de config/imagens.yaml, mais politica, empregos, cursos, eventos, cidade (foto geral
-# da cidade, com "cidade"), futebol (genérica) e futebol-<clube>.
+# da cidade, com "cidade").
 """
 
 

@@ -29,8 +29,6 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Coletar
         run: python -m oeste.collect
-      - name: Coletar futebol (ge, Lance, UOL e Estadão; jogos nos sites dos clubes)
-        run: python -m oeste.futebol
       - name: Salvar dados no repositório
         run: |
           git config user.name "oeste-em-pauta-bot"

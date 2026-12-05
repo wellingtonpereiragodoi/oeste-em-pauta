@@ -561,38 +561,6 @@ a.saiba-mais:focus-visible { color: #fff; background: var(--acento-escuro); bord
 a.saiba-mais:focus-visible { outline: 2px solid var(--grafite); outline-offset: 2px; }
 .card-fonte .card-resumo { color: var(--suave); }
 
-/* seção Futebol */
-.futebol-intro { color: var(--suave); max-width: 720px; }
-.futebol-clube { scroll-margin-top: 16px; }
-.futebol-clube .secao-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.futebol-site { font: 600 .85rem var(--sans, inherit); text-decoration: none; }
-/* cores dos clubes: --cor (destaque), --clube-claro (fundo bem claro dos cards), --clube-borda */
-.clube-corinthians { --cor: #1a1a1a; --cor-fundo: #E4E4E7; --clube-claro: #F4F4F5; --clube-borda: #D4D4D8; }
-.clube-palmeiras { --cor: #006437; --cor-fundo: #D3EFDD; --clube-claro: #EEF8F1; --clube-borda: #BFE3CB; }
-.clube-sao-paulo { --cor: #c8102e; --cor-fundo: #FBDDE1; --clube-claro: #FDF1F2; --clube-borda: #F5C9CF; }
-.clube-santos { --cor: #333; --cor-fundo: #E7E5E0; --clube-claro: #FAF9F6; --clube-borda: #DEDBD3; }
-.futebol-clube .card { background: var(--clube-claro); border-color: var(--clube-borda); border-top: 3px solid var(--cor); }
-.futebol-clube .card:hover { border-color: var(--clube-borda); border-top-color: var(--cor); }
-.clube-nome { display: inline-flex; align-items: center; gap: 10px; }
-.clube-nome .escudo { width: 40px; height: 40px; object-fit: contain; flex: none; }
-.futebol-clube .secao-titulo { align-items: center; }
-.futebol-atalhos a { display: inline-flex; align-items: center; gap: 6px; }
-.futebol-atalhos img { width: 20px; height: 20px; object-fit: contain; }
-.jogos {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 24px;
-  background: var(--papel); border: 1px solid var(--linha); border-left: 4px solid var(--cor, var(--acento));
-  border-radius: 10px; padding: 14px 18px; margin-bottom: 16px;
-}
-.futebol-clube .jogos { background: var(--clube-claro, var(--papel)); border-color: var(--clube-borda, var(--linha)); border-left-color: var(--cor); }
-.jogos-rotulo { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 0 0 6px; }
-.jogos-lista { list-style: none; padding: 0; margin: 0 0 8px; }
-.jogos-lista li { display: flex; flex-direction: column; padding: 6px 0; border-bottom: 1px solid var(--linha); }
-.jogos-lista li:last-child { border-bottom: 0; }
-.jogos-lista span, .jogos-lista small, .jogos-resultado small { font-size: .85rem; color: var(--suave); }
-.jogos-resultado { margin: 0 0 8px; display: flex; flex-direction: column; }
-.jogos-resultado a { font-weight: 700; color: var(--tinta); }
-.jogos-fonte { grid-column: 1 / -1; font-size: .78rem; color: var(--suave); margin: 4px 0 0; }
-.futebol-aviso { color: var(--suave); margin: 24px 0 40px; }
 
 /* foto do card (prefeitura liberada, banco de imagens livres ou arte padrão) */
 .card-foto {
@@ -606,7 +574,6 @@ a.saiba-mais:focus-visible { outline: 2px solid var(--grafite); outline-offset: 
 }
 .card-foto figcaption a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); }
 .card-foto.sem-foto figcaption { display: none; }
-.futebol-clube .card .card-foto { margin-top: -16px; border-radius: 0; }
 
 /* página de créditos das imagens */
 .creditos-lista { list-style: none; padding: 0; display: grid; gap: 12px; }

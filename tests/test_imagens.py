@@ -24,8 +24,7 @@ def foto(nome, temas, cidade=""):
 
 
 BANCO = [foto("upa-1", ["saude"]), foto("upa-2", ["saude"]), foto("upa-3", ["saude"]),
-         foto("barueri-1", ["cidade"], "Barueri"), foto("urna", ["politica"]),
-         foto("arena", ["futebol-corinthians"]), foto("bola", ["futebol"])]
+         foto("barueri-1", ["cidade"], "Barueri"), foto("urna", ["politica"])]
 
 
 def noticia(titulo, cidades=(), fontes=(), texto=""):
@@ -81,13 +80,6 @@ def test_foto_da_prefeitura_so_se_liberada():
     assert c["src"] == "https://www.carapicuiba.sp.gov.br/fotos/a.jpg"
     o = esc.para_noticia(noticia("Nova UPA", ["Osasco"], [{"nome": "Prefeitura de Osasco", "url": link_o}]), "geral")
     assert o["tipo"] == "banco", "prefeitura sem permissão não tem a foto usada"
-
-
-def test_futebol_por_clube():
-    esc = imagens.Escolhedor(CFG, BANCO, {})
-    assert esc.para_clube("corinthians")["src"].endswith("arena.jpg")
-    assert esc.para_clube("santos")["src"].endswith("bola.jpg")  # sem foto do clube: genérica
-    assert imagens.Escolhedor(CFG, [], {}).para_clube("santos")["src"] == "static/imagens/padrao/futebol.svg"
 
 
 def test_coleta_guarda_endereco_da_foto():

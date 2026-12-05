@@ -58,6 +58,8 @@
 
   {% include "_na_rede.html" %}
 
+  {% set local_newsletter = "capa" %}{% include "_newsletter.html" %}
+
   <h2 class="secao-titulo" id="cidades">Notícias da sua cidade</h2>
   <div class="cidades">
     {% for c in cidades %}<a href="cidade/{{ c.slug }}.html"><span>{{ c.nome }}</span>{% if c.total %}<small>{{ c.total }} notícia{{ 's' if c.total > 1 }}</small>{% endif %}</a>{% endfor %}

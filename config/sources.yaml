@@ -25,6 +25,34 @@ fontes:
     filtrar_regiao: true
     ativo: true
 
+  - id: visao-oeste
+    nome: Visão Oeste
+    tipo: rss
+    url: https://visaooeste.com.br/feed/   # robots.txt bloqueia só os feeds de categoria (/*/feed/)
+    filtrar_regiao: true
+    ativo: true
+
+  - id: destaque-regional
+    nome: Destaque Regional
+    tipo: rss
+    url: https://destaqueregional.com.br/feed/   # antigo Cajamar Notícias: Cajamar, Pirapora e Santana
+    filtrar_regiao: true
+    ativo: true
+
+  - id: giro-sa
+    nome: Giro S/A
+    tipo: rss
+    url: https://girosa.com.br/feed/
+    filtrar_regiao: true
+    ativo: true
+
+  - id: jornal-digital-regiao-oeste
+    nome: Jornal Digital da Região Oeste
+    tipo: rss
+    url: https://jornaldigitaldaregiaooeste.com.br/feed/   # tem muita notícia nacional; o filtro deixa só a região
+    filtrar_regiao: true
+    ativo: true
+
   # ---------- Fontes estaduais (só cursos e vagas) ----------
   # so_editorias: só entram notícias classificadas nessas editorias (o resto é ignorado)
   # abrangencia: rótulo usado quando a notícia não cita nenhuma cidade da região
@@ -65,9 +93,17 @@ fontes:
   - id: pref-itapevi
     nome: Prefeitura de Itapevi
     tipo: rss
-    url: https://itapevi.sp.gov.br/feed
+    # as notícias mudaram para o subdomínio "noticias." (o feed antigo parou em 17/06/2026)
+    url: https://noticias.itapevi.sp.gov.br/feed/
     cidade: Itapevi
-    ativo: false   # feed parado desde 17/06/2026 - religar se voltar a atualizar
+    ativo: true
+
+  - id: pref-cajamar
+    nome: Prefeitura de Cajamar
+    tipo: wordpress
+    url: https://cajamar.sp.gov.br/noticias/wp-json/wp/v2/posts?per_page=20&_fields=title,link,date,excerpt
+    cidade: Cajamar
+    ativo: true
 
   # ---------- Prefeituras sem RSS (leitura da página de notícias) ----------
   - id: pref-santana-de-parnaiba

@@ -227,6 +227,9 @@ def construir() -> int:
         gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld)
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
+    # Serviços úteis: emergência, trânsito/transporte e prefeituras (dados conferidos em config/servicos.yaml)
+    gravar("servicos.html", "servicos.html", atual="servicos",
+           servicos=yaml.safe_load((RAIZ / "config" / "servicos.yaml").read_text(encoding="utf-8")))
     gravar("busca.html", "busca.html")
     # créditos de todas as fotos do banco de imagens (registro público de autor e licença)
     gravar("creditos-imagens.html", "creditos_imagens.html", banco=escolhedor.banco,

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Serviços úteis: emergência, trânsito e prefeituras · {{ site.nome }}{% endblock %}
+{% block descricao %}Telefones de emergência, Castello Branco e Raposo Tavares, trens, ônibus e sites das prefeituras da Região Oeste da Grande SP.{% endblock %}
+{% macro tel(numero) %}tel:{{ numero | replace(" ", "") | replace("(", "") | replace(")", "") | replace("-", "") }}{% endmacro %}
+{% block conteudo %}
+<section class="cabeca-lista">
+  <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a> · Serviços úteis</p>
+  <h1>Serviços úteis da região</h1>
+  <p class="agenda-intro">Telefones e links para resolver o dia a dia nas 9 cidades. No celular, toque no número para ligar.</p>
+</section>
+
+<h2 class="secao-titulo" id="emergencia">Emergência</h2>
+<ul class="servicos-tel">
+  {% for s in servicos.emergencia %}
+  <li><a href="{{ tel(s.numero) }}" data-evento="servico" data-item="tel_{{ s.numero }}"><b>{{ s.numero }}</b><span>{{ s.nome }}</span></a></li>
+  {% endfor %}
+</ul>
+
+<h2 class="secao-titulo" id="transito">Trânsito e transporte</h2>
+<div class="servicos-lista">
+  {% for s in servicos.transporte %}
+  <div class="servico">
+    <strong>{{ s.nome }}</strong>
+    <p>{{ s.detalhe }}</p>
+    <p class="servico-acoes">
+      {% if s.telefone %}<a class="botao" href="{{ tel(s.telefone) }}" data-evento="servico" data-item="tel_{{ loop.index }}">Ligar {{ s.telefone }}</a>{% endif %}
+      {% if s.site %}<a href="{{ s.site }}" target="_blank" rel="noopener" data-evento="servico" data-item="site_transporte_{{ loop.index }}">Abrir o site →</a>{% endif %}
+    </p>
+  </div>
+  {% endfor %}
+</div>
+
+<h2 class="secao-titulo" id="prefeituras">Prefeituras</h2>
+<ul class="servicos-prefeituras">
+  {% for nome, p in servicos.prefeituras.items() %}
+  <li>
+    <strong>{{ nome }}</strong>
+    <span>
+      <a href="{{ p.site }}" target="_blank" rel="noopener" data-evento="servico" data-item="prefeitura_{{ slug(nome) }}">Site oficial →</a>
+      {% if p.telefone %} · <a href="{{ tel(p.telefone) }}">{{ p.telefone }}</a>{% endif %}
+      · <a href="{{ raiz }}cidade/{{ slug(nome) }}.html">Notícias</a>
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+
+<p class="aviso">Informações conferidas nos sites oficiais em {{ servicos.conferido_em.strftime("%d/%m/%Y") if servicos.conferido_em.strftime is defined else servicos.conferido_em }}.
+  Viu algo desatualizado? Escreva para <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
+{% endblock %}

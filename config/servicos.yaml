@@ -1,0 +1,37 @@
+# Página "Serviços úteis" (/servicos.html). Só entra informação conferida na fonte oficial.
+# Ao mudar um telefone ou site, atualize também "conferido_em".
+conferido_em: 2026-12-05
+
+emergencia:
+  - {nome: "Polícia Militar", numero: "190"}
+  - {nome: "SAMU (ambulância)", numero: "192"}
+  - {nome: "Bombeiros", numero: "193"}
+  - {nome: "Defesa Civil (enchente, deslizamento)", numero: "199"}
+  - {nome: "Disque Denúncia (anônimo)", numero: "181"}
+  - {nome: "CVV (apoio emocional 24h)", numero: "188"}
+  - {nome: "Central de Atendimento à Mulher", numero: "180"}
+  - {nome: "Disque Direitos Humanos", numero: "100"}
+
+transporte:
+  - nome: Castello Branco e Raposo Tavares (Ecovias Raposo Castello)
+    detalhe: "Socorro mecânico e médico 24h, trânsito e obras. Castello: km 13 ao 54; Raposo: km 11 ao 34. Atende também por WhatsApp."
+    telefone: "0800 270 0280"
+    site: https://ecoviasraposocastello.com.br/
+  - nome: Trens das Linhas 8-Diamante e 9-Esmeralda (Motiva Trilhos)
+    detalhe: Situação das linhas, horários e avisos.
+    site: https://trilhos.motiva.com.br/
+  - nome: Ônibus intermunicipais (ARTESP, antiga EMTU)
+    detalhe: Linhas, itinerários e reclamações dos ônibus entre as cidades.
+    site: https://www.artesp.sp.gov.br/
+
+# Sites oficiais das prefeituras (telefone só quando conferido no próprio site)
+prefeituras:
+  Santana de Parnaíba: {site: "https://prefeitura.santanadeparnaiba.sp.gov.br/"}
+  Barueri: {site: "https://portal.barueri.sp.gov.br/"}
+  Osasco: {site: "https://osasco.sp.gov.br/"}
+  Carapicuíba: {site: "https://www.carapicuiba.sp.gov.br/"}
+  Itapevi: {site: "https://itapevi.sp.gov.br/"}
+  Jandira: {site: "https://portal.jandira.sp.gov.br/"}
+  Cotia: {site: "https://cotia.sp.gov.br/"}
+  Cajamar: {site: "https://cajamar.sp.gov.br/noticias/"}
+  Pirapora do Bom Jesus: {site: "https://www.piraporadobomjesus.sp.gov.br/", telefone: "(11) 4131-9191"}

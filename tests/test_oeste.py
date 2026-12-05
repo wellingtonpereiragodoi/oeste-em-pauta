@@ -474,3 +474,29 @@ def test_instagram_slides_escuros_com_capa_completa():
         assert img.size == (instagram.LARGURA, instagram.ALTURA)
         # fundo grafite no rodapé (nada de slide branco)
         assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60
+
+
+def test_newsletter_monta_email_do_rascunho(tmp_path, monkeypatch):
+    from oeste import newsletter
+
+    pasta = tmp_path / "2026-12-04"
+    pasta.mkdir()
+    (pasta / "newsletter.md").write_text(
+        "**Assunto:** Vagas e eventos da região\n\nOlá!\n\n## Empregos\n\n- **Vagas no Assaí** (Barueri) — 13 vagas. "
+        "*Fonte: [Jornal de Barueri](https://jornaldebarueri.com.br/x)*\n\n---\nLeia no site: https://oesteempauta.com/posts/2026-12-04.html\n",
+        encoding="utf-8")
+    monkeypatch.setattr(newsletter, "PASTA_RASCUNHOS", tmp_path)
+    assunto, corpo = newsletter.montar_html("2026-12-04", util.config_site())
+    assert assunto == "Vagas e eventos da região"
+    assert "Vagas no Assaí" in corpo and "https://jornaldebarueri.com.br/x" in corpo
+    assert "{{ unsubscribe }}" in corpo and "Leia no site:" not in corpo
+    assert "/posts/2026-12-04.html?utm_source=newsletter" in corpo
+
+
+def test_newsletter_sem_chaves_nao_envia(monkeypatch, capsys):
+    from oeste import newsletter
+
+    for v in ("BREVO_API_KEY", "BREVO_LISTA_ID", "BREVO_REMETENTE"):
+        monkeypatch.delenv(v, raising=False)
+    assert newsletter.enviar("2026-12-04") == 0
+    assert "não configurados" in capsys.readouterr().out

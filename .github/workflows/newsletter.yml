@@ -1,0 +1,59 @@
+name: Enviar newsletter
+
+# Roda quando o Pull Request do resumo do dia recebe Merge (o post chega na main):
+# envia por e-mail (Brevo) o rascunho já revisado em rascunhos/AAAA-MM-DD/newsletter.md.
+# Precisa dos secrets BREVO_API_KEY, BREVO_LISTA_ID e BREVO_REMETENTE; sem eles, só avisa.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "conteudo/posts/*.md"
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Dia do rascunho (AAAA-MM-DD). Vazio = hoje."
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Qual dia enviar
+        id: dia
+        env:
+          DIA_MANUAL: ${{ inputs.dia }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          dia="$DIA_MANUAL"
+          if [ -z "$dia" ] && [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then
+            dia=$(git diff --name-only "$ANTES" HEAD -- 'conteudo/posts/*.md' | sed -E 's#.*/([0-9-]{10})\.md#\1#' | sort | tail -1)
+          fi
+          [ -z "$dia" ] && dia=$(TZ=America/Sao_Paulo date +%F)
+          echo "dia=$dia" >> "$GITHUB_OUTPUT"
+
+      - name: Enviar pelo Brevo
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LISTA_ID: ${{ secrets.BREVO_LISTA_ID }}
+          BREVO_REMETENTE: ${{ secrets.BREVO_REMETENTE }}
+        run: python -m oeste.newsletter enviar "${{ steps.dia.outputs.dia }}"

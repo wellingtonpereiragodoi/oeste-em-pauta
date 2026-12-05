@@ -15,6 +15,10 @@ contato: contato@oesteempauta.com
 # Vazio = o botão não aparece.
 whatsapp_anuncie: "5511998186752"
 
+# Página de inscrição da newsletter diária (formulário do Brevo: Contatos → Formulários → Compartilhar → link).
+# Vazio = o convite para a newsletter não aparece no site.
+newsletter_inscricao: ""
+
 fuso: America/Sao_Paulo
 
 # ---------------------------------------------------------------------------

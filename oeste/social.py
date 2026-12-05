@@ -154,6 +154,18 @@ def metricas(site: dict) -> dict:
     return saida
 
 
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+
+def push_app_id(site: dict) -> str:
+    """App ID do OneSignal (notificação no navegador). Valor com formato estranho é ignorado."""
+    valor = (os.environ.get("ONESIGNAL_APP_ID") or str(site.get("onesignal_app_id") or "")).strip().lower()
+    if valor and not UUID.match(valor):
+        print(f"Aviso: ONESIGNAL_APP_ID/onesignal_app_id = {valor!r} não parece um App ID válido; ignorado.")
+        return ""
+    return valor
+
+
 # ---------------------------------------------------------------- JSON-LD
 
 def json_ld(dados: dict) -> str:

@@ -133,6 +133,28 @@ def destaques_do_dia(post: dict | None, total: int = 6) -> list[dict]:
     return escolhidas
 
 
+AGENDA = [("Empregos", "Vagas de emprego", "empregos"), ("Cursos gratuitos", "Cursos gratuitos", "cursos"),
+          ("Eventos", "Eventos e passeios", "eventos")]
+
+
+def agenda_da_semana(noticias: list[dict], dias: int = 7) -> list[dict]:
+    """Vagas, cursos e eventos dos últimos `dias` dias (contados a partir do resumo mais recente)."""
+    if not noticias:
+        return []
+    limite = max(n["data"] for n in noticias) - timedelta(days=dias - 1)
+    vistos: set = set()
+    secoes = []
+    for editoria, titulo, ancora in AGENDA:
+        itens = []
+        for n in noticias:
+            chave = normalizar(n["titulo"])
+            if n["editoria"] == editoria and n["data"] >= limite and chave not in vistos:
+                vistos.add(chave)
+                itens.append(n)
+        secoes.append({"titulo": titulo, "ancora": ancora, "editoria": editoria, "itens": itens})
+    return secoes
+
+
 def minha_cidade(cidades: list[dict], noticias: list[dict], total: int = 4) -> dict:
     """{slug da cidade: {"nome", "itens": [notícias mais recentes]}} para o bloco "Minha cidade" da capa."""
     saida = {}
@@ -260,6 +282,8 @@ def construir() -> int:
                proximo=posts[i - 1] if i > 0 else None)
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
+    # Agenda da semana: vagas, cursos gratuitos e eventos dos últimos 7 dias, com filtro por cidade
+    gravar("agenda.html", "agenda.html", atual="agenda", secoes=agenda_da_semana(noticias))
     gravar("busca.html", "busca.html")
     # créditos de todas as fotos do banco de imagens (registro público de autor e licença)
     gravar("creditos-imagens.html", "creditos_imagens.html", banco=escolhedor.banco,

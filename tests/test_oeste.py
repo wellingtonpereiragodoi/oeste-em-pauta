@@ -476,6 +476,22 @@ def test_instagram_slides_escuros_com_capa_completa():
         assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60
 
 
+def test_agenda_da_semana_pega_so_os_ultimos_7_dias():
+    from datetime import date
+    from oeste.build import agenda_da_semana
+
+    def n(titulo, editoria, dia):
+        return {"titulo": titulo, "editoria": editoria, "data": date(2026, 12, dia), "cidades": []}
+
+    secoes = agenda_da_semana([
+        n("Vagas no Assaí", "Empregos", 10), n("Vagas antigas", "Empregos", 3),
+        n("Curso de informática", "Cursos gratuitos", 4), n("Show", "Eventos", 9), n("Obra", "Geral", 10),
+        n("Vagas no Assaí", "Empregos", 9),  # repetida
+    ])
+    assert [s["ancora"] for s in secoes] == ["empregos", "cursos", "eventos"]
+    assert [[x["titulo"] for x in s["itens"]] for s in secoes] == [["Vagas no Assaí"], ["Curso de informática"], ["Show"]]
+
+
 def test_minha_cidade_lista_as_mais_recentes_de_cada_cidade():
     from oeste.build import minha_cidade
 

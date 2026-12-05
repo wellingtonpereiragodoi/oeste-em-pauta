@@ -2,7 +2,7 @@
 {% from "_imagem.html" import foto %}
 {% set link_post = site.url ~ "/posts/" ~ n.post %}
 {% set zap = "*" ~ n.titulo ~ "*" ~ (" (" ~ n.cidades | join(", ") ~ ")" if n.cidades else "") ~ "\n\n👉 Resumo no " ~ site.nome ~ ": " ~ (link_post | utm("whatsapp", "share_button", "noticia_" ~ n.post)) %}
-<article class="card ed-{{ slug(n.editoria) }}">
+<article class="card ed-{{ slug(n.editoria) }}" data-cidades="{{ n.cidades | join("|") }}">
   {{ foto(n.imagem, raiz) }}
   <p class="card-meta"><a class="card-ed" href="{{ raiz }}editoria/{{ slug(n.editoria) }}.html">{{ n.editoria }}</a>
     {% for c in n.cidades %}· {% if c in cidades | map(attribute="nome") | list %}<a href="{{ raiz }}cidade/{{ slug(c) }}.html">{{ c }}</a>{% else %}{{ c }}{% endif %} {% endfor %}</p>

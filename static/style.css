@@ -457,12 +457,7 @@ a.etiqueta:hover { border-color: currentColor; }
 
 /* "Minha cidade" na capa e botão de salvar na página da cidade */
 .minha-cidade { margin: 14px 0 0; }
-.mc-escolher { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: .88rem; color: var(--suave); }
-.mc-escolher select {
-  font: inherit; font-weight: 600; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha);
-  border-radius: 8px; padding: 6px 10px; cursor: pointer;
-}
-.mc-escolher select:focus-visible { outline: 2px solid var(--coral); outline-offset: 1px; }
+.mc-dica { margin: 8px 0 0; font-size: .84rem; color: var(--suave); }
 .mc-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--grafite); margin: 22px 0 14px; }
 .mc-cabeca .secao-titulo { border: 0; margin: 0; padding-bottom: 8px; }
 .mc-cabeca .secao-titulo span { color: var(--coral); }

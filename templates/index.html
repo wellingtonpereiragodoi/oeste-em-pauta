@@ -6,9 +6,28 @@
 <nav class="filtro-cidades" aria-label="Filtrar por cidade">
   <span class="filtro-rotulo"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 6 11.3 6.3 11.6a1 1 0 0 0 1.4 0C13 20.8 19 14.7 19 9.5a7 7 0 0 0-7-7Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>Sua cidade:</span>
   <div class="filtro-itens">
-    {% for c in cidades %}<a href="cidade/{{ c.slug }}.html">{{ c.nome }}</a>{% endfor %}
+    {% for c in cidades %}<a href="cidade/{{ c.slug }}.html" data-cidade="{{ c.slug }}">{{ c.nome }}</a>{% endfor %}
   </div>
 </nav>
+
+{# "Minha cidade": o leitor escolhe a cidade e a capa passa a abrir com as notícias dela (static/social.js) #}
+<section class="minha-cidade" data-minha-cidade aria-live="polite">
+  <div class="mc-escolher" data-mc-escolher hidden>
+    <label for="mc-select">Escolha sua cidade e a capa passa a abrir com as notícias dela:</label>
+    <select id="mc-select" data-mc-select>
+      <option value="">Selecione…</option>
+      {% for c in cidades %}<option value="{{ c.slug }}">{{ c.nome }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mc-bloco" data-mc-bloco hidden>
+    <div class="mc-cabeca">
+      <h2 class="secao-titulo">Notícias de <span data-mc-nome></span></h2>
+      <button type="button" class="mc-trocar" data-mc-trocar>Trocar cidade</button>
+    </div>
+    <ul class="mc-itens" data-mc-itens></ul>
+    <p class="mc-mais"><a data-mc-link href="#" data-evento="minha_cidade_ver_todas">Ver todas as notícias de <span data-mc-nome></span> →</a></p>
+  </div>
+</section>
 
 {% if posts %}
   {% if ultimas %}
@@ -17,6 +36,11 @@
     {% for n in ultimas %}{% include "_noticia.html" %}{% endfor %}
   </div>
   {% endif %}
+
+  <a class="agenda-chamada" href="agenda.html" data-evento="agenda_chamada" data-item="capa">
+    <span><strong>Agenda da semana</strong> Vagas de emprego, cursos gratuitos e eventos dos últimos 7 dias, por cidade</span>
+    <b aria-hidden="true">→</b>
+  </a>
 
   {% set seguir = redes | rejectattr("chave", "equalto", "x") | list %}
   {% if seguir %}

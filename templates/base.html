@@ -50,6 +50,7 @@
       <nav class="menu">
         <a href="{{ raiz }}arquivo.html">Arquivo</a>
         <a href="{{ raiz }}servicos.html"{% if atual == "servicos" %} aria-current="page"{% endif %}>Serviços</a>
+        <a href="{{ raiz }}agenda.html"{% if atual == "agenda" %} aria-current="page"{% endif %}>Agenda</a>
         <a href="{{ raiz }}sobre.html">Sobre</a>
         <a href="{{ raiz }}anuncie.html">Anuncie</a>
         {% if redes %}
@@ -69,6 +70,7 @@
             <a href="{{ raiz }}links.html">Destaques de hoje</a>
             <a href="{{ raiz }}arquivo.html">Arquivo</a>
             <a href="{{ raiz }}servicos.html">Serviços úteis</a>
+            <a href="{{ raiz }}agenda.html">Agenda: vagas, cursos e eventos</a>
             <a href="{{ raiz }}sobre.html">Sobre</a>
             <a href="{{ raiz }}anuncie.html">Anuncie</a>
             {% if redes %}
@@ -111,6 +113,7 @@
         Cada notícia traz o link para a fonte original — leia a matéria completa lá.</p>
       <p>Correções ou pedidos de remoção: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>
         · <a href="{{ raiz }}servicos.html">Serviços úteis</a> · <a href="{{ raiz }}sobre.html">Política editorial</a> · <a href="{{ raiz }}arquivo.html">Arquivo</a> · <a href="{{ raiz }}anuncie.html">Anuncie</a> · <a href="{{ raiz }}creditos-imagens.html">Créditos das imagens</a>
+        · <a href="{{ raiz }}agenda.html">Agenda da semana</a> · <a href="{{ raiz }}sobre.html">Política editorial</a> · <a href="{{ raiz }}arquivo.html">Arquivo</a> · <a href="{{ raiz }}anuncie.html">Anuncie</a> · <a href="{{ raiz }}creditos-imagens.html">Créditos das imagens</a>
         · <a href="{{ raiz }}links.html">Links</a> · <a href="{{ raiz }}rss.xml">RSS</a> · © {{ ano }}</p>
       {# avisos que antes ficavam no carrossel do topo: agora discretos, no fim da página #}
       {% set zap_anuncie = "https://wa.me/" ~ site.whatsapp_anuncie ~ "?text=" ~ (("Olá, quero anunciar no " ~ site.nome) | urlencode) if site.whatsapp_anuncie else "" %}

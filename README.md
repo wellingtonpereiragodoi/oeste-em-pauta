@@ -102,23 +102,6 @@ Para adicionar uma fonte, copie um bloco em `config/sources.yaml` e ajuste. Se u
 mudar o site, a fonte para de trazer notícias (aparece "0 lidas" no log da coleta) e o padrão
 do link precisa ser atualizado.
 
-### Seção Futebol (`/futebol.html`)
-
-Notícias de Corinthians, Palmeiras, São Paulo e Santos no ge, Lance, UOL e Estadão, configuradas
-em `config/futebol.yaml`. Todas as fontes de cada clube são lidas e mescladas: a mesma notícia em
-dois veículos aparece uma vez só, e ficam as 2 mais recentes (`max_por_clube`). Fonte fora do ar ou
-bloqueada pelo robots.txt é pulada. (Os sites oficiais de Corinthians e Santos bloqueiam robôs,
-por isso as notícias vêm da imprensa.) A coleta
-(`python -m oeste.futebol`) roda junto com a das notícias e grava `data/futebol.json`, mas a página
-só muda quando o PR do dia é aprovado: o rascunho copia a coleta para `conteudo/futebol.json` e lista
-as notícias de futebol no fim da descrição do PR. Só entram título, trecho curto e link; outros
-esportes (futsal, basquete, vôlei...) ficam de fora pelo `ignorar_termos`.
-
-Cada clube também mostra **próximos jogos** e **último resultado**, lidos das páginas listadas em
-`jogos:` (home e calendário oficial) por `oeste/jogos.py`. Quando o calendário não traz placar, o
-último resultado vem de uma notícia do clube ("São Paulo vence o Remo por 3 a 1"). Se o log da
-coleta mostrar "0 jogo(s)" para um clube, o site dele mudou ou carrega os jogos por JavaScript.
-
 ## Ainda a fazer
 
 - Coleta semanal de **vagas** (PATs, Emprega SP) e **cursos** (Qualifica SP, Senai, Etec/Fatec).

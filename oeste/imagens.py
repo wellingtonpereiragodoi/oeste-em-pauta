@@ -148,10 +148,6 @@ class Escolhedor:
         img = self._primeira(grupos)
         return credito_banco(img) if img else arte_padrao(editoria_slug)
 
-    def para_clube(self, clube_id: str) -> dict:
-        img = self._primeira([(chave, [i for i in self.banco if chave in i.get("temas", [])])
-                              for chave in (f"futebol-{clube_id}", "futebol")])
-        return credito_banco(img) if img else arte_padrao("futebol")
 
 
 def _chave_link(url: str) -> str:

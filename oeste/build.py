@@ -17,7 +17,7 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import cartao, futebol, imagens, social
+from . import cartao, imagens, social
 from .classify import EDITORIAS
 from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, ler_json, normalizar
 
@@ -133,40 +133,6 @@ def destaques_do_dia(post: dict | None, total: int = 6) -> list[dict]:
     return escolhidas
 
 
-def dados_futebol(site: dict, escolhedor: imagens.Escolhedor | None = None) -> dict:
-    """Notícias aprovadas da seção Futebol (conteudo/futebol.json, que entra pelo PR do dia)."""
-    dados = ler_json(futebol.ARQ_PUBLICADO, {})
-    escolhedor = escolhedor or imagens.Escolhedor()
-    agora_ = datetime.now(fuso(site))
-    limite = futebol.max_por_clube()
-    for c in dados.get("clubes", []):
-        # escudo do clube (static/futebol/escudos/<id>.png), se existir
-        if (RAIZ / "static" / "futebol" / "escudos" / f"{c['id']}.png").exists():
-            c["escudo"] = f"static/futebol/escudos/{c['id']}.png"
-        # só as mais recentes de cada clube, mesmo que o arquivo aprovado traga mais
-        c["noticias"] = sorted(c["noticias"], key=futebol._quando, reverse=True)[:limite]
-        for n in c["noticias"]:
-            d = datetime.fromisoformat(n.get("publicado_em") or n["visto_em"]).astimezone(fuso(site))
-            n["data_curta"] = f"{d.day} {MESES[d.month - 1]}"
-            n["imagem"] = escolhedor.para_clube(c["id"])
-        # o site é estático: jogo que já passou quando o site foi gerado sai da lista
-        proximos = []
-        for j in c.get("proximos_jogos", []):
-            d = datetime.fromisoformat(j["data"]).astimezone(fuso(site))
-            if d < agora_ - timedelta(hours=3):
-                continue
-            hora = f" · {d.hour}h{d.minute:02d}".replace("h00", "h") if j.get("hora_definida") else ""
-            proximos.append({**j, "quando": f"{DIAS_SEMANA[d.weekday()]}, {d.day} {MESES[d.month - 1]}{hora}"})
-        c["proximos_jogos"] = proximos
-        if c.get("ultimo_resultado"):
-            d = datetime.fromisoformat(c["ultimo_resultado"]["data"]).astimezone(fuso(site))
-            c["ultimo_resultado"]["quando"] = f"{d.day} {MESES[d.month - 1]}"
-    if dados.get("atualizado_em"):
-        d = datetime.fromisoformat(dados["atualizado_em"])
-        dados["atualizado"] = f"{d.day} {MESES[d.month - 1]} {d.year}, {d:%H:%M}"
-    return dados
-
-
 def construir() -> int:
     site = config_site()
     env = Environment(
@@ -259,10 +225,9 @@ def construir() -> int:
     for p in posts:
         ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
         gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld)
-    gravar("sobre.html", "sobre.html", fontes=fontes, clubes=[c for c in futebol.config_futebol().get("clubes", []) if c.get("ativo", True)])
+    gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
     gravar("busca.html", "busca.html")
-    gravar("futebol.html", "futebol.html", atual="futebol", futebol=dados_futebol(site, escolhedor))
     # créditos de todas as fotos do banco de imagens (registro público de autor e licença)
     gravar("creditos-imagens.html", "creditos_imagens.html", banco=escolhedor.banco,
            prefeituras=[nome for nome, d in (escolhedor.cfg.get("prefeituras") or {}).items() if d.get("liberado")])
@@ -270,9 +235,10 @@ def construir() -> int:
     gravar("links.html", "links.html")
     # /redes é um apelido de /links (o _redirects vale na Cloudflare; o redes.html cobre outros servidores)
     gravar("redes.html", "redirecionar.html", destino_url=social.url_publica(site, "links.html"))
-    # a editoria Segurança foi retirada do site: o endereço antigo leva para a capa
+    # a editoria Segurança e a seção Futebol foram retiradas do site: os endereços antigos levam para a capa
     (SAIDA / "_redirects").write_text("/redes /links 301\n/redes.html /links 301\n"
-                                      "/editoria/seguranca / 301\n/editoria/seguranca.html / 301\n", encoding="utf-8")
+                                      "/editoria/seguranca / 301\n/editoria/seguranca.html / 301\n"
+                                      "/futebol / 301\n/futebol.html / 301\n", encoding="utf-8")
 
     meses: dict = {}
     for p in posts:

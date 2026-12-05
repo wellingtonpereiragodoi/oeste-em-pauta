@@ -1,12 +1,24 @@
 {# Foto do card: prefeitura (liberada), banco de imagens livres (ilustrativa) ou arte padrão da marca #}
-{% macro foto(img, raiz) %}{% if img %}
+{# primeira=True: foto que aparece logo ao abrir a página (1º slide do banner): carrega já, sem esperar #}
+{% macro foto(img, raiz, primeira=False) %}{% if img %}
 <figure class="card-foto card-foto-{{ img.tipo }}">
   {% if img.tipo == "fonte" %}
   <img src="{{ img.src }}" alt="" loading="lazy" decoding="async" width="960" height="540" referrerpolicy="no-referrer"
        onerror="this.onerror=null;this.src='{{ raiz }}static/imagens/padrao/geral.svg';this.parentNode.classList.add('sem-foto')">
   <figcaption>{{ img.credito }}</figcaption>
   {% else %}
-  <img src="{{ raiz }}{{ img.src }}" alt="{% if img.ilustrativa and img.alt %}Imagem ilustrativa: {{ img.alt }}{% endif %}" loading="lazy" decoding="async" width="960" height="540">
+  {% set alt_foto %}{% if img.ilustrativa and img.alt %}Imagem ilustrativa: {{ img.alt }}{% endif %}{% endset %}
+  {% if img.tipo == "banco" and img.src.endswith(".jpg") %}
+  {# WebP no tamanho certo para cada tela (gerado no build); o JPG fica de reserva #}
+  {% set base_foto = raiz ~ img.src[:-4] %}
+  <picture>
+    <source type="image/webp" srcset="{{ base_foto }}-480.webp 480w, {{ base_foto }}-720.webp 720w, {{ base_foto }}-960.webp 960w"
+            sizes="(max-width: 640px) calc(100vw - 32px), 380px">
+    <img src="{{ raiz }}{{ img.src }}" alt="{{ alt_foto }}" {% if primeira %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} width="960" height="540">
+  </picture>
+  {% else %}
+  <img src="{{ raiz }}{{ img.src }}" alt="{{ alt_foto }}" {% if primeira %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} width="960" height="540">
+  {% endif %}
   {% if img.tipo == "banco" %}
   <figcaption>Imagem ilustrativa · Foto: <a href="{{ img.origem }}" target="_blank" rel="noopener">{{ img.autor | truncate(36, true, "…") }}</a>
     ({{ img.acervo }}{% if img.licenca %}, {% if img.licenca_url %}<a href="{{ img.licenca_url }}" target="_blank" rel="noopener license">{{ img.licenca }}</a>{% else %}{{ img.licenca }}{% endif %}{% endif %})</figcaption>

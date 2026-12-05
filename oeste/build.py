@@ -133,6 +133,93 @@ def destaques_do_dia(post: dict | None, total: int = 6) -> list[dict]:
     return escolhidas
 
 
+LARGURAS_FOTO = (480, 720, 960)
+
+
+def fotos_leves(pasta: Path, cache: Path | None = None) -> int:
+    """Gera versões WebP menores (480/720/960 px) das fotos do banco de imagens, para o celular baixar
+    só o tamanho que vai mostrar (<picture> em templates/_imagem.html). Os JPG continuam como reserva.
+    Com `cache`, as versões já prontas são reaproveitadas entre um build e outro."""
+    from PIL import Image
+
+    geradas = 0
+    for jpg in pasta.rglob("*.jpg"):
+        rel = jpg.relative_to(pasta)
+        alvos = {largura: jpg.with_name(f"{jpg.stem}-{largura}.webp") for largura in LARGURAS_FOTO}
+        guardadas = {largura: (cache / rel).with_name(f"{jpg.stem}-{largura}.webp") for largura in LARGURAS_FOTO} if cache else {}
+        if cache and all(g.exists() and g.stat().st_mtime >= jpg.stat().st_mtime for g in guardadas.values()):
+            for largura, g in guardadas.items():
+                shutil.copy(g, alvos[largura])
+            geradas += len(alvos)
+            continue
+        try:
+            with Image.open(jpg) as im:
+                im = im.convert("RGB")
+                for largura, destino in alvos.items():
+                    w = min(largura, im.width)
+                    im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(
+                        destino, "WEBP", quality=68, method=4)
+                    if cache:
+                        guardadas[largura].parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy(destino, guardadas[largura])
+                    geradas += 1
+        except Exception as erro:  # noqa: BLE001
+            print(f"Aviso: versão leve de {jpg.name} não gerada ({erro}); fica o JPG.")
+    return geradas
+
+
+AGENDA = [("Empregos", "Vagas de emprego", "empregos"), ("Cursos gratuitos", "Cursos gratuitos", "cursos"),
+          ("Eventos", "Eventos e passeios", "eventos")]
+
+
+def agenda_da_semana(noticias: list[dict], dias: int = 7) -> list[dict]:
+    """Vagas, cursos e eventos dos últimos `dias` dias (contados a partir do resumo mais recente)."""
+    if not noticias:
+        return []
+    limite = max(n["data"] for n in noticias) - timedelta(days=dias - 1)
+    vistos: set = set()
+    secoes = []
+    for editoria, titulo, ancora in AGENDA:
+        itens = []
+        for n in noticias:
+            chave = normalizar(n["titulo"])
+            if n["editoria"] == editoria and n["data"] >= limite and chave not in vistos:
+                vistos.add(chave)
+                itens.append(n)
+        secoes.append({"titulo": titulo, "ancora": ancora, "editoria": editoria, "itens": itens})
+    return secoes
+
+
+def minha_cidade(cidades: list[dict], noticias: list[dict], total: int = 4) -> dict:
+    """{slug da cidade: {"nome", "itens": [notícias mais recentes]}} para o bloco "Minha cidade" da capa."""
+    saida = {}
+    for c in cidades:
+        itens = [n for n in noticias if c["nome"] in n["cidades"]][:total]
+        saida[c["slug"]] = {"nome": c["nome"], "itens": [
+            {"t": n["titulo"], "e": n["editoria"], "es": slug(n["editoria"]), "d": n["data_curta"], "p": n["post"]}
+            for n in itens]}
+    return saida
+
+
+def leia_tambem(post: dict, noticias: list[dict], total: int = 6) -> list[dict]:
+    """Notícias de outros dias para o fim do resumo: primeiro as das mesmas cidades, depois as das
+    mesmas editorias; entre as empatadas, as mais recentes. Nunca repete título nem o próprio dia."""
+    cidades = {c for n in post["noticias"] for c in n["cidades"]}
+    editorias = {n["editoria"] for n in post["noticias"]}
+    vistos = {normalizar(n["titulo"]) for n in post["noticias"]}
+    candidatas = []
+    for n in noticias:
+        chave = normalizar(n["titulo"])
+        if n["post"] == post["slug"] or chave in vistos:
+            continue
+        vistos.add(chave)
+        pontos = 2 * len(cidades & set(n["cidades"])) + (1 if n["editoria"] in editorias else 0)
+        if pontos:
+            candidatas.append((pontos, n["data"], n))
+    candidatas.sort(key=lambda c: (min(c[0], 3), c[1]), reverse=True)
+    return [n for _, _, n in candidatas[:total]]
+
+
 def construir() -> int:
     site = config_site()
     env = Environment(
@@ -177,6 +264,8 @@ def construir() -> int:
     for pasta in ("posts", "editoria", "cidade"):
         (SAIDA / pasta).mkdir(parents=True)
     shutil.copytree(RAIZ / "static", SAIDA / "static")
+    if (SAIDA / "static" / "imagens" / "banco").exists():
+        fotos_leves(SAIDA / "static" / "imagens" / "banco", RAIZ / ".cache" / "fotos")
     # cartão de compartilhamento de cada resumo (prévia do link nas redes) com a manchete do dia;
     # se der erro (fonte/foto), o post continua com a imagem padrão da marca
     for p in posts[:CARTOES_MAX]:
@@ -222,11 +311,21 @@ def construir() -> int:
     ids_destaques = {id(n) for n in destaques}
     ultimas = [n for n in noticias if id(n) not in ids_destaques][:6]
     gravar("index.html", "index.html", posts=posts, destaques=destaques, ultimas=ultimas)
-    for p in posts:
+    for i, p in enumerate(posts):
         ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
-        gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld)
+        # "Leia também" e navegação entre resumos: o leitor segue no site depois do fim do resumo
+        gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld,
+               leia=leia_tambem(p, noticias), anterior=posts[i + 1] if i + 1 < len(posts) else None,
+               proximo=posts[i - 1] if i > 0 else None)
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
+    # Serviços úteis: emergência, trânsito/transporte e prefeituras (dados conferidos em config/servicos.yaml)
+    gravar("servicos.html", "servicos.html", atual="servicos",
+           servicos=yaml.safe_load((RAIZ / "config" / "servicos.yaml").read_text(encoding="utf-8")))
+
+
+    # Agenda da semana: vagas, cursos gratuitos e eventos dos últimos 7 dias, com filtro por cidade
+    gravar("agenda.html", "agenda.html", atual="agenda", secoes=agenda_da_semana(noticias))
     gravar("busca.html", "busca.html")
     # créditos de todas as fotos do banco de imagens (registro público de autor e licença)
     gravar("creditos-imagens.html", "creditos_imagens.html", banco=escolhedor.banco,
@@ -235,6 +334,14 @@ def construir() -> int:
     gravar("links.html", "links.html")
     # /redes é um apelido de /links (o _redirects vale na Cloudflare; o redes.html cobre outros servidores)
     gravar("redes.html", "redirecionar.html", destino_url=social.url_publica(site, "links.html"))
+    # a editoria Segurança foi retirada do site: o endereço antigo leva para a capa
+    # cache no navegador: fontes e fotos quase nunca mudam; CSS/JS já mudam de endereço (?v=) a cada versão
+    (SAIDA / "_headers").write_text(
+        "/static/fontes/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/static/imagens/*\n  Cache-Control: public, max-age=2592000\n"
+        "/static/marca/*\n  Cache-Control: public, max-age=604800\n"
+        "/static/style.css\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/static/social.js\n  Cache-Control: public, max-age=31536000, immutable\n", encoding="utf-8")
     # a editoria Segurança e a seção Futebol foram retiradas do site: os endereços antigos levam para a capa
     (SAIDA / "_redirects").write_text("/redes /links 301\n/redes.html /links 301\n"
                                       "/editoria/seguranca / 301\n/editoria/seguranca.html / 301\n"
@@ -259,6 +366,10 @@ def construir() -> int:
     indice = [{"t": n["titulo"], "x": n["texto"], "c": [c for c in n["cidades"] if c in com_pagina], "e": n["editoria"], "d": n["data_curta"],
                "p": n["post"], "f": n["fontes"][0]["nome"] if n["fontes"] else ""} for n in noticias]
     (SAIDA / "busca.json").write_text(json.dumps(indice, ensure_ascii=False), encoding="utf-8")
+    # "Minha cidade": as 4 notícias mais recentes de cada cidade, que a capa mostra primeiro
+    # para quem escolheu a cidade (a escolha fica só no navegador do leitor)
+    (SAIDA / "minha-cidade.json").write_text(json.dumps(minha_cidade(cidades, noticias), ensure_ascii=False),
+                                              encoding="utf-8")
 
     # Feed RSS do próprio site: serve para ferramentas de newsletter (Beehiiv, Substack,
     # Mailchimp) e de agendamento nas redes (Meta Business Suite, Buffer, IFTTT, Zapier...).

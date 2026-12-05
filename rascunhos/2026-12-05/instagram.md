@@ -4,8 +4,8 @@
 
 1. RESUMO DO DIA
 5 de dezembro de 2026
-Show de Jão abre o Natal em Barueri e região tem cursos e vagas de emprego
-2. BARUERI — O cantor Jão se apresenta gratuitamente neste sábado (5) no início das festividades de Natal da cidade.
+Desfile de Natal em Santana de Parnaíba, vagas de emprego e cursos gratuitos na região
+2. ITAPEVI — Eurofarma faz seleção para vagas no restaurante interno, como cozinheiro, oficial de cozinha e serviços gerais.
 3. OSASCO — Protestos de moradores fizeram o Metrô avaliar mudanças no projeto da futura Estação Santa Maria na Linha 22-Marrom.
 4. SANTANA DE PARNAÍBA — Senai Fazendinha abre inscrições para curso gratuito de Excel Básico com Inteligência Artificial.
 5. COTIA — Duplicação da Rodovia Bunjiro Nakao ultrapassa 53% das obras concluídas no trecho regional.

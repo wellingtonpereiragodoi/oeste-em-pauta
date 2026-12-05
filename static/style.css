@@ -459,6 +459,16 @@ img.banner-arte { width: 100px; padding: 22px; }
 .banner-pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.35); transition: width .25s, background .25s; }
 .banner-pontos button:hover::before { background: rgba(255,255,255,.7); }
 .banner-pontos button[aria-current="true"]::before { width: 22px; background: var(--coral); }
+/* slides de notícia: texto à esquerda, foto à direita (no celular, foto em cima) */
+.banner-noticia { align-items: center; }
+.banner-noticia .banner-texto { flex: 1 1 55%; min-width: 0; }
+.banner-noticia h2 a { color: #fff; text-decoration: none; }
+.banner-noticia h2 a:hover { color: #ff8a93; }
+.banner-noticia .banner-selo { color: #FF6B76; }
+.banner-noticia .card-foto {
+  flex: 0 0 40%; margin: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,.5);
+}
 @media (prefers-reduced-motion: reduce) { .banner-trilho { scroll-behavior: auto; } }
 @media (max-width: 600px) {
   .banner { margin-top: 16px; border-radius: 14px; }
@@ -466,11 +476,20 @@ img.banner-arte { width: 100px; padding: 22px; }
   .banner h2 { font-size: 1.4rem; }
   .banner-texto > p:not(.banner-selo):not(.banner-acoes):not(.banner-dica) { font-size: .92rem; }
   .banner-arte { display: none; }
+  .banner-noticia { flex-direction: column-reverse; align-items: stretch; justify-content: flex-end; gap: 16px; }
+  .banner-noticia .card-foto { flex: none; width: 100%; }
+  .banner-noticia .banner-acoes { margin-top: 14px; }
   .banner-controles { left: 20px; bottom: 12px; }
   .banner-acoes .botao { padding: 10px 16px; }
 }
 
 /* rodapé */
+.rodape-extra { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); font-size: .74rem; color: #8b909b; }
+.rodape-extra p { margin: 0; }
+.rodape .rodape-extra a, .rodape-instalar { color: #9ea3ad; }
+.rodape-instalar { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.rodape .rodape-extra a:hover, .rodape-instalar:hover { color: #ff8a93; }
+.rodape-dica { margin-top: 6px !important; color: #d9dce3; }
 .rodape { border-top: 3px solid var(--coral); background: var(--grafite); margin-top: 48px; padding: 30px 0; font-size: .85rem; color: #b8bcc6; }
 .rodape p { margin: 6px 0; }
 .rodape a { color: #fff; }

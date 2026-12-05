@@ -117,6 +117,22 @@ def agrupar_por_dia(noticias: list[dict]) -> list[dict]:
     return sorted(dias.values(), key=lambda d: d["data"], reverse=True)
 
 
+def destaques_do_dia(post: dict | None, total: int = 6) -> list[dict]:
+    """Notícias do carrossel da home: as primeiras de cada editoria do resumo mais recente, alternando."""
+    if not post:
+        return []
+    grupos: dict = {}
+    for n in post["noticias"]:
+        grupos.setdefault(n["editoria"], []).append(n)
+    filas = [list(g) for g in grupos.values()]
+    escolhidas: list[dict] = []
+    while len(escolhidas) < total and any(filas):
+        for fila in filas:
+            if fila and len(escolhidas) < total:
+                escolhidas.append(fila.pop(0))
+    return escolhidas
+
+
 def dados_futebol(site: dict, escolhedor: imagens.Escolhedor | None = None) -> dict:
     """Notícias aprovadas da seção Futebol (conteudo/futebol.json, que entra pelo PR do dia)."""
     dados = ler_json(futebol.ARQ_PUBLICADO, {})
@@ -236,7 +252,10 @@ def construir() -> int:
         extra.setdefault("pagina_url", social.url_publica(site, destino))
         (SAIDA / destino).write_text(env.get_template(modelo).render(**comum, raiz=raiz, **extra), encoding="utf-8")
 
-    gravar("index.html", "index.html", posts=posts, ultimas=noticias[:6])
+    destaques = destaques_do_dia(posts[0] if posts else None)
+    ids_destaques = {id(n) for n in destaques}
+    ultimas = [n for n in noticias if id(n) not in ids_destaques][:6]
+    gravar("index.html", "index.html", posts=posts, destaques=destaques, ultimas=ultimas)
     for p in posts:
         ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
         gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld)

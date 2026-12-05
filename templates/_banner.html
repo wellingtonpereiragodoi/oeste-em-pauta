@@ -14,7 +14,7 @@
         <p class="banner-acoes"><a class="botao" href="posts/{{ n.post }}.html" data-evento="banner" data-item="destaque">Ler o resumo de {{ n.data_curta }}</a>
           {% for f in n.fontes[:1] %}<a class="banner-link" href="{{ f.url }}" target="_blank" rel="noopener" aria-label="Saiba mais no site {{ f.nome }} (abre em nova aba)">Saiba mais em {{ f.nome }} →</a>{% endfor %}</p>
       </div>
-      {{ foto(n.imagem, "") }}
+      {{ foto(n.imagem, "", loop.first) }}
     </article>
     {% endfor %}
   </div>

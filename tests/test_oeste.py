@@ -488,3 +488,71 @@ def test_fundo_social_so_aproveita_inscricoes_em_cursos():
     nova = collect.enriquecer(curso, fonte, site, agora)
     assert nova["editoria"] == "cursos" and nova["cidades"] == ["Estado de SP"]
     assert collect.enriquecer(entrega, fonte, site, agora) is None
+
+
+def test_fotos_leves_gera_webp_nos_tres_tamanhos(tmp_path):
+    from PIL import Image
+
+    Image.new("RGB", (960, 540), "red").save(tmp_path / "foto.jpg")
+    assert build.fotos_leves(tmp_path) == 3
+    for largura in (480, 720, 960):
+        with Image.open(tmp_path / f"foto-{largura}.webp") as im:
+            assert im.size[0] == largura
+
+
+def test_servicos_uteis_tem_so_links_https():
+    import yaml
+    from oeste.util import RAIZ
+
+    dados = yaml.safe_load((RAIZ / "config" / "servicos.yaml").read_text(encoding="utf-8"))
+    sites = [s["site"] for s in dados["transporte"] if s.get("site")] + [p["site"] for p in dados["prefeituras"].values()]
+    assert sites and all(s.startswith("https://") for s in sites)
+    assert set(dados["prefeituras"]) == set(util.config_site()["cidades"])
+
+
+def test_agenda_da_semana_pega_so_os_ultimos_7_dias():
+    from datetime import date
+    from oeste.build import agenda_da_semana
+
+    def n(titulo, editoria, dia):
+        return {"titulo": titulo, "editoria": editoria, "data": date(2026, 12, dia), "cidades": []}
+
+    secoes = agenda_da_semana([
+        n("Vagas no Assaí", "Empregos", 10), n("Vagas antigas", "Empregos", 3),
+        n("Curso de informática", "Cursos gratuitos", 4), n("Show", "Eventos", 9), n("Obra", "Geral", 10),
+        n("Vagas no Assaí", "Empregos", 9),  # repetida
+    ])
+    assert [s["ancora"] for s in secoes] == ["empregos", "cursos", "eventos"]
+    assert [[x["titulo"] for x in s["itens"]] for s in secoes] == [["Vagas no Assaí"], ["Curso de informática"], ["Show"]]
+
+
+def test_minha_cidade_lista_as_mais_recentes_de_cada_cidade():
+    from oeste.build import minha_cidade
+
+    noticias = [
+        {"titulo": f"N{i}", "cidades": ["Cotia"] if i % 2 else ["Osasco"], "editoria": "Cursos Gratuitos",
+         "data_curta": "1 dez 2026", "post": "2026-12-01"} for i in range(10)
+    ]
+    cidades = [{"nome": "Cotia", "slug": "cotia"}, {"nome": "Jandira", "slug": "jandira"}]
+    saida = minha_cidade(cidades, noticias)
+    assert [n["t"] for n in saida["cotia"]["itens"]] == ["N1", "N3", "N5", "N7"]
+    assert saida["cotia"]["itens"][0]["es"] == "cursos-gratuitos"
+    assert saida["jandira"] == {"nome": "Jandira", "itens": []}
+
+
+def test_leia_tambem_prefere_mesma_cidade_e_nao_repete_o_dia():
+    from datetime import date
+    from oeste.build import leia_tambem
+
+    def n(titulo, post, cidades, editoria, dia):
+        return {"titulo": titulo, "post": post, "cidades": cidades, "editoria": editoria, "data": date(2026, 12, dia)}
+
+    atual = {"slug": "2026-12-04", "noticias": [n("Vagas em Cotia", "2026-12-04", ["Cotia"], "Empregos", 4)]}
+    todas = atual["noticias"] + [
+        n("Show em Osasco", "2026-12-03", ["Osasco"], "Eventos", 3),
+        n("Curso em Cotia", "2026-12-01", ["Cotia"], "Cursos Gratuitos", 1),
+        n("Vagas em Osasco", "2026-12-02", ["Osasco"], "Empregos", 2),
+        n("Vagas em Cotia", "2026-12-03", ["Cotia"], "Empregos", 3),  # título repetido: fica de fora
+    ]
+    titulos = [x["titulo"] for x in leia_tambem(atual, todas)]
+    assert titulos == ["Curso em Cotia", "Vagas em Osasco"]

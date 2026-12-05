@@ -282,6 +282,11 @@ def construir() -> int:
                proximo=posts[i - 1] if i > 0 else None)
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
+    # Serviços úteis: emergência, trânsito/transporte e prefeituras (dados conferidos em config/servicos.yaml)
+    gravar("servicos.html", "servicos.html", atual="servicos",
+           servicos=yaml.safe_load((RAIZ / "config" / "servicos.yaml").read_text(encoding="utf-8")))
+
+
     # Agenda da semana: vagas, cursos gratuitos e eventos dos últimos 7 dias, com filtro por cidade
     gravar("agenda.html", "agenda.html", atual="agenda", secoes=agenda_da_semana(noticias))
     gravar("busca.html", "busca.html")

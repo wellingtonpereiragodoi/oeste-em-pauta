@@ -476,6 +476,16 @@ def test_instagram_slides_escuros_com_capa_completa():
         assert img.getpixel((540, instagram.ALTURA - 20))[0] < 60
 
 
+def test_servicos_uteis_tem_so_links_https():
+    import yaml
+    from oeste.util import RAIZ
+
+    dados = yaml.safe_load((RAIZ / "config" / "servicos.yaml").read_text(encoding="utf-8"))
+    sites = [s["site"] for s in dados["transporte"] if s.get("site")] + [p["site"] for p in dados["prefeituras"].values()]
+    assert sites and all(s.startswith("https://") for s in sites)
+    assert set(dados["prefeituras"]) == set(util.config_site()["cidades"])
+
+
 def test_agenda_da_semana_pega_so_os_ultimos_7_dias():
     from datetime import date
     from oeste.build import agenda_da_semana

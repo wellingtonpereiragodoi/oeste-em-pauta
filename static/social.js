@@ -294,4 +294,93 @@
       dica.hidden = false;
     });
   });
+  /* ---------- "Minha cidade": a escolha fica só neste navegador (localStorage) ---------- */
+  var CHAVE_CIDADE = "oep_minha_cidade";
+  function lerCidade() { try { return JSON.parse(localStorage.getItem(CHAVE_CIDADE) || "null"); } catch (e) { return null; } }
+  function gravarCidade(c) { try { c ? localStorage.setItem(CHAVE_CIDADE, JSON.stringify(c)) : localStorage.removeItem(CHAVE_CIDADE); } catch (e) {} }
+
+  var blocoMc = document.querySelector("[data-minha-cidade]");
+  if (blocoMc) {
+    var escolher = blocoMc.querySelector("[data-mc-escolher]");
+    var mostrar = blocoMc.querySelector("[data-mc-bloco]");
+    var select = blocoMc.querySelector("[data-mc-select]");
+    var lista = blocoMc.querySelector("[data-mc-itens]");
+    var dados = null;
+    var carregar = function () {
+      if (dados) return Promise.resolve(dados);
+      return fetch("minha-cidade.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { dados = d; return d; });
+    };
+    var marcarFiltro = function (slugCidade) {
+      document.querySelectorAll(".filtro-itens [data-cidade]").forEach(function (a) {
+        a.classList.toggle("ativo", a.getAttribute("data-cidade") === slugCidade);
+      });
+    };
+    var desenhar = function (escolhida) {
+      if (!escolhida) { mostrar.hidden = true; escolher.hidden = false; marcarFiltro(null); return; }
+      carregar().then(function (d) {
+        var info = d[escolhida.slug];
+        if (!info) { gravarCidade(null); desenhar(null); return; }
+        blocoMc.querySelectorAll("[data-mc-nome]").forEach(function (s) { s.textContent = info.nome; });
+        var link = blocoMc.querySelector("[data-mc-link]");
+        link.href = "cidade/" + escolhida.slug + ".html";
+        link.setAttribute("data-item", escolhida.slug);
+        lista.textContent = "";
+        if (!info.itens.length) {
+          var vazio = document.createElement("li");
+          vazio.className = "vazio";
+          vazio.textContent = "Ainda não há notícias de " + info.nome + " nos resumos publicados.";
+          lista.appendChild(vazio);
+        }
+        info.itens.forEach(function (n, i) {
+          var li = document.createElement("li");
+          li.className = "ed-" + n.es;
+          var a = document.createElement("a");
+          a.href = "posts/" + n.p + ".html";
+          a.setAttribute("data-evento", "minha_cidade_clique");
+          a.setAttribute("data-item", escolhida.slug);
+          var meta = document.createElement("small");
+          var ed = document.createElement("b");
+          ed.textContent = n.e;
+          meta.appendChild(ed);
+          meta.appendChild(document.createTextNode(n.d));
+          var titulo = document.createElement("strong");
+          titulo.textContent = n.t;
+          a.appendChild(meta); a.appendChild(titulo);
+          li.appendChild(a); lista.appendChild(li);
+        });
+        escolher.hidden = true; mostrar.hidden = false;
+        marcarFiltro(escolhida.slug);
+      }).catch(function () { /* sem a lista, a capa continua como sempre */ });
+    };
+    select.addEventListener("change", function () {
+      if (!select.value) return;
+      var escolhida = { slug: select.value, nome: select.options[select.selectedIndex].text };
+      gravarCidade(escolhida);
+      rastrear("minha_cidade_salvar", { item_id: escolhida.slug, local: "capa" });
+      desenhar(escolhida);
+    });
+    blocoMc.querySelector("[data-mc-trocar]").addEventListener("click", function () {
+      rastrear("minha_cidade_trocar", { item_id: (lerCidade() || {}).slug });
+      gravarCidade(null); select.value = ""; desenhar(null); select.focus();
+    });
+    desenhar(lerCidade());
+  }
+
+  document.querySelectorAll("[data-mc-salvar]").forEach(function (b) {
+    var cidade = { slug: b.getAttribute("data-mc-salvar"), nome: b.getAttribute("data-mc-salvar-nome") };
+    var rotulo = b.querySelector("span");
+    var atualizar = function () {
+      var salva = (lerCidade() || {}).slug === cidade.slug;
+      b.setAttribute("aria-pressed", salva ? "true" : "false");
+      rotulo.textContent = salva ? cidade.nome + " é a sua cidade (toque para remover)" : "Salvar " + cidade.nome + " como minha cidade";
+    };
+    b.hidden = false;
+    atualizar();
+    b.addEventListener("click", function () {
+      var salva = (lerCidade() || {}).slug === cidade.slug;
+      gravarCidade(salva ? null : cidade);
+      rastrear(salva ? "minha_cidade_remover" : "minha_cidade_salvar", { item_id: cidade.slug, local: "pagina_cidade" });
+      atualizar();
+    });
+  });
 })();

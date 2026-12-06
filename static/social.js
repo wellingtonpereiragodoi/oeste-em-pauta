@@ -335,22 +335,28 @@
 
   var blocoMc = document.querySelector("[data-minha-cidade]");
   if (blocoMc) {
-    var escolher = blocoMc.querySelector("[data-mc-escolher]");
+    var dica = blocoMc.querySelector("[data-mc-dica]");
     var mostrar = blocoMc.querySelector("[data-mc-bloco]");
-    var select = blocoMc.querySelector("[data-mc-select]");
     var lista = blocoMc.querySelector("[data-mc-itens]");
+    var botoesCidade = document.querySelectorAll(".filtro-itens [data-cidade]");
     var dados = null;
     var carregar = function () {
       if (dados) return Promise.resolve(dados);
       return fetch("minha-cidade.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { dados = d; return d; });
     };
     var marcarFiltro = function (slugCidade) {
-      document.querySelectorAll(".filtro-itens [data-cidade]").forEach(function (a) {
-        a.classList.toggle("ativo", a.getAttribute("data-cidade") === slugCidade);
+      botoesCidade.forEach(function (a) {
+        var ativo = a.getAttribute("data-cidade") === slugCidade;
+        a.classList.toggle("ativo", ativo);
+        if (ativo) {
+          a.setAttribute("aria-pressed", "true");
+          // no celular a faixa de cidades rola de lado: deixa a cidade escolhida à vista
+          a.parentNode.scrollLeft = Math.max(0, a.offsetLeft - a.parentNode.offsetLeft - 24);
+        } else a.removeAttribute("aria-pressed");
       });
     };
     var desenhar = function (escolhida) {
-      if (!escolhida) { mostrar.hidden = true; escolher.hidden = false; marcarFiltro(null); return; }
+      if (!escolhida) { mostrar.hidden = true; dica.hidden = false; marcarFiltro(null); return; }
       carregar().then(function (d) {
         var info = d[escolhida.slug];
         if (!info) { gravarCidade(null); desenhar(null); return; }
@@ -365,7 +371,7 @@
           vazio.textContent = "Ainda não há notícias de " + info.nome + " nos resumos publicados.";
           lista.appendChild(vazio);
         }
-        info.itens.forEach(function (n, i) {
+        info.itens.forEach(function (n) {
           var li = document.createElement("li");
           li.className = "ed-" + n.es;
           var a = document.createElement("a");
@@ -382,20 +388,30 @@
           a.appendChild(meta); a.appendChild(titulo);
           li.appendChild(a); lista.appendChild(li);
         });
-        escolher.hidden = true; mostrar.hidden = false;
+        dica.hidden = true; mostrar.hidden = false;
         marcarFiltro(escolhida.slug);
-      }).catch(function () { /* sem a lista, a capa continua como sempre */ });
+      }).catch(function () { window.location.href = "cidade/" + escolhida.slug + ".html"; });
     };
-    select.addEventListener("change", function () {
-      if (!select.value) return;
-      var escolhida = { slug: select.value, nome: select.options[select.selectedIndex].text };
-      gravarCidade(escolhida);
-      rastrear("minha_cidade_salvar", { item_id: escolhida.slug, local: "capa" });
-      desenhar(escolhida);
+    // os botões "Sua cidade" da capa viram a escolha: tocar mostra as notícias aqui mesmo;
+    // tocar de novo na mesma cidade (ou em "Ver todas as cidades") desfaz
+    botoesCidade.forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var slugCidade = a.getAttribute("data-cidade");
+        if ((lerCidade() || {}).slug === slugCidade) {
+          gravarCidade(null); desenhar(null);
+          rastrear("minha_cidade_remover", { item_id: slugCidade, local: "capa" });
+          return;
+        }
+        var escolhida = { slug: slugCidade, nome: a.textContent.trim() };
+        gravarCidade(escolhida);
+        rastrear("minha_cidade_salvar", { item_id: slugCidade, local: "capa" });
+        desenhar(escolhida);
+      });
     });
     blocoMc.querySelector("[data-mc-trocar]").addEventListener("click", function () {
       rastrear("minha_cidade_trocar", { item_id: (lerCidade() || {}).slug });
-      gravarCidade(null); select.value = ""; desenhar(null); select.focus();
+      gravarCidade(null); desenhar(null);
     });
     desenhar(lerCidade());
   }

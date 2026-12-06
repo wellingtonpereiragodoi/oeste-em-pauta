@@ -10,19 +10,14 @@
   </div>
 </nav>
 
-{# "Minha cidade": o leitor escolhe a cidade e a capa passa a abrir com as notícias dela (static/social.js) #}
+{# "Minha cidade": tocar numa cidade acima mostra as notícias dela aqui e a capa passa a abrir assim
+   (static/social.js). Sem JavaScript, os botões continuam levando para a página da cidade. #}
 <section class="minha-cidade" data-minha-cidade aria-live="polite">
-  <div class="mc-escolher" data-mc-escolher hidden>
-    <label for="mc-select">Escolha sua cidade e a capa passa a abrir com as notícias dela:</label>
-    <select id="mc-select" data-mc-select>
-      <option value="">Selecione…</option>
-      {% for c in cidades %}<option value="{{ c.slug }}">{{ c.nome }}</option>{% endfor %}
-    </select>
-  </div>
+  <p class="mc-dica" data-mc-dica hidden>Toque na sua cidade e a capa passa a abrir com as notícias dela.</p>
   <div class="mc-bloco" data-mc-bloco hidden>
     <div class="mc-cabeca">
       <h2 class="secao-titulo">Notícias de <span data-mc-nome></span></h2>
-      <button type="button" class="mc-trocar" data-mc-trocar>Trocar cidade</button>
+      <button type="button" class="mc-trocar" data-mc-trocar>Ver todas as cidades</button>
     </div>
     <ul class="mc-itens" data-mc-itens></ul>
     <p class="mc-mais"><a data-mc-link href="#" data-evento="minha_cidade_ver_todas">Ver todas as notícias de <span data-mc-nome></span> →</a></p>

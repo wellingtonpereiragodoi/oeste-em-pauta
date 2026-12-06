@@ -1,0 +1,314 @@
+[
+  {
+    "id": "f78f9a8d9fa2",
+    "titulo": "Escândalo: Prefeitura de Barueri é alvo de operação contra esquema de fraudes em contratos públicos",
+    "link": "https://folhadealphaville.com.br/2026/12/02/escandalo-prefeitura-de-barueri-e-alvo-de-operacao-contra-esquema-de-fraudes-em-contratos-publicos.html",
+    "resumo": "Barueri está entre os municípios envolvidos na Operação Pastelaria, deflagrada nesta quarta-feira (2) pela Polícia Militar de São Paulo, em conjunto com o Ministério Público Estadual, por meio do Grup...",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T14:09:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/5b65354f-ab85-4181-b240-95432eb4fd0a/conversions/whatsapp-image-2026-12-02-at-07455-large.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "63df6e1df47d",
+    "titulo": "Barueri tem domingo (6) de chuva e máxima de 24°C; segunda traz trovoadas",
+    "link": "https://jornaldebarueri.com.br/noticias/barueri-tem-domingo-6-de-chuva-e-maxima-de-24c-segunda-traz-trovoadas-0612",
+    "resumo": "Domingo de pancadas de chuva e 16°C a 24°C; segunda tem trovoadas e a semana segue chuvosa.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T05:46:46-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/zvrujwy8o2d_1788960966636.webp",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "fd993a7fd54e",
+    "titulo": "Domingo em Itapevi tem chuvas passageiras e temperaturas amenas",
+    "link": "https://visaooeste.com.br/domingo-em-itapevi-tem-chuvas-passageiras-e-temperaturas-amenas/",
+    "resumo": "Domingo em Itapevi é marcado por chuvas passageiras fracas, alta umidade e temperaturas amenas, com máxima de 21.8°C.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T04:00:00-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00",
+    "outras_fontes": [
+      {
+        "fonte": "Visão Oeste",
+        "link": "https://visaooeste.com.br/domingo-em-barueri-tem-chuvas-passageiras-e-temperaturas-amenas/"
+      }
+    ]
+  },
+  {
+    "id": "a4cedcbc60f2",
+    "titulo": "Cotia tem domingo de tempo encoberto e previsão de chuva passageira fraca",
+    "link": "https://visaooeste.com.br/cotia-tem-domingo-de-tempo-encoberto-e-previsao-de-chuva-passageira-fraca/",
+    "resumo": "Domingo em Cotia é marcado por umidade elevada, temperaturas amenas e previsão de chuva passageira fraca ao longo do dia.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T03:00:00-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "8d35341187fe",
+    "titulo": "Domingo em Osasco tem chuva passageira fraca e temperaturas amenas",
+    "link": "https://visaooeste.com.br/domingo-em-osasco-tem-chuva-passageira-fraca-e-temperaturas-amenas/",
+    "resumo": "Domingo em Osasco tem previsão de chuva passageira fraca, alta umidade e temperaturas amenas variando entre 17.5°C e 22.1°C.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T02:00:00-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "ac46006c0878",
+    "titulo": "Cotia realiza mutirão de vacinação contra a Covid-19 para grupos prioritários neste sábado (5)",
+    "link": "https://visaooeste.com.br/cotia-realiza-mutirao-de-vacinacao-contra-a-covid-19-para-grupos-prioritarios-neste-sabado/",
+    "resumo": "Ação é destinada a pessoas com mais de 12 anos que integram ao menos um dos sete grupos definidos como público-alvo.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T10:27:22-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00",
+    "outras_fontes": [
+      {
+        "fonte": "Prefeitura de Cotia",
+        "link": "https://cotia.sp.gov.br/cotia-realiza-mutirao-de-vacinacao-contra-a-covid-19-para-grupos-prioritarios-neste-sabado-5/"
+      }
+    ]
+  },
+  {
+    "id": "af88b4493db8",
+    "titulo": "Projeto Mais Médicos Especialistas supera meta antecipadamente e ultrapassa dois mil contratos no SUS",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/projeto-mais-medicos-especialistas-supera-meta-antecipadamente-e-ultrapassa-dois-mil-contratos-no-sus/",
+    "resumo": "O Projeto Mais Médicos Especialistas (PMM-E) alcançou um marco expressivo em sua trajetória ao atingir a marca de 2.036 profissionais contratados. Com esse resultado, a iniciativa superou com antecedência a meta estipulada para o final de 2026, que previa a alocação de dois mil médicos em áreas estratégicas da rede pública. Descentralização e o combate […] A postagem Projeto Mais Médicos…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T02:00:55-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "763709c0ed99",
+    "titulo": "Dia Internacional do Voluntário: O Impacto da Solidariedade nas Eleições e na Sociedade Brasileira",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/dia-internacional-do-voluntario-o-impacto-da-solidariedade-nas-eleicoes-e-na-sociedade-brasileira/",
+    "resumo": "A solidariedade e a participação cívica ganham destaque especial nesta data. Comemorado em 5 de dezembro, o Dia Internacional do Voluntário reforça a importância daqueles que dedicam seu tempo e esforço para transformar a realidade ao seu redor, seja em grandes eventos nacionais ou no apoio contínuo a comunidades vulneráveis. O Papel Crucial dos Mesários […] A postagem Dia Internacional do…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "politica",
+    "publicado_em": "2026-12-06T00:00:58-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "de53f3fad9a0",
+    "titulo": "Natal Encantado reúne famílias nos CEUs das Artes de Osasco",
+    "link": "https://osasco.sp.gov.br/natal-encantado-reune-familias-nos-ceus-das-artes-de-osasco/",
+    "resumo": "Evento gratuito acontece nos dias 5 e 12 de dezembro, com atrações para toda a família, espetáculo Frozen, chegada do Papai Noel e doces para as crianças Imagens: Divulgação Osasco recebe, nos dias 5 e 12 de dezembro, o Natal Encantado 2026 dos CEUs das Artes. A programação acontece das 17h às 20h: no sábado,…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T14:41:47-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "30631cd36c6e",
+    "titulo": "Feirão de Empregos PcD oferece mais de mil vagas em Osasco",
+    "link": "https://osasco.sp.gov.br/feirao-de-empregos-pcd-oferece-mais-de-mil-vagas-em-osasco/",
+    "resumo": "Texto: Gabriel Felicio Imagens: Arquivo Secom Acontece na quinta-feira, 03/12, mais um feirão PcD, evento realizado pela Secretaria de Emprego, Trabalho e Renda (SETRE) da Prefeitura de Osasco, em celebração ao Dia Internacional da Pessoa com Deficiência. O evento será das 9h às 15h, na Faculdade Anhanguera, localizada na Avenida dos Autonomistas, 1325 – Vila…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-02T11:18:37-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "c2f7ffc56404",
+    "titulo": "Caucaia em Movimento celebrou os 82 anos de Caucaia do Alto com história, caminhada e participação dos moradores",
+    "link": "https://cotia.sp.gov.br/caucaia-em-movimento-celebrou-os-82-anos-de-caucaia-do-alto-com-historia-caminhada-e-participacao-dos-moradores/",
+    "resumo": "A primeira edição do Caucaia em Movimento reuniu moradores e instituições locais para celebrar os 82 anos de Caucaia do Alto, completados em 30 de novembro. A programação ocorreu entre os dias 23 e 28 de novembro, por iniciativa do Conselho Municipal dos Direitos da Pessoa Idosa (CMDPI), com realização da Secretaria Municipal de Desenvolvimento…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-02T18:21:20-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "9e2536771dbb",
+    "titulo": "Concurso Público – Edital 03/2024 – Diversos Cargos na área da Saúde",
+    "link": "https://cotia.sp.gov.br/concurso-publico-edital-03-2024-diversos-cargos-na-area-da-saude/",
+    "resumo": "Confira AQUI 30ª Convocação do Edital 03/2024 do Concurso Público para diversos cargos na área da Saúde [02.12.2026] Confira AQUI 29ª Convocação do Edital 03/2024 do Concurso Público para diversos cargos na área da Saúde [18.11.2026] Confira AQUI 28ª Convocação do Edital 03/2024 do Concurso Público para diversos cargos na área da Saúde [05.11.2026] Confira…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T11:00:44-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "a11fcc627f09",
+    "titulo": "Cotia terá nova feira livre noturna na Vila São Joaquim",
+    "link": "https://cotia.sp.gov.br/cotia-tera-nova-feira-livre-noturna-na-vila-sao-joaquim/",
+    "resumo": "A Prefeitura de Cotia inaugura, nesta quinta-feira (3/12), uma nova feira livre na Vila São Joaquim. A feira livre noturna será realizada às quintas-feiras das 17h às 22h, na Rua São Joaquim, próximo à praça do bairro. A feira oferece aos moradores mais uma opção de compras perto de casa e abre um novo espaço…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T10:06:16-03:00",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "521163c6cdb2",
+    "titulo": "Barueri promove passeio ciclístico gratuito no Parque da Juventude neste domingo (6)",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/02-12-2026-barueri-promove-passeio-ciclistico-gratuito-no-parque-da-juventude-neste-domingo-6",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/02-12-2026-barueri-promove-passeio-ciclistico-gratuito-no-parque-da-juventude-neste-domingo-6-0-639317416881262172.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "180915566a81",
+    "titulo": "Barueri arrecada mais de R$ 211 mil em campanha de solidariedade",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/02-12-2026-barueri-arrecada-mais-de-r-211-mil-em-campanha-de-solidariedade",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/02-12-2026-barueri-arrecada-mais-de-r-211-mil-em-campanha-de-solidariedade-0-639317413291379865.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "4665f312efbb",
+    "titulo": "3º Festival de Natação agita piscina da Secretaria da Mulher",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/02-12-2026-3-festival-de-natacao-agita-piscina-da-secretaria-da-mulher",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/02-12-2026-3-festival-de-natacao-agita-piscina-da-secretaria-da-mulher-0-639317407192734246.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "0e2943b19309",
+    "titulo": "“Caps na Praia” promove integração e lazer entre usuários e profissionais de saúde no litoral",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/02-12-2026-caps-na-praia-promove-integracao-e-lazer-entre-usuarios-e-profissionais-de-saude-no-litoral",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/02-12-2026-caps-na-praia-promove-integracao-e-lazer-entre-usuarios-e-profissionais-de-saude-no-litoral-0-639317403055686147.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "389ae065eca8",
+    "titulo": "FiebTech conquista Selo Escola Ouro em reconhecimento à excelência na alfabetização",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/02-12-2026-fiebtech-conquista-selo-escola-ouro-em-reconhecimento-a-excelencia-na-alfabetizacao",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/02-12-2026-fiebtech-conquista-selo-escola-ouro-em-reconhecimento-a-excelencia-na-alfabetizacao-0-639317399412760914.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "4b96a6c63328",
+    "titulo": "Câmara Técnica de Ouvidorias encerra o ano com troca de experiências entre municípios",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/02-12-2026-camara-tecnica-de-ouvidorias-encerra-o-ano-com-troca-de-experiencias-entre-municipios",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/02-12-2026-camara-tecnica-de-ouvidorias-encerra-o-ano-com-troca-de-experiencias-entre-municipios-0-639317394870470301.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "d3e2456f333a",
+    "titulo": "Carapicuíba promove audiências públicas para revisão do Plano Diretor Municipal",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11371/carapicuiba-promove-audiencias-publicas-para-revisao-do-plano-diretor-municipal/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/5f4372e9b111a0c16164fe023bcdc98d.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  },
+  {
+    "id": "2979d476a6bb",
+    "titulo": "Prefeitura de Carapicuíba leva Procon Itinerante a dois locais da cidade",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11370/prefeitura-de-carapicuiba-leva-procon-itinerante-a-dois-locais-da-cidade/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/096cfab621d51f8deb4905448324bbb6.jpg",
+    "coletado_em": "2026-12-06T05:52:49-03:00"
+  }
+]

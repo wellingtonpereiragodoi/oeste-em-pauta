@@ -1,5 +1,179 @@
 [
   {
+    "id": "a883e152a458",
+    "titulo": "Morar em Osasco com acesso rápido a Alphaville: bairros que valem a busca",
+    "link": "https://jornaldebarueri.com.br/imoveis/morar-em-osasco-perto-de-alphaville",
+    "resumo": "Quatro estações da Linha 8 na cidade e a saída para a Castello Branco ajudam quem trabalha em Barueri. Veja onde procurar e o que testar no trajeto",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri",
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T08:00:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/k2mkd8cb6s_1795712328298.webp",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "d44494e91df6",
+    "titulo": "Itapevi amplia atendimento a idosos com novo Centro de Convivência na Cohab",
+    "link": "https://visaooeste.com.br/itapevi-amplia-atendimento-a-idosos-com-novo-centro-de-convivencia-na-cohab/",
+    "resumo": "Espaço na Cohab oferecerá atividades gratuitas de esporte, cultura, lazer e inclusão digital para pessoas com 60 anos ou mais, de segunda a sexta-feira",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T12:02:02-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "64c71b714e23",
+    "titulo": "Jornalista de Osasco lança livro sobre hinos municipais e história da Grande São Paulo",
+    "link": "https://visaooeste.com.br/jornalista-de-osasco-lanca-livro-sobre-hinos-municipais-e-historia-da-grande-sao-paulo/",
+    "resumo": "O jornalista e historiador Paulo Talarico lança “Hinos cantam histórias em SP”, livro que analisa a memória e a história dos municípios da Grande São Paulo a partir de suas canções oficiais.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T09:25:40-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "483651838851",
+    "titulo": "Procurado da Justiça é capturado na Fazendinha, em Santana de Parnaíba",
+    "link": "https://destaqueregional.com.br/procurado-da-justica-e-capturado-na-fazendinha-em-santana-de-parnaiba/",
+    "resumo": "A Polícia Militar, por meio da equipe de Força Tática Cobra do 20º BPM/M, realizou a captura de um procurado pela Justiça na tarde deste sábado (05), no bairro Fazendinha, em Santana de Parnaíba. Durante patrulhamento tático pela região, os policiais visualizaram um indivíduo em atitude suspeita e realizaram a abordagem. Embora nada de ilícito…",
+    "fonte": "Destaque Regional",
+    "fonte_id": "destaque-regional",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T08:53:20-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "a449365729ac",
+    "titulo": "Câmara de Osasco abre concurso com salários de até R$ 14 mil",
+    "link": "https://girosa.com.br/camara-de-osasco-concurso-ate-r-14-mil/",
+    "resumo": "O concurso da Câmara de Osasco terá validade de dois anos, contados da publicação da homologação do resultado final; saiba mais",
+    "fonte": "Giro S/A",
+    "fonte_id": "giro-sa",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-06T08:00:00-03:00",
+    "imagem": "https://girosa.com.br/wp-content/uploads/2026/12/camara-municipal-5.jpg",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "c4d6051d7800",
+    "titulo": "Governo de SP inaugura Hospital MÃE e fortalece rede materno-infantil na Baixada Santista",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/governo-de-sp-inaugura-hospital-mae-e-fortalece-rede-materno-infantil-na-baixada-santista/",
+    "resumo": "A região da Baixada Santista deu um passo significativo na melhoria da saúde pública com a abertura oficial do Hospital MÃE, em São Vicente. Inaugurada pelo governador Tarcísio de Freitas, a nova unidade foi planejada para otimizar o fluxo de atendimento às gestantes, oferecendo uma infraestrutura moderna e suporte completo desde os primeiros meses de […] A postagem Governo de SP inaugura…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "politica",
+    "publicado_em": "2026-12-06T14:30:50-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "6f0052c5ee4d",
+    "titulo": "Câncer de Estômago: Entenda os Fatores de Risco, Sintomas e a Realidade dos Diagnósticos em Jovens",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/cancer-de-estomago-entenda-os-fatores-de-risco-sintomas-e-a-realidade-dos-diagnosticos-em-jovens/",
+    "resumo": "Historicamente associado a pessoas com mais de 50 anos, o câncer gástrico tem sido diagnosticado com maior frequência em pacientes com menos de 40 anos. Projeções do Instituto Nacional de Câncer (Inca) indicam que o Brasil poderá registrar cerca de 22 mil novos casos da doença anualmente até 2028, evidenciando uma mudança no panorama epidemiológico […] A postagem Câncer de Estômago: Entenda os…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T13:28:50-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "c7666527f0d4",
+    "titulo": "Governo de SP inaugura maior complexo materno-infantil da Baixada Santista em São Vicente",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/governo-de-sp-inaugura-maior-complexo-materno-infantil-da-baixada-santista-em-sao-vicente/",
+    "resumo": "A região da Baixada Santista ganhou um reforço histórico na saúde pública com a inauguração, neste domingo (6), do Hospital MÃE, localizado em São Vicente. A solenidade, conduzida pelo governador Tarcísio de Freitas, entregou o maior complexo materno-infantil do litoral paulista, projetado para transformar o cenário de atendimento a gestantes, recém-nascidos e crianças na região. […] A postagem…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "politica",
+    "publicado_em": "2026-12-06T12:56:54-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "bd6c23b0de23",
+    "titulo": "Magia de Fim de Ano: Cidades da Grande São Paulo e Alto Tietê Revelam Programações Natalinas",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/magia-de-fim-de-ano-cidades-da-grande-sao-paulo-e-alto-tiete-revelam-programacoes-natalinas/",
+    "resumo": "A temporada festiva chegou com força total à Região Metropolitana de São Paulo e ao Alto Tietê. Ruas, praças e parques estão se transformando em verdadeiros cenários de contos de fadas, impulsionados por iniciativas que unem decoração temática, apresentações artísticas e forte fomento ao turismo e ao comércio local. Com o apoio da Secretaria de […] A postagem Magia de Fim de Ano: Cidades da…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T10:50:56-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "af160111a791",
+    "titulo": "Defesa Civil reforça orientações à população para os dias de chuva",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/defesa-civil-reforca-orientacoes-a-populacao-para-os-dias-de-chuva/",
+    "resumo": "Diante da instabilidade climática e do início dos períodos chuvosos, a Defesa Civil do Estado de São Paulo reforçou um conjunto de diretrizes voltadas à segurança da população. A adoção de medidas preventivas no ambiente doméstico e a organização prévia das famílias são apontadas como estratégias fundamentais para mitigar riscos, reduzir danos materiais e evitar […] A postagem Defesa Civil…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T10:18:50-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "6a469edb6b80",
+    "titulo": "Cepeusp divulga programação e regras de inscrição para as Férias de Verão 2027",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/cepeusp-divulga-programacao-e-regras-de-inscricao-para-as-ferias-de-verao-2027/",
+    "resumo": "O Centro de Práticas Esportivas da Universidade de São Paulo (Cepeusp) confirmou a realização de mais uma edição do programa <b>Férias de Verão 2027</b>. A iniciativa ocorrerá entre os dias 11 de janeiro e 26 de fevereiro de 2027, com o propósito de incentivar a população a manter hábitos saudáveis e ativos durante o período […] A postagem Cepeusp divulga programação e regras de inscrição para as…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T08:46:53-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "713640e9269d",
+    "titulo": "Finais do futsal de Santana de Parnaíba são marcadas por grandes disputas e festa das torcidas",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/finais-do-futsal-de-santana-de-parnaiba-sao-marcadas-por-grandes-disputas-e-festa-das-torcidas/",
+    "resumo": "As finais da 1ª e da 2ª divisão do Campeonato Municipal de Futsal de Santana de Parnaíba foram realizadas na Arena José Roberto Guimarães. A rodada decisiva reuniu atletas e torcedores em uma noite marcada pela competitividade, pelo espírito esportivo e pela emoção. Na final da 2ª divisão, o Jardiloucos conquistou o título ao […] A postagem Finais do futsal de Santana de Parnaíba são marcadas por…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T08:02:32-03:00",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
+    "id": "88276d28f0c4",
+    "titulo": "Jardim Popular é o campeão",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11374/jardim-popular-e-o-campeao/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-06T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/10d944daa0bba0046eb99d52493a6a4d.jpg",
+    "coletado_em": "2026-12-06T14:52:32-03:00"
+  },
+  {
     "id": "f78f9a8d9fa2",
     "titulo": "Escândalo: Prefeitura de Barueri é alvo de operação contra esquema de fraudes em contratos públicos",
     "link": "https://folhadealphaville.com.br/2026/12/02/escandalo-prefeitura-de-barueri-e-alvo-de-operacao-contra-esquema-de-fraudes-em-contratos-publicos.html",

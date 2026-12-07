@@ -72,3 +72,22 @@ O token vale 60 dias; `Renovar token do Instagram` o renova nos dias 1 e 15. Par
 novo token, crie o secret `GH_PAT` (GitHub → Settings → Developer settings → Fine-grained tokens, só este
 repositório, permissão *Secrets: Read and write*). A renovação automática só funciona com token de
 Login do Instagram (começa com `IG`).
+
+## Publicação automática na Página do Facebook
+O mesmo workflow `Publicar no Instagram`, logo depois do Instagram, publica o carrossel na Página
+**Oeste em Pauta SP** como um post com várias fotos e a mesma legenda (`oeste/facebook.py`). O ID do
+post fica em `data/facebook.json` (não posta duas vezes). O compartilhamento automático do Instagram
+para o Facebook não serve aqui: a Meta não repassa posts feitos pela API.
+
+Secrets usados: `FACEBOOK_PAGE_TOKEN` e `FACEBOOK_PAGE_ID`. Sem eles, o passo só avisa e o Instagram
+continua normal. Como conseguir:
+1. developers.facebook.com → Meus apps → o app que já publica no Instagram → Ferramentas →
+   **Explorador da Graph API**.
+2. Em "Usuário ou Página", escolha **Obter token de acesso da Página** e marque `pages_show_list`,
+   `pages_read_engagement` e `pages_manage_posts`. Autorize para a Página Oeste em Pauta SP.
+3. Copie o token e cole em **Ferramentas → Depurador de token de acesso → Estender token de acesso**
+   (vira um token de longa duração). Rode `me/accounts` no Explorador com esse token: o `access_token`
+   da Página que aparece ali **não vence**, e o `id` é o `FACEBOOK_PAGE_ID`.
+4. GitHub → Settings → Secrets and variables → Actions → crie `FACEBOOK_PAGE_TOKEN` e `FACEBOOK_PAGE_ID`.
+5. Teste: Actions → Publicar no Instagram → Run workflow → informe um dia que já saiu no Instagram.
+   Ele pula o Instagram e posta só no Facebook.

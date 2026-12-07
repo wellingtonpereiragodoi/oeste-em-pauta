@@ -822,3 +822,58 @@ def test_ia_divide_materias_e_usa_reserva(monkeypatch):
     # sem a chave da Groq, tudo vai para o Gemini
     monkeypatch.delenv("GROQ_API_KEY")
     assert [ia.gerar("p", "materias", i, site)["_ia"] for i in range(2)] == ["gemini", "gemini"]
+
+
+# ---------------------------------------------------------------- Facebook
+
+def _rascunho_facebook(tmp_path, dia="2026-12-07"):
+    pasta = tmp_path / "rascunhos" / dia
+    pasta.mkdir(parents=True)
+    (pasta / "instagram.md").write_text(
+        "## Slides\n\n1. Capa\n2. Vagas\n\n## Legenda\n\nLegenda do dia #Barueri\n", encoding="utf-8")
+    imgs = tmp_path / "static" / "instagram" / dia
+    imgs.mkdir(parents=True)
+    for n in (2, 1):
+        (imgs / f"{n:02d}.jpg").write_bytes(b"x")
+
+
+def test_facebook_sem_secrets_nao_publica(tmp_path, monkeypatch, capsys):
+    from oeste import facebook
+
+    monkeypatch.delenv("FACEBOOK_PAGE_TOKEN", raising=False)
+    monkeypatch.delenv("FACEBOOK_PAGE_ID", raising=False)
+    monkeypatch.setattr(facebook, "RAIZ", tmp_path)
+    assert facebook.publicar("2026-12-07", "https://oesteempauta.com") is None
+    assert "Facebook desligado" in capsys.readouterr().out
+
+
+def test_facebook_publica_album_com_legenda_e_registra(tmp_path, monkeypatch):
+    from oeste import facebook, instagram
+
+    _rascunho_facebook(tmp_path)
+    monkeypatch.setattr(facebook, "RAIZ", tmp_path)
+    monkeypatch.setattr(facebook, "REGISTRO", tmp_path / "data" / "facebook.json")
+    monkeypatch.setattr(instagram, "RAIZ", tmp_path)
+    monkeypatch.setenv("FACEBOOK_PAGE_TOKEN", "EAAteste")
+    monkeypatch.setenv("FACEBOOK_PAGE_ID", "123")
+    chamadas = []
+
+    def falso(url, params):
+        chamadas.append((url, params))
+        return {"id": f"f{len(chamadas)}"} if url.endswith("/photos") else {"id": "123_999"}
+
+    monkeypatch.setattr(facebook, "_post", falso)
+    assert facebook.publicar("2026-12-07", "https://oesteempauta.com/") == "123_999"
+
+    fotos = [p for u, p in chamadas if u.endswith("/123/photos")]
+    assert [p["url"] for p in fotos] == ["https://oesteempauta.com/static/instagram/2026-12-07/01.jpg",
+                                        "https://oesteempauta.com/static/instagram/2026-12-07/02.jpg"]
+    assert all(p["published"] == "false" for p in fotos)
+    url, feed = chamadas[-1]
+    assert url.endswith("/123/feed") and feed["message"] == "Legenda do dia #Barueri"
+    assert feed["attached_media[0]"] == '{"media_fbid": "f1"}' and feed["attached_media[1]"] == '{"media_fbid": "f2"}'
+    assert facebook.registro() == {"2026-12-07": "123_999"}
+
+    chamadas.clear()  # segunda vez: já registrado, não posta de novo
+    assert facebook.publicar("2026-12-07", "https://oesteempauta.com") == "123_999"
+    assert chamadas == []

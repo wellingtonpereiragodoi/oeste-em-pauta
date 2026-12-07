@@ -2,7 +2,8 @@ name: Publicar no Instagram
 
 # Roda quando o Pull Request do resumo do dia recebe Merge (o post chega na main).
 # Gera as imagens do carrossel a partir de rascunhos/AAAA-MM-DD/instagram.md, espera a
-# Cloudflare Pages colocá-las no ar e publica em @oesteempauta2026.
+# Cloudflare Pages colocá-las no ar e publica em @oesteempauta2026 e na Página do Facebook
+# (esta só se os secrets FACEBOOK_PAGE_TOKEN e FACEBOOK_PAGE_ID existirem).
 on:
   push:
     branches: [main]
@@ -99,6 +100,26 @@ jobs:
           git add data/instagram.json
           if ! git diff --cached --quiet; then
             git commit -m "Instagram: carrossel de ${{ steps.dia.outputs.dia }} publicado"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Publicar na Página do Facebook
+        # Também roda quando o Instagram já tinha sido publicado (pular=sim), para não perder o Facebook.
+        # Sem os secrets do Facebook, só avisa e termina verde.
+        if: hashFiles(format('rascunhos/{0}/instagram.md', steps.dia.outputs.dia)) != ''
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+        run: python -m oeste.facebook publicar "${{ steps.dia.outputs.dia }}"
+
+      - name: Registrar publicação no Facebook
+        if: hashFiles(format('rascunhos/{0}/instagram.md', steps.dia.outputs.dia)) != ''
+        run: |
+          [ -f data/facebook.json ] || exit 0
+          git add data/facebook.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Facebook: carrossel de ${{ steps.dia.outputs.dia }} publicado"
             git pull --rebase
             git push
           fi

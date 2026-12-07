@@ -25,9 +25,6 @@
 
 - [ ] Itapevi promove feirão de empregos com 1.914 vagas nesta terça-feira (8) — `conteudo/materias/2026-12-07-itapevi-promove-feirao-de-empregos-com-1-914-vagas-nesta-terca-feira-8.md`
 - [ ] Casa do Trabalhador de Barueri oferece 46 vagas de emprego em diversas áreas — `conteudo/materias/2026-12-07-casa-do-trabalhador-de-barueri-oferece-46-vagas-de-emprego-em-diversas.md`
-- [ ] PATs de SP oferecem mais de 6 mil vagas na área de logística — `conteudo/materias/2026-12-07-pats-de-sp-oferecem-mais-de-6-mil-vagas-na-area-de-logistica.md`
-- [ ] Programa leva cursos profissionais gratuitos em carretas para a Grande SP — `conteudo/materias/2026-12-07-programa-leva-cursos-profissionais-gratuitos-em-carretas-para-a-grande.md`
 - [ ] Itapevi oferece treinos gratuitos de tênis para crianças e jovens de 6 a 17 anos — `conteudo/materias/2026-12-07-itapevi-oferece-treinos-gratuitos-de-tenis-para-criancas-e-jovens-de-6.md`
-- [ ] Estado de SP abre 6 mil vagas em cursos gratuitos no setor de beleza e cosméticos — `conteudo/materias/2026-12-07-estado-de-sp-abre-6-mil-vagas-em-cursos-gratuitos-no-setor-de-beleza-e.md`
 
 Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro.

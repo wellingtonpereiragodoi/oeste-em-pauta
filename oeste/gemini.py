@@ -44,5 +44,6 @@ def gerar_json(prompt: str, modelo: str, chave: str | None = None, tentativas: i
             ultimo_erro = e
             if isinstance(e, ErroGemini) and "HTTP 4" in str(e) and "HTTP 429" not in str(e):
                 break
-            time.sleep(5 * (tentativa + 1))
+            # 429 = limite por minuto do plano gratuito: esperar mais antes de tentar de novo
+            time.sleep((30 if "HTTP 429" in str(e) else 5) * (tentativa + 1))
     raise ErroGemini(str(ultimo_erro))

@@ -14,10 +14,11 @@ import logging
 import sys
 from datetime import datetime, timedelta
 
+from . import materia as materias
 from .classify import EDITORIAS, POLICIAL
 from .gemini import ErroGemini, gerar_json
 from .util import (
-    PASTA_DADOS, PASTA_POSTS, PASTA_RASCUNHOS, agora, config_site, encurtar, gravar_json, ler_json,
+    PASTA_DADOS, PASTA_POSTS, PASTA_RASCUNHOS, agora, config_fontes, config_site, encurtar, gravar_json, ler_json,
 )
 
 log = logging.getLogger("rascunho")
@@ -206,11 +207,28 @@ def _aspas(texto: str) -> str:
     return json.dumps(texto, ensure_ascii=False)  # string YAML válida
 
 
-def escrever_arquivos(resp: dict, noticias: list[dict], site: dict, momento: datetime, com_ia: bool) -> dict:
+def escolhidas_pela_ia(resp: dict, noticias: list[dict]) -> list[tuple[dict, str]]:
+    """[(notícia, editoria)] na ordem em que a IA as colocou no resumo (sem policiais nem ids inventados)."""
+    por_id = {n["id"]: n for n in noticias}
+    saida, usados = [], set()
+    for secao in resp.get("secoes", []):
+        ed = secao.get("editoria")
+        if ed not in ORDEM_EDITORIAS:
+            continue
+        for item in secao.get("itens", []):
+            n = por_id.get(item.get("id"))
+            if n and n["id"] not in usados:
+                usados.add(n["id"])
+                saida.append((n, ed))
+    return saida
+
+
+def escrever_arquivos(resp: dict, noticias: list[dict], site: dict, momento: datetime, com_ia: bool,
+                      feitas: list[dict] | None = None, alertas_materias: list[str] | None = None) -> dict:
     dia = momento.date().isoformat()
     por_id = {n["id"]: n for n in noticias}
     corpo, problemas = _secoes_markdown(resp, por_id)
-    alertas = list(resp.get("alertas", [])) + problemas
+    alertas = list(resp.get("alertas", [])) + problemas + list(alertas_materias or [])
 
     post = (
         "---\n"
@@ -254,11 +272,15 @@ def escrever_arquivos(resp: dict, noticias: list[dict], site: dict, momento: dat
         "- [ ] Números de vagas, datas e prazos conferem com a fonte",
         "- [ ] Política descrita de forma neutra",
     ]
+    if feitas:
+        revisao += ["", "### Matérias completas (fontes oficiais) — conferir cada uma", ""]
+        revisao += [f"- [ ] {f['titulo']} — `{f['arquivo']}`" for f in feitas]
+        revisao += ["", "Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro."]
     (pasta / "revisao.md").write_text("\n".join(revisao) + "\n", encoding="utf-8")
     return {"post": str(PASTA_POSTS / f"{dia}.md"), "pasta": str(pasta), "alertas": alertas}
 
 
-def gerar(momento: datetime | None = None, usar_ia: bool = True) -> dict:
+def gerar(momento: datetime | None = None, usar_ia: bool = True, usar_materias: bool = True, navegador=None) -> dict:
     site = config_site()
     momento = momento or agora(site)
     noticias = selecionar(momento)
@@ -273,9 +295,16 @@ def gerar(momento: datetime | None = None, usar_ia: bool = True) -> dict:
             com_ia = True
         except ErroGemini as e:
             log.warning("Gemini indisponível (%s); gerando rascunho sem IA.", e)
+    feitas, alertas_materias = [], []
     if resp is None:
         resp = rascunho_sem_ia(noticias, site, momento)
-    resultado = escrever_arquivos(resp, noticias, site, momento, com_ia)
+    elif usar_materias:
+        # matérias próprias só para fontes oficiais, a partir do texto da página (não guardado)
+        from .fetch import Navegador
+        feitas, alertas_materias = materias.gerar_materias(
+            escolhidas_pela_ia(resp, noticias), site, momento, navegador or Navegador(), gerar_json, config_fontes())
+    resultado = escrever_arquivos(resp, noticias, site, momento, com_ia, feitas, alertas_materias)
+    resultado["materias"] = [f["arquivo"] for f in feitas]
     registro = ler_json(ARQ_OFERECIDAS, {"ids": []})
     registro["ids"] = sorted(set(registro["ids"]) | {n["id"] for n in noticias})[-3000:]
     gravar_json(ARQ_OFERECIDAS, registro)

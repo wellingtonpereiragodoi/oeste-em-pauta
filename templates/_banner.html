@@ -9,9 +9,15 @@
     <article class="banner-slide banner-noticia ed-{{ slug(n.editoria) }}" role="group" aria-roledescription="slide" aria-label="{{ n.titulo }}">
       <div class="banner-texto">
         <p class="banner-selo">Destaque · {{ n.editoria }}{% if n.cidades %} · {{ n.cidades | join(", ") }}{% endif %}</p>
+        {% if n.materia %}
+        <h2><a href="noticias/{{ n.materia }}.html" data-evento="banner" data-item="materia">{{ n.titulo }}</a></h2>
+        <p class="banner-chamada">{{ n.chamada or (n.texto | truncate(190)) }}</p>
+        <p class="banner-acoes"><a class="botao" href="noticias/{{ n.materia }}.html" data-evento="banner" data-item="materia">Continuar lendo →</a>
+        {% else %}
         <h2><a href="posts/{{ n.post }}.html" data-evento="banner" data-item="destaque">{{ n.titulo }}</a></h2>
         <p>{{ n.texto | truncate(190) }}</p>
         <p class="banner-acoes"><a class="botao" href="posts/{{ n.post }}.html" data-evento="banner" data-item="destaque">Ler o resumo de {{ n.data_curta }}</a>
+        {% endif %}
           {% for f in n.fontes[:1] %}<a class="banner-link" href="{{ f.url }}" target="_blank" rel="noopener" aria-label="Saiba mais no site {{ f.nome }} (abre em nova aba)">Saiba mais em {{ f.nome }} →</a>{% endfor %}</p>
       </div>
       {{ foto(n.imagem, "", loop.first) }}

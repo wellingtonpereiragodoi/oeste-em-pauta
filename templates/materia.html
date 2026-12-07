@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_botoes_compartilhar.html" import botoes with context %}
+{% from "_imagem.html" import foto %}
+{% block titulo %}{{ materia.titulo }} · {{ site.nome }}{% endblock %}
+{% block descricao %}{{ materia.linha_fina or site.slogan }}{% endblock %}
+{% block og_tipo %}article{% endblock %}
+{% block og_titulo %}{{ materia.titulo }}{% endblock %}
+{% block og_imagem %}{{ materia.og_imagem }}{% endblock %}
+{% block cabeca %}
+  <meta property="article:published_time" content="{{ materia.data_iso }}">
+  <meta property="article:section" content="{{ materia.editoria }}">
+  {% for c in materia.cidades %}<meta property="article:tag" content="{{ c }}">
+  {% endfor %}<script type="application/ld+json">{{ ld_artigo | safe }}</script>
+{% endblock %}
+{% block conteudo %}
+{% set campanha = "materia_" ~ materia.slug %}
+{% set zap = "*" ~ materia.titulo ~ "*" ~ ("\n" ~ materia.linha_fina if materia.linha_fina else "") ~ "\n\n👉 Leia no " ~ site.nome ~ ": " ~ (materia.url | utm("whatsapp", "share_button", campanha)) %}
+<article class="post materia ed-{{ slug(materia.editoria) }}">
+  <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a> ·
+    <a href="{{ raiz }}editoria/{{ slug(materia.editoria) }}.html">{{ materia.editoria }}</a> · {{ materia.data_curta }}</p>
+  <h1>{{ materia.titulo }}</h1>
+  {% if materia.linha_fina %}<p class="linha-fina">{{ materia.linha_fina }}</p>{% endif %}
+  {% if materia.cidades %}<p class="etiquetas">{% for c in materia.cidades %}{% if c in cidades | map(attribute="nome") | list %}<a class="etiqueta" href="{{ raiz }}cidade/{{ slug(c) }}.html">{{ c }}</a>{% else %}<span class="etiqueta">{{ c }}</span>{% endif %}{% endfor %}</p>{% endif %}
+  {{ botoes(materia.url, materia.titulo, materia.linha_fina, zap, campanha, materia.slug, "materia", true) }}
+  {% if materia.foto %}{{ foto(materia.foto, raiz, true) }}{% endif %}
+  <div class="texto">
+    {{ materia.html | safe }}
+  </div>
+  <p class="materia-fonte">Com informações de: {% for f in materia.fontes %}<span class="fonte-nome">{{ f.nome }}</span>
+    <a class="saiba-mais" href="{{ f.url }}" target="_blank" rel="noopener" aria-label="Ver o original no site {{ f.nome }} (abre em nova aba)">Ver o original →</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% if resumo %}<p class="materia-resumo"><a href="{{ raiz }}posts/{{ resumo.slug }}.html">Veja todas as notícias do dia {{ resumo.data_curta }} →</a></p>{% endif %}
+  {{ botoes(materia.url, materia.titulo, materia.linha_fina, zap, campanha, materia.slug, "materia", true) }}
+  {% if leia %}
+  <section class="leia" aria-labelledby="leia-titulo">
+    <h2 class="secao-titulo" id="leia-titulo">Leia também</h2>
+    <ul class="leia-itens">
+      {% for n in leia %}
+      <li class="ed-{{ slug(n.editoria) }}">
+        <a href="{% if n.materia %}{{ n.materia }}.html{% else %}{{ raiz }}posts/{{ n.post }}.html{% endif %}" data-evento="leia_tambem" data-item="{{ n.post }}" data-posicao="{{ loop.index }}">
+          <span class="leia-meta"><span class="card-ed">{{ n.editoria }}</span>{% if n.cidades %} {{ n.cidades | join(", ") }}{% endif %} · {{ n.data_curta }}</span>
+          <strong>{{ n.titulo }}</strong>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% set local_siga = "fim_da_materia" %}{% include "_siga.html" %}
+  {% set local_newsletter = "fim_da_materia" %}{% include "_newsletter.html" %}
+  <p class="aviso">Matéria escrita pela redação do {{ site.nome }} com base nas informações divulgadas por
+    {% for f in materia.fontes %}{{ f.nome }}{% if not loop.last %}, {% endif %}{% endfor %}, e revisada antes da publicação.
+    Encontrou um erro? Escreva para <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
+</article>
+{% endblock %}

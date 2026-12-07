@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from oeste import build, collect, draft, util
+from oeste import build, collect, draft, materia, util
 from oeste.classify import classificar_editoria, detectar_cidades, e_regional
 from oeste.robots import Robots
 
@@ -156,6 +156,13 @@ def pasta_temporaria(tmp_path, monkeypatch):
             monkeypatch.setattr(modulo, "PASTA_RASCUNHOS", tmp_path / "rascunhos")
     monkeypatch.setattr(build, "SAIDA", tmp_path / "_site")
     monkeypatch.setattr(draft, "ARQ_OFERECIDAS", tmp_path / "oferecidas.json")
+    monkeypatch.setattr(materia, "PASTA_MATERIAS", tmp_path / "materias")
+    monkeypatch.setattr(build, "PASTA_MATERIAS", tmp_path / "materias")
+    # os testes de coleta usam os jornais como fonte completa (sem o limite "só eventos"),
+    # para exercitar filtro de região, duplicatas entre fontes e descarte de policiais
+    fontes = [{k: v for k, v in f.items() if not (k == "so_editorias" and f.get("filtrar_regiao") and not f.get("abrangencia"))}
+              for f in util.config_fontes()]
+    monkeypatch.setattr(collect, "config_fontes", lambda: fontes)
     return tmp_path
 
 
@@ -216,7 +223,7 @@ def test_rascunho_e_site(pasta_temporaria, monkeypatch):
         "alertas": ["Conferir o número de vagas"],
     }
     monkeypatch.setattr(draft, "gerar_json", lambda prompt, modelo: resposta_ia)
-    r = draft.gerar(datetime(2026, 11, 24, 6, 12, tzinfo=FUSO))
+    r = draft.gerar(datetime(2026, 11, 24, 6, 12, tzinfo=FUSO), navegador=NavegadorFalso({}))
     assert r["com_ia"]
 
     post = (pasta_temporaria / "posts" / "2026-11-24.md").read_text()
@@ -597,3 +604,143 @@ def test_leia_tambem_prefere_mesma_cidade_e_nao_repete_o_dia():
     ]
     titulos = [x["titulo"] for x in leia_tambem(atual, todas)]
     assert titulos == ["Curso em Cotia", "Vagas em Osasco"]
+
+
+def test_jornais_so_trazem_eventos():
+    """Desde 06/12/2026 os jornais só alimentam a editoria Eventos; o resto vem de fontes oficiais."""
+    site = util.config_site()
+    momento = datetime(2026, 12, 6, 15, 0, tzinfo=FUSO)
+    jornal = FONTES["jornal-barueri"]
+    assert jornal["so_editorias"] == ["eventos"]
+
+    def item(titulo):
+        return {"titulo": titulo, "link": "https://jornal.exemplo/" + str(abs(hash(titulo))), "resumo": "", "publicado": momento}
+
+    assert collect.enriquecer(item("Barueri abre 300 vagas de emprego na Casa do Trabalhador"), jornal, site, momento) is None
+    show = collect.enriquecer(item("Barueri recebe show gratuito de Natal no Parque"), jornal, site, momento)
+    assert show and show["editoria"] == "eventos"
+    # evento de fora da região continua barrado
+    assert collect.enriquecer(item("Campinas recebe show gratuito de Natal"), jornal, site, momento) is None
+
+
+def test_html_com_data_numerica_e_exigir_data():
+    fonte = {"id": "camara", "nome": "Câmara", "url": "https://camara.exemplo/", "padrao_link": r"^/noticia/\d+/[^/?#]+$",
+             "remover_do_titulo": r"^\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}\s+",
+             "data_no_texto": r"(?P<dia>\d{2})/(?P<mes>\d{2})/(?P<ano>\d{4})", "exigir_data": True}
+    html = """<a href="/noticia/1101/sessao">03/12/2026 16:30 Câmara Municipal realiza 38ª Sessão Ordinária</a>
+              <a href="/noticia/900/antiga">Câmara Municipal realiza a 30ª Sessão Ordinária de 2026</a>"""
+    itens = collect.ler_html(fonte, html, FUSO)
+    assert [i["titulo"] for i in itens] == ["Câmara Municipal realiza 38ª Sessão Ordinária"]
+    assert itens[0]["publicado"].date().isoformat() == "2026-12-03"
+
+
+# ---------------------------------------------------------------- matérias próprias (fontes oficiais)
+
+PAGINA_OFICIAL = """<html><body><nav><p>Menu principal da prefeitura com muitos links e serviços para o cidadão</p></nav>
+<article><ul class="menu"><li><a href="/a">Credencial de Estacionamento em Vagas Especiais da prefeitura</a></li></ul><h1>Barueri disponibiliza 53 vagas</h1>
+<p>A Casa do Trabalhador de Barueri divulgou nesta segunda-feira uma nova lista com 53 vagas de emprego para moradores.</p>
+<p>As oportunidades são para auxiliar de limpeza, operador de empilhadeira e vendedor, com salários a partir de R$ 1.800.</p>
+<p>Os interessados devem comparecer à unidade na avenida principal a partir de terça-feira, das 8h às 17h, com documento e carteira de trabalho.</p>
+</article><footer><p>Prefeitura de Barueri - todos os direitos reservados 2026</p></footer></body></html>"""
+
+MATERIA_OK = {
+    "titulo": "Casa do Trabalhador de Barueri oferece 53 vagas",
+    "chamada": "Procurando emprego? Barueri tem 53 vagas abertas a partir de terça",
+    "linha_fina": "Há chances para limpeza, logística e vendas; atendimento começa na terça.",
+    "paragrafos": [
+        "Moradores de Barueri em busca de trabalho têm 53 novas oportunidades na Casa do Trabalhador.",
+        "Entre as funções estão auxiliar de limpeza, operador de empilhadeira e vendedor. A remuneração parte de R$ 1.800.",
+        "O atendimento acontece a partir de terça, das 8h às 17h. É preciso levar documento com foto e a carteira de trabalho.",
+    ],
+    "servico": ["Horário: das 8h às 17h"],
+}
+
+
+def test_extrair_texto_ignora_menu_e_rodape():
+    texto = materia.extrair_texto(PAGINA_OFICIAL)
+    assert "53 vagas de emprego" in texto and "8h às 17h" in texto
+    assert "Menu principal" not in texto and "direitos reservados" not in texto and "Credencial" not in texto
+
+
+def test_checagens_de_numeros_e_copia():
+    fonte = materia.extrair_texto(PAGINA_OFICIAL)
+    assert materia.numeros_inventados(MATERIA_OK, fonte) == []
+    assert materia.trechos_copiados(MATERIA_OK, fonte) == []
+    inventada = dict(MATERIA_OK, paragrafos=MATERIA_OK["paragrafos"] + ["São 120 vagas no total, com salário de R$ 2.500."])
+    assert materia.numeros_inventados(inventada, fonte) == ["120", "2500"]
+    copiada = dict(MATERIA_OK, paragrafos=MATERIA_OK["paragrafos"] + [
+        "Os interessados devem comparecer à unidade na avenida principal a partir de terça-feira."])
+    assert materia.trechos_copiados(copiada, fonte) == [
+        "os interessados devem comparecer a unidade na avenida principal a partir de terca feira"]
+
+
+def test_copia_ignora_listas_de_fatos():
+    fonte = ("Os passeios acontecem nos dias 11, 12, 13, 18, 19, 20, 26 e 27 de dezembro. As turmas serão em "
+             "Poá, Ribeirão Pires, Rio Grande da Serra, Salesópolis, Santo André e Suzano, na capital.")
+    m = {"titulo": "Passeios", "paragrafos": [
+        "O trem roda nos dias 11, 12, 13, 18, 19, 20, 26 e 27 de dezembro.",
+        "Há turmas em Poá, Ribeirão Pires, Rio Grande da Serra, Salesópolis, Santo André e Suzano, na capital."]}
+    assert materia.trechos_copiados(m, fonte) == []
+    # "trio" virou "três atletas": contagem por extenso não é número inventado
+    assert materia.numeros_inventados({"titulo": "x", "paragrafos": ["As três atletas venceram."]}, "O trio venceu.") == []
+
+
+def _noticia_oficial():
+    return {"id": "abc123", "titulo": "Barueri disponibiliza 53 vagas de emprego a partir de terça",
+            "link": "https://portal.barueri.sp.gov.br/Noticia/21-11-2026-barueri-disponibiliza-53-vagas",
+            "resumo": "", "fonte": "Prefeitura de Barueri", "fonte_id": "pref-barueri", "cidades": ["Barueri"],
+            "editoria": "empregos"}
+
+
+def test_gerar_materias_so_fontes_oficiais_e_com_checagem(tmp_path):
+    site = util.config_site()
+    momento = datetime(2026, 11, 24, 6, 12, tzinfo=FUSO)
+    oficial = _noticia_oficial()
+    do_jornal = dict(oficial, id="jor1", link="https://jornal.exemplo/vagas", fonte="Jornal de Barueri", fonte_id="jornal-barueri")
+    navegador = NavegadorFalso({oficial["link"]: PAGINA_OFICIAL, do_jornal["link"]: PAGINA_OFICIAL})
+    chamadas = []
+
+    def ia(prompt, modelo):
+        chamadas.append(prompt)
+        return MATERIA_OK
+
+    feitas, alertas = materia.gerar_materias([(do_jornal, "empregos"), (oficial, "empregos")], site, momento,
+                                             navegador, ia, util.config_fontes(), tmp_path)
+    assert len(chamadas) == 1 and "Prefeitura de Barueri" in chamadas[0]  # jornal nunca vira matéria
+    assert len(feitas) == 1 and alertas == []
+    texto = (tmp_path / (feitas[0]["slug"] + ".md")).read_text()
+    assert "Casa do Trabalhador de Barueri oferece 53 vagas" in texto
+    assert oficial["link"] in texto and "### Serviço" in texto
+    assert "53 vagas de emprego para moradores" not in texto  # o texto da fonte não é guardado
+
+    # IA inventa número: matéria descartada, editor avisado
+    inventa = dict(MATERIA_OK, paragrafos=MATERIA_OK["paragrafos"] + ["Serão 900 contratações até março."])
+    feitas, alertas = materia.gerar_materias([(dict(oficial, id="x2"), "empregos")], site, momento, navegador,
+                                             lambda p, m: inventa, util.config_fontes(), tmp_path / "b")
+    assert feitas == [] and "900" in alertas[0]
+
+
+def test_materia_vira_pagina_e_resumo_aponta_para_ela(pasta_temporaria):
+    site_cfg = util.config_site()
+    momento = datetime(2026, 11, 24, 6, 12, tzinfo=FUSO)
+    oficial = _noticia_oficial()
+    feitas, _ = materia.gerar_materias([(oficial, "empregos")], site_cfg, momento,
+                                       NavegadorFalso({oficial["link"]: PAGINA_OFICIAL}), lambda p, m: MATERIA_OK,
+                                       util.config_fontes())
+    (pasta_temporaria / "posts").mkdir()
+    (pasta_temporaria / "posts" / "2026-11-24.md").write_text(
+        "---\ntitulo: Resumo\ndata: 2026-11-24\n---\n\nAbertura.\n\n## Empregos\n\n"
+        f"- **53 vagas em Barueri** (Barueri) — A Casa do Trabalhador tem vagas. *Fonte: [Prefeitura de Barueri]({oficial['link']})*\n",
+        encoding="utf-8")
+    build.construir()
+    site = pasta_temporaria / "_site"
+    slug = feitas[0]["slug"]
+    pagina = (site / "noticias" / f"{slug}.html").read_text()
+    assert "Casa do Trabalhador de Barueri oferece 53 vagas" in pagina and oficial["link"] in pagina
+    assert "Ver o original" in pagina and "NewsArticle" in pagina
+    resumo = (site / "posts" / "2026-11-24.html").read_text()
+    assert f"../noticias/{slug}.html" in resumo and "Leia a matéria completa" in resumo
+    assert f"noticias/{slug}.html" in (site / "cidade" / "barueri.html").read_text()
+    capa = (site / "index.html").read_text()
+    assert "Matérias do" in capa and f'href="noticias/{slug}.html"' in capa
+    assert "Procurando emprego? Barueri tem 53 vagas abertas" in capa and "Continuar lendo" in capa

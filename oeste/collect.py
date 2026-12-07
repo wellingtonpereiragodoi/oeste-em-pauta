@@ -132,7 +132,7 @@ def ler_html(fonte: dict, html: str, fuso) -> list[dict]:
             if data_url and (m := data_url.search(caminho)):
                 publicado = datetime(int(m["ano"]), int(m["mes"]), int(m["dia"]), 12, tzinfo=fuso)
             elif data_texto and (m := data_texto.search(a.get_text(" ", strip=True).upper())):
-                mes = MESES_ABREV.get(m["mes"][:3])
+                mes = int(m["mes"]) if m["mes"].isdigit() else MESES_ABREV.get(m["mes"][:3])
                 if mes:
                     ano = int(m["ano"]) if m.groupdict().get("ano") else hoje.year
                     publicado = datetime(ano, mes, int(m["dia"]), 12, tzinfo=fuso)
@@ -148,6 +148,8 @@ def ler_html(fonte: dict, html: str, fuso) -> list[dict]:
 
     itens = []
     for item in por_link.values():
+        if fonte.get("exigir_data") and item["publicado"] is None:
+            continue  # sem data não dá para saber se é antiga (ex.: arquivo de notícias na mesma página)
         if len(item["titulo"]) < 15:  # link de imagem sem texto: usa o endereço como título
             item["titulo"] = _titulo_da_url(item["link"])
         itens.append(item)
@@ -187,7 +189,8 @@ def enriquecer(item: dict, fonte: dict, site: dict, momento: datetime) -> dict |
     if any(re.search(normalizar(p), titulo_norm) for p in site.get("ignorar_titulos", [])):
         return None
     cidades_cfg = site.get("cidades", {})
-    if fonte.get("filtrar_regiao") and not fonte.get("so_editorias") and not e_regional(texto, cidades_cfg, site.get("termos_regiao", [])):
+    # fontes estaduais (com "abrangencia") podem passar sem citar cidade; o resto precisa ser da região
+    if fonte.get("filtrar_regiao") and not fonte.get("abrangencia") and not e_regional(texto, cidades_cfg, site.get("termos_regiao", [])):
         return None
     cidades = detectar_cidades(texto, cidades_cfg)
     if fonte.get("cidade") and fonte["cidade"] not in cidades:

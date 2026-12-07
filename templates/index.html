@@ -24,6 +24,16 @@
   </div>
 </section>
 
+{% if materias %}
+  {# Matérias da redação (fontes oficiais): prévia curta e chamativa; o card todo leva à matéria completa #}
+  <section class="materias-capa" aria-labelledby="materias-titulo">
+    <h2 class="secao-titulo" id="materias-titulo">Matérias do {{ site.nome }}</h2>
+    <div class="materias-grade">
+      {% from "_materia_card.html" import card with context %}{% for m in materias %}{{ card(m, loop.index) }}{% endfor %}
+    </div>
+  </section>
+{% endif %}
+
 {% if posts %}
   {% if ultimas %}
   <h2 class="secao-titulo">Últimas notícias</h2>

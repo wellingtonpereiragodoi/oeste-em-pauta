@@ -637,7 +637,7 @@ def test_html_com_data_numerica_e_exigir_data():
 # ---------------------------------------------------------------- matérias próprias (fontes oficiais)
 
 PAGINA_OFICIAL = """<html><body><nav><p>Menu principal da prefeitura com muitos links e serviços para o cidadão</p></nav>
-<article><h1>Barueri disponibiliza 53 vagas</h1>
+<article><ul class="menu"><li><a href="/a">Credencial de Estacionamento em Vagas Especiais da prefeitura</a></li></ul><h1>Barueri disponibiliza 53 vagas</h1>
 <p>A Casa do Trabalhador de Barueri divulgou nesta segunda-feira uma nova lista com 53 vagas de emprego para moradores.</p>
 <p>As oportunidades são para auxiliar de limpeza, operador de empilhadeira e vendedor, com salários a partir de R$ 1.800.</p>
 <p>Os interessados devem comparecer à unidade na avenida principal a partir de terça-feira, das 8h às 17h, com documento e carteira de trabalho.</p>
@@ -645,6 +645,7 @@ PAGINA_OFICIAL = """<html><body><nav><p>Menu principal da prefeitura com muitos 
 
 MATERIA_OK = {
     "titulo": "Casa do Trabalhador de Barueri oferece 53 vagas",
+    "chamada": "Procurando emprego? Barueri tem 53 vagas abertas a partir de terça",
     "linha_fina": "Há chances para limpeza, logística e vendas; atendimento começa na terça.",
     "paragrafos": [
         "Moradores de Barueri em busca de trabalho têm 53 novas oportunidades na Casa do Trabalhador.",
@@ -658,7 +659,7 @@ MATERIA_OK = {
 def test_extrair_texto_ignora_menu_e_rodape():
     texto = materia.extrair_texto(PAGINA_OFICIAL)
     assert "53 vagas de emprego" in texto and "8h às 17h" in texto
-    assert "Menu principal" not in texto and "direitos reservados" not in texto
+    assert "Menu principal" not in texto and "direitos reservados" not in texto and "Credencial" not in texto
 
 
 def test_checagens_de_numeros_e_copia():
@@ -729,3 +730,6 @@ def test_materia_vira_pagina_e_resumo_aponta_para_ela(pasta_temporaria):
     resumo = (site / "posts" / "2026-11-24.html").read_text()
     assert f"../noticias/{slug}.html" in resumo and "Leia a matéria completa" in resumo
     assert f"noticias/{slug}.html" in (site / "cidade" / "barueri.html").read_text()
+    capa = (site / "index.html").read_text()
+    assert "Matérias do" in capa and f'href="noticias/{slug}.html"' in capa
+    assert "Procurando emprego? Barueri tem 53 vagas abertas" in capa and "Continuar lendo" in capa

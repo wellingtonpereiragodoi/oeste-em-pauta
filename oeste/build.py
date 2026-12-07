@@ -97,6 +97,8 @@ def ler_materias(pasta: Path | None = None) -> list[dict]:
             "slug": arq.stem,
             "titulo": meta.get("titulo") or arq.stem,
             "linha_fina": meta.get("linha_fina", ""),
+            # frase curta e chamativa para a capa (cai para a linha fina em matérias antigas)
+            "chamada": meta.get("chamada") or meta.get("linha_fina", ""),
             "descricao": meta.get("linha_fina", ""),
             "data": data,
             "data_curta": f"{data.day} {MESES[data.month - 1]} {data.year}",
@@ -346,10 +348,18 @@ def construir() -> int:
         extra.setdefault("pagina_url", social.url_publica(site, destino))
         (SAIDA / destino).write_text(env.get_template(modelo).render(**comum, raiz=raiz, **extra), encoding="utf-8")
 
+    # matérias próprias: chamada e foto nos cards de notícia e na seção "Matérias" da capa
+    materia_por_slug = {m["slug"]: m for m in materias}
+    for n in noticias:
+        if n.get("materia") in materia_por_slug:
+            n["chamada"] = materia_por_slug[n["materia"]]["chamada"]
+    for m in materias:
+        m["foto"] = next((n.get("imagem") for n in noticias if n.get("materia") == m["slug"]), None)
+    materias_capa = sorted(materias, key=lambda m: (m["data"], m["slug"]), reverse=True)[:7]
     destaques = destaques_do_dia(posts[0] if posts else None)
     ids_destaques = {id(n) for n in destaques}
     ultimas = [n for n in noticias if id(n) not in ids_destaques][:6]
-    gravar("index.html", "index.html", posts=posts, destaques=destaques, ultimas=ultimas)
+    gravar("index.html", "index.html", posts=posts, destaques=destaques, ultimas=ultimas, materias=materias_capa)
     for i, p in enumerate(posts):
         ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
         # "Leia também" e navegação entre resumos: o leitor segue no site depois do fim do resumo
@@ -357,13 +367,11 @@ def construir() -> int:
                leia=leia_tambem(p, noticias), anterior=posts[i + 1] if i + 1 < len(posts) else None,
                proximo=posts[i - 1] if i > 0 else None)
     # matérias próprias: uma página por notícia de fonte oficial (o leitor fica no site)
-    foto_por_materia = {n["materia"]: n.get("imagem") for n in noticias if n.get("materia")}
     post_por_slug = {p["slug"]: p for p in posts}
     for m in materias:
         m["url"] = social.url_publica(site, f"noticias/{m['slug']}.html")
         publicado = datetime.combine(m["data"], hora_pub, fuso(site))
         m["data_iso"] = publicado.isoformat()
-        m["foto"] = foto_por_materia.get(m["slug"])
         resumo = post_por_slug.get(m["resumo_do_dia"])
         m["og_imagem"] = resumo["og_imagem"] if resumo else OG_PADRAO.format(url=site["url"].rstrip("/"))
         ld = social.json_ld(social.artigo(site, m, m["url"], m["og_imagem"]))

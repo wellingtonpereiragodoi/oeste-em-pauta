@@ -6,7 +6,7 @@ on:
 jobs:
   teste:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25  # rodada 2
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -30,7 +30,7 @@ jobs:
           itens = []
           for f in sorted(Path("data/noticias").glob("*.json"))[-2:]:
               itens += [n for n in json.load(open(f)) if n["fonte_id"] in oficiais]
-          itens = itens[:6]
+          itens = itens[:8]
           nav = Navegador()
           for n in itens:
               try:

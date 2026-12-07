@@ -18,7 +18,7 @@ env:
 jobs:
   rascunho:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40   # as matérias completas levam 1-2 min cada no Gemini (4 em paralelo)
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

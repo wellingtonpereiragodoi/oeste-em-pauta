@@ -7,8 +7,12 @@
   <p class="card-meta"><a class="card-ed" href="{{ raiz }}editoria/{{ slug(n.editoria) }}.html">{{ n.editoria }}</a>
     {% for c in n.cidades %}· {% if c in cidades | map(attribute="nome") | list %}<a href="{{ raiz }}cidade/{{ slug(c) }}.html">{{ c }}</a>{% else %}{{ c }}{% endif %} {% endfor %}</p>
   <h3>{% if n.materia %}<a href="{{ raiz }}noticias/{{ n.materia }}.html">{{ n.titulo }}</a>{% else %}{{ n.titulo }}{% endif %}</h3>
+  {% if n.materia %}
+  <p class="card-chamada">{{ n.chamada or n.texto }}</p>
+  <p><a class="leia-materia" href="{{ raiz }}noticias/{{ n.materia }}.html" data-evento="leia_materia" data-item="{{ n.materia }}">Continuar lendo →</a></p>
+  {% else %}
   <p>{{ n.texto }}</p>
-  {% if n.materia %}<p><a class="leia-materia" href="{{ raiz }}noticias/{{ n.materia }}.html" data-evento="leia_materia" data-item="{{ n.materia }}">Leia a matéria completa →</a></p>{% endif %}
+  {% endif %}
   <p class="card-fonte">{{ "Fontes" if n.fontes | length > 1 else "Fonte" }}: {% for f in n.fontes %}<span class="fonte-nome">{{ f.nome }}</span>
     <a class="saiba-mais" href="{{ f.url }}" target="_blank" rel="noopener" aria-label="Saiba mais no site {{ f.nome }} (abre em nova aba)">Saiba mais →</a>{% if not loop.last %} · {% endif %}{% endfor %}
     <br><a class="card-resumo" href="{{ raiz }}posts/{{ n.post }}.html">Resumo de {{ n.data_curta }}</a></p>

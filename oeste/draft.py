@@ -15,6 +15,7 @@ import sys
 from datetime import datetime, timedelta
 
 from . import materia as materias
+from . import tempo
 from .classify import EDITORIAS, POLICIAL
 from .gemini import ErroGemini, gerar_json
 from .util import (
@@ -224,7 +225,8 @@ def escolhidas_pela_ia(resp: dict, noticias: list[dict]) -> list[tuple[dict, str
 
 
 def escrever_arquivos(resp: dict, noticias: list[dict], site: dict, momento: datetime, com_ia: bool,
-                      feitas: list[dict] | None = None, alertas_materias: list[str] | None = None) -> dict:
+                      feitas: list[dict] | None = None, alertas_materias: list[str] | None = None,
+                      tempo_md: str = "") -> dict:
     dia = momento.date().isoformat()
     por_id = {n["id"]: n for n in noticias}
     corpo, problemas = _secoes_markdown(resp, por_id)
@@ -237,7 +239,9 @@ def escrever_arquivos(resp: dict, noticias: list[dict], site: dict, momento: dat
         f"descricao: {_aspas(resp.get('descricao', ''))}\n"
         f"gerado_por: {'gemini' if com_ia else 'sem-ia'}\n"
         "---\n\n"
-        f"{resp.get('abertura', '').strip()}\n\n{corpo}\n"
+        f"{resp.get('abertura', '').strip()}\n\n"
+        + (f"{tempo_md}\n\n" if tempo_md else "")
+        + f"{corpo}\n"
     )
     PASTA_POSTS.mkdir(parents=True, exist_ok=True)
     (PASTA_POSTS / f"{dia}.md").write_text(post, encoding="utf-8")
@@ -247,7 +251,9 @@ def escrever_arquivos(resp: dict, noticias: list[dict], site: dict, momento: dat
     url_post = f"{site['url'].rstrip('/')}/posts/{dia}.html"
     (pasta / "newsletter.md").write_text(
         f"**Assunto:** {resp.get('newsletter_assunto', '')}\n\n"
-        f"{resp.get('newsletter_abertura', '').strip()}\n\n{corpo}\n\n"
+        f"{resp.get('newsletter_abertura', '').strip()}\n\n"
+        + (f"{tempo_md}\n\n" if tempo_md else "")
+        + f"{corpo}\n\n"
         f"---\nLeia no site: {url_post}\n",
         encoding="utf-8",
     )
@@ -303,7 +309,9 @@ def gerar(momento: datetime | None = None, usar_ia: bool = True, usar_materias: 
         from .fetch import Navegador
         feitas, alertas_materias = materias.gerar_materias(
             escolhidas_pela_ia(resp, noticias), site, momento, navegador or Navegador(), gerar_json, config_fontes())
-    resultado = escrever_arquivos(resp, noticias, site, momento, com_ia, feitas, alertas_materias)
+    # previsão do tempo de amanhã (números da API Open-Meteo, nunca da IA)
+    tempo_md = tempo.frase(momento, tempo.buscar())
+    resultado = escrever_arquivos(resp, noticias, site, momento, com_ia, feitas, alertas_materias, tempo_md)
     resultado["materias"] = [f["arquivo"] for f in feitas]
     registro = ler_json(ARQ_OFERECIDAS, {"ids": []})
     registro["ids"] = sorted(set(registro["ids"]) | {n["id"] for n in noticias})[-3000:]

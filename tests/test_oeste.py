@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from oeste import build, collect, draft, materia, util
+from oeste import build, collect, draft, materia, tempo, util
 from oeste.classify import classificar_editoria, detectar_cidades, e_regional
 from oeste.robots import Robots
 
@@ -157,6 +157,7 @@ def pasta_temporaria(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "SAIDA", tmp_path / "_site")
     monkeypatch.setattr(draft, "ARQ_OFERECIDAS", tmp_path / "oferecidas.json")
     monkeypatch.setattr(materia, "PASTA_MATERIAS", tmp_path / "materias")
+    monkeypatch.setattr(tempo, "buscar", lambda sessao=None: PREVISAO)
     monkeypatch.setattr(build, "PASTA_MATERIAS", tmp_path / "materias")
     # os testes de coleta usam os jornais como fonte completa (sem o limite "só eventos"),
     # para exercitar filtro de região, duplicatas entre fontes e descarte de policiais
@@ -231,6 +232,8 @@ def test_rascunho_e_site(pasta_temporaria, monkeypatch):
     assert "## Segurança" not in post and "Suspeito detido" not in post
     assert "https://jornal.exemplo/barueri-vagas" in post and "https://folha.exemplo/vagas" in post
     assert "inventado" not in post
+    assert "Tempo amanhã" in post and "temporais" in post  # previsão entra no resumo
+    assert "Tempo amanhã" in (pasta_temporaria / "rascunhos" / "2026-11-24" / "newsletter.md").read_text()
     revisao = (pasta_temporaria / "rascunhos" / "2026-11-24" / "revisao.md").read_text()
     assert "notícia inexistente" in revisao and "seção policial" in revisao
     assert "PM prende suspeito" not in revisao
@@ -683,6 +686,19 @@ def test_copia_ignora_listas_de_fatos():
     assert materia.trechos_copiados(m, fonte) == []
     # "trio" virou "três atletas": contagem por extenso não é número inventado
     assert materia.numeros_inventados({"titulo": "x", "paragrafos": ["As três atletas venceram."]}, "O trio venceu.") == []
+
+
+PREVISAO = {"time": ["2026-11-24", "2026-11-25", "2026-11-26"], "weather_code": [3, 95, 0],
+            "temperature_2m_max": [27.4, 29.6, 31], "temperature_2m_min": [17.2, 18.4, 19],
+            "precipitation_probability_max": [10, 85, 0]}
+
+
+def test_frase_do_tempo():
+    momento = datetime(2026, 11, 24, 18, 40, tzinfo=FUSO)
+    f = tempo.frase(momento, PREVISAO)
+    assert "amanhã (quarta, 25/11)" in f and "temporais" in f and "mínima de 18°C e máxima de 30°C" in f
+    assert "85%" in f and "guarda-chuva" in f and "open-meteo.com" in f
+    assert tempo.frase(momento, None) == "" and tempo.frase(momento, {"time": []}) == ""
 
 
 def _noticia_oficial():

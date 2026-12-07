@@ -1,5 +1,250 @@
 [
   {
+    "id": "46563d5148dc",
+    "titulo": "Caminho da Capacitação inicia aulas em 11 cidades da Grande SP e na capital",
+    "link": "https://www.agenciasp.sp.gov.br/social/caminho-da-capacitacao-inicia-aulas-em-11-cidades-da-grande-sp-e-na-capital/",
+    "resumo": "Novo ciclo oferece cursos gratuitos de qualificação profissional em diferentes áreas até 18 de dezembro; inscrições para vagas remanescentes podem ser feitas até terça-feira (8)",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-07T14:28:51-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00",
+    "outras_fontes": [
+      {
+        "fonte": "Fundo Social de São Paulo",
+        "link": "https://www.fundosocial.sp.gov.br/caminho-da-capacitacao-inicia-aulas-em-11-cidades-da-grande-sp-e-na-capital/"
+      }
+    ]
+  },
+  {
+    "id": "de5079f60de5",
+    "titulo": "Osasco abre concurso público para 107 vagas em diversos cargos",
+    "link": "https://osasco.sp.gov.br/osasco-abre-concurso-publico-para-107-vagas-em-diversos-cargos/",
+    "resumo": "Texto: Elisangela Silva Imagens: Arquivo Secom A Prefeitura de Osasco publicou na edição nº 3129 da Imprensa Oficial do Município de Osasco (IOMO) o edital de abertura do Concurso Público nº 003/2026, destinado ao preenchimento de vagas em diversos cargos de níveis fundamental, médio, técnico e superior, com jornadas de trabalho variando entre 12 e…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-07T14:45:39-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "1133c9c779ed",
+    "titulo": "Osasco premia alunos na 4ª edição do concurso Arte em Cores",
+    "link": "https://osasco.sp.gov.br/osasco-premia-alunos-na-4a-edicao-do-concurso-arte-em-cores/",
+    "resumo": "Texto: Rogério Novaes Imagens: Comunicação/SED A Prefeitura de Osasco, por meio da Secretaria de Educação, realizou quinta-feira, 3/12, a cerimônia de premiação da 4ª edição do concurso de desenho Arte em Cores, no Centro de Formação dos Professores, Avenida Marechal Rondon, 263 – Centro. A iniciativa tem como objetivo estimular a criatividade, a expressão artística…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T10:21:23-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "e8758f8ce8da",
+    "titulo": "Osasco promove palestra sobre inclusão e acessibilidade em espaços religiosos",
+    "link": "https://osasco.sp.gov.br/osasco-promove-palestra-sobre-inclusao-e-acessibilidade-em-espacos-religiosos/",
+    "resumo": "Imagens: Divulgação A Secretaria Adjunta da Pessoa com Deficiência da Prefeitura de Osasco realizou quinta-feira, 3/12, na Sala Luiz Roberto Claudino da Silva (antiga Sala Osasco), a palestra “Incluir para Crer: Inclusão e Acessibilidade em Espaços Religiosos”, iniciativa desenvolvida pelo Projeto Quebrando Barreiras. A atividade visa promover a conscientização sobre a importância da inclusão e…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T10:17:53-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "cf7c71f30a73",
+    "titulo": "Processo Seletivo Simplificado para Contratação Temporária – EDITAL SDS Nº 01/2026",
+    "link": "https://cotia.sp.gov.br/processo-seletivo-simplificado-para-contratacao-temporaria-editasds-n-01-2026/",
+    "resumo": "Confira AQUI a errata da 4ª Convocação para Assinatura do Processo Seletivo Simplificado destinado à contratração por tempo determinado de servidores temporários para desempenho de funções especificadas – SDS [07.12.2026] Confira AQUI a errata da 3ª Convocação para Assinatura do Processo Seletivo Simplificado destinado à contratração por tempo determinado de servidores temporários para desempenho…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-07T16:56:06-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "4a6db60a1c52",
+    "titulo": "Defesa Civil de Cotia registra mais de 50 ocorrências de queda de árvores",
+    "link": "https://cotia.sp.gov.br/defesa-civil-de-cotia-registra-mais-de-50-ocorrencias-de-queda-de-arvores/",
+    "resumo": "A Defesa Civil de Cotia registrou mais de 50 chamados por queda de árvores entre a madrugada e as 12h desta segunda-feira (7), após a forte ventania que atingiu o município. Os agentes estão em campo e priorizam as ocorrências que envolvem a desobstrução de vias. Entre os bairros com registros de queda de árvores…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T12:36:45-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "83c55ac47507",
+    "titulo": "Alunos da rede municipal de Cotia apresentam livros e escolas são premiadas no Tecendo Saberes",
+    "link": "https://cotia.sp.gov.br/alunos-da-rede-municipal-de-cotia-apresentam-livros-e-escolas-sao-premiadas-no-tecendo-saberes/",
+    "resumo": "Alunos da rede municipal de ensino de Cotia apresentaram, na sexta-feira (4), os livros produzidos no projeto “Tecendo Saberes, Construindo Histórias”. A apresentação aconteceu durante a abertura do Natal dos Sonhos, em frente à Prefeitura, quando também foram premiadas as unidades escolares que se destacaram na iniciativa. O projeto incentiva a leitura e a produção…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T10:10:09-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "ba8500102613",
+    "titulo": "Escola Livre de Música apresenta Concerto Natalino na Igreja São Judas",
+    "link": "https://noticias.itapevi.sp.gov.br/escola-livre-de-musica-apresenta-concerto-natalino-na-igreja-sao-judas-2/?utm_source=rss&utm_medium=rss&utm_campaign=escola-livre-de-musica-apresenta-concerto-natalino-na-igreja-sao-judas-2",
+    "resumo": "A Banda Sinfônica e o Coro Municipal de Itapevi realizam, na sexta-feira (18), às 20h, o Concerto Natalino na Igreja…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-07T14:18:07-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "8871a221afa8",
+    "titulo": "Itapevi amplia acesso ao tênis com aulas gratuitas para crianças e adolescentes",
+    "link": "https://noticias.itapevi.sp.gov.br/itapevi-amplia-acesso-ao-tenis-com-aulas-gratuitas-para-criancas-e-adolescentes/?utm_source=rss&utm_medium=rss&utm_campaign=itapevi-amplia-acesso-ao-tenis-com-aulas-gratuitas-para-criancas-e-adolescentes",
+    "resumo": "Crianças e adolescentes de 6 a 17 anos podem aprender a jogar tênis gratuitamente em Itapevi por meio do projeto…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-07T14:02:32-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "24396b03625e",
+    "titulo": "Prefeitura de Itapevi inaugura Centro de Convivência da Pessoa Idosa na Cohab",
+    "link": "https://noticias.itapevi.sp.gov.br/prefeitura-de-itapevi-inaugura-centro-de-convivencia-da-pessoa-idosa-na-cohab/?utm_source=rss&utm_medium=rss&utm_campaign=prefeitura-de-itapevi-inaugura-centro-de-convivencia-da-pessoa-idosa-na-cohab",
+    "resumo": "A Prefeitura de Itapevi inaugurou, com sucesso, nesta segunda-feira (7), a nova unidade do Centro de Convivência da Pessoa Idosa…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T13:32:12-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "fcd051942b0c",
+    "titulo": "Prefeitura realiza Feirão de Empregos com 1.914 vagas de emprego nesta terça-feira (8)",
+    "link": "https://noticias.itapevi.sp.gov.br/escola-livre-de-musica-apresenta-concerto-natalino-na-igreja-sao-judas/?utm_source=rss&utm_medium=rss&utm_campaign=escola-livre-de-musica-apresenta-concerto-natalino-na-igreja-sao-judas",
+    "resumo": "A Prefeitura de Itapevi realiza, nesta terça-feira (8), mais uma edição do Feirão de Empregos, com a oferta de 1.914 vagas…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-07T13:11:01-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "935ddd3ad724",
+    "titulo": "Prefeitura de Cajamar celebra o Dia Nacional da Assistência Social",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/07/prefeitura-de-cajamar-celebra-o-dia-nacional-da-assistencia-social/",
+    "resumo": "Encontro marcou os 33 anos da Lei Orgânica da Assistência Social e reconheceu o trabalho dos profissionais e das entidades socioassistenciais que integram a rede de atendimento do município",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T18:00:00-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "3a2a806f42ef",
+    "titulo": "Cajamar realiza finais dos campeonatos municipais de futsal, futebol society e futebol de campo",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/07/cajamar-realiza-finais-dos-campeonatos-municipais-de-futsal-futebol-society-e-futebol-de-campo/",
+    "resumo": "As decisões acontecem nos dias 9, 12 e 13 de dezembro, com jogos das categorias de base e adultas no Polvilho e em Jordanésia",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T16:18:11-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "ed3260ffbaf2",
+    "titulo": "Cajamar é premiada no Fórum Estadual de Tuberculose 2026 por excelência em ações preventivas",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/07/cajamar-e-premiada-no-forum-estadual-de-tuberculose-2026-por-excelencia-em-acoes-preventivas/",
+    "resumo": "Reconhecimento destaca o trabalho pioneiro da rede municipal na Avaliação de Contatos para interromper a transmissão da doença e proteger a população",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T14:18:02-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "851ee7009641",
+    "titulo": "Cajamar celebra talentos locais na premiação do 10º Concurso Literário",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/07/cajamar-celebra-talentos-locais-na-premiacao-do-10o-concurso-literario/",
+    "resumo": "Edição comemorativa reuniu 44 escritores e 56 textos inscritos nas categorias Infantil e Juvenil/Adulto",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T10:23:10-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "1dbe7f049cef",
+    "titulo": "Barueri disponibiliza 46 vagas de emprego a partir desta segunda-feira (7)",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/07-12-2026-barueri-disponibiliza-46-vagas-de-emprego-a-partir-desta-segunda-feira-7",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-07T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/07-12-2026-barueri-disponibiliza-46-vagas-de-emprego-a-partir-desta-segunda-feira-7-0-639322347848631961.jpg",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
+    "id": "e076051cde85",
+    "titulo": "Aviso de Acumulado de Chuva. Severidade Grau: Perigo",
+    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56630",
+    "resumo": "Status Alert Evento Acumulado de Chuva Severidade Perigo Início 2026-12-07 09:10:00.0 Fim 2026-12-07 23:59:00.0 Descrição INMET publica aviso iniciando em: 07/12/2026 09:10. Chuva entre 30 a 60 mm/h ou 50 a 100 mm/dia. Risco de alagamentos, deslizamentos de encostas, transbordamentos de rios, em cidades com tais áreas de risco. Área Aviso para as Áreas: Campinas, Sul/Sudoeste de Minas, Sul…",
+    "fonte": "INMET (alertas de tempo)",
+    "fonte_id": "inmet-alertas",
+    "cidades": [
+      "Grande SP"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-07T06:10:00-03:00",
+    "coletado_em": "2026-12-07T18:40:59-03:00"
+  },
+  {
     "id": "59bf30dddf75",
     "titulo": "Osasco promove testes gratuitos de HIV e sífilis",
     "link": "https://osasco.sp.gov.br/osasco-promove-testes-gratuitos-de-hiv-e-sifilis/",
@@ -511,6 +756,14 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56556"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56628"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56623"
       }
     ]
   },
@@ -531,6 +784,10 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56577"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56622"
       }
     ]
   }

@@ -62,6 +62,7 @@ jobs:
             echo "**Para descartar:** clique em *Close pull request*."
             echo
             echo "- Post do site: \`conteudo/posts/${{ steps.hoje.outputs.dia }}.md\`"
+            echo "- Matérias completas (só fontes oficiais, uma página por notícia): \`conteudo/materias/${{ steps.hoje.outputs.dia }}-*.md\`"
             echo "- Newsletter, TikTok e Instagram: pasta \`rascunhos/${{ steps.hoje.outputs.dia }}/\` (não vão para o site; o carrossel do Instagram é postado sozinho depois do Merge — revise o \`instagram.md\` antes; newsletter e TikTok você copia e posta)"
             echo
             cat "rascunhos/${{ steps.hoje.outputs.dia }}/revisao.md" 2>/dev/null || echo "(sem notícias hoje)"
@@ -76,6 +77,7 @@ jobs:
           body-path: /tmp/descricao.md
           add-paths: |
             conteudo/posts/*.md
+            conteudo/materias/*.md
             rascunhos/**
           labels: rascunho
           delete-branch: true

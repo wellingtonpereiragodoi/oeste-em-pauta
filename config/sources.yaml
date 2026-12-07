@@ -8,6 +8,8 @@
 #                         (use em jornais que também publicam assuntos de fora)
 # cidade: cidade padrão quando a fonte é de uma prefeitura
 # ativo: false -> fonte desligada (sem apagar a configuração)
+# jornal: true -> veículo de imprensa: só resumo curto com link, NUNCA matéria própria
+#                 (as matérias completas são escritas só a partir de fontes oficiais; ver oeste/materia.py)
 
 fontes:
   # ---------- Jornais regionais (RSS) ----------
@@ -18,6 +20,7 @@ fontes:
     url: https://www.folhadealphaville.com.br/feed
     filtrar_regiao: true
     so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
+    jornal: true              # jornal nunca vira matéria própria (só resumo curto + link)
     ativo: true
 
   - id: jornal-barueri
@@ -26,6 +29,7 @@ fontes:
     url: https://www.jornaldebarueri.com.br/feed
     filtrar_regiao: true
     so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
+    jornal: true              # jornal nunca vira matéria própria (só resumo curto + link)
     ativo: true
 
   - id: visao-oeste
@@ -34,6 +38,7 @@ fontes:
     url: https://visaooeste.com.br/feed/   # robots.txt bloqueia só os feeds de categoria (/*/feed/)
     filtrar_regiao: true
     so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
+    jornal: true              # jornal nunca vira matéria própria (só resumo curto + link)
     ativo: true
 
   - id: destaque-regional
@@ -42,6 +47,7 @@ fontes:
     url: https://destaqueregional.com.br/feed/   # antigo Cajamar Notícias: Cajamar, Pirapora e Santana
     filtrar_regiao: true
     so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
+    jornal: true              # jornal nunca vira matéria própria (só resumo curto + link)
     ativo: true
 
   - id: giro-sa
@@ -50,6 +56,7 @@ fontes:
     url: https://girosa.com.br/feed/
     filtrar_regiao: true
     so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
+    jornal: true              # jornal nunca vira matéria própria (só resumo curto + link)
     ativo: true
 
   - id: jornal-digital-regiao-oeste
@@ -58,6 +65,7 @@ fontes:
     url: https://jornaldigitaldaregiaooeste.com.br/feed/   # tem muita notícia nacional; o filtro deixa só a região
     filtrar_regiao: true
     so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
+    jornal: true              # jornal nunca vira matéria própria (só resumo curto + link)
     ativo: true
 
   # ---------- Fontes estaduais (só cursos e vagas) ----------

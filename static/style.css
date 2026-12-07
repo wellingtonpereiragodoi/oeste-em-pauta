@@ -682,3 +682,18 @@ a.saiba-mais:focus-visible { outline: 2px solid var(--grafite); outline-offset: 
 .creditos-lista li { border-left: 0; padding-left: 0; margin: 0; }
 /* foto da prefeitura: mostrada inteira, sem recorte (os termos de uso não permitem alterar a foto) */
 .card-foto-fonte img { object-fit: contain; }
+
+/* matérias próprias (fontes oficiais): página /noticias/ e botão no resumo do dia */
+.linha-fina { font: 400 1.15rem/1.5 var(--sans); color: var(--suave); margin: -4px 0 14px; }
+.materia .card-foto { margin: 18px 0; border-radius: 10px; }
+.materia-fonte { margin-top: 22px; font-size: .9rem; }
+.materia-resumo { margin: 10px 0 18px; font-weight: 600; }
+.materia-resumo a { color: var(--acento-escuro); }
+a.leia-materia {
+  display: inline-flex; align-items: center; margin: 4px 6px 4px 0; padding: 3px 12px;
+  font: 700 .8rem/1.5 var(--sans); white-space: nowrap; text-decoration: none;
+  color: #fff; background: var(--acento-escuro); border-radius: 999px;
+}
+a.leia-materia:hover, a.leia-materia:focus-visible { background: var(--grafite); }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }

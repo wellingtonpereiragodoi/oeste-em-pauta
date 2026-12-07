@@ -22,13 +22,14 @@ from .classify import EDITORIAS
 from .util import PASTA_POSTS, RAIZ, config_fontes, config_site, fuso, ler_json, normalizar
 
 SAIDA = RAIZ / "_site"
+PASTA_MATERIAS = RAIZ / "conteudo" / "materias"  # matérias próprias (fontes oficiais), ver oeste/materia.py
 OG_PADRAO = "{url}/static/marca/og-padrao.jpg"
 CARTOES_MAX = 90  # cartão próprio de compartilhamento para os resumos mais recentes
 DIAS_SEMANA = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
-def ler_post(caminho: Path) -> dict:
+def ler_post(caminho: Path, materias_por_link: dict | None = None) -> dict:
     texto = caminho.read_text(encoding="utf-8")
     meta, corpo = {}, texto
     if texto.startswith("---"):
@@ -39,7 +40,7 @@ def ler_post(caminho: Path) -> dict:
         data = date.fromisoformat(data)
     data = data or date.fromisoformat(caminho.stem)
     html = markdown.markdown(corpo, extensions=["extra", "sane_lists"])
-    html = saiba_mais(html)
+    html = saiba_mais(html, materias_por_link)
     # links externos abrem em nova aba
     html = re.sub(r'<a href="(https?://[^"]+)"(?! target)', r'<a href="\1" target="_blank" rel="noopener"', html)
     editorias = [ed for ed in EDITORIAS.values() if f"<h2>{ed}</h2>" in html]
@@ -60,19 +61,53 @@ LINK_FONTE = re.compile(r'<a href="(https?://[^"]+)"[^>]*>(.*?)</a>')
 LINHA_FONTE = re.compile(r"<em>Fonte: (.*?)</em>", re.S)
 
 
-def saiba_mais(html: str) -> str:
+def saiba_mais(html: str, materias_por_link: dict | None = None) -> str:
     """Troca '*Fonte: [Nome](url)*' por 'Fonte: Nome · Saiba mais →' (o link vai no 'Saiba mais').
-    O nome da fonte continua visível como crédito; o post em Markdown não muda."""
+    O nome da fonte continua visível como crédito; o post em Markdown não muda.
+    Se a notícia tem matéria própria no site, entra antes o botão "Leia a matéria completa"."""
     def trocar(m: re.Match) -> str:
         fontes = LINK_FONTE.findall(m[1])
         if not fontes:
             return m[0]
+        materia = next((materias_por_link[u] for u, _ in fontes if materias_por_link and u in materias_por_link), None)
+        leia = (f'<a class="leia-materia" href="../noticias/{materia["slug"]}.html" data-evento="leia_materia" '
+                f'data-item="{materia["slug"]}">Leia a matéria completa →</a> ') if materia else ""
         itens = [f'<span class="fonte-nome">{nome}</span> <a class="saiba-mais" href="{url}" target="_blank" '
                  f'rel="noopener" aria-label="Saiba mais no site {nome} (abre em nova aba)">Saiba mais →</a>'
                  for url, nome in fontes]
         rotulo = "Fontes" if len(itens) > 1 else "Fonte"
-        return f'<em class="fonte">{rotulo}: {" · ".join(itens)}</em>'
+        return f'{leia}<em class="fonte">{rotulo}: {" · ".join(itens)}</em>'
     return LINHA_FONTE.sub(trocar, html)
+
+
+def ler_materias(pasta: Path | None = None) -> list[dict]:
+    """Matérias próprias em conteudo/materias/*.md (frontmatter + texto em Markdown)."""
+    pasta = pasta or PASTA_MATERIAS
+    saida = []
+    for arq in sorted(pasta.glob("*.md")) if pasta.exists() else []:
+        texto = arq.read_text(encoding="utf-8")
+        if not texto.startswith("---"):
+            continue
+        _, bruto, corpo = texto.split("---", 2)
+        meta = yaml.safe_load(bruto) or {}
+        data = meta.get("data")
+        data = date.fromisoformat(data) if isinstance(data, str) else data or date.fromisoformat(arq.stem[:10])
+        html = markdown.markdown(corpo, extensions=["extra", "sane_lists"])
+        saida.append({
+            "slug": arq.stem,
+            "titulo": meta.get("titulo") or arq.stem,
+            "linha_fina": meta.get("linha_fina", ""),
+            "descricao": meta.get("linha_fina", ""),
+            "data": data,
+            "data_curta": f"{data.day} {MESES[data.month - 1]} {data.year}",
+            "editoria": meta.get("editoria") or "Geral",
+            "editorias": [meta.get("editoria") or "Geral"],
+            "cidades": list(meta.get("cidades") or []),
+            "fontes": [{"nome": f.get("nome", ""), "url": f.get("link", "")} for f in meta.get("fontes") or []],
+            "resumo_do_dia": str(meta.get("resumo_do_dia") or data.isoformat()),
+            "html": html,
+        })
+    return saida
 
 
 def slug(texto: str) -> str:
@@ -85,7 +120,7 @@ ITEM = re.compile(
 LINK_MD = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
 
 
-def extrair_noticias(caminho: Path, post: dict) -> list[dict]:
+def extrair_noticias(caminho: Path, post: dict, materias_por_link: dict | None = None) -> list[dict]:
     """Lê as notícias de um post (uma por linha '- **Título** (Cidade) — texto *Fonte: ...*')."""
     noticias, editoria = [], "Geral"
     for linha in caminho.read_text(encoding="utf-8").splitlines():
@@ -105,6 +140,8 @@ def extrair_noticias(caminho: Path, post: dict) -> list[dict]:
             "data_curta": post["data_curta"],
             "post": post["slug"],
             "post_titulo": post["titulo"],
+            "materia": next((materias_por_link[u]["slug"] for _, u in LINK_MD.findall(m["fontes"])
+                             if materias_por_link and u in materias_por_link), None),
         })
     return noticias
 
@@ -228,10 +265,12 @@ def construir() -> int:
     )
     env.filters["utm"] = social.com_utm
     arquivos = sorted(PASTA_POSTS.glob("*.md")) if PASTA_POSTS.exists() else []
+    materias = ler_materias()
+    materias_por_link = {f["url"]: m for m in materias for f in m["fontes"] if f["url"]}
     posts, noticias = [], []
     for arq in arquivos:
-        p = ler_post(arq)
-        p["noticias"] = extrair_noticias(arq, p)
+        p = ler_post(arq, materias_por_link)
+        p["noticias"] = extrair_noticias(arq, p, materias_por_link)
         posts.append(p)
         noticias.extend(p["noticias"])
     posts.sort(key=lambda p: p["data"], reverse=True)
@@ -261,7 +300,7 @@ def construir() -> int:
 
     if SAIDA.exists():
         shutil.rmtree(SAIDA)
-    for pasta in ("posts", "editoria", "cidade"):
+    for pasta in ("posts", "editoria", "cidade", "noticias"):
         (SAIDA / pasta).mkdir(parents=True)
     shutil.copytree(RAIZ / "static", SAIDA / "static")
     if (SAIDA / "static" / "imagens" / "banco").exists():
@@ -317,6 +356,20 @@ def construir() -> int:
         gravar(f"posts/{p['slug']}.html", "post.html", "../", post=p, ld_artigo=ld,
                leia=leia_tambem(p, noticias), anterior=posts[i + 1] if i + 1 < len(posts) else None,
                proximo=posts[i - 1] if i > 0 else None)
+    # matérias próprias: uma página por notícia de fonte oficial (o leitor fica no site)
+    foto_por_materia = {n["materia"]: n.get("imagem") for n in noticias if n.get("materia")}
+    post_por_slug = {p["slug"]: p for p in posts}
+    for m in materias:
+        m["url"] = social.url_publica(site, f"noticias/{m['slug']}.html")
+        publicado = datetime.combine(m["data"], hora_pub, fuso(site))
+        m["data_iso"] = publicado.isoformat()
+        m["foto"] = foto_por_materia.get(m["slug"])
+        resumo = post_por_slug.get(m["resumo_do_dia"])
+        m["og_imagem"] = resumo["og_imagem"] if resumo else OG_PADRAO.format(url=site["url"].rstrip("/"))
+        ld = social.json_ld(social.artigo(site, m, m["url"], m["og_imagem"]))
+        gravar(f"noticias/{m['slug']}.html", "materia.html", "../", materia=m, resumo=resumo, ld_artigo=ld,
+               leia=[n for n in leia_tambem({"slug": m["resumo_do_dia"], "noticias": [
+                   {"cidades": m["cidades"], "editoria": m["editoria"], "titulo": m["titulo"]}]}, noticias, 4)])
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
     # Serviços úteis: emergência, trânsito/transporte e prefeituras (dados conferidos em config/servicos.yaml)

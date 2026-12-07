@@ -9,7 +9,9 @@ empregos, cursos gratuitos, eventos e geral. Responda sempre em português do Br
   respeita robots.txt, filtra notícias regionais, classifica e grava `data/noticias/AAAA-MM-DD.json`.
 - `oeste/draft.py` — Gemini (`GEMINI_API_KEY`) escreve o resumo do dia, newsletter, TikTok e Instagram.
   Gera `conteudo/posts/AAAA-MM-DD.md` + `rascunhos/AAAA-MM-DD/`.
-- `oeste/build.py` — gera o site estático em `_site/`.
+- `oeste/materia.py` — matérias completas (uma página por notícia) escritas pelo Gemini a partir das
+  páginas de fontes oficiais; chamado pelo `draft.py`. Gera `conteudo/materias/AAAA-MM-DD-*.md`.
+- `oeste/build.py` — gera o site estático em `_site/` (inclui `/noticias/` com as matérias).
 - `oeste/instagram.py` — gera as imagens do carrossel (`static/instagram/AAAA-MM-DD/`) e publica no
   Instagram pela API da Meta (`INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`). Só roda depois do Merge
   (`.github/workflows/instagram.yml`); `renovar-token-instagram.yml` renova o token (precisa de `GH_PAT`).
@@ -29,7 +31,15 @@ Atalho: `testar.bat` faz tudo e salva a saída em `resultado-teste.log`.
 ## Regras do projeto (não quebrar)
 - Nada é publicado sem aprovação humana: NÃO gerar/commitar arquivos em `conteudo/posts/`
   fora do fluxo de Pull Request. Se rodar `oeste.draft` localmente para testar, apague o post gerado.
-- Nunca republicar texto completo das fontes: guardar só título, trecho curto (≤400 caracteres) e link.
+- Nunca republicar texto completo das fontes: os dados coletados guardam só título, trecho curto
+  (≤400 caracteres) e link.
+- Matérias próprias (`oeste/materia.py`, desde 06/12/2026): SÓ de fontes oficiais (prefeituras, câmaras,
+  órgãos públicos). Jornais (`jornal: true` em `config/sources.yaml`) nunca viram matéria, só resumo curto
+  com link. O texto da página oficial é lido na hora e NÃO é guardado; o Gemini escreve com palavras
+  próprias e a matéria é descartada se tiver número que não está na fonte ou 12+ palavras seguidas
+  copiadas. Ficam em `conteudo/materias/AAAA-MM-DD-*.md`, entram no mesmo Pull Request do resumo e viram
+  `/noticias/<slug>.html` no site, sempre com "Com informações de <fonte>" e o link do original.
+- Jornais regionais só alimentam a editoria Eventos (`so_editorias: [eventos]`); o resto vem de fontes oficiais.
 - Respeitar robots.txt (regra mais específica vence, ver `oeste/robots.py`).
 - Links nos posts vêm dos dados coletados, nunca da IA.
 - O site NÃO publica notícias policiais: `collect.py` descarta o que `classify.py` marca como "policial".

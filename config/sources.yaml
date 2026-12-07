@@ -165,12 +165,16 @@ fontes:
 
   - id: pref-jandira
     nome: Prefeitura de Jandira
-    tipo: html
-    url: https://portal.jandira.sp.gov.br/Noticias
-    padrao_link: "/[Nn]oticia[s]?/[^/?#]+"
-    titulo_de: texto
+    # o portal monta a página por JavaScript; as notícias vêm desta API pública (descoberta em 06/12/2026;
+    # robots.txt do portal libera tudo e a API não tem robots.txt)
+    tipo: json
+    url: https://apisite.jandira.sp.gov.br/news
+    lista: data
+    campos: {titulo: titulo, data: data_publicacao, resumo: descricao, imagem: imagem}
+    link_modelo: "https://portal.jandira.sp.gov.br/noticias-separada/{id}"
+    data_so_dia: true
     cidade: Jandira
-    ativo: false   # a página carrega as notícias por JavaScript; precisa de outro método
+    ativo: true
 
   # ---------- Prefeituras: categorias de emprego e cursos (WordPress) ----------
   # o feed geral só traz os 20 itens mais recentes; a leitura por categoria garante as vagas e cursos
@@ -348,3 +352,29 @@ fontes:
     exigir_termos: [metropolitana de sao paulo]
     abrangencia: Grande SP
     ativo: true
+
+  # ---------- Rodovias e energia (sites montados por JavaScript; descoberto em 06/12/2026) ----------
+  - id: viaoeste
+    nome: ViaOeste (Castello Branco e Raposo Tavares)
+    # a lista de notícias é montada por JavaScript e a API tem "?" (bloqueada no robots.txt);
+    # o sitemap.xml é liberado. O título e o resumo vêm da própria página da notícia.
+    tipo: sitemap
+    url: https://rodovias.motiva.com.br/sitemap.xml
+    padrao_link: "^/viaoeste/noticias/\\d{4}/[a-z]+/[^/]+/?$"
+    mes_na_url: true
+    titulo_da_pagina: true
+    filtrar_regiao: true
+    ativo: true
+
+  - id: enel-sp
+    nome: Enel SP
+    tipo: json
+    url: https://www.enel.com.br/pt-saopaulo/midia/news/jcr:content.jsonsearch.html?type=news&dt=&sort=date_desc
+    base: https://www.enel.com.br
+    lista: results
+    campos: {titulo: content.title, link: content.url, data: content.date, resumo: content.description, imagem: content.image}
+    filtrar_regiao: true   # a maioria é dica de economia: só entra o que cita a região
+    ativo: true
+
+  # Sabesp: a lista de notícias não aparece nem com navegador completo (teste de 06/12/2026).
+  # Defesa Civil SP e Artesp: protegidos por captcha anti-robô; não contornamos.

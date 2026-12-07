@@ -760,3 +760,38 @@ def test_materia_vira_pagina_e_resumo_aponta_para_ela(pasta_temporaria):
     capa = (site / "index.html").read_text()
     assert "Matérias do" in capa and f'href="noticias/{slug}.html"' in capa
     assert "Procurando emprego? Barueri tem 53 vagas abertas" in capa and "Continuar lendo" in capa
+
+
+def test_ler_json_api_jandira_e_enel():
+    jandira = FONTES["pref-jandira"]
+    corpo = b"""{"statusCode":200,"data":[{"titulo":"Casa do Trabalhador de Jandira anuncia processos seletivos ",
+      "descricao":"<p><em>Sele&ccedil;&otilde;es na quarta para vagas com sal&aacute;rios de at&eacute; R$ 2.500</em></p>",
+      "data_publicacao":"2026-12-04T00:00:00.000Z","imagem":"https://apisite.jandira.sp.gov.br/uploads/a.png","id":"219"}]}"""
+    [i] = collect.ler_json_api(jandira, corpo, FUSO)
+    assert i["link"] == "https://portal.jandira.sp.gov.br/noticias-separada/219"
+    assert i["titulo"] == "Casa do Trabalhador de Jandira anuncia processos seletivos"
+    assert "Seleções na quarta" in i["resumo"] and i["publicado"].date().isoformat() == "2026-12-04"
+    enel = FONTES["enel-sp"]
+    corpo = b"""{"results":[{"type":"news","content":{"title":"Bandeira tarif\\u00e1ria de dezembro \\u00e9 verde",
+      "date":"dezembro 01, 2026 ","url":"/pt-saopaulo/midia/news/d202612-bandeira.html","description":"","image":"/x.jpg"}}]}"""
+    [i] = collect.ler_json_api(enel, corpo, FUSO)
+    assert i["link"] == "https://www.enel.com.br/pt-saopaulo/midia/news/d202612-bandeira.html"
+    assert i["publicado"].date().isoformat() == "2026-12-01" and i["titulo"].startswith("Bandeira tarifária")
+
+
+def test_sitemap_viaoeste_com_titulo_da_pagina(pasta_temporaria, monkeypatch):
+    fonte = dict(FONTES["viaoeste"])
+    sitemap = b"""<?xml version="1.0"?><urlset>
+      <url><loc>https://rodovias.motiva.com.br/viaoeste/noticias/2026/dezembro/viaoeste-interdita-acesso-a-alphaville/</loc><lastmod>2026-12-05T10:00:00Z</lastmod></url>
+      <url><loc>https://rodovias.motiva.com.br/viaoeste/noticias/2025/abril/pagina-antiga-editada/</loc><lastmod>2026-12-05T10:00:00Z</lastmod></url>
+      <url><loc>https://rodovias.motiva.com.br/viaoeste/servicos/</loc><lastmod>2026-12-05T10:00:00Z</lastmod></url>
+    </urlset>"""
+    artigo = """<html><head><meta property="og:title" content="ViaOeste interdita acesso a Alphaville na Castello Branco neste sábado"/>
+      <meta property="og:description" content="Bloqueio noturno no km 23 para obras."/></head></html>"""
+    monkeypatch.setattr(collect, "config_fontes", lambda: [fonte])
+    nav = NavegadorFalso({fonte["url"]: sitemap,
+                          "https://rodovias.motiva.com.br/viaoeste/noticias/2026/dezembro/viaoeste-interdita-acesso-a-alphaville/": artigo})
+    rel = collect.coletar(nav, datetime(2026, 12, 6, 15, 0, tzinfo=FUSO))
+    noticias = util.ler_json(pasta_temporaria / "data" / "2026-12-06.json", [])
+    assert [n["titulo"] for n in noticias] == ["ViaOeste interdita acesso a Alphaville na Castello Branco neste sábado"]
+    assert noticias[0]["resumo"] == "Bloqueio noturno no km 23 para obras." and rel["novas"] == 1

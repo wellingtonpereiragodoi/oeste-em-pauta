@@ -86,6 +86,110 @@ def ler_wordpress(fonte: dict, conteudo: bytes, fuso) -> list[dict]:
     return itens
 
 
+MESES_NOME = {"janeiro": 1, "fevereiro": 2, "marco": 3, "abril": 4, "maio": 5, "junho": 6, "julho": 7,
+              "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12}
+
+
+def _caminho(obj, caminho: str):
+    """Valor de um campo aninhado: "content.title" -> obj["content"]["title"]."""
+    for parte in caminho.split("."):
+        if not isinstance(obj, dict):
+            return None
+        obj = obj.get(parte)
+    return obj
+
+
+def _data_flexivel(valor, fuso, so_dia: bool = False) -> datetime | None:
+    """ISO ("2026-12-04T00:00:00.000Z") ou por extenso ("dezembro 01, 2026")."""
+    if not valor:
+        return None
+    texto = str(valor).strip()
+    if so_dia and re.match(r"\d{4}-\d{2}-\d{2}", texto):
+        # data sem hora real (meia-noite UTC = dia anterior no Brasil): vale o dia informado
+        return datetime.fromisoformat(texto[:10]).replace(hour=12, tzinfo=fuso)
+    try:
+        d = datetime.fromisoformat(texto.replace("Z", "+00:00"))
+        return d.astimezone(fuso) if d.tzinfo else d.replace(tzinfo=fuso)
+    except ValueError:
+        pass
+    m = re.search(r"([a-zç]+)\s+(\d{1,2}),?\s+(\d{4})", normalizar(texto))
+    if m and m[1] in MESES_NOME:
+        return datetime(int(m[3]), MESES_NOME[m[1]], int(m[2]), 12, tzinfo=fuso)
+    return None
+
+
+def ler_json_api(fonte: dict, conteudo: bytes, fuso) -> list[dict]:
+    """Lê uma API JSON de notícias (sites que montam a página por JavaScript).
+    Config: lista (caminho até a lista), campos {titulo, link|id, data, resumo, imagem},
+    link_modelo ("https://.../noticia/{id}") ou base (para links relativos), data_so_dia."""
+    import json
+
+    dados = json.loads(conteudo)
+    lista = _caminho(dados, fonte["lista"]) if fonte.get("lista") else dados
+    campos = fonte.get("campos", {})
+    itens = []
+    for bruto in lista or []:
+        titulo = limpar_html(str(_caminho(bruto, campos.get("titulo", "titulo")) or ""))
+        if fonte.get("link_modelo"):
+            link = fonte["link_modelo"].format(**{k: v for k, v in bruto.items() if isinstance(v, (str, int))})
+        else:
+            link = urljoin(fonte.get("base", fonte["url"]), str(_caminho(bruto, campos.get("link", "link")) or ""))
+        if not titulo or not link:
+            continue
+        resumo = limpar_html(html_unescape(str(_caminho(bruto, campos["resumo"]) or ""))) if campos.get("resumo") else ""
+        imagem = str(_caminho(bruto, campos["imagem"]) or "") if campos.get("imagem") else ""
+        itens.append({"titulo": titulo, "link": link, "resumo": resumo,
+                      "publicado": _data_flexivel(_caminho(bruto, campos.get("data", "data")), fuso, fonte.get("data_so_dia")),
+                      "imagem": urljoin(fonte.get("base", fonte["url"]), imagem) if imagem else ""})
+    return itens
+
+
+def html_unescape(texto: str) -> str:
+    import html
+    return html.unescape(texto)
+
+
+def ler_sitemap(fonte: dict, conteudo: bytes, fuso) -> list[dict]:
+    """Lê o sitemap.xml e fica com as URLs que batem com `padrao_link` (data = lastmod).
+    O título provisório vem do endereço; com `titulo_da_pagina: true` o coletor busca o título real."""
+    import warnings
+
+    from bs4 import XMLParsedAsHTMLWarning
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", XMLParsedAsHTMLWarning)
+        sopa = BeautifulSoup(conteudo, "html.parser")
+    padrao = re.compile(fonte["padrao_link"])
+    itens = []
+    for url in sopa.find_all("url"):
+        loc = url.find("loc")
+        if not loc or not padrao.search(urlsplit(loc.get_text(strip=True)).path):
+            continue
+        link = loc.get_text(strip=True)
+        mod = url.find("lastmod")
+        publicado = _data_flexivel(mod.get_text(strip=True), fuso) if mod else None
+        if fonte.get("mes_na_url") and publicado:
+            # ".../2026/outubro/slug/": página antiga editada agora (lastmod novo) não conta como notícia nova
+            m = re.search(r"/(\d{4})/([a-z]+)/", urlsplit(link).path)
+            if not m or m[2] not in MESES_NOME:
+                continue
+            if (publicado.year * 12 + publicado.month) - (int(m[1]) * 12 + MESES_NOME[m[2]]) > 1:
+                continue
+        itens.append({"titulo": _titulo_da_url(link), "link": link, "resumo": "", "publicado": publicado, "imagem": ""})
+    return itens
+
+
+def completar_da_pagina(item: dict, navegador) -> None:
+    """Título e resumo reais a partir das metatags da própria notícia (og:title, og:description)."""
+    sopa = BeautifulSoup(navegador.baixar(item["link"]).text, "html.parser")
+    for prop, campo in (("og:title", "titulo"), ("og:description", "resumo")):
+        tag = sopa.find("meta", property=prop) or sopa.find("meta", attrs={"name": prop})
+        if tag and tag.get("content", "").strip():
+            item[campo] = limpar_html(tag["content"])
+    if not item["titulo"] and sopa.title:
+        item["titulo"] = sopa.title.get_text(strip=True)
+
+
 def _titulo_do_link(a, estrategia: str) -> str:
     if estrategia == "img_alt":
         img = a.find("img", alt=True)
@@ -261,6 +365,10 @@ def coletar(navegador: Navegador | None = None, momento: datetime | None = None)
                 itens = ler_rss(fonte, resposta.content, fz)
             elif fonte["tipo"] == "wordpress":
                 itens = ler_wordpress(fonte, resposta.content, fz)
+            elif fonte["tipo"] == "json":
+                itens = ler_json_api(fonte, resposta.content, fz)
+            elif fonte["tipo"] == "sitemap":
+                itens = ler_sitemap(fonte, resposta.content, fz)
             else:
                 itens = ler_html(fonte, resposta.text, fz)
         except Bloqueado:
@@ -271,6 +379,18 @@ def coletar(navegador: Navegador | None = None, momento: datetime | None = None)
             relatorio["fontes"][fonte["id"]] = f"erro: {e}"
             log.warning("%s: erro %s", fonte["nome"], e)
             continue
+
+        if fonte.get("titulo_da_pagina"):
+            # só abre a página das notícias recentes e ainda não coletadas (poucas por rodada)
+            ids = {n["id"] for n in existentes}
+            recentes = [i for i in itens if i.get("publicado") and i["publicado"] >= momento - timedelta(days=IDADE_MAXIMA_DIAS)
+                        and id_da_noticia(i["link"]) not in ids]
+            for item in recentes[:10]:
+                try:
+                    completar_da_pagina(item, navegador)
+                except Exception as e:  # noqa: BLE001
+                    log.info("%s: título não lido em %s (%s)", fonte["nome"], item["link"], e)
+            itens = recentes
 
         novas = 0
         for item in itens:

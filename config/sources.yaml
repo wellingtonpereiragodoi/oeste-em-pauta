@@ -260,6 +260,10 @@ fontes:
     url: https://www.camarasantanadeparnaiba.sp.gov.br/
     padrao_link: "^/noticia/\\d+/[^/?#]+$"
     titulo_de: texto
+    # o texto do link começa com "03/12/2026 16:30"; notícias antigas da página vêm sem data e ficam de fora
+    remover_do_titulo: "^\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}\\s+"
+    data_no_texto: "(?P<dia>\\d{2})/(?P<mes>\\d{2})/(?P<ano>\\d{4})"
+    exigir_data: true
     cidade: Santana de Parnaíba
     ativo: true
 
@@ -270,7 +274,7 @@ fontes:
     padrao_link: "^/texto/\\d+$"
     titulo_de: texto
     cidade: Cajamar
-    ativo: true
+    ativo: false   # funciona, mas só publica indicações de vereadores, sem data (teste de 06/12/2026)
 
   # ---------- Emprego e cursos (Estado) ----------
   - id: sde-sp
@@ -317,7 +321,7 @@ fontes:
     padrao_link: "^/sec_defesa_civil/noticias/[A-Za-z0-9_+%-]+/?$"
     titulo_de: texto
     filtrar_regiao: true
-    ativo: true
+    ativo: false   # 0 lidas no teste de 06/12/2026 (lista carregada por JavaScript?); falta outro método
 
   - id: artesp
     nome: Artesp (rodovias)
@@ -326,7 +330,7 @@ fontes:
     padrao_link: "^/artesp/noticias/[A-Za-z0-9_+%-]+/?$"
     titulo_de: texto
     filtrar_regiao: true   # Castello Branco, Raposo Tavares, Rodoanel
-    ativo: true
+    ativo: false   # 0 lidas no teste de 06/12/2026 (lista carregada por JavaScript?); falta outro método
 
   - id: inmet-alertas
     nome: INMET (alertas de tempo)

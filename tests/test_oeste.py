@@ -619,3 +619,14 @@ def test_jornais_so_trazem_eventos():
     assert show and show["editoria"] == "eventos"
     # evento de fora da região continua barrado
     assert collect.enriquecer(item("Campinas recebe show gratuito de Natal"), jornal, site, momento) is None
+
+
+def test_html_com_data_numerica_e_exigir_data():
+    fonte = {"id": "camara", "nome": "Câmara", "url": "https://camara.exemplo/", "padrao_link": r"^/noticia/\d+/[^/?#]+$",
+             "remover_do_titulo": r"^\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}\s+",
+             "data_no_texto": r"(?P<dia>\d{2})/(?P<mes>\d{2})/(?P<ano>\d{4})", "exigir_data": True}
+    html = """<a href="/noticia/1101/sessao">03/12/2026 16:30 Câmara Municipal realiza 38ª Sessão Ordinária</a>
+              <a href="/noticia/900/antiga">Câmara Municipal realiza a 30ª Sessão Ordinária de 2026</a>"""
+    itens = collect.ler_html(fonte, html, FUSO)
+    assert [i["titulo"] for i in itens] == ["Câmara Municipal realiza 38ª Sessão Ordinária"]
+    assert itens[0]["publicado"].date().isoformat() == "2026-12-03"

@@ -1,0 +1,62 @@
+name: Descobrir fontes JS (temporário, apagar)
+on:
+  push:
+    branches: [fontes-js]
+    paths: [".github/workflows/descobrir-fontes.yml"]
+jobs:
+  descobrir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install playwright requests && python -m playwright install --with-deps chromium
+      - name: Abrir páginas e registrar as requisições de dados
+        run: |
+          python - <<'PY'
+          import json, re, requests
+          from playwright.sync_api import sync_playwright
+          PAGINAS = {
+            "viaoeste": "https://rodovias.motiva.com.br/viaoeste/noticias/",
+            "sabesp": "https://www.sabesp.com.br/a-sabesp/central-noticias/noticias",
+            "sabesp-site": "https://www.sabesp.com.br/",
+            "enel": "https://www.enel.com.br/pt-saopaulo/midia/noticias.html",
+            "defesa-civil": "https://www.defesacivil.sp.gov.br/sec_defesa_civil/noticias",
+            "artesp": "https://www.artesp.sp.gov.br/artesp/noticias",
+            "pref-jandira": "https://portal.jandira.sp.gov.br/Noticias",
+          }
+          UA = "OesteEmPautaBot/1.0 (+https://oesteempauta.com/sobre.html)"
+          for nome, url in PAGINAS.items():
+              origem = "/".join(url.split("/")[:3])
+              try:
+                  r = requests.get(origem + "/robots.txt", timeout=15, headers={"User-Agent": UA})
+                  print(f"\n======== {nome} robots.txt ({r.status_code}):\n" + r.text[:800])
+              except Exception as e:
+                  print(f"\n======== {nome} robots erro {e}")
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for nome, url in PAGINAS.items():
+                  pg = b.new_page(user_agent=UA + " Chrome/130")
+                  dados = []
+                  def resp(r, dados=dados):
+                      ct = r.headers.get("content-type", "")
+                      if r.request.resource_type in ("xhr", "fetch") or "json" in ct:
+                          try: corpo = r.text()[:300]
+                          except Exception: corpo = ""
+                          dados.append(f"  [{r.status}] {r.request.method} {r.url[:220]} | {ct[:40]} | {corpo[:300]!r}")
+                  pg.on("response", resp)
+                  print(f"\n\n################ {nome}: {url}")
+                  try:
+                      pg.goto(url, wait_until="networkidle", timeout=45000)
+                      pg.wait_for_timeout(3000)
+                  except Exception as e:
+                      print("  erro ao abrir:", e)
+                  print("--- requisições de dados:"); print("\n".join(dados[:40]))
+                  links = pg.eval_on_selector_all("a[href]", "as => as.map(a => [a.getAttribute('href'), (a.innerText||'').trim().slice(0,90)])")
+                  links = [l for l in links if len(l[1]) > 25]
+                  print(f"--- {len(links)} links com texto longo (amostra):")
+                  for h, t in links[:25]: print("  ", h[:150], "|", t.replace("\n", " "))
+                  pg.close()
+              b.close()
+          PY

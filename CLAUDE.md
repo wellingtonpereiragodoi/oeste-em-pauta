@@ -5,12 +5,16 @@ Carapicuíba, Itapevi, Jandira, Cotia, Cajamar, Pirapora do Bom Jesus). Editoria
 empregos, cursos gratuitos, eventos e geral. Responda sempre em português do Brasil.
 
 ## Como funciona
-- `oeste/collect.py` — coletor: lê as fontes de `config/sources.yaml` (RSS ou página HTML),
+- `oeste/collect.py` — coletor: lê as fontes de `config/sources.yaml` (RSS, API WordPress, página HTML,
+  API JSON — ex.: Prefeitura de Jandira e Enel — ou sitemap.xml — ex.: ViaOeste),
   respeita robots.txt, filtra notícias regionais, classifica e grava `data/noticias/AAAA-MM-DD.json`.
 - `oeste/draft.py` — Gemini (`GEMINI_API_KEY`) escreve o resumo do dia, newsletter, TikTok e Instagram.
   Gera `conteudo/posts/AAAA-MM-DD.md` + `rascunhos/AAAA-MM-DD/`.
 - `oeste/materia.py` — matérias completas (uma página por notícia) escritas pelo Gemini a partir das
   páginas de fontes oficiais; chamado pelo `draft.py`. Gera `conteudo/materias/AAAA-MM-DD-*.md`.
+- `oeste/ia.py` — divide a escrita entre Gemini (`GEMINI_API_KEY`) e Groq (`GROQ_API_KEY`, opcional):
+  resumo no Gemini (Groq de reserva); matérias alternando entre os dois. Configuração em `config/site.yaml` → `ia`.
+- `oeste/tempo.py` — previsão do tempo de amanhã (API Open-Meteo, números nunca da IA) no resumo e na newsletter.
 - `oeste/build.py` — gera o site estático em `_site/` (inclui `/noticias/` com as matérias).
 - `oeste/instagram.py` — gera as imagens do carrossel (`static/instagram/AAAA-MM-DD/`) e publica no
   Instagram pela API da Meta (`INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`). Só roda depois do Merge
@@ -44,7 +48,8 @@ Atalho: `testar.bat` faz tudo e salva a saída em `resultado-teste.log`.
 - Links nos posts vêm dos dados coletados, nunca da IA.
 - O site NÃO publica notícias policiais: `collect.py` descarta o que `classify.py` marca como "policial".
   Não recriar a editoria Segurança sem pedido do editor. Nunca nomes de vítimas ou menores.
-- Nunca colocar a chave do Gemini em arquivo; usar a variável de ambiente / secret do GitHub.
+- Nunca colocar chaves de IA (Gemini, Groq) em arquivo; usar a variável de ambiente / secret do GitHub.
+- Não contornar proteções anti-robô (captcha) de sites: fonte assim fica desligada.
 
 ## Próximo passo esperado
 Rodar a primeira coleta real e ajustar `config/sources.yaml` para fontes que vierem com erro ou

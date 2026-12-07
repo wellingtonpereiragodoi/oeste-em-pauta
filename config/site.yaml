@@ -87,3 +87,12 @@ ignorar_titulos:
 # Gemini
 gemini:
   modelo: gemini-3.5-flash
+
+# Divisão do trabalho entre IAs (oeste/ia.py) para não estourar o limite gratuito de uma só.
+# Provedor sem chave (secret no GitHub) é pulado. Ordem = preferência.
+ia:
+  resumo: [gemini, groq]       # resumo do dia: Gemini; se falhar, Groq
+  materias: [groq, gemini]     # matérias: alterna entre os dois; se um bater no limite, usa o outro
+  provedores:
+    groq:
+      modelo: openai/gpt-oss-120b   # gratuito na Groq (console.groq.com), chave no secret GROQ_API_KEY

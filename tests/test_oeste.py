@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from oeste import build, collect, draft, materia, util
+from oeste import build, collect, draft, materia, tempo, util
 from oeste.classify import classificar_editoria, detectar_cidades, e_regional
 from oeste.robots import Robots
 
@@ -157,6 +157,7 @@ def pasta_temporaria(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "SAIDA", tmp_path / "_site")
     monkeypatch.setattr(draft, "ARQ_OFERECIDAS", tmp_path / "oferecidas.json")
     monkeypatch.setattr(materia, "PASTA_MATERIAS", tmp_path / "materias")
+    monkeypatch.setattr(tempo, "buscar", lambda sessao=None: PREVISAO)
     monkeypatch.setattr(build, "PASTA_MATERIAS", tmp_path / "materias")
     # os testes de coleta usam os jornais como fonte completa (sem o limite "só eventos"),
     # para exercitar filtro de região, duplicatas entre fontes e descarte de policiais
@@ -231,6 +232,8 @@ def test_rascunho_e_site(pasta_temporaria, monkeypatch):
     assert "## Segurança" not in post and "Suspeito detido" not in post
     assert "https://jornal.exemplo/barueri-vagas" in post and "https://folha.exemplo/vagas" in post
     assert "inventado" not in post
+    assert "Tempo amanhã" in post and "temporais" in post  # previsão entra no resumo
+    assert "Tempo amanhã" in (pasta_temporaria / "rascunhos" / "2026-11-24" / "newsletter.md").read_text()
     revisao = (pasta_temporaria / "rascunhos" / "2026-11-24" / "revisao.md").read_text()
     assert "notícia inexistente" in revisao and "seção policial" in revisao
     assert "PM prende suspeito" not in revisao
@@ -685,6 +688,19 @@ def test_copia_ignora_listas_de_fatos():
     assert materia.numeros_inventados({"titulo": "x", "paragrafos": ["As três atletas venceram."]}, "O trio venceu.") == []
 
 
+PREVISAO = {"time": ["2026-11-24", "2026-11-25", "2026-11-26"], "weather_code": [3, 95, 0],
+            "temperature_2m_max": [27.4, 29.6, 31], "temperature_2m_min": [17.2, 18.4, 19],
+            "precipitation_probability_max": [10, 85, 0]}
+
+
+def test_frase_do_tempo():
+    momento = datetime(2026, 11, 24, 18, 40, tzinfo=FUSO)
+    f = tempo.frase(momento, PREVISAO)
+    assert "amanhã (quarta, 25/11)" in f and "temporais" in f and "mínima de 18°C e máxima de 30°C" in f
+    assert "85%" in f and "guarda-chuva" in f and "open-meteo.com" in f
+    assert tempo.frase(momento, None) == "" and tempo.frase(momento, {"time": []}) == ""
+
+
 def _noticia_oficial():
     return {"id": "abc123", "titulo": "Barueri disponibiliza 53 vagas de emprego a partir de terça",
             "link": "https://portal.barueri.sp.gov.br/Noticia/21-11-2026-barueri-disponibiliza-53-vagas",
@@ -744,3 +760,65 @@ def test_materia_vira_pagina_e_resumo_aponta_para_ela(pasta_temporaria):
     capa = (site / "index.html").read_text()
     assert "Matérias do" in capa and f'href="noticias/{slug}.html"' in capa
     assert "Procurando emprego? Barueri tem 53 vagas abertas" in capa and "Continuar lendo" in capa
+
+
+def test_ler_json_api_jandira_e_enel():
+    jandira = FONTES["pref-jandira"]
+    corpo = b"""{"statusCode":200,"data":[{"titulo":"Casa do Trabalhador de Jandira anuncia processos seletivos ",
+      "descricao":"<p><em>Sele&ccedil;&otilde;es na quarta para vagas com sal&aacute;rios de at&eacute; R$ 2.500</em></p>",
+      "data_publicacao":"2026-12-04T00:00:00.000Z","imagem":"https://apisite.jandira.sp.gov.br/uploads/a.png","id":"219"}]}"""
+    [i] = collect.ler_json_api(jandira, corpo, FUSO)
+    assert i["link"] == "https://portal.jandira.sp.gov.br/noticias-separada/219"
+    assert i["titulo"] == "Casa do Trabalhador de Jandira anuncia processos seletivos"
+    assert "Seleções na quarta" in i["resumo"] and i["publicado"].date().isoformat() == "2026-12-04"
+    enel = FONTES["enel-sp"]
+    corpo = b"""{"results":[{"type":"news","content":{"title":"Bandeira tarif\\u00e1ria de dezembro \\u00e9 verde",
+      "date":"dezembro 01, 2026 ","url":"/pt-saopaulo/midia/news/d202612-bandeira.html","description":"","image":"/x.jpg"}}]}"""
+    [i] = collect.ler_json_api(enel, corpo, FUSO)
+    assert i["link"] == "https://www.enel.com.br/pt-saopaulo/midia/news/d202612-bandeira.html"
+    assert i["publicado"].date().isoformat() == "2026-12-01" and i["titulo"].startswith("Bandeira tarifária")
+
+
+def test_sitemap_viaoeste_com_titulo_da_pagina(pasta_temporaria, monkeypatch):
+    fonte = dict(FONTES["viaoeste"])
+    sitemap = b"""<?xml version="1.0"?><urlset>
+      <url><loc>https://rodovias.motiva.com.br/viaoeste/noticias/2026/dezembro/viaoeste-interdita-acesso-a-alphaville/</loc><lastmod>2026-12-05T10:00:00Z</lastmod></url>
+      <url><loc>https://rodovias.motiva.com.br/viaoeste/noticias/2025/abril/pagina-antiga-editada/</loc><lastmod>2026-12-05T10:00:00Z</lastmod></url>
+      <url><loc>https://rodovias.motiva.com.br/viaoeste/servicos/</loc><lastmod>2026-12-05T10:00:00Z</lastmod></url>
+    </urlset>"""
+    artigo = """<html><head><meta property="og:title" content="ViaOeste interdita acesso a Alphaville na Castello Branco neste sábado"/>
+      <meta property="og:description" content="Bloqueio noturno no km 23 para obras."/></head></html>"""
+    monkeypatch.setattr(collect, "config_fontes", lambda: [fonte])
+    nav = NavegadorFalso({fonte["url"]: sitemap,
+                          "https://rodovias.motiva.com.br/viaoeste/noticias/2026/dezembro/viaoeste-interdita-acesso-a-alphaville/": artigo})
+    rel = collect.coletar(nav, datetime(2026, 12, 6, 15, 0, tzinfo=FUSO))
+    noticias = util.ler_json(pasta_temporaria / "data" / "2026-12-06.json", [])
+    assert [n["titulo"] for n in noticias] == ["ViaOeste interdita acesso a Alphaville na Castello Branco neste sábado"]
+    assert noticias[0]["resumo"] == "Bloqueio noturno no km 23 para obras." and rel["novas"] == 1
+
+
+def test_ia_divide_materias_e_usa_reserva(monkeypatch):
+    from oeste import ia
+    from oeste.gemini import ErroGemini
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setenv("GROQ_API_KEY", "y")
+    chamados = []
+
+    def falso(nome, prov, prompt):
+        chamados.append(nome)
+        if prompt == "limite" and nome == "groq":
+            raise ErroGemini("HTTP 429")
+        return {"ok": nome}
+
+    monkeypatch.setattr(ia, "_chamar", falso)
+    site = util.config_site()
+    # matérias alternam: 0 -> groq, 1 -> gemini, 2 -> groq
+    assert [ia.gerar("p", "materias", i, site)["_ia"] for i in range(3)] == ["groq", "gemini", "groq"]
+    # Groq no limite: a mesma matéria vai para o Gemini
+    chamados.clear()
+    assert ia.gerar("limite", "materias", 0, site)["_ia"] == "gemini" and chamados == ["groq", "gemini"]
+    # resumo do dia: Gemini primeiro
+    assert ia.gerar("p", "resumo", 0, site)["_ia"] == "gemini"
+    # sem a chave da Groq, tudo vai para o Gemini
+    monkeypatch.delenv("GROQ_API_KEY")
+    assert [ia.gerar("p", "materias", i, site)["_ia"] for i in range(2)] == ["gemini", "gemini"]

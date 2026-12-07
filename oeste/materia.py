@@ -224,7 +224,7 @@ def escrever(materia: dict, noticia: dict, editoria: str, dia: str, pasta: Path 
         "fontes:",
         *[f"  - nome: {_aspas(f['nome'])}\n    link: {_aspas(f['link'])}" for f in fontes],
         f"resumo_do_dia: {dia}",
-        "gerado_por: gemini",
+        f"gerado_por: {materia.get('_ia') or 'ia'}",
         "---",
         "",
     ]
@@ -242,9 +242,10 @@ def fontes_oficiais(fontes_cfg: list[dict]) -> set[str]:
     return {f["id"] for f in fontes_cfg if not f.get("jornal")}
 
 
-def _uma_materia(noticia: dict, editoria: str, site: dict, momento: datetime, navegador, gerar_json) -> tuple[dict | None, str]:
-    """Lê a página oficial e pede a matéria ao Gemini. Devolve (matéria ou None, motivo da recusa)."""
-    modelo = site.get("gemini", {}).get("modelo", "gemini-3.5-flash")
+def _uma_materia(noticia: dict, editoria: str, site: dict, momento: datetime, navegador, gerar_json,
+                 indice: int = 0) -> tuple[dict | None, str]:
+    """Lê a página oficial e pede a matéria à IA. Devolve (matéria ou None, motivo da recusa).
+    `gerar_json(prompt, indice)`: o índice faz o rodízio entre Gemini e Groq (ver oeste/ia.py)."""
     try:
         texto = extrair_texto(navegador.baixar(noticia["link"]).text)
     except Exception as e:  # noqa: BLE001 — página fora do ar ou bloqueada: fica só o resumo
@@ -259,9 +260,9 @@ def _uma_materia(noticia: dict, editoria: str, site: dict, momento: datetime, na
     motivo = ""
     for _ in range(2):
         try:
-            m = gerar_json(prompt, modelo)
+            m = gerar_json(prompt, indice)
         except Exception as e:  # noqa: BLE001
-            return None, f"erro do Gemini ({e})"
+            return None, f"erro da IA ({str(e)[:300]})"
         if isinstance(m, dict) and m.get("pular"):
             return None, ""  # propaganda, policial ou sem fato novo: não precisa avisar
         if not valida(m):
@@ -289,8 +290,9 @@ def gerar_materias(escolhidas: list[tuple[dict, str]], site: dict, momento: date
     oficiais = fontes_oficiais(fontes_cfg)
     candidatas = [(n, ed) for n, ed in escolhidas if n.get("fonte_id") in oficiais][:MAX_MATERIAS]
     with ThreadPoolExecutor(max_workers=PARALELO) as grupo:
-        resultados = list(grupo.map(lambda par: _uma_materia(par[0], par[1], site, momento, navegador, gerar_json),
-                                    candidatas))
+        resultados = list(grupo.map(
+            lambda i: _uma_materia(candidatas[i][0], candidatas[i][1], site, momento, navegador, gerar_json, i),
+            range(len(candidatas))))
     dia = momento.date().isoformat()
     feitas, alertas = [], []
     for (noticia, editoria), (materia, motivo) in zip(candidatas, resultados):  # na ordem do resumo

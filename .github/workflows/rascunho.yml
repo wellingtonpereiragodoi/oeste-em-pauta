@@ -30,9 +30,10 @@ jobs:
       - name: Coleta de última hora
         run: python -m oeste.collect
 
-      - name: Gerar rascunhos com o Gemini
+      - name: Gerar rascunhos com IA (Gemini + Groq, divididos para não estourar o limite)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}   # opcional: sem ele, tudo vai para o Gemini
         run: python -m oeste.draft
 
       - name: Salvar registro de notícias já usadas

@@ -795,3 +795,30 @@ def test_sitemap_viaoeste_com_titulo_da_pagina(pasta_temporaria, monkeypatch):
     noticias = util.ler_json(pasta_temporaria / "data" / "2026-12-06.json", [])
     assert [n["titulo"] for n in noticias] == ["ViaOeste interdita acesso a Alphaville na Castello Branco neste sábado"]
     assert noticias[0]["resumo"] == "Bloqueio noturno no km 23 para obras." and rel["novas"] == 1
+
+
+def test_ia_divide_materias_e_usa_reserva(monkeypatch):
+    from oeste import ia
+    from oeste.gemini import ErroGemini
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setenv("GROQ_API_KEY", "y")
+    chamados = []
+
+    def falso(nome, prov, prompt):
+        chamados.append(nome)
+        if prompt == "limite" and nome == "groq":
+            raise ErroGemini("HTTP 429")
+        return {"ok": nome}
+
+    monkeypatch.setattr(ia, "_chamar", falso)
+    site = util.config_site()
+    # matérias alternam: 0 -> groq, 1 -> gemini, 2 -> groq
+    assert [ia.gerar("p", "materias", i, site)["_ia"] for i in range(3)] == ["groq", "gemini", "groq"]
+    # Groq no limite: a mesma matéria vai para o Gemini
+    chamados.clear()
+    assert ia.gerar("limite", "materias", 0, site)["_ia"] == "gemini" and chamados == ["groq", "gemini"]
+    # resumo do dia: Gemini primeiro
+    assert ia.gerar("p", "resumo", 0, site)["_ia"] == "gemini"
+    # sem a chave da Groq, tudo vai para o Gemini
+    monkeypatch.delenv("GROQ_API_KEY")
+    assert [ia.gerar("p", "materias", i, site)["_ia"] for i in range(2)] == ["gemini", "gemini"]

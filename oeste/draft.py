@@ -17,7 +17,9 @@ from datetime import datetime, timedelta
 from . import materia as materias
 from . import tempo
 from .classify import EDITORIAS, POLICIAL
-from .gemini import ErroGemini, gerar_json
+from .gemini import ErroGemini
+from .ia import gerar as gerar_ia
+from .ia import gerar_json
 from .util import (
     PASTA_DADOS, PASTA_POSTS, PASTA_RASCUNHOS, agora, config_fontes, config_site, encurtar, gravar_json, ler_json,
 )
@@ -308,7 +310,8 @@ def gerar(momento: datetime | None = None, usar_ia: bool = True, usar_materias: 
         # matérias próprias só para fontes oficiais, a partir do texto da página (não guardado)
         from .fetch import Navegador
         feitas, alertas_materias = materias.gerar_materias(
-            escolhidas_pela_ia(resp, noticias), site, momento, navegador or Navegador(), gerar_json, config_fontes())
+            escolhidas_pela_ia(resp, noticias), site, momento, navegador or Navegador(),
+            lambda prompt, indice: gerar_ia(prompt, "materias", indice, site), config_fontes())
     # previsão do tempo de amanhã (números da API Open-Meteo, nunca da IA)
     tempo_md = tempo.frase(momento, tempo.buscar())
     resultado = escrever_arquivos(resp, noticias, site, momento, com_ia, feitas, alertas_materias, tempo_md)

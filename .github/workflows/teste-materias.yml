@@ -1,0 +1,47 @@
+name: Teste temporário de matérias (apagar)
+on:
+  push:
+    branches: [fontes-oficiais]
+    paths: [".github/workflows/teste-materias.yml"]
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Gerar matérias de teste (nada é gravado no repositório)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, tempfile
+          from pathlib import Path
+          from datetime import datetime
+          from oeste import materia, util
+          from oeste.fetch import Navegador
+          from oeste.gemini import gerar_json
+          site = util.config_site(); fz = util.fuso(site)
+          momento = datetime.now(fz)
+          oficiais = materia.fontes_oficiais(util.config_fontes())
+          itens = []
+          for f in sorted(Path("data/noticias").glob("*.json"))[-2:]:
+              itens += [n for n in json.load(open(f)) if n["fonte_id"] in oficiais]
+          itens = itens[:6]
+          nav = Navegador()
+          for n in itens:
+              try:
+                  t = materia.extrair_texto(nav.baixar(n["link"]).text)
+              except Exception as e:
+                  t = f"ERRO {e}"
+              print(f"\n##### {n['fonte']} | {n['titulo']}\n  texto extraído: {len(t)} caracteres | início: {t[:200]!r}")
+          pasta = Path(tempfile.mkdtemp())
+          feitas, alertas = materia.gerar_materias([(n, n["editoria"]) for n in itens], site, momento, nav, gerar_json,
+                                                   util.config_fontes(), pasta)
+          print("\n\n=========== ALERTAS:", alertas)
+          for f in feitas:
+              print("\n=========== MATÉRIA", f["slug"]); print((pasta / (f["slug"] + ".md")).read_text())
+          PY

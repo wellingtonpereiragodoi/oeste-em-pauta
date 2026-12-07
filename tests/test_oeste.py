@@ -674,6 +674,17 @@ def test_checagens_de_numeros_e_copia():
         "os interessados devem comparecer a unidade na avenida principal a partir de terca feira"]
 
 
+def test_copia_ignora_listas_de_fatos():
+    fonte = ("Os passeios acontecem nos dias 11, 12, 13, 18, 19, 20, 26 e 27 de dezembro. As turmas serão em "
+             "Poá, Ribeirão Pires, Rio Grande da Serra, Salesópolis, Santo André e Suzano, na capital.")
+    m = {"titulo": "Passeios", "paragrafos": [
+        "O trem roda nos dias 11, 12, 13, 18, 19, 20, 26 e 27 de dezembro.",
+        "Há turmas em Poá, Ribeirão Pires, Rio Grande da Serra, Salesópolis, Santo André e Suzano, na capital."]}
+    assert materia.trechos_copiados(m, fonte) == []
+    # "trio" virou "três atletas": contagem por extenso não é número inventado
+    assert materia.numeros_inventados({"titulo": "x", "paragrafos": ["As três atletas venceram."]}, "O trio venceu.") == []
+
+
 def _noticia_oficial():
     return {"id": "abc123", "titulo": "Barueri disponibiliza 53 vagas de emprego a partir de terça",
             "link": "https://portal.barueri.sp.gov.br/Noticia/21-11-2026-barueri-disponibiliza-53-vagas",

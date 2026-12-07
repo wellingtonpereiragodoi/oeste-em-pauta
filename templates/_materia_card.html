@@ -1,16 +1,15 @@
 {# Prévia de uma matéria própria na capa: foto, editoria/cidade, título e a chamada curta.
-   O card inteiro é um link para a página completa (/noticias/<slug>.html). Uso: card(m, posição). #}
+   O card inteiro é clicável: o link do título se estende sobre o card (sem link dentro de link,
+   porque a legenda da foto tem os links de crédito do autor). Uso: card(m, posição). #}
 {% from "_imagem.html" import foto %}
 {% macro card(m, posicao) %}
 <article class="materia-card ed-{{ slug(m.editoria) }}{% if posicao == 1 %} materia-card-principal{% endif %}">
-  <a class="materia-card-link" href="noticias/{{ m.slug }}.html" data-evento="materia_capa" data-item="{{ m.slug }}" data-posicao="{{ posicao }}">
-    {% if m.foto %}{{ foto(m.foto, "", posicao == 1) }}{% endif %}
-    <span class="materia-card-corpo">
-      <span class="card-meta"><span class="card-ed">{{ m.editoria }}</span>{% if m.cidades %} {{ m.cidades | join(", ") }}{% endif %} · {{ m.data_curta }}</span>
-      <strong class="materia-card-titulo">{{ m.titulo }}</strong>
-      <span class="materia-card-chamada">{{ m.chamada }}</span>
-      <span class="materia-card-mais">Continuar lendo <b aria-hidden="true">→</b></span>
-    </span>
-  </a>
+  {% if m.foto %}{{ foto(m.foto, "", posicao == 1) }}{% endif %}
+  <div class="materia-card-corpo">
+    <p class="card-meta"><span class="card-ed">{{ m.editoria }}</span>{% if m.cidades %} {{ m.cidades | join(", ") }}{% endif %} · {{ m.data_curta }}</p>
+    <h3 class="materia-card-titulo"><a href="noticias/{{ m.slug }}.html" data-evento="materia_capa" data-item="{{ m.slug }}" data-posicao="{{ posicao }}">{{ m.titulo }}</a></h3>
+    <p class="materia-card-chamada">{{ m.chamada }}</p>
+    <p class="materia-card-mais" aria-hidden="true">Continuar lendo <b>→</b></p>
+  </div>
 </article>
 {% endmacro %}

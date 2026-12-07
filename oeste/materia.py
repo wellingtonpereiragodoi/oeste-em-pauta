@@ -25,7 +25,7 @@ log = logging.getLogger("materia")
 
 PASTA_MATERIAS = RAIZ / "conteudo" / "materias"
 MAX_MATERIAS = 8           # por dia (custo, tempo do workflow e tempo de revisão)
-PARALELO = 4               # matérias geradas ao mesmo tempo (cada uma leva 1-2 min no Gemini)
+PARALELO = 2               # matérias geradas ao mesmo tempo (cada uma leva 1-2 min no Gemini)
 TEXTO_MINIMO = 350         # página com menos texto que isso: fica só o resumo curto
 TEXTO_MAXIMO = 7000        # o que vai para o Gemini (o resto da página é ignorado)
 PALAVRAS_COPIA = 12        # 12 palavras seguidas iguais às da fonte = trecho copiado (listas de cargos, nomes de programas e endereços costumam repetir 6-10)
@@ -121,8 +121,10 @@ def _texto_da_materia(m: dict) -> str:
                     + list(m.get("servico", []) or []))
 
 
-def _numeros(texto: str) -> set[str]:
-    """Números do texto, sem separadores (1.500 = 1500; 14 mil = 14000)."""
+def _numeros(texto: str, por_extenso: bool = True) -> set[str]:
+    """Números do texto, sem separadores (1.500 = 1500; 14 mil = 14000).
+    `por_extenso`: inclui palavras como "três" (na fonte sim; na matéria não, porque contagens
+    como "trio" -> "três atletas" são reformulações, não números inventados)."""
     alvo = normalizar(texto)
     achados = set()
     for m in re.finditer(r"\d[\d.,]*(?:\s*mil\b)?", alvo):
@@ -135,20 +137,34 @@ def _numeros(texto: str) -> set[str]:
         achados.add(n)
         if mil:
             achados.add(str(int(n) * 1000))
-    for palavra, digito in NUMEROS_POR_EXTENSO.items():
-        if re.search(rf"\b{palavra}\b", alvo):
-            achados.add(digito)
+    if por_extenso:
+        for palavra, digito in NUMEROS_POR_EXTENSO.items():
+            if re.search(rf"\b{palavra}\b", alvo):
+                achados.add(digito)
     return achados
 
 
 def numeros_inventados(materia: dict, fonte: str, extras: str = "") -> list[str]:
     """Números da matéria que não aparecem na fonte (nem no título/data da notícia)."""
     permitidos = _numeros(fonte + " " + extras)
-    return sorted(n for n in _numeros(_texto_da_materia(materia)) if n not in permitidos)
+    return sorted(n for n in _numeros(_texto_da_materia(materia), por_extenso=False) if n not in permitidos)
+
+
+LIGACOES = {"a", "o", "as", "os", "e", "de", "da", "do", "das", "dos", "em", "na", "no", "nas", "nos", "ao", "aos",
+            "com", "para", "por", "pela", "pelo", "um", "uma", "dias", "dia", "mes", "ano", "h", "às"}
+
+
+def _so_fatos(trecho: str, nomes: set[str]) -> bool:
+    """Trecho feito só de nomes próprios, números e datas (lista de cidades, de dias, de cargos com nome):
+    é fato, não redação copiada."""
+    meses = {"janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro",
+             "outubro", "novembro", "dezembro"}
+    comuns = [w for w in trecho.split() if not w.isdigit() and w not in LIGACOES and w not in meses and w not in nomes]
+    return len(comuns) < 5
 
 
 def trechos_copiados(materia: dict, fonte: str, tamanho: int = PALAVRAS_COPIA) -> list[str]:
-    """Sequências de `tamanho` palavras iguais às da fonte."""
+    """Sequências de `tamanho` palavras iguais às da fonte (ignora listas de nomes, números e datas)."""
     def palavras(t: str) -> list[str]:
         return re.findall(r"\w+", normalizar(t))
 
@@ -162,7 +178,10 @@ def trechos_copiados(materia: dict, fonte: str, tamanho: int = PALAVRAS_COPIA) -
                 trechos[-1][1] = i + tamanho
             else:
                 trechos.append([i, i + tamanho])
-    return [" ".join(pm[a:b]) for a, b in trechos]
+    bruto = _texto_da_materia(materia)
+    # palavras com maiúscula fora do início de frase = nomes próprios (cidades, pessoas, programas)
+    nomes = {normalizar(w) for w in re.findall(r"(?<![.!?:]\s)(?<!^)\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú]+", bruto)}
+    return [t for t in (" ".join(pm[a:b]) for a, b in trechos) if not _so_fatos(t, nomes)]
 
 
 def valida(m: dict) -> bool:

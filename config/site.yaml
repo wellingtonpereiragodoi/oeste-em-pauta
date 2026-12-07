@@ -69,13 +69,14 @@ cidades:
   Pirapora do Bom Jesus: [pirapora do bom jesus, pirapora]
 
 # Termos que indicam a região como um todo (valem para o filtro regional)
-termos_regiao: [regiao oeste, cioeste, castello branco, rodoanel oeste, linha 8-diamante]
+termos_regiao: [regiao oeste, cioeste, castello branco, raposo tavares, rodoanel oeste, linha 8-diamante, linha 9-esmeralda, linha 22, alphaville]
 
 # Títulos que nunca entram (expressões regulares, sem acento e em minúsculas)
 ignorar_titulos:
   - "^edital"
   - "edital de convocacao"
   - "assembleia geral"
+  - "venha acompanhar"   # convites de sessão da Câmara de Pirapora
   - "^publicidade legal"
   # boletins automáticos de tempo e horóscopo (Visão Oeste publica dezenas por dia)
   - "horoscopo"

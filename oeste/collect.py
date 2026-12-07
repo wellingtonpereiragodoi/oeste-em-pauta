@@ -187,7 +187,8 @@ def enriquecer(item: dict, fonte: dict, site: dict, momento: datetime) -> dict |
     if any(re.search(normalizar(p), titulo_norm) for p in site.get("ignorar_titulos", [])):
         return None
     cidades_cfg = site.get("cidades", {})
-    if fonte.get("filtrar_regiao") and not fonte.get("so_editorias") and not e_regional(texto, cidades_cfg, site.get("termos_regiao", [])):
+    # fontes estaduais (com "abrangencia") podem passar sem citar cidade; o resto precisa ser da região
+    if fonte.get("filtrar_regiao") and not fonte.get("abrangencia") and not e_regional(texto, cidades_cfg, site.get("termos_regiao", [])):
         return None
     cidades = detectar_cidades(texto, cidades_cfg)
     if fonte.get("cidade") and fonte["cidade"] not in cidades:

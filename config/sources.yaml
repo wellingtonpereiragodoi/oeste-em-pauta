@@ -11,11 +11,13 @@
 
 fontes:
   # ---------- Jornais regionais (RSS) ----------
+  # Desde 06/12/2026 o site prioriza fontes oficiais: dos jornais só entram notícias de Eventos.
   - id: folha-alphaville
     nome: Folha de Alphaville
     tipo: rss
     url: https://www.folhadealphaville.com.br/feed
     filtrar_regiao: true
+    so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
     ativo: true
 
   - id: jornal-barueri
@@ -23,6 +25,7 @@ fontes:
     tipo: rss
     url: https://www.jornaldebarueri.com.br/feed
     filtrar_regiao: true
+    so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
     ativo: true
 
   - id: visao-oeste
@@ -30,6 +33,7 @@ fontes:
     tipo: rss
     url: https://visaooeste.com.br/feed/   # robots.txt bloqueia só os feeds de categoria (/*/feed/)
     filtrar_regiao: true
+    so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
     ativo: true
 
   - id: destaque-regional
@@ -37,6 +41,7 @@ fontes:
     tipo: rss
     url: https://destaqueregional.com.br/feed/   # antigo Cajamar Notícias: Cajamar, Pirapora e Santana
     filtrar_regiao: true
+    so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
     ativo: true
 
   - id: giro-sa
@@ -44,6 +49,7 @@ fontes:
     tipo: rss
     url: https://girosa.com.br/feed/
     filtrar_regiao: true
+    so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
     ativo: true
 
   - id: jornal-digital-regiao-oeste
@@ -51,6 +57,7 @@ fontes:
     tipo: rss
     url: https://jornaldigitaldaregiaooeste.com.br/feed/   # tem muita notícia nacional; o filtro deixa só a região
     filtrar_regiao: true
+    so_editorias: [eventos]   # só eventos (o resto vem das fontes oficiais)
     ativo: true
 
   # ---------- Fontes estaduais (só cursos e vagas) ----------
@@ -156,3 +163,176 @@ fontes:
     titulo_de: texto
     cidade: Jandira
     ativo: false   # a página carrega as notícias por JavaScript; precisa de outro método
+
+  # ---------- Prefeituras: categorias de emprego e cursos (WordPress) ----------
+  # o feed geral só traz os 20 itens mais recentes; a leitura por categoria garante as vagas e cursos
+  - id: pref-osasco-emprego
+    nome: Prefeitura de Osasco
+    tipo: wordpress
+    url: https://osasco.sp.gov.br/wp-json/wp/v2/posts?categories=75&per_page=20&_fields=title,link,date,excerpt
+    so_editorias: [cursos, empregos]
+    cidade: Osasco
+    ativo: true
+
+  - id: pref-cotia-trabalho
+    nome: Prefeitura de Cotia
+    tipo: wordpress
+    url: https://cotia.sp.gov.br/wp-json/wp/v2/posts?categories=48&per_page=20&_fields=title,link,date,excerpt
+    so_editorias: [cursos, empregos]
+    cidade: Cotia
+    ativo: true
+
+  - id: pref-itapevi-trabalho
+    nome: Prefeitura de Itapevi
+    tipo: wordpress
+    url: https://noticias.itapevi.sp.gov.br/wp-json/wp/v2/posts?categories=41,20,32&per_page=20&_fields=title,link,date,excerpt
+    so_editorias: [cursos, empregos]
+    cidade: Itapevi
+    ativo: true
+
+  - id: pref-cajamar-emprego
+    nome: Prefeitura de Cajamar
+    tipo: wordpress
+    url: https://cajamar.sp.gov.br/noticias/wp-json/wp/v2/posts?categories=42,9&per_page=20&_fields=title,link,date,excerpt
+    so_editorias: [cursos, empregos]
+    cidade: Cajamar
+    ativo: true
+
+  # ---------- Prefeituras: cultura, obras, trânsito e Defesa Civil (WordPress) ----------
+  - id: pref-osasco-cidade
+    nome: Prefeitura de Osasco
+    tipo: wordpress
+    # 163 Cultura, 67 Serviços e Obras, 421 CMTO (trânsito), 958 Defesa Civil
+    url: https://osasco.sp.gov.br/wp-json/wp/v2/posts?categories=163,67,421,958&per_page=20&_fields=title,link,date,excerpt
+    cidade: Osasco
+    ativo: true
+
+  - id: pref-cotia-cidade
+    nome: Prefeitura de Cotia
+    tipo: wordpress
+    # 487 Cultura e Lazer, 44 Obras, 49 Transportes e Mobilidade, 36 Defesa Civil
+    url: https://cotia.sp.gov.br/wp-json/wp/v2/posts?categories=487,44,49,36&per_page=20&_fields=title,link,date,excerpt
+    cidade: Cotia
+    ativo: true
+
+  - id: pref-itapevi-cidade
+    nome: Prefeitura de Itapevi
+    tipo: wordpress
+    # 17 e 40 Cultura, 27 Obras, 44 Trânsito
+    url: https://noticias.itapevi.sp.gov.br/wp-json/wp/v2/posts?categories=17,40,27,44&per_page=20&_fields=title,link,date,excerpt
+    cidade: Itapevi
+    ativo: true
+
+  - id: pref-cajamar-cidade
+    nome: Prefeitura de Cajamar
+    tipo: wordpress
+    # 12 Cultura, 26 Eventos, 15 Infraestrutura, 19 Mobilidade, 83 Trânsito, 20 Defesa Civil
+    url: https://cajamar.sp.gov.br/noticias/wp-json/wp/v2/posts?categories=12,26,15,19,83,20&per_page=20&_fields=title,link,date,excerpt
+    cidade: Cajamar
+    ativo: true
+
+  # ---------- Câmaras municipais ----------
+  # Osasco, Barueri, Carapicuíba e Itapevi não abriram na pesquisa (06/12/2026); testar depois
+  - id: camara-cotia
+    nome: Câmara de Cotia
+    tipo: rss
+    url: https://www.cotia.sp.leg.br/noticias-1/RSS
+    cidade: Cotia
+    ativo: true
+
+  - id: camara-jandira
+    nome: Câmara de Jandira
+    tipo: rss
+    url: https://camarajandira.sp.gov.br/noticias/feed/   # o /feed/ geral só traz o jornal mensal
+    cidade: Jandira
+    ativo: true
+
+  - id: camara-pirapora
+    nome: Câmara de Pirapora do Bom Jesus
+    tipo: rss
+    url: https://www.piraporadobomjesus.sp.leg.br/institucional/noticias/agregador/RSS
+    cidade: Pirapora do Bom Jesus
+    ativo: true
+
+  - id: camara-santana-de-parnaiba
+    nome: Câmara de Santana de Parnaíba
+    tipo: html
+    url: https://www.camarasantanadeparnaiba.sp.gov.br/
+    padrao_link: "^/noticia/\\d+/[^/?#]+$"
+    titulo_de: texto
+    cidade: Santana de Parnaíba
+    ativo: true
+
+  - id: camara-cajamar
+    nome: Câmara de Cajamar
+    tipo: html
+    url: https://www.cmdc.sp.gov.br/
+    padrao_link: "^/texto/\\d+$"
+    titulo_de: texto
+    cidade: Cajamar
+    ativo: true
+
+  # ---------- Emprego e cursos (Estado) ----------
+  - id: sde-sp
+    nome: Secretaria de Desenvolvimento Econômico SP
+    tipo: html
+    url: https://www.desenvolvimentoeconomico.sp.gov.br/DesenvolvimentoEconomico/noticias
+    padrao_link: "^/DesenvolvimentoEconomico/noticias/[a-z0-9+]+/?$"
+    titulo_de: texto
+    so_editorias: [cursos, empregos]
+    exigir_termos: [inscri, vagas, gratuito, gratuitos, emprego, qualifica]
+    abrangencia: Estado de SP
+    ativo: true
+
+  - id: senai-sp
+    nome: SENAI-SP
+    tipo: html
+    url: https://www.sp.senai.br/noticias
+    padrao_link: "^/noticia/[a-z0-9-]+/?$"
+    titulo_de: texto
+    so_editorias: [cursos]
+    exigir_termos: [inscri, vagas, gratuito, gratuitos, gratuitas, matricula]
+    abrangencia: Estado de SP
+    ativo: true   # o coletor confere o robots.txt antes de ler
+
+  # ---------- Serviços, trânsito e clima ----------
+  - id: agencia-sp-regiao
+    nome: Agência SP (Governo do Estado)
+    tipo: rss
+    url: https://www.agenciasp.sp.gov.br/feed/
+    filtrar_regiao: true   # notícias do estado todo: só entra o que cita a região
+    ativo: true
+
+  - id: metro-sp
+    nome: Metrô SP
+    tipo: rss
+    url: https://www.metro.sp.gov.br/feed/
+    filtrar_regiao: true   # ex.: Linha 22-Marrom (Osasco/Cotia)
+    ativo: true
+
+  - id: defesa-civil-sp
+    nome: Defesa Civil SP
+    tipo: html
+    url: https://www.defesacivil.sp.gov.br/sec_defesa_civil/noticias
+    padrao_link: "^/sec_defesa_civil/noticias/[A-Za-z0-9_+%-]+/?$"
+    titulo_de: texto
+    filtrar_regiao: true
+    ativo: true
+
+  - id: artesp
+    nome: Artesp (rodovias)
+    tipo: html
+    url: https://www.artesp.sp.gov.br/artesp/noticias
+    padrao_link: "^/artesp/noticias/[A-Za-z0-9_+%-]+/?$"
+    titulo_de: texto
+    filtrar_regiao: true   # Castello Branco, Raposo Tavares, Rodoanel
+    ativo: true
+
+  - id: inmet-alertas
+    nome: INMET (alertas de tempo)
+    tipo: rss
+    url: https://apiprevmet3.inmet.gov.br/avisos/rss
+    # o INMET lista áreas, não cidades: só entram os avisos que incluem a Grande SP
+    exigir_termos: [metropolitana de sao paulo]
+    abrangencia: Grande SP
+    ativo: true

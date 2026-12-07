@@ -156,6 +156,11 @@ def pasta_temporaria(tmp_path, monkeypatch):
             monkeypatch.setattr(modulo, "PASTA_RASCUNHOS", tmp_path / "rascunhos")
     monkeypatch.setattr(build, "SAIDA", tmp_path / "_site")
     monkeypatch.setattr(draft, "ARQ_OFERECIDAS", tmp_path / "oferecidas.json")
+    # os testes de coleta usam os jornais como fonte completa (sem o limite "só eventos"),
+    # para exercitar filtro de região, duplicatas entre fontes e descarte de policiais
+    fontes = [{k: v for k, v in f.items() if not (k == "so_editorias" and f.get("filtrar_regiao") and not f.get("abrangencia"))}
+              for f in util.config_fontes()]
+    monkeypatch.setattr(collect, "config_fontes", lambda: fontes)
     return tmp_path
 
 
@@ -597,3 +602,20 @@ def test_leia_tambem_prefere_mesma_cidade_e_nao_repete_o_dia():
     ]
     titulos = [x["titulo"] for x in leia_tambem(atual, todas)]
     assert titulos == ["Curso em Cotia", "Vagas em Osasco"]
+
+
+def test_jornais_so_trazem_eventos():
+    """Desde 06/12/2026 os jornais só alimentam a editoria Eventos; o resto vem de fontes oficiais."""
+    site = util.config_site()
+    momento = datetime(2026, 12, 6, 15, 0, tzinfo=FUSO)
+    jornal = FONTES["jornal-barueri"]
+    assert jornal["so_editorias"] == ["eventos"]
+
+    def item(titulo):
+        return {"titulo": titulo, "link": "https://jornal.exemplo/" + str(abs(hash(titulo))), "resumo": "", "publicado": momento}
+
+    assert collect.enriquecer(item("Barueri abre 300 vagas de emprego na Casa do Trabalhador"), jornal, site, momento) is None
+    show = collect.enriquecer(item("Barueri recebe show gratuito de Natal no Parque"), jornal, site, momento)
+    assert show and show["editoria"] == "eventos"
+    # evento de fora da região continua barrado
+    assert collect.enriquecer(item("Campinas recebe show gratuito de Natal"), jornal, site, momento) is None

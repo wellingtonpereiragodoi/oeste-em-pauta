@@ -1,7 +1,7 @@
 ---
 titulo: "Provão Paulista lança gabarito da 3ª série e abre prazo para contestação"
 chamada: "Estudantes da última etapa do ensino médio já podem conferir as respostas oficiais do exame."
-linha_fina: "Candidatos às 15,8 mil vagas do ensino superior público têm até terça-feira (8) para enviar recursos sobre a prova."
+linha_fina: "Prazo de recursos foi até terça-feira (8); seleção oferece 15,8 mil vagas no ensino superior público e respostas aos recursos saem no dia 14."
 data: 2026-12-08
 editoria: "Cursos gratuitos"
 cidades: ["Estado de SP"]
@@ -14,7 +14,7 @@ gerado_por: gemini
 ---
 A Secretaria da Educação do Estado de São Paulo disponibilizou as respostas oficiais do Provão Paulista Seriado 2026 para os estudantes da 3ª série do ensino médio. O material da avaliação pode ser verificado diretamente pela internet na página do exame mantida pela Fundação Vunesp.
 
-Os inscritos que participaram do teste e desejam questionar o gabarito têm até o encerramento desta terça-feira (8) para protocolar os pedidos de contestação. De acordo com o calendário da organização, as decisões relativas às solicitações enviadas serão informadas no dia 14 deste mês.
+Os inscritos que participaram do teste e desejam questionar o gabarito tiveram até o fim da terça-feira (8) para protocolar os pedidos de contestação. De acordo com o calendário da organização, as decisões relativas às solicitações enviadas serão informadas no dia 14 deste mês.
 
 Também na próxima segunda-feira (14), os participantes da 1ª e 2ª séries do ensino médio terão acesso às respostas oficiais de suas respectivas avaliações. No mesmo endereço eletrônico, os alunos conseguem visualizar o caderno de perguntas utilizando o login da plataforma.
 

@@ -14,7 +14,7 @@ gerado_por: gemini
 ---
 Na segunda-feira, 7/12, estudantes das etapas infantil e fundamental da rede pública de Osasco começaram a receber 70 mil itens de presente em celebração ao fim do ano letivo. A distribuição foi organizada pela Secretaria de Educação juntamente com o Fundo Social de Solidariedade da cidade.
 
-Como parte da programação do Natal Mágico, as unidades de ensino disponibilizaram jogos de tabuleiro para os garotos e bonecas para as garotas. A ação atendeu a totalidade das escolas mantidas pelo município.
+Como parte da programação do Natal Mágico, os presentes entregues nas unidades de ensino incluíram jogos de tabuleiro e bonecas. A ação atendeu a totalidade das escolas mantidas pelo município.
 
 Desta vez, a entrega ocorreu diretamente nos prédios escolares, diferente de edições passadas em que parte das turmas se deslocava até o Ginásio de Esporte Professor José Liberatti, em Presidente Altino. Acompanharam a ação em locais como o Jardim Bonança e o Jardim Conceição autoridades municipais e representantes do Fundo Social.
 

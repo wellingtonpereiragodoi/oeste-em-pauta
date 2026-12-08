@@ -18,7 +18,7 @@ Com a temática “A Fábrica dos Sonhos”, o cronograma comemorativo se estend
 
 A programação artística prevê a exibição do espetáculo teatral “Alice e o Coração dos Sonhos” e a participação do Papai Noel. A solenidade contempla também momentos dedicados a homenagear os educadores e os parentes dos formandos.
 
-Diante da realização dos próximos encontros, a Secretaria de Educação orienta as famílias a conferirem o calendário específico de cada unidade escolar e chegarem ao local antecedência. A pasta também recomenda alimentação prévia, hidratação constante e respeito às regras de trânsito nas imediações.
+Diante da realização dos próximos encontros, a Secretaria de Educação orienta as famílias a conferirem o calendário específico de cada unidade escolar e chegarem ao local com antecedência. A pasta também recomenda alimentação prévia, hidratação constante e respeito às regras de trânsito nas imediações.
 
 ### Serviço
 

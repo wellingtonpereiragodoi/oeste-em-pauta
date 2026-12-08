@@ -22,7 +22,6 @@ A programação festiva segue até 20 de dezembro com atrações abertas ao púb
 
 - Local: Avenida Guilherme P. Guglielmo, 1000 – Centro (em frente ao Ginásio Poliesportivo José Corrêa)
 - Entrada: Gratuita
-- 06 de dezembro: Mariana Fagundes
 - 11 de dezembro: Michel Teló
 - 18 de dezembro: Maiara & Maraisa
 - 19 de dezembro: Xande de Pilares

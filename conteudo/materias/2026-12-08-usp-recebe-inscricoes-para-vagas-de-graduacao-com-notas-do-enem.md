@@ -3,7 +3,7 @@ titulo: "USP recebe inscrições para vagas de graduação com notas do Enem"
 chamada: "Estudantes interessados em usar o desempenho no exame nacional podem concorrer a oportunidades de graduação na universidade."
 linha_fina: "Processo oferece 1.500 vagas para ingresso em 2027 e tem inscrições abertas até o dia 8 de janeiro no site da Fuvest."
 data: 2026-12-08
-editoria: "Empregos"
+editoria: "Cursos gratuitos"
 cidades: ["Estado de SP"]
 noticia_id: c8e557375c68
 fontes:

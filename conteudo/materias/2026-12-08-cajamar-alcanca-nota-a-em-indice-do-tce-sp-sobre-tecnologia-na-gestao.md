@@ -16,4 +16,4 @@ O município de Cajamar obteve a nota A no i-Gov TI, métrica referente ao geren
 
 O estudo afere a forma como as prefeituras organizam suas ferramentas digitais e planejamento de informática. Entre os critérios analisados pelo órgão fiscalizador estão a proteção e segurança de dados pessoais, a disponibilização de atendimentos online à população e o trâmite eletrônico dos processos administrativos internos.
 
-Informações levantadas pela Prefeitura apontam que, no ciclo anterior da pesquisa, somente 5,9% dos municípios paulistas avaliados tinham alcançado a nota A nessa dimensão. O desempenho reflete etapas de modernização na infraestrutura tecnológica da cidade, com foco em agilizar a rotina de trabalho interna e simplificar o acesso do morador aos serviços locais.
+Informações levantadas pela Prefeitura apontam que, no ciclo anterior da pesquisa, somente 5,9% dos municípios paulistas avaliados tinham alcançado a nota A nessa dimensão. Segundo a Prefeitura, o resultado está ligado a mudanças na infraestrutura de tecnologia do município, voltadas à rotina administrativa interna e ao acesso dos moradores aos serviços.

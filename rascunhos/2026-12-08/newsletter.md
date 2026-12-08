@@ -9,20 +9,15 @@ Olá! Separamos os fatos mais relevantes desta terça-feira na nossa região par
 - **Cajamar conquista nota máxima em indicador de governança de TI do TCE-SP** (Cajamar) — Cajamar obteve a nota A no indicador i-Gov TI de 2026, concedida pelo Tribunal de Contas paulista para avaliar a governança em tecnologia da informação municipal. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/08/cajamar-conquista-nota-a-em-governanca-de-tecnologia-da-informacao/)*
 - **Josildo Ribeiro é eleito presidente da Câmara de Santana de Parnaíba** (Santana de Parnaíba) — O vereador Josildo Ribeiro foi escolhido para presidir a Câmara Municipal de Santana de Parnaíba durante o biênio 2027-2028. *Fonte: [Câmara de Santana de Parnaíba](https://www.camarasantanadeparnaiba.sp.gov.br:443/noticia/1102/josildo-ribeiro-e-eleito-presidente-da-camara-de-santana-de-parnaiba-para-o-bienio-2027-2028)*
 
-## Empregos
-
-- **USP abre inscrições para seleção de graduação pelo Enem** (Estado de SP) — Válida para todo o Estado de SP, a seleção Enem-USP 2027 oferece 1.500 vagas em diversos cursos superiores, divididos por áreas do conhecimento. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/educacao/usp-abre-inscricoes-para-processo-seletivo-que-usa-a-nota-do-enem/)*
-
 ## Cursos gratuitos
 
+- **USP abre inscrições para seleção de graduação pelo Enem** (Estado de SP) — A seleção Enem-USP 2027 oferece 1.500 vagas em diversos cursos superiores, divididos por áreas do conhecimento. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/educacao/usp-abre-inscricoes-para-processo-seletivo-que-usa-a-nota-do-enem/)*
 - **Gabarito do Provão Paulista é divulgado pela Secretaria da Educação** (Estado de SP) — Disponível para todo o estado, o gabarito oficial da avaliação foi publicado. A lista de aprovados na primeira chamada sai em 18 de janeiro de 2027. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/educacao/educacao-de-sp-divulga-gabarito-do-provao-paulista-confira-proximas-etapas/)*
 - **Vestibular das Fatecs tem 56 mil inscritos no estado** (Estado de SP) — Com abrangência estadual, a seleção do primeiro semestre de 2027 teve Análise e Desenvolvimento de Sistemas na capital como a carreira mais concorrida. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/educacao/vestibular-das-fatecs-registra-mais-de-56-mil-inscritos-para-o-primeiro-semestre-de-2027/)*
 
 ## Eventos
 
-- **Santana de Parnaíba realiza Desfile de Natal com tema O Quebra-Nozes** (Santana de Parnaíba) — A atração natalina acontece de 10 a 13 de dezembro, trazendo também presépio napolitano e feira com mais de 100 expositoras no centro da cidade. *Fonte: [Folha de Alphaville](https://folhadealphaville.com.br/2026/12/08/natal-de-luz-de-santana-de-parnaiba-tera-desfile.html)*
 - **Cantor Jão realiza show na abertura do Natal Encantado em Barueri** (Barueri) — A apresentação do artista marcou o início oficial da programação festiva de fim de ano no município barueriense. *Fonte: [Prefeitura de Barueri](https://portal.barueri.sp.gov.br/Noticia/08-12-2026-jao-abre-o-natal-encantado-2026-com-show-e-muita-emocao-em-barueri)*
-- **Zeca Baleiro se apresenta em São Paulo nesta sexta-feira** (Barueri) — O artista faz show intimista na Casa de Portugal no dia 11 de dezembro. A atração é acessível via transporte público saindo de Barueri. *Fonte: [Jornal de Barueri](https://jornaldebarueri.com.br/cultura/zeca-baleiro-piano-e-voz-casa-de-portugal-sexta-11-12)*
 
 ## Geral
 

@@ -1,5 +1,217 @@
 [
   {
+    "id": "f70702bc8ce7",
+    "titulo": "Do clássico ao pop: Shopping Tamboré encerra o ano com programação musical especial",
+    "link": "https://jornaldebarueri.com.br/cultura/shows-gratis-shopping-tambore",
+    "resumo": "Agenda gratuita em Barueri reúne trio de cordas com repertório natalino e tributo ao ABBA",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-09T14:41:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/hb2odgls64r_1796838141757.webp",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "2c533df1b601",
+    "titulo": "CEU das Artes Bonança recebe festa de Natal gratuita neste sábado (12)",
+    "link": "https://visaooeste.com.br/ceu-das-artes-bonanca-recebe-festa-de-natal-gratuita-neste-sabado-12/",
+    "resumo": "Evento gratuito em Osasco terá espetáculo inspirado em Frozen, brinquedos infláveis, música e distribuição de doces para as crianças.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-09T14:33:40-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "7c0d7c3b5db1",
+    "titulo": "Barueri recebe workshop gratuito de voz no canto coral e recital com Andrey Mira em dezembro",
+    "link": "https://visaooeste.com.br/barueri-recebe-workshop-gratuito-de-voz-no-canto-coral-e-recital-com-andrey-mira-em-dezembro/",
+    "resumo": "Programação gratuita acontece nos dias 9 e 14 de dezembro, na Praça das Artes de Barueri e no Centro de Eventos de Barueri, com participação da pianista Luciana Simões.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-09T11:31:10-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "c604e730db86",
+    "titulo": "Osasco, Itapevi e Embu das Artes recebem o Natal Solidário nas Praças da Cidadania entre 14 e 18 de dezembro",
+    "link": "https://visaooeste.com.br/osasco-itapevi-e-embu-das-artes-recebem-o-natal-solidario-nas-pracas-da-cidadania-entre-14-e-18-de-dezembro/",
+    "resumo": "Unidades integram programação gratuita do Fundo Social de São Paulo em 13 espaços, com distribuição de roupas, biscoitos e minipanetones, além de cinema e oficinas.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Osasco",
+      "Itapevi"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-09T10:03:58-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "1603c5b77148",
+    "titulo": "Governo de SP entrega Espaço Juventude em Getulina com investimento de R$ 100 mil",
+    "link": "https://www.agenciasp.sp.gov.br/justica-e-cidadania/governo-de-sp-entrega-espaco-juventude-em-getulina-com-investimento-de-r-100-mil/",
+    "resumo": "Integrada às diretrizes da Agenda Jovem SP, o local vai ampliar o atendimento dos jovens de 15 a 29 anos com foco em qualificação profissional, educação e cidadania",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-09T14:47:16-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "a91787a35348",
+    "titulo": "SP recebe contribuições sobre gestão de resíduos em grandes eventos até 16 de dezembro",
+    "link": "https://www.agenciasp.sp.gov.br/meio-ambiente/sp-recebe-contribuicoes-sobre-gestao-de-residuos-em-grandes-eventos-ate-16-de-dezembro/",
+    "resumo": "Proposta estabelece critérios para o gerenciamento de resíduos em grandes eventos e prevê prioridade à contratação de cooperativas e associações de catadores",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-09T12:05:26-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "803f5ecb4e60",
+    "titulo": "Osasquense é vice no Sul-Americano de Xadrez",
+    "link": "https://osasco.sp.gov.br/osasquense-e-vice-no-sul-americano-de-xadrez/",
+    "resumo": "Texto: Filippo Di Martino Fotos: Divulgação A enxadrista osasquense Lis Yumi Yoshida Maset, 10 anos, conquistou o vice-campeonato Sul-Americano de Xadrez Feminino na categoria sub-10. A competição foi disputada durante o XXII Festival Sul-Americano de Xadrez da Juventude 2026, realizado de 3 a 8 de dezembro, em Santiago, no Chile. Representando o Brasil, Lis participou…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T16:09:30-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "a2ab80516270",
+    "titulo": "Natal encantado de Oz chegou à loja da economia solidária",
+    "link": "https://osasco.sp.gov.br/natal-encantado-de-oz-chegou-a-loja-da-economia-solidaria/",
+    "resumo": "Texto: Gabriel Felício Imagens: Divulgação A loja da economia solidária está com uma programação especial para o Natal, oferecendo produtos exclusivos para essa época do ano. A loja está com atendimento estendido para este final de ano, funcionando das 11h às 21h, e está localizada na Avenida dos Autonomistas, 1828 – Industrial Autonomistas, dentro do…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T14:33:54-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "96526d6f693c",
+    "titulo": "Fisiculturista osasquense conquista cartão profissional e se torna Atleta IFBB PRO",
+    "link": "https://osasco.sp.gov.br/fisiculturista-osasquense-conquista-cartao-profissional-e-se-torna-atleta-ifbb-pro/",
+    "resumo": "Por: Giane Vieira Fotos: Divulgação A fisiculturista Scher Braga, representante do Bolsa Atleta da Prefeitura de Osasco, por meio da Secretaria de Esporte, Recreação e Lazer, conquistou um importante título em sua carreira esportiva. No dia 5 de dezembro, a atleta participou do Muscle Contest Campinas, realizado em São Paulo, competição que reuniu atletas nacionais…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T14:29:16-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "f3aeb0e60bce",
+    "titulo": "Osasco recebe curso da CBF Academy com grandes nomes do futebol brasileiro",
+    "link": "https://osasco.sp.gov.br/osasco-recebe-curso-da-cbf-academy-com-grandes-nomes-do-futebol-brasileiro/",
+    "resumo": "Texto: Filippo Di Martino Imagens: Divulgação A Secretaria de Esporte, Recreação e Lazer (SEREL) da Prefeitura de Osasco recebeu nos dias 4, 7, 8 e 9 de dezembro, atividades da CBF Academy voltadas à profissionalização de técnicos de futebol. A iniciativa reuniu grandes nomes da história do futebol brasileiro e promoveu momentos de aprendizado e…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-09T09:54:01-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "04c4f7f02ccd",
+    "titulo": "A pedido da Prefeitura de Cotia, Enel instala base móvel para atender clientes afetados pela falta de luz",
+    "link": "https://cotia.sp.gov.br/a-pedido-da-prefeitura-de-cotia-enel-instala-base-movel-para-atender-clientes-afetados-pela-falta-de-luz/",
+    "resumo": "A pedido da Prefeitura de Cotia, a Enel São Paulo instalou uma base móvel em frente à sede do Paço Municipal para atender moradores e comerciantes que tiveram prejuízos com a interrupção no fornecimento de energia na segunda-feira (7). A equipe da concessionária está no local nesta quarta-feira (9), até às 16h, e atende amanhã,…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T10:32:58-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "1a772a802979",
+    "titulo": "Desenvolvimento Social promove passeio ao Guarujá e fortalece vínculos e inclusão social para pessoas idosas",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/09/desenvolvimento-social-promove-passeio-ao-guaruja-e-fortalece-vinculos-e-inclusao-social-para-pessoas-idosas/",
+    "resumo": "Iniciativa da Secretaria Municipal de Desenvolvimento Social proporciona momentos de lazer, integração e convivência comunitária, valorizando o envelhecimento ativo e a qualidade de vida da pessoa idosa",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-09T16:30:00-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "715bdacbb4ea",
+    "titulo": "Procon Cajamar promove ações de orientação às famílias atendidas pelos CRAS do município",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/09/procon-cajamar-promove-acoes-de-orientacao-as-familias-atendidas-pelos-cras-do-municipio/",
+    "resumo": "Iniciativa aproxima os serviços de defesa do consumidor da comunidade e amplia o acesso à informação sobre direitos e relações de consumo",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T15:20:00-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "85602155307a",
+    "titulo": "Dicas de leitura de dezembro entram no clima natalino com histórias de mistério, amor e esperança",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/09/dicas-de-leitura-de-dezembro-entram-no-clima-natalino-com-historias-de-misterio-amor-e-esperanca/",
+    "resumo": "Bibliotecas Municipais de Cajamar apresentam seleção especial de livros para encerrar o ano com boas histórias e novas descobertas",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T14:00:57-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
+    "id": "cbf2ec873e85",
+    "titulo": "Horta Comunitária Guaturinho recebe mutirão gratuito de compostagem nesta sexta-feira (11)",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/09/horta-comunitaria-guaturinho-recebe-mutirao-gratuito-de-compostagem-nesta-sexta-feira-11/",
+    "resumo": "Oficina das 8h às 10h ensina a transformar resíduos de cozinha em adubo orgânico e encerra as atividades do Projeto Gente que Faz em 2026",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T11:02:00-03:00",
+    "coletado_em": "2026-12-09T18:40:58-03:00"
+  },
+  {
     "id": "3389b97ff764",
     "titulo": "Jão abre o Natal Encantado 2026 de Barueri com show e acendimento da árvore",
     "link": "https://jornaldebarueri.com.br/cultura/jao-abre-o-natal-encantado-2026-de-barueri-com-show-e-acendimento-da-arvore",

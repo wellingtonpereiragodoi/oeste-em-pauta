@@ -1,0 +1,334 @@
+[
+  {
+    "id": "3389b97ff764",
+    "titulo": "Jão abre o Natal Encantado 2026 de Barueri com show e acendimento da árvore",
+    "link": "https://jornaldebarueri.com.br/cultura/jao-abre-o-natal-encantado-2026-de-barueri-com-show-e-acendimento-da-arvore",
+    "resumo": "Cantor apresentou sucessos de Pirata e Memórias Póstumas em frente ao Ginásio José Corrêa, na noite que acendeu a árvore e começou a 10ª edição da festa no Centro.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-08T12:00:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/prefeitura-barueri/2730555c430085881f1345058ab371e1283ebe7a5578b5f3e41a699745af3f5d.jpg",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "102a713e411f",
+    "titulo": "Natal gratuito na região: confira a programação em Osasco, Barueri, Cotia e Santana de Parnaíba",
+    "link": "https://visaooeste.com.br/natal-gratuito-na-regiao-confira-a-programacao-em-osasco-barueri-cotia-e-santana-de-parnaiba/",
+    "resumo": "Osasco, Barueri, Cotia e Santana de Parnaíba têm programação especial de Natal em dezembro, com espetáculos, shows, desfiles, presépios e decoração iluminada.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Santana de Parnaíba",
+      "Barueri",
+      "Osasco",
+      "Cotia"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-05T09:02:48-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "5a4f97e9d73e",
+    "titulo": "Trenzinho dos Sonhos terá passeios gratuitos em Cotia e Caucaia do Alto durante o mês de dezembro",
+    "link": "https://cotia.sp.gov.br/trenzinho-dos-sonhos-tera-passeios-gratuitos-em-cotia-e-caucaia-do-alto-durante-o-mes-de-dezembro/",
+    "resumo": "Uma das atrações do Natal dos Sonhos 2026, o Trenzinho dos Sonhos estará em Cotia e Caucaia do Alto durante o mês de dezembro, com passeios gratuitos para toda a família. Em Cotia, os passeios começam neste sábado (5), das 19h às 22h, com embarque em frente à Prefeitura (avenida Prof. Manoel José Pedroso, 1347…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-05T18:56:07-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "af7299a34692",
+    "titulo": "Prefeitura inaugura nova unidade do Centro de Convivência do Idoso na Cohab na segunda-feira (7)",
+    "link": "https://noticias.itapevi.sp.gov.br/prefeitura-inaugura-nova-unidade-do-centro-de-convivencia-do-idoso-na-cohab-na-terca-feira-8/?utm_source=rss&utm_medium=rss&utm_campaign=prefeitura-inaugura-nova-unidade-do-centro-de-convivencia-do-idoso-na-cohab-na-terca-feira-8",
+    "resumo": "A Prefeitura de Itapevi inaugura, na próxima segunda-feira (7), às 10h, a nova unidade do Centro de Convivência do Idoso…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T17:13:59-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "87334dc794ce",
+    "titulo": "Itapevi promove Zumba Natalina no dia 20 de dezembro, na Praça 18 de Fevereiro",
+    "link": "https://noticias.itapevi.sp.gov.br/itapevi-promove-zumba-natalina-no-dia-20-de-dezembro-na-praca-18-de-fevereiro/?utm_source=rss&utm_medium=rss&utm_campaign=itapevi-promove-zumba-natalina-no-dia-20-de-dezembro-na-praca-18-de-fevereiro",
+    "resumo": "A Prefeitura de Itapevi realiza, no domingo, 20 de dezembro, às 10h, uma edição especial de Zumba Natalina, na Praça…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T16:15:07-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "3b67c1e44475",
+    "titulo": "Itapevi celebra formatura de 6,7 mil alunos da rede municipal de ensino",
+    "link": "https://noticias.itapevi.sp.gov.br/itapevi-celebra-formatura-de-67-mil-alunos-da-rede-municipal-de-ensino/?utm_source=rss&utm_medium=rss&utm_campaign=itapevi-celebra-formatura-de-67-mil-alunos-da-rede-municipal-de-ensino",
+    "resumo": "Uma celebração de conquistas, emoções e novos sonhos. A Prefeitura de Itapevi promove, entre os dias 7 e 11 de…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T15:41:36-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "da1f77667025",
+    "titulo": "Rito de Passagem celebra conquistas de 300 alunos da Escola do Futuro em Itapevi",
+    "link": "https://noticias.itapevi.sp.gov.br/rito-de-passagem-celebra-conquistas-de-300-alunos-da-escola-do-futuro-em-itapevi/?utm_source=rss&utm_medium=rss&utm_campaign=rito-de-passagem-celebra-conquistas-de-300-alunos-da-escola-do-futuro-em-itapevi",
+    "resumo": "A Prefeitura de Itapevi realizou, nesta quarta-feira (2), o Rito de Passagem dos Estudantes da Escola do Futuro em regime…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T17:35:33-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "f6c3f37e7cf7",
+    "titulo": "Prefeitura de Itapevi realiza Feira de Adoção de Cães e Gatos neste sábado (5), na Praça 18 de Fevereiro",
+    "link": "https://noticias.itapevi.sp.gov.br/prefeitura-de-itapevi-realiza-feira-de-adocao-de-caes-e-gatos-neste-sabado-5-na-praca-18-de-fevereiro/?utm_source=rss&utm_medium=rss&utm_campaign=prefeitura-de-itapevi-realiza-feira-de-adocao-de-caes-e-gatos-neste-sabado-5-na-praca-18-de-fevereiro",
+    "resumo": "A Prefeitura de Itapevi promove neste sábado (5), das 10h às 15h, na Praça 18 de Fevereiro, no Centro, mais…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T17:15:14-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "8ec820101def",
+    "titulo": "Cajamar abre votação popular do Concurso Natal Iluminado 2026; escolha sua decoração favorita pelo App Cajamar",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/04/cajamar-abre-votacao-popular-do-concurso-natal-iluminado-2026-escolha-sua-decoracao-favorita-pelo-app-cajamar/",
+    "resumo": "Votação estará disponível até 16 de dezembro; concurso distribuirá R$ 34 mil em prêmios nas categorias residencial e comercial",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-04T16:00:00-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "f774515f5723",
+    "titulo": "Dezembro Verde em Cajamar orienta sobre os cuidados com cães e gatos nas férias",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/03/dezembro-verde-em-cajamar-orienta-sobre-os-cuidados-com-caes-e-gatos-nas-ferias/",
+    "resumo": "Campanha do calendário oficial do município incentiva a adoção responsável e orienta como denunciar abandono e maus-tratos pelo App Cajamar",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-03T16:29:39-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "6152c2347737",
+    "titulo": "Oficinas Culturais de Cajamar oferecem aulas gratuitas de balé infantil na PEC",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/03/oficinas-culturais-de-cajamar-oferecem-aulas-gratuitas-de-bale-infantil-na-pec/",
+    "resumo": "Com orientação da professora Júlia, as crianças desenvolvem a coordenação motora, o equilíbrio e a criatividade por meio da dança",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-03T16:10:56-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "1997993744d0",
+    "titulo": "Cajamar já está com matrículas abertas para a Educação de Jovens e Adultos",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/03/cajamar-ja-esta-com-matriculas-abertas-para-a-educacao-de-jovens-e-adultos/",
+    "resumo": "Vagas são para as turmas do Ensino Fundamental do primeiro semestre de 2027, com início das aulas em fevereiro no Polvilho e em Jordanésia",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-03T09:19:17-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "dc0480e7c559",
+    "titulo": "Smart Cajamar convida moradores e comércios a integrar câmeras particulares ao monitoramento da cidade",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/02/smart-cajamar-convida-moradores-e-comercios-a-integrar-cameras-particulares-ao-monitoramento-da-cidade/",
+    "resumo": "Cadastro é voluntário e gratuito; câmeras devem estar voltadas para ruas, acessos ou outras áreas de interesse público",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-02T12:57:31-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "fc93706cc1fc",
+    "titulo": "Emprega Cajamar divulga 36 vagas de emprego, sendo 30 exclusivas para pessoas com deficiência",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/02/emprega-cajamar-divulga-36-vagas-de-emprego-sendo-30-exclusivas-para-pessoas-com-deficiencia/",
+    "resumo": "Oportunidades são para auxiliar de logística, chefe de cozinha e ajudante de galpão, com prazos nos dias 3 e 4 de dezembro",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-02T11:32:00-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "064cf56a6f8d",
+    "titulo": "Santana de Parnaíba celebra 446 anos com grande show de Alexandre Pires",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/santana-de-parnaiba-celebra-446-anos-com-grande-show-de-alexandre-pires",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22075510",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "78cce533f1cd",
+    "titulo": "Simulado de emergência em empresa de gás mobiliza forças de segurança e defesa em Barueri",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/09-12-2026-simulado-de-emergencia-em-empresa-de-gas-mobiliza-forcas-de-seguranca-e-defesa-em-barueri",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/09-12-2026-simulado-de-emergencia-em-empresa-de-gas-mobiliza-forcas-de-seguranca-e-defesa-em-barueri-0-639323455583692807.jpg",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "a73308999cc0",
+    "titulo": "Retrospectiva 2026: Semurb amplia ações de mobilidade e segurança no trânsito",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/09-12-2026-retrospectiva-2026-semurb-amplia-acoes-de-mobilidade-e-seguranca-no-transito",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/09-12-2026-retrospectiva-2026-semurb-amplia-acoes-de-mobilidade-e-seguranca-no-transito-0-639323476642228543.jpg",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "061db496e80f",
+    "titulo": "Campeonato Amador de Barueri encerra a temporada 2026 com oito finais de futebol e futsal",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/09-12-2026-campeonato-amador-de-barueri-encerra-a-temporada-2026-com-oito-finais-de-futebol-e-futsal",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/09-12-2026-campeonato-amador-de-barueri-encerra-a-temporada-2026-com-oito-finais-de-futebol-e-futsal-0-639323467891996567.jpg",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "ac99433d3bc3",
+    "titulo": "Retrospectiva 2026: Barueri amplia ações de proteção e valorização das mulheres",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/09-12-2026-retrospectiva-2026-barueri-amplia-acoes-de-protecao-e-valorizacao-das-mulheres",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/09-12-2026-retrospectiva-2026-barueri-amplia-acoes-de-protecao-e-valorizacao-das-mulheres-0-639323472007546345.jpg",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "d36264d2e564",
+    "titulo": "Operação Cavalo de Aço reforça fiscalização de motocicletas em Barueri e região",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/09-12-2026-operacao-cavalo-de-aco-reforca-fiscalizacao-de-motocicletas-em-barueri-e-regiao",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-09T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/09-12-2026-operacao-cavalo-de-aco-reforca-fiscalizacao-de-motocicletas-em-barueri-e-regiao-0-639323493586724316.jpg",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "e542316a52bf",
+    "titulo": "Prefeitura reajusta bolsas de estágio em até 80% e anuncia novo processo seletivo em Itapevi",
+    "link": "https://noticias.itapevi.sp.gov.br/teco-reajusta-bolsas-de-estagio-em-ate-80-e-anuncia-novo-processo-seletivo-em-itapevi/",
+    "resumo": "O prefeito de Itapevi, Marcos Godoy, o Teco (Podemos), anunciou, nesta quinta-feira (3), o reajuste de até 80% nas bolsas…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi-trabalho",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-03T14:58:22-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "139755d30951",
+    "titulo": "Dança, magia e emoção tomam conta do Ginásio de Esportes de Itapevi neste sábado (5)",
+    "link": "https://noticias.itapevi.sp.gov.br/danca-magia-e-emocao-tomam-conta-do-ginasio-de-esportes-de-itapevi-neste-sabado-5/",
+    "resumo": "A Prefeitura de Itapevi realiza, neste sábado (5), dois espetáculos da Escola Municipal Livre de Dança, no Ginásio de Esportes…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi-cidade",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T16:19:02-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  },
+  {
+    "id": "8ea1d39d5bd6",
+    "titulo": "Casa do Papai Noel abre em 12 de dezembro com programação cultural gratuita em Itapevi",
+    "link": "https://noticias.itapevi.sp.gov.br/casa-do-papai-noel-abre-em-12-de-dezembro-com-programacao-cultural-gratuita-em-itapevi/",
+    "resumo": "A Prefeitura de Itapevi inaugura, no sábado (12), a Casa do Papai Noel, uma das principais atrações do Natal Mágico…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi-cidade",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-02T13:14:27-03:00",
+    "coletado_em": "2026-12-09T09:47:19-03:00"
+  }
+]

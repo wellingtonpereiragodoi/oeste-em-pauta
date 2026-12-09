@@ -504,8 +504,8 @@ a.etiqueta:hover { border-color: currentColor; }
 /* banner em carrossel (home) */
 .so-leitor { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0; }
 .banner {
-  position: relative; margin: 24px 0 0; border-radius: 16px; overflow: hidden; color: #fff;
-  background: linear-gradient(135deg, #181A1F 0%, #262A33 100%); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, .15);
+  position: relative; margin: 24px 0 0; border-radius: 16px; overflow: hidden; color: var(--tinta);
+  background: var(--papel); border: 1px solid var(--linha); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, .08);
 }
 .banner-trilho {
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
@@ -516,56 +516,51 @@ a.etiqueta:hover { border-color: currentColor; }
   flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   padding: 34px 40px 64px; min-height: 270px; border-top: 3px solid var(--coral);
-  /* brilho radial suave + linhas finíssimas para dar profundidade ao grafite */
-  background:
-    radial-gradient(60% 90% at 88% 30%, rgba(230, 57, 70, .10) 0%, transparent 70%),
-    radial-gradient(80% 120% at 0% 100%, rgba(255, 255, 255, .035) 0%, transparent 60%),
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, .012) 0 2px, transparent 2px 7px),
-    linear-gradient(135deg, #181A1F 0%, #262A33 100%);
+  background: var(--papel);
 }
 .banner-texto { max-width: 620px; }
-.banner-selo { font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #FF6B76; margin: 0 0 8px; }
-.banner h2 { font: 900 1.85rem/1.2 var(--serif); color: #fff; margin: 0 0 10px; }
-.banner-texto > p:not(.banner-selo):not(.banner-acoes):not(.banner-dica) { color: #d9dce3; margin: 0; font-size: .98rem; }
+.banner-selo { font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--acento-escuro); margin: 0 0 8px; }
+.banner h2 { font: 900 1.85rem/1.2 var(--serif); color: var(--tinta); margin: 0 0 10px; }
+.banner-texto > p:not(.banner-selo):not(.banner-acoes):not(.banner-dica) { color: var(--suave); margin: 0; font-size: .98rem; }
 .banner-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 18px 0 0; }
 .banner .botao { border: 0; cursor: pointer; font-family: inherit; }
-.banner-link { color: #fff; font-weight: 600; font-size: .92rem; text-underline-offset: 3px; transition: color .2s; }
-.banner-link:hover { color: #ff8a93; }
-.banner-dica { margin: 12px 0 0; font-size: .88rem; color: #fff; background: rgba(255,255,255,.1); border-radius: 8px; padding: 8px 12px; }
+.banner-link { color: var(--tinta); font-weight: 600; font-size: .92rem; text-underline-offset: 3px; transition: color .2s; }
+.banner-link:hover { color: var(--acento-escuro); }
+.banner-dica { margin: 12px 0 0; font-size: .88rem; color: var(--tinta); background: var(--gelo); border-radius: 8px; padding: 8px 12px; }
 .banner-arte {
   flex: none; box-sizing: content-box; width: 84px; height: 84px; padding: 30px; border-radius: 50%; object-fit: contain;
   color: #FF8A93; background: radial-gradient(circle, rgba(230, 57, 70, .25) 0%, rgba(230, 57, 70, .08) 70%);
   border: 1px solid rgba(230, 57, 70, .25); margin-right: 12px;
 }
 img.banner-arte { width: 100px; padding: 22px; }
-.banner a:focus-visible, .banner button:focus-visible { outline: 3px solid #ff8a93; outline-offset: 2px; }
+.banner a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
 .banner-controles {
   position: absolute; left: 40px; bottom: 16px; display: flex; align-items: center; gap: 6px;
 }
 .banner-controles button {
   display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 99px; cursor: pointer;
-  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; padding: 0;
+  border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); padding: 0;
   transition: background .2s, border-color .2s;
 }
-.banner-controles button:hover { background: var(--coral); border-color: var(--coral); }
+.banner-controles button:hover { background: var(--coral); border-color: var(--coral); color: #fff; }
 .banner-pausa .icone-tocar { display: none; }
 .banner-pausa[aria-pressed="true"] .icone-tocar { display: inline; }
 .banner-pausa[aria-pressed="true"] .icone-pausa { display: none; }
 .banner-pontos { display: flex; gap: 2px; margin: 0 2px; }
 .banner-pontos button { width: 24px; height: 34px; border: 0; background: none; }
 .banner-pontos button:hover { background: none; }
-.banner-pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.35); transition: width .25s, background .25s; }
-.banner-pontos button:hover::before { background: rgba(255,255,255,.7); }
+.banner-pontos button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #CBD2DC; transition: width .25s, background .25s; }
+.banner-pontos button:hover::before { background: #94A0B0; }
 .banner-pontos button[aria-current="true"]::before { width: 22px; background: var(--coral); }
 /* slides de notícia: texto à esquerda, foto à direita (no celular, foto em cima) */
 .banner-noticia { align-items: center; }
 .banner-noticia .banner-texto { flex: 1 1 55%; min-width: 0; }
-.banner-noticia h2 a { color: #fff; text-decoration: none; }
-.banner-noticia h2 a:hover { color: #ff8a93; }
-.banner-noticia .banner-selo { color: #FF6B76; }
+.banner-noticia h2 a { color: var(--tinta); text-decoration: none; }
+.banner-noticia h2 a:hover { color: var(--acento-escuro); }
+.banner-noticia .banner-selo { color: var(--acento-escuro); }
 .banner-noticia .card-foto {
-  flex: 0 0 40%; margin: 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.12);
-  box-shadow: 0 8px 20px -8px rgba(0,0,0,.5);
+  flex: 0 0 40%; margin: 0; border-radius: 12px; border: 1px solid var(--linha);
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,.18);
 }
 @media (prefers-reduced-motion: reduce) { .banner-trilho { scroll-behavior: auto; } }
 @media (max-width: 600px) {

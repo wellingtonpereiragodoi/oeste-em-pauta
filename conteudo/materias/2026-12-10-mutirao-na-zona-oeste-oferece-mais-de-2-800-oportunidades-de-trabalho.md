@@ -1,5 +1,5 @@
 ---
-titulo: "Mutirão na zona oeste oferece mais de 2.800 oportunidades de trabalho"
+titulo: "Mutirão na zona oeste da capital oferece mais de 2.800 oportunidades de trabalho"
 chamada: "Confira os detalhes do feirão de oportunidades que reúne grandes empresas na região do Jaraguá nesta sexta-feira."
 linha_fina: "Evento no CIC Oeste disponibiliza postos formais, estágios e aprendizagem com remunerações de até R$ 3.100."
 data: 2026-12-10

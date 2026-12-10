@@ -20,7 +20,7 @@ whatsapp_anuncie: "5511998186752"
 onesignal_app_id: ""
 # Página de inscrição da newsletter diária (formulário do Brevo: Contatos → Formulários → Compartilhar → link).
 # Vazio = o convite para a newsletter não aparece no site.
-newsletter_inscricao: ""
+newsletter_inscricao: "https://52c90c50.sibforms.com/serve/MUIFAP0Kpj6-Lsc218EyU-T9PTA2QRnfW0r4FFe_gNsVGGj57Yr4HZK5o-02aYTqEXd_W4EPEl4MXerXT-Ae3pCP-aKATFpyhP2YzSJkpKuTy1WhITj7LS8bJAsxw9vV-dz_alSey16mvmgVimGUd5jm6k3P6g2WBV0gQKGkP-mP4n3k8KBgXipt0GHsWXEn3sh74qYFkZU6T7ZX7A=="
 
 fuso: America/Sao_Paulo
 

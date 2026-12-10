@@ -20,6 +20,6 @@
 - [ ] Câmara de Cotia aprova regras para receitas médicas e define número de vereadores — `conteudo/materias/2026-12-10-camara-de-cotia-aprova-regras-para-receitas-medicas-e-define-numero-de.md`
 - [ ] Mutirão na zona oeste oferece mais de 2.800 oportunidades de trabalho — `conteudo/materias/2026-12-10-mutirao-na-zona-oeste-oferece-mais-de-2-800-oportunidades-de-trabalho.md`
 - [ ] Projeto Educando forma 700 alunos do ensino municipal em Cotia — `conteudo/materias/2026-12-10-projeto-educando-forma-700-alunos-do-ensino-municipal-em-cotia.md`
-- [ ] Cotia e Caucaia do Alto têm passeios gratuitos de trenzinho em dezembro — `conteudo/materias/2026-12-10-cotia-e-caucaia-do-alto-tem-passeios-gratuitos-de-trenzinho-em-dezembr.md`
+- [x] ~~Trenzinho dos Sonhos (Cotia)~~ — removida na pré-revisão: assunto já publicado no resumo de 06/12.
 
 Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro.

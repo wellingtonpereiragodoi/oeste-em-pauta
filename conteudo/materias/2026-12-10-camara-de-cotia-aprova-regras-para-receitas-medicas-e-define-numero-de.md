@@ -12,7 +12,7 @@ fontes:
 resumo_do_dia: 2026-12-10
 gerado_por: gemini
 ---
-A Câmara de Cotia aprovou matérias de impacto para o atendimento de saúde na cidade e para o funcionamento do próprio Legislativo. Os projetos foram apreciados na terça-feira, 8 de dezembro, em reunião plenária promovida no município.
+A Câmara de Cotia aprovou propostas sobre o atendimento de saúde na cidade e sobre o funcionamento do próprio Legislativo. Os projetos foram apreciados na terça-feira, 8 de dezembro, em reunião plenária promovida no município.
 
 Uma das propostas validadas proíbe os postos da rede de saúde local de recusar receituários expedidos em outros municípios no momento da entrega de remédios. Também recebeu aprovação a iniciativa que institui o programa Conhecendo Cotia, voltado a organizar visitas monitoradas de alunos da rede pública municipal a prédios públicos da cidade.
 

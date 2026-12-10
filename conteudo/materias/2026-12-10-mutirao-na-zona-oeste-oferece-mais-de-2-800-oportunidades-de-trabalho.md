@@ -18,7 +18,7 @@ O mutirão inclui postos com registro em carteira, oportunidades para aprendizes
 
 A ação conta com a presença do CIEE e de contratantes do varejo e da logística, a exemplo de Mercado Livre, Shopee, Besni e Hipermercado Zaffari. Quem busca se inserir no mercado profissional, inclusive os jovens atrás do primeiro emprego, pode tentar uma colocação diretamente no local.
 
-Para passar pela triagem, os candidatos precisam levar identificação oficial com fotografia, histórico profissional (em papel ou meio eletrônico) e currículo impresso. O atendimento é aberto a trabalhadores com diferentes níveis de escolaridade.
+Para passar pela triagem, os candidatos precisam levar documento de identificação com foto, carteira de trabalho (impressa ou digital) e currículo atualizado. O atendimento é aberto a trabalhadores com diferentes níveis de escolaridade.
 
 ### Serviço
 

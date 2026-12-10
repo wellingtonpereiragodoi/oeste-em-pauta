@@ -1,5 +1,350 @@
 [
   {
+    "id": "dce14a178920",
+    "titulo": "Shopping Tamboré realiza shows de Natal e tributo ao ABBA",
+    "link": "https://folhadealphaville.com.br/2026/12/10/shopping-tambore-realiza-shows-de-natal-e-tributo-ao-abba.html",
+    "resumo": "O Shopping Tamboré apresenta uma programação musical especial em dezembro para encerrar 2026. As atrações incluem o Taste Sounds com clássicos natalinos e um tributo ao ABBA pelo Cover Nights, que já teve nova temporada confirmada para 2027.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T10:30:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/f4642705-4c11-404a-9e87-7f26cfea0011/conversions/sampi-3ea3213b1b812eae-large.jpg",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "c4a34bc99d8f",
+    "titulo": "Desfile de Natal em Santana de Parnaíba é adiado",
+    "link": "https://folhadealphaville.com.br/2026/12/10/desfile-de-natal-em-santana-de-parnaiba-e-adiado.html",
+    "resumo": "O Desfile de Natal de Santana de Parnaíba foi remarcado devido às condições climáticas para os dias 17, 18, 19 e 20 de dezembro. Os ingressos gratuitos obtidos previamente continuam válidos.",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T09:36:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/cec11f54-b082-40f1-868a-0b690e1433ee/conversions/sampi-cdd0eeb9c81445c6-large.jpg",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "4b656aac9c4a",
+    "titulo": "Ingressos já emitidos para “O Quebra-Nozes” valem nas novas datas em Santana de Parnaíba",
+    "link": "https://jornaldebarueri.com.br/regiao/adiamento-desfile-quebra-nozes-parnaiba",
+    "resumo": "Adiado pela previsão de chuva, o desfile passa para 17 a 20 de dezembro, às 19h; ingressos já emitidos valem para o mesmo dia da semana.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T13:14:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/j867nplfcdp_1796919434267.webp",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "247e71e694db",
+    "titulo": "Natal Encantado de Barueri recebe Michel Teló nesta sexta-feira (11)",
+    "link": "https://jornaldebarueri.com.br/cultura/natal-encantado-de-barueri-recebe-michel-telo-nesta-sexta-feira-11",
+    "resumo": "Show está marcado para as 20h30 em frente ao Ginásio José Corrêa, com abertura de DJ André e Banda Naja",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T10:39:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/t7h2wuy1j3b_1796910154926.webp",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "63f7d068acfe",
+    "titulo": "Núcleo de Dança de Barueri divulga horários da seletiva para 2027",
+    "link": "https://jornaldebarueri.com.br/cultura/nucleo-danca-horarios-seletiva",
+    "resumo": "Avaliações estão marcadas para terça-feira (15), na Praça das Artes; candidatos devem consultar o horário da sua turma.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T10:33:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/zwzdjiqu05n_1792422032572.webp",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "18bc5b443add",
+    "titulo": "Prefeitura de Santana de Parnaíba adia Desfile de Natal devido à previsão de chuva; evento ocorre de 17 a 20 de dezembro",
+    "link": "https://visaooeste.com.br/prefeitura-de-santana-de-parnaiba-adia-desfile-de-natal-devido-a-previsao-de-chuva-evento-ocorre-de-17-a-20-de-dezembro/",
+    "resumo": "Previsto inicialmente entre 10 e 13 de dezembro, o Desfile de Natal \"O Quebra-Nozes\" foi remarcado para os dias 17, 18, 19 e 20, às 19h, no Viário da Ponte; ingressos já emitidos seguem válidos.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T15:00:23-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "fa06633c7124",
+    "titulo": "Carapicuíba recebe Baile da Session e Parada Natalina nos dias 11 e 12 de dezembro",
+    "link": "https://visaooeste.com.br/carapicuiba-recebe-baile-da-session-e-parada-natalina-nos-dias-11-e-12-de-dezembro/",
+    "resumo": "Promovida pela Prefeitura, programação de Natal reúne viagem musical pelas décadas de 70, 80 e 90 no Calçadão de Carapicuíba, na sexta-feira (11), e espetáculo temático na Vila Dirce, no sábado (12).",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T09:35:05-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "446971e9d4d6",
+    "titulo": "Barueri: Michel Teló é destaque do Natal Encantado nesta sexta (11)",
+    "link": "https://girosa.com.br/michel-telo-e-destaque-do-natal-encantado-sexta-11/",
+    "resumo": "Além de Michel Teló, o fim de semana no Natal Encantado de Barueri contará com shows de Fábio Teló e Mumuzinho; veja mais detalhes",
+    "fonte": "Giro S/A",
+    "fonte_id": "giro-sa",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T16:08:35-03:00",
+    "imagem": "https://girosa.com.br/wp-content/uploads/2026/12/michel-telo-3.jpg",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "fe9f48cf0b2e",
+    "titulo": "Natal: BikeCine faz sessão gratuita em Osasco neste domingo (13)",
+    "link": "https://girosa.com.br/natal-bikecine-sessao-gratuita-osasco-domingo-13/",
+    "resumo": "O BikeCine é um cinema movido por energia gerada por bicicletas que exibe seleção de curtas-metragens e o clássico natalino O Grinch",
+    "fonte": "Giro S/A",
+    "fonte_id": "giro-sa",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T16:02:16-03:00",
+    "imagem": "https://girosa.com.br/wp-content/uploads/2026/12/bikecine-osasco.jpg",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "2660fa208399",
+    "titulo": "Centro de Integração da Cidadania na zona oeste de SP recebe processo seletivo com mais de 2.800 vagas de emprego",
+    "link": "https://www.agenciasp.sp.gov.br/justica-e-cidadania/cic-oeste-2800-emprego/",
+    "resumo": "A iniciativa ocorre nesta sexta feira (11), no Jaraguá, na capital",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-10T13:08:00-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "c0bbad97027a",
+    "titulo": "Prefeitura de Cotia prepara entrega de uniformes de verão com mochila e tênis para a volta às aulas de 2027",
+    "link": "https://cotia.sp.gov.br/prefeitura-de-cotia-prepara-entrega-de-uniformes-de-verao-com-mochila-e-tenis-para-a-volta-as-aulas-de-2027/",
+    "resumo": "O ano letivo de 2026 ainda nem terminou, e os preparativos para a volta às aulas de 2027 já estão a todo vapor em Cotia. A Prefeitura, por meio da Secretaria Municipal de Educação, prepara a entrega dos uniformes de verão e do material escolar para o início das aulas. A distribuição vai contemplar mais…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-10T17:45:52-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "21d12d13feb2",
+    "titulo": "Dispensa de Chamamento Público SDS nº 05/2026 – ILPI",
+    "link": "https://cotia.sp.gov.br/dispensa-de-chamamento-publico-sds-no-05-2026-ilpi/",
+    "resumo": "Confira AQUI o Extrato do Recanto da Vovó Grau III de Dispensa de Chamamento Público SDS nº 05/2026, para execução de instituição de Longa Permanência para idosos- ILPI Confira AQUI o Extrato do Recanto da Vovó Grau I e II de Dispensa de Chamamento Público SDS nº 05/2026, para execução de instituição de Longa Permanência…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-10T16:53:26-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "eae678e89c76",
+    "titulo": "Justificativa de Dispensa de Chamamento Público SDS nº 04/2026 – SAICA",
+    "link": "https://cotia.sp.gov.br/justificatica-de-dispensa-de-chamamento-publico-sds-no-04-2026-saica/",
+    "resumo": "Confira AQUI o Extrato de Parceria com o PROHACC da Dispensa de Chamamento Público SDS nº 04/2026 para execução do Serviço de Acolhimento Institucional para Criança e Adolescente – SAICA Confira AQUI o Extrato de Parceria com o Lar Agrícola da Dispensa de Chamamento Público SDS nº 04/2026 para execução do Serviço de Acolhimento Institucional…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-10T16:44:36-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "d3e599bf5ac7",
+    "titulo": "Mãe Cotiana: Prefeitura fará última entrega de enxovais do ano na próxima semana",
+    "link": "https://cotia.sp.gov.br/mae-cotiana-prefeitura-fara-ultima-entrega-de-enxovais-do-ano-na-proxima-semana/",
+    "resumo": "Cerca de 80 gestantes serão contempladas com kits completos de enxoval para seus bebês na última entrega do ano do programa Mãe Cotiana. A entrega ocorre na próxima quinta-feira (17/12), a partir das 9h no auditório do Paço Municipal, localizado na avenida Professor Manoel José Pedroso, 1.347. As gestantes que receberão os benefícios realizaram inscrição…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-10T11:52:17-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "8f672383c263",
+    "titulo": "Processo Seletivo Público Comitê Pop Rua 02/2026",
+    "link": "https://cotia.sp.gov.br/processo-seletivo-publico-comite-pop-rua-02-2026/",
+    "resumo": "Confira AQUI o Resultado do Processo Seletivo Público Comitê Pop Rua 02/2026 [10.12.2026] Confira AQUI o Edital de abertura do Processo Seletivo Público Comitê Pop Rua 02/2026 [08.10.2026]",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-10T11:40:08-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "acf366d6ea06",
+    "titulo": "Praça Japonesa volta a ganhar vida após fazer parte do Natal dos Sonhos em Cotia",
+    "link": "https://cotia.sp.gov.br/praca-japonesa-volta-a-ganhar-vida-apos-fazer-parte-do-natal-dos-sonhos-em-cotia/",
+    "resumo": "Quem passa pelo km 31 da Rodovia Raposo Tavares já pode ver a iluminação de Natal na Praça Japonesa. Parte do espaço recebeu a decoração do Natal dos Sonhos e voltou a chamar a atenção de quem passa pelo local. Durante muitos anos, a praça foi cenário de ensaios fotográficos de noivos e de registros…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-10T10:57:47-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "999422e3676e",
+    "titulo": "Prefeitura de Cotia divulga calendário da vistoria obrigatória do transporte escolar para 2027",
+    "link": "https://cotia.sp.gov.br/prefeitura-de-cotia-divulga-calendario-da-vistoria-obrigatoria-do-transporte-escolar-para-2027/",
+    "resumo": "A Prefeitura de Cotia realizará, de 4 a 29 de janeiro de 2027, as vistorias para a renovação dos alvarás de transporte escolar. Os responsáveis pelos veículos devem agendar o atendimento pelo telefone (11) 4703-2617. As vistorias serão feitas das 8h30 às 11h45 e das 13h30 às 16h45. A vistoria está prevista na Lei Municipal…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-10T10:51:01-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "a728676b5310",
+    "titulo": "Trenzinho dos Sonhos tem passeios gratuitos neste fim de semana em Cotia e Caucaia do Alto",
+    "link": "https://cotia.sp.gov.br/trenzinho-dos-sonhos-tem-passeios-gratuitos-neste-fim-de-semana-em-cotia-e-caucaia-do-alto/",
+    "resumo": "O Trenzinho dos Sonhos volta a circular neste fim de semana em Cotia e Caucaia do Alto. A atração faz parte da programação do Natal dos Sonhos 2026 e oferece passeios gratuitos para toda a família na sexta-feira (11), no sábado (12) e no domingo (13) de dezembro, a partir das 19h. Em Cotia, o…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-10T10:18:41-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "127baac83e9b",
+    "titulo": "Cotia forma mais de 700 crianças no ‘Projeto Educando’ de resistência às drogas e a violência",
+    "link": "https://cotia.sp.gov.br/cotia-forma-mais-de-700-criancas-no-projeto-educando-de-resistencia-as-drogas-e-a-violencia/",
+    "resumo": "No último dia 3, cerca de 700 crianças receberam o certificado de conclusão de curso do Projeto Educando, no Ginásio Municipal. Neste semestre, os alunos do 5º ano de nove escolas da rede municipal foram contemplados com a inciativa de combate às drogas e a violência. O Ginásio ficou lotado com os alunos e os…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-08T16:15:03-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "648cc3d3b9c9",
+    "titulo": "Itapevi realiza finais dos Campeonatos Municipais de Futebol neste fim de semana",
+    "link": "https://noticias.itapevi.sp.gov.br/itapevi-realiza-finais-dos-campeonatos-municipais-de-futebol-neste-fim-de-semana/?utm_source=rss&utm_medium=rss&utm_campaign=itapevi-realiza-finais-dos-campeonatos-municipais-de-futebol-neste-fim-de-semana",
+    "resumo": "A Prefeitura de Itapevi realiza neste sábado (12) e domingo (13) as finais dos Campeonatos Municipais de Futebol de Campo…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-10T10:19:40-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "54bc80c42624",
+    "titulo": "GCM de Carapicuíba participa de Seminário voltado à capacitação de equipes k9",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11376/gcm-de-carapicuiba-participa-de-seminario-voltado-a-capacitacao-de-equipes-k9/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-10T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/89f41a9f8fdf968c577fb5fb6c39dff5.jpg",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "5622726ba26e",
+    "titulo": "Legislativo aprova nove proposituras na 41ª Sessão Ordinária",
+    "link": "https://www.cotia.sp.leg.br/noticias/41a-sessao-ordinaria-2026",
+    "resumo": "Dois Projetos de Lei e um Projeto de Lei Complementar foram lidos na reunião dessa terça-feira, dia 8",
+    "fonte": "Câmara de Cotia",
+    "fonte_id": "camara-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-10T11:23:51-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "5748f5e7d279",
+    "titulo": "Câmara promove Sessão Solene em celebração ao aniversário de 63 anos da emancipação de Jandira",
+    "link": "https://camarajandira.sp.gov.br/noticias/camara-promove-sessao-solene-em-celebracao-ao-aniversario-de-63-anos-da-emancipacao-de-jandira/",
+    "resumo": "Pessoas que colaboraram para o desenvolvimento da cidade foram homenageadas com Títulos de Cidadania; a cerimônia também marcou o descerramento da placa da atual presidência na galeria histórica da Casa A Câmara Municipal de Jandira promoveu, no dia 08 de dezembro de 2026, sua tradicional Sessão Solene em comemoração ao 63º aniversário de emancipação político-administrativa…",
+    "fonte": "Câmara de Jandira",
+    "fonte_id": "camara-jandira",
+    "cidades": [
+      "Jandira"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-08T14:30:00-03:00",
+    "imagem": "https://camarajandira.sp.gov.br/wp-content/uploads/2026/12/DSC_2981-1024x683.jpg",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
+    "id": "e86888529daf",
+    "titulo": "Legislativo em 1 minuto EP6",
+    "link": "https://www.piraporadobomjesus.sp.leg.br/institucional/noticias/legislativo-em-1-minuto-ep6",
+    "resumo": "Até logo",
+    "fonte": "Câmara de Pirapora do Bom Jesus",
+    "fonte_id": "camara-pirapora",
+    "cidades": [
+      "Pirapora do Bom Jesus"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-10T13:20:29-03:00",
+    "coletado_em": "2026-12-10T18:40:44-03:00"
+  },
+  {
     "id": "3f2e23663f40",
     "titulo": "Barueri recebe Michel Teló nesta sexta-feira (11) na 10ª edição do Natal Encantado",
     "link": "https://portal.barueri.sp.gov.br/Noticia/10-12-2026-barueri-recebe-michel-telo-nesta-sexta-feira-11-na-10-edicao-do-natal-encantado",

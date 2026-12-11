@@ -1,6 +1,6 @@
 ## O que conferir antes de aprovar
 
-- [ ] Verificar se as inscrições online do BikeCine em Osasco exigem cadastro prévio específico antes de publicar no site.
+- [x] BikeCine e Parada de Natal removidos (já publicados em 10/12).
 - [ ] Conferir eventuais atualizações no alerta de tempestade do INMET próximo ao dia 14/12/2026.
 - [ ] Notícia de fiscalização de trânsito em Barueri foi desconsiderada por ser de caráter estritamente policial/operacional.
 - [ ] Matéria NÃO gerada para “Emprega Cajamar divulga 260 vagas de emprego em logística, limpeza e c” (Prefeitura de Cajamar): trechos iguais aos da fonte: “vale alimentacao assistencia medica e odontologica refeicao no local seguro de vida e bonus por produtividade”. Ficou só o resumo curto.

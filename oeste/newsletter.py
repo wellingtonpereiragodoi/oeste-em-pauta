@@ -96,6 +96,19 @@ def _chamar(metodo: str, caminho: str, chave: str, **kw) -> requests.Response:
     return r
 
 
+def inscritos_na_lista(lista: int, chave: str) -> int:
+    """Quantos contatos a lista do Brevo tem. Erro claro se o número da lista não existir na conta."""
+    r = requests.get(f"{API}/contacts/lists/{lista}", headers={"api-key": chave, "accept": "application/json"},
+                     timeout=30)
+    if r.status_code == 404:
+        raise RuntimeError(f"A lista {lista} não existe no Brevo. Confira o número em Contatos → Listas "
+                           "e atualize o secret BREVO_LISTA_ID.")
+    if r.status_code >= 400:
+        raise RuntimeError(f"Brevo respondeu {r.status_code} em /contacts/lists/{lista}: {r.text[:300]}")
+    dados = r.json()
+    return int(dados.get("uniqueSubscribers") or dados.get("totalSubscribers") or 0)
+
+
 def ja_enviada(nome: str, chave: str) -> bool:
     """Evita mandar o mesmo resumo duas vezes (por exemplo, se o workflow rodar de novo)."""
     r = _chamar("GET", "/emailCampaigns", chave, params={"limit": 50, "sort": "desc", "excludeHtmlContent": "true"})
@@ -117,13 +130,20 @@ def enviar(dia: str) -> int:
     if ja_enviada(nome, chave):
         print(f"Newsletter de {dia} já foi enviada.")
         return 0
+    total = inscritos_na_lista(int(lista), chave)
+    if total == 0:
+        # Lista vazia não é erro do site: ainda não há inscritos (ou o formulário grava em outra lista).
+        # Avisa no resumo da execução, sem marcar falha e sem mandar e-mail de "Run failed" todo dia.
+        print(f"::warning title=Newsletter não enviada::A lista {lista} do Brevo está sem contatos; "
+              f"nada enviado em {dia}. Confira se o formulário de inscrição grava nessa lista.")
+        return 0
     assunto, corpo = montar_html(dia, site)
     campanha = _chamar("POST", "/emailCampaigns", chave, json={
         "name": nome, "subject": assunto, "sender": {"name": site["nome"], "email": remetente},
         "htmlContent": corpo, "recipients": {"listIds": [int(lista)]},
     }).json()["id"]
     _chamar("POST", f"/emailCampaigns/{campanha}/sendNow", chave)
-    print(f"Newsletter de {dia} enviada (campanha {campanha}).")
+    print(f"Newsletter de {dia} enviada (campanha {campanha}) para {total} inscrito(s).")
     return 0
 
 

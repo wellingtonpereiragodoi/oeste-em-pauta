@@ -527,6 +527,62 @@ def test_newsletter_sem_chaves_nao_envia(monkeypatch, capsys):
     assert "não configurados" in capsys.readouterr().out
 
 
+class _RespostaFalsa:
+    def __init__(self, status, dados):
+        self.status_code, self._dados, self.text = status, dados, str(dados)
+
+    def json(self):
+        return self._dados
+
+
+def _brevo_falso(monkeypatch, tmp_path, lista_status, lista_dados):
+    from oeste import newsletter
+
+    (tmp_path / "2026-12-11").mkdir()
+    (tmp_path / "2026-12-11" / "newsletter.md").write_text("**Assunto:** Teste\n\nOlá!\n", encoding="utf-8")
+    monkeypatch.setattr(newsletter, "PASTA_RASCUNHOS", tmp_path)
+    monkeypatch.setenv("BREVO_API_KEY", "chave-falsa")
+    monkeypatch.setenv("BREVO_LISTA_ID", "3")
+    monkeypatch.setenv("BREVO_REMETENTE", "teste@exemplo.com")
+    chamadas = []
+
+    def falso_get(url, **kw):
+        chamadas.append(("GET", url))
+        return _RespostaFalsa(lista_status, lista_dados)
+
+    def falso_request(metodo, url, **kw):
+        chamadas.append((metodo, url))
+        if url.endswith("/emailCampaigns") and metodo == "GET":
+            return _RespostaFalsa(200, {"campaigns": []})
+        if url.endswith("/emailCampaigns"):
+            return _RespostaFalsa(201, {"id": 7})
+        return _RespostaFalsa(204, {})
+
+    monkeypatch.setattr(newsletter.requests, "get", falso_get)
+    monkeypatch.setattr(newsletter.requests, "request", falso_request)
+    return newsletter, chamadas
+
+
+def test_newsletter_lista_vazia_avisa_sem_falhar(tmp_path, monkeypatch, capsys):
+    newsletter, chamadas = _brevo_falso(monkeypatch, tmp_path, 200, {"id": 3, "uniqueSubscribers": 0})
+    assert newsletter.enviar("2026-12-11") == 0
+    assert "::warning" in capsys.readouterr().out
+    assert not any(m == "POST" for m, _ in chamadas)
+
+
+def test_newsletter_lista_inexistente_da_erro_claro(tmp_path, monkeypatch):
+    newsletter, _ = _brevo_falso(monkeypatch, tmp_path, 404, {"code": "document_not_found"})
+    with pytest.raises(RuntimeError, match="BREVO_LISTA_ID"):
+        newsletter.enviar("2026-12-11")
+
+
+def test_newsletter_com_inscritos_envia(tmp_path, monkeypatch, capsys):
+    newsletter, chamadas = _brevo_falso(monkeypatch, tmp_path, 200, {"id": 3, "uniqueSubscribers": 5})
+    assert newsletter.enviar("2026-12-11") == 0
+    assert "enviada (campanha 7) para 5 inscrito(s)" in capsys.readouterr().out
+    assert ("POST", "https://api.brevo.com/v3/emailCampaigns/7/sendNow") in chamadas
+
+
 def test_fundo_social_so_aproveita_inscricoes_em_cursos():
     fonte = FONTES["fundo-social-sp"]
     site = util.config_site()

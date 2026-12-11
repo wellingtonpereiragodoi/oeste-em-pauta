@@ -28,7 +28,7 @@ env:
 jobs:
   instagram:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:
@@ -86,6 +86,23 @@ jobs:
             sleep 15
           done
           echo "As imagens não apareceram em $url depois de 15 minutos."; exit 1
+
+      - name: Conferir todas as imagens e dar tempo à Cloudflare
+        # A Meta busca cada imagem de outro lugar do mundo; se ela chega antes de a nova versão do site
+        # se espalhar, recebe a página HTML e responde "The image format is not supported".
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          dia="${{ steps.dia.outputs.dia }}"
+          for arq in static/instagram/$dia/*.jpg; do
+            url="https://oesteempauta.com/$arq"
+            for i in $(seq 1 20); do
+              tipo=$(curl -s -o /dev/null -w '%{content_type}' "$url?c=$i" || true)
+              case "$tipo" in image/jpeg*) echo "OK: $url"; break;; esac
+              [ "$i" = 20 ] && { echo "$url ainda não está no ar."; exit 1; }
+              sleep 15
+            done
+          done
+          sleep 60
 
       - name: Publicar no Instagram
         if: steps.dia.outputs.pular != 'sim'

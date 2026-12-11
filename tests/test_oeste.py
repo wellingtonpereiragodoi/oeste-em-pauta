@@ -993,3 +993,62 @@ def test_renovar_token_facebook_perto_de_vencer_falha(monkeypatch):
     monkeypatch.setattr(instagram, "_chamar", falso)
     with pytest.raises(SystemExit):
         instagram.renovar()
+
+
+class _RespostaFalsa:
+    def __init__(self, status, dados, headers=None):
+        import json as _json
+        self.status_code, self._dados, self.headers = status, dados, headers or {}
+        self.content = _json.dumps(dados).encode()
+        self.text = self.content.decode()
+
+    def json(self):
+        return self._dados
+
+
+def test_meta_limite_de_chamadas_espera_e_tenta_de_novo(monkeypatch):
+    import requests
+
+    from oeste import instagram
+
+    respostas = [_RespostaFalsa(403, {"error": {"code": 4, "message": "Application request limit reached"}},
+                                {"X-App-Usage": '{"call_count":100}'}),
+                 _RespostaFalsa(200, {"id": "123"})]
+    esperas = []
+    monkeypatch.setattr(requests, "request", lambda *a, **k: respostas.pop(0))
+    monkeypatch.setattr(instagram.time, "sleep", esperas.append)
+    assert instagram._chamar("POST", "https://graph.facebook.com/x/media_publish", creation_id="9") == {"id": "123"}
+    assert esperas == [60]
+
+
+def test_meta_imagem_ainda_nao_no_ar_tenta_de_novo(monkeypatch):
+    import requests
+
+    from oeste import instagram
+
+    recusa = {"error": {"code": 9004, "message": "The image format is not supported."}}
+    respostas = [_RespostaFalsa(400, recusa), _RespostaFalsa(400, recusa), _RespostaFalsa(200, {"id": "7"})]
+    esperas = []
+    monkeypatch.setattr(requests, "request", lambda *a, **k: respostas.pop(0))
+    monkeypatch.setattr(instagram.time, "sleep", esperas.append)
+    assert instagram._chamar("POST", "https://graph.facebook.com/x/media", image_url="https://s/01.jpg") == {"id": "7"}
+    assert esperas == [30, 60]
+
+
+def test_meta_outros_erros_nao_repetem(monkeypatch):
+    import pytest
+    import requests
+
+    from oeste import instagram
+
+    chamadas = []
+
+    def falso(*a, **k):
+        chamadas.append(1)
+        return _RespostaFalsa(400, {"error": {"code": 190, "message": "Invalid OAuth access token"}})
+
+    monkeypatch.setattr(requests, "request", falso)
+    monkeypatch.setattr(instagram.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError, match="código 190"):
+        instagram._chamar("POST", "https://graph.facebook.com/x/media", image_url="https://s/01.jpg")
+    assert len(chamadas) == 1

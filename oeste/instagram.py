@@ -346,30 +346,63 @@ def _host(token: str) -> str:
     return "https://graph.instagram.com" if token.startswith("IG") else "https://graph.facebook.com"
 
 
+# Erros da Meta que passam sozinhos se a gente esperar um pouco:
+# - limite de chamadas do app (códigos 4, 17, 32 e 613, "Application request limit reached");
+# - imagem que a Meta foi buscar no site antes de a Cloudflare espalhar a nova versão por todos os
+#   servidores ("The image format is not supported": ela recebeu a página HTML no lugar do JPEG).
+CODIGOS_LIMITE = {4, 17, 32, 613}
+ESPERAS_LIMITE = (60, 120, 240)    # segundos; somam 7 minutos
+ESPERAS_IMAGEM = (30, 60, 90)      # segundos; somam 3 minutos
+
+
+def _erro_de_imagem(erro: dict) -> bool:
+    return erro.get("code") in (9004, 36000, 36001, 36003) or "image" in str(erro.get("message", "")).lower()
+
+
 def _chamar(metodo: str, url: str, **params) -> dict:
     import requests
 
-    for tentativa in range(3):
-        r = requests.request(metodo, url, data=params if metodo == "POST" else None,
-                             params=params if metodo == "GET" else None, timeout=60)
-        if r.status_code < 500:
-            break
-        time.sleep(5 * (tentativa + 1))
-    dados = r.json() if r.content else {}
-    if r.status_code >= 400 or "error" in dados:
-        erro = dados.get("error", {})
-        raise RuntimeError(f"API da Meta recusou ({r.status_code}): {erro.get('message', r.text[:300])}")
-    return dados
+    esperas_limite, esperas_imagem = list(ESPERAS_LIMITE), list(ESPERAS_IMAGEM)
+    while True:
+        for tentativa in range(3):
+            r = requests.request(metodo, url, data=params if metodo == "POST" else None,
+                                 params=params if metodo == "GET" else None, timeout=60)
+            if r.status_code < 500:
+                break
+            time.sleep(5 * (tentativa + 1))
+        try:
+            dados = r.json() if r.content else {}
+        except ValueError:
+            dados = {}
+        if r.status_code < 400 and "error" not in dados:
+            return dados
+        erro = dados.get("error", {}) if isinstance(dados.get("error"), dict) else {}
+        if erro.get("code") in CODIGOS_LIMITE and esperas_limite:
+            espera = esperas_limite.pop(0)
+            uso = r.headers.get("X-App-Usage") or r.headers.get("X-Business-Use-Case-Usage") or "sem detalhes"
+            print(f"::warning::Meta: limite de chamadas atingido (uso: {uso}). Tentando de novo em {espera}s.",
+                  file=sys.stderr)
+            time.sleep(espera)
+            continue
+        if "image_url" in params and r.status_code == 400 and _erro_de_imagem(erro) and esperas_imagem:
+            espera = esperas_imagem.pop(0)
+            print(f"::warning::Meta não leu a imagem {params['image_url']} ({erro.get('message')}). "
+                  f"Tentando de novo em {espera}s.", file=sys.stderr)
+            time.sleep(espera)
+            continue
+        codigo = f", código {erro['code']}" if "code" in erro else ""
+        raise RuntimeError(f"API da Meta recusou ({r.status_code}{codigo}): {erro.get('message', r.text[:300])}")
 
 
 def _esperar_pronto(base: str, container: str, token: str):
-    for _ in range(30):
+    # a cada 10 s, por até 3 min: metade das consultas de antes, para gastar menos do limite de chamadas
+    for _ in range(18):
+        time.sleep(10)
         status = _chamar("GET", f"{base}/{container}", fields="status_code", access_token=token)
         if status.get("status_code") == "FINISHED":
             return
         if status.get("status_code") == "ERROR":
             raise RuntimeError(f"O Instagram não conseguiu processar a mídia {container}.")
-        time.sleep(5)
     raise TimeoutError("O Instagram demorou demais para processar o carrossel.")
 
 

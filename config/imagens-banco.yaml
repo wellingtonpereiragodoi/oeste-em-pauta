@@ -1791,7 +1791,21 @@ imagens:
   temas:
   - futebol
   descricao: Campo de futebol
+  arquivo: static/imagens/banco/futebol/futebol-campo-futebol-jpg-f3e44e.jpg
+  autor: IceLince
+  atribuicao: ''
+  licenca: Public domain
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Varzea-2014.JPG
   temas:
   - futebol
   descricao: Jogo de futebol de várzea
+  arquivo: static/imagens/banco/futebol/futebol-varzea-2014-jpg-0dd1ee.jpg
+  autor: Cuenqui
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida

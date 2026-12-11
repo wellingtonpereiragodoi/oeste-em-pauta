@@ -132,3 +132,33 @@ def test_editoria_vem_antes_do_texto():
     cfg = {**CFG, "tema_por_editoria": {"cursos-gratuitos": "cursos"}}
     # o texto fala em "exame", mas a notícia é de cursos: vale a editoria
     assert imagens.tema_da_noticia("Locais de prova do Vestibulinho saem hoje", "exame de seleção", "cursos-gratuitos", cfg) == "cursos"
+
+
+def test_modalidade_nao_leva_foto_de_outra_modalidade():
+    """11/12/2026: final de futebol em Cotia saiu com foto de passeio ciclístico (tema único "esporte")."""
+    cfg = {**CFG, "temas": {"futebol": ["futebol", "futsal"], "ciclismo": ["ciclistico", "bicicleta"],
+                            "corrida": ["corrida"], "esporte": ["esporte", "campeonato", "ginasio"]},
+           "tema_reserva": {"futebol": "esporte", "ciclismo": "esporte", "corrida": "esporte"}}
+    banco = [foto("bicicleta", ["ciclismo"]), foto("corrida", ["corrida"]), foto("ginasio", ["esporte"]),
+             foto("cotia", ["cidade"], "Cotia")]
+    esc = imagens.Escolhedor(cfg, banco, {})
+    titulo = "Estádio Euclidão em Cotia recebe finais do Campeonato Municipal de Futebol"
+    assert imagens.tema_da_noticia(titulo, "", "eventos", cfg) == "futebol"
+    for i in range(4):  # várias notícias de futebol seguidas: nunca bicicleta nem corrida
+        src = esc.para_noticia(noticia(f"{titulo} {i}", ["Cotia"]), "eventos")["src"]
+        assert src.endswith(("ginasio.jpg", "cotia.jpg")), src
+    # com foto de futebol no banco, ela vem primeiro
+    esc = imagens.Escolhedor(cfg, banco + [foto("campo", ["futebol"])], {})
+    assert esc.para_noticia(noticia(titulo, ["Cotia"]), "eventos")["src"].endswith("campo.jpg")
+    # a foto de bicicleta continua indo para passeio ciclístico
+    assert esc.para_noticia(noticia("Passeio ciclístico no domingo"), "eventos")["src"].endswith("bicicleta.jpg")
+
+
+def test_config_real_separa_modalidades():
+    cfg = imagens.config()
+    assert imagens.tema_da_noticia("Estádio Euclidão em Cotia recebe finais do Campeonato Municipal de Futebol", "", "eventos", cfg) == "futebol"
+    assert imagens.tema_da_noticia("Barueri realiza passeio ciclístico aberto no Parque da Juventude", "", "eventos", cfg) == "ciclismo"
+    assert imagens.tema_da_noticia("Carapicuíba abre inscrições para a 43ª Corrida do Peru", "", "eventos", cfg) == "corrida"
+    for img in imagens.banco():  # fotos de uma modalidade não ficam no tema geral "esporte"
+        if {"ciclismo", "corrida", "futebol"} & set(img.get("temas", [])):
+            assert "esporte" not in img["temas"], img["arquivo"]

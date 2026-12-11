@@ -5,6 +5,7 @@ Ordem de escolha:
      permitem a reprodução (lista em config/imagens.yaml → prefeituras). Crédito: "Foto: Prefeitura de X".
   2. Banco próprio (config/imagens-banco.yaml): fotos de licença livre do Wikimedia Commons,
      escolhidas pelo tema da notícia (saúde, educação, trânsito...) e, se houver, pela cidade.
+     Modalidade esportiva sem foto própria usa o tema reserva (config/imagens.yaml → tema_reserva).
      Aparecem como "Imagem ilustrativa", com autor e licença.
   3. Arte padrão da marca (grafite + coral), uma por editoria.
 
@@ -138,6 +139,11 @@ class Escolhedor:
             for c in cidades:
                 do_tema.append((f"{tema}|{c}", [i for i in self.banco if tema in i.get("temas", []) and i.get("cidade") == c]))
         geral = [(tema, [i for i in self.banco if tema in i.get("temas", []) and not i.get("cidade")])] if tema else []
+        # modalidade sem foto própria (ex.: futebol): fotos gerais do tema reserva (esporte), que não
+        # têm outra modalidade; assim uma final de futebol nunca leva foto de bicicleta
+        reserva = (self.cfg.get("tema_reserva") or {}).get(tema)
+        if reserva:
+            geral.append((reserva, [i for i in self.banco if reserva in i.get("temas", []) and not i.get("cidade")]))
         for c in cidades:  # sem foto do tema: uma foto da cidade
             da_cidade.append((f"cidade|{c}", [i for i in self.banco if "cidade" in i.get("temas", []) and i.get("cidade") == c]))
         # temas genéricos demais (ex.: política → urna) ficam atrás da foto da cidade

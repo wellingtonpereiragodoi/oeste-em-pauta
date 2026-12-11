@@ -68,10 +68,18 @@ Para corrigir um slide ou a legenda, edite o `instagram.md` no próprio Pull Req
 Para repostar ou postar um dia específico: Actions → Publicar no Instagram → Run workflow → informe o dia.
 
 Secrets usados: `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`.
-O token vale 60 dias; `Renovar token do Instagram` o renova nos dias 1 e 15. Para ele conseguir gravar o
-novo token, crie o secret `GH_PAT` (GitHub → Settings → Developer settings → Fine-grained tokens, só este
-repositório, permissão *Secrets: Read and write*). A renovação automática só funciona com token de
-Login do Instagram (começa com `IG`).
+
+**Token recomendado: o da Página, que não vence.** Siga os passos do Facebook abaixo, mas no passo 2
+marque também `instagram_basic` e `instagram_content_publish`. O `access_token` da Página que sai do
+`me/accounts` serve para os dois: cole o mesmo valor em `FACEBOOK_PAGE_TOKEN` e em
+`INSTAGRAM_ACCESS_TOKEN`. Teste com Actions → Renovar token do Instagram → Run workflow: deve dizer
+"Token da Página: válido e não vence".
+
+`Renovar token do Instagram` roda nos dias 1 e 15. Com token de Login do Instagram (começa com `IG`)
+ele renova por mais 60 dias e grava no secret (precisa do `GH_PAT`: GitHub → Settings → Developer
+settings → Fine-grained tokens, só este repositório, permissão *Secrets: Read and write*). Com token
+de Login do Facebook (começa com `EAA`) ele só confere: se for o da Página, está tudo certo; se for um
+token de usuário que vence, avisa e falha quando faltar 15 dias ou menos.
 
 ## Publicação automática na Página do Facebook
 O mesmo workflow `Publicar no Instagram`, logo depois do Instagram, publica o carrossel na Página

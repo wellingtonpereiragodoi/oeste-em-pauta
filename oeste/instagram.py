@@ -410,11 +410,43 @@ def publicar(dia: str, base_url: str) -> str:
     return post
 
 
+def conferir_token_facebook(token: str) -> int | None:
+    """Confere um token de Login do Facebook (EAA). Devolve em quantos dias vence (None = não vence, -1 = não deu para ver).
+
+    O token da Página (pego em me/accounts) não vence e não precisa de renovação."""
+    base = f"https://graph.facebook.com/{VERSAO_API}"
+    _chamar("GET", f"{base}/me", fields="id", access_token=token)  # falha se o token já não vale
+    try:
+        info = _chamar("GET", f"{base}/debug_token", input_token=token, access_token=token).get("data", {})
+    except RuntimeError as erro:
+        print(f"::warning::Token válido, mas não deu para ver a validade: {erro}", file=sys.stderr)
+        return -1
+    vence = int(info.get("expires_at") or 0)
+    if not vence:
+        return None
+    return max(0, int((vence - time.time()) // 86400))
+
+
 def renovar() -> str:
-    """Renova o token de Login do Instagram (vale mais 60 dias). Devolve o novo token."""
+    """Renova o token de Login do Instagram (IG..., mais 60 dias) e devolve o novo token.
+
+    Com token de Login do Facebook (EAA...) não há o que renovar: só confere e devolve ""."""
     token = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "").strip()
+    if not token:
+        raise SystemExit("Falta o secret INSTAGRAM_ACCESS_TOKEN.")
     if not token.startswith("IG"):
-        raise SystemExit("Renovação automática só funciona com token de Login do Instagram (começa com IG).")
+        dias = conferir_token_facebook(token)
+        if dias is None:
+            print("Token da Página: válido e não vence. Nada a renovar.", file=sys.stderr)
+        elif dias < 0:
+            pass
+        elif dias <= 15:
+            raise SystemExit(f"O token do Instagram vence em {dias} dias. Troque pelo token da Página "
+                             "(passos em docs/redes-sociais.md).")
+        else:
+            print(f"::warning::O token do Instagram vence em {dias} dias. Troque pelo token da Página "
+                  "(passos em docs/redes-sociais.md).", file=sys.stderr)
+        return ""
     dados = _chamar("GET", "https://graph.instagram.com/refresh_access_token",
                     grant_type="ig_refresh_token", access_token=token)
     dias = int(dados.get("expires_in", 0)) // 86400
@@ -432,6 +464,8 @@ def main(argv: list[str]) -> None:
         publicar(dia, util.config_site()["url"])
     elif acao == "renovar":
         novo = renovar()
+        if not novo:
+            return
         print(f"::add-mask::{novo}")
         Path(os.environ.get("NOVO_TOKEN_ARQUIVO", "/tmp/novo_token")).write_text(novo, encoding="utf-8")
     else:

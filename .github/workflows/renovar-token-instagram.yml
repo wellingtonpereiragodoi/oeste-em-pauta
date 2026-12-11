@@ -1,7 +1,9 @@
 name: Renovar token do Instagram
 
-# O token de longa duração vale 60 dias. Este workflow o renova nos dias 1 e 15 de cada mês
-# e grava o novo valor no secret INSTAGRAM_ACCESS_TOKEN.
+# Nos dias 1 e 15 de cada mês confere o token do Instagram.
+# Token de Login do Instagram (IG...): renova por mais 60 dias e grava no secret INSTAGRAM_ACCESS_TOKEN.
+# Token da Página (EAA..., pego em me/accounts): não vence; só confere se ainda vale e avisa se for
+# um token de usuário perto de vencer.
 # Precisa do secret GH_PAT: token do GitHub (fine-grained) só deste repositório,
 # com permissão "Secrets: Read and write". Sem ele, o passo final falha e avisa.
 on:
@@ -32,6 +34,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
+          if [ ! -s "${{ runner.temp }}/novo_token" ]; then
+            echo "Nada a gravar: o token atual não precisa de renovação."; exit 0
+          fi
           if [ -z "$GH_TOKEN" ]; then
             echo "::error::Falta o secret GH_PAT. O token foi renovado na Meta, mas o secret não foi atualizado."; exit 1
           fi

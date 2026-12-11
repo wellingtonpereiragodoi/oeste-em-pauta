@@ -3,6 +3,9 @@
 <h1 class="so-leitor">{{ site.nome }}: {{ site.slogan }}</h1>
 {% include "_banner.html" %}
 
+{# "Você sabia?": curiosidade histórica de uma cidade por dia (config/curiosidades.yaml) #}
+{% if curiosidade %}{% include "_voce_sabia.html" %}{% endif %}
+
 <nav class="filtro-cidades" aria-label="Filtrar por cidade">
   <span class="filtro-rotulo"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 6 11.3 6.3 11.6a1 1 0 0 0 1.4 0C13 20.8 19 14.7 19 9.5a7 7 0 0 0-7-7Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>Sua cidade:</span>
   <div class="filtro-itens">
@@ -41,8 +44,6 @@
     {% for n in ultimas %}{% include "_noticia.html" %}{% endfor %}
   </div>
   {% endif %}
-
-  {% if curiosidade %}{% include "_voce_sabia.html" %}{% endif %}
 
   <a class="agenda-chamada" href="agenda.html" data-evento="agenda_chamada" data-item="capa">
     <span><strong>Agenda da semana</strong> Vagas de emprego, cursos gratuitos e eventos dos últimos 7 dias, por cidade</span>

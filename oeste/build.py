@@ -229,6 +229,19 @@ def agenda_da_semana(noticias: list[dict], dias: int = 7) -> list[dict]:
     return secoes
 
 
+def curiosidade_do_dia(dia: date, cidades: list[str], lista: list[dict]) -> dict | None:
+    """Card "Você sabia?" da capa: uma cidade por dia, em rodízio na ordem de config/site.yaml, e dentro
+    da cidade as curiosidades de config/curiosidades.yaml uma de cada vez."""
+    por_cidade = {c: [x for x in lista if x.get("cidade") == c] for c in cidades}
+    com_itens = [c for c in cidades if por_cidade[c]]
+    if not com_itens:
+        return None
+    n = dia.toordinal()
+    cidade = com_itens[n % len(com_itens)]
+    itens = por_cidade[cidade]
+    return itens[(n // len(com_itens)) % len(itens)]
+
+
 def minha_cidade(cidades: list[dict], noticias: list[dict], total: int = 4) -> dict:
     """{slug da cidade: {"nome", "itens": [notícias mais recentes]}} para o bloco "Minha cidade" da capa."""
     saida = {}
@@ -359,7 +372,13 @@ def construir() -> int:
     destaques = destaques_do_dia(posts[0] if posts else None)
     ids_destaques = {id(n) for n in destaques}
     ultimas = [n for n in noticias if id(n) not in ids_destaques][:6]
-    gravar("index.html", "index.html", posts=posts, destaques=destaques, ultimas=ultimas, materias=materias_capa)
+    curiosidades = yaml.safe_load((RAIZ / "config" / "curiosidades.yaml").read_text(encoding="utf-8")) or {}
+    curiosidade = curiosidade_do_dia(datetime.now(fuso(site)).date(), list(site.get("cidades", {})),
+                                     curiosidades.get("curiosidades") or [])
+    if curiosidade:
+        curiosidade = {**curiosidade, "slug_cidade": slug(curiosidade["cidade"])}
+    gravar("index.html", "index.html", posts=posts, destaques=destaques, ultimas=ultimas, materias=materias_capa,
+           curiosidade=curiosidade)
     for i, p in enumerate(posts):
         ld = social.json_ld(social.artigo(site, p, p["url"], p["og_imagem"]))
         # "Leia também" e navegação entre resumos: o leitor segue no site depois do fim do resumo

@@ -877,3 +877,30 @@ def test_facebook_publica_album_com_legenda_e_registra(tmp_path, monkeypatch):
     chamadas.clear()  # segunda vez: já registrado, não posta de novo
     assert facebook.publicar("2026-12-07", "https://oesteempauta.com") == "123_999"
     assert chamadas == []
+
+
+def test_curiosidades_tem_fonte_e_todas_as_cidades():
+    import yaml
+    from oeste.util import RAIZ
+
+    dados = yaml.safe_load((RAIZ / "config" / "curiosidades.yaml").read_text(encoding="utf-8"))
+    cidades = set(util.config_site()["cidades"])
+    for c in dados["curiosidades"]:
+        assert c["cidade"] in cidades
+        assert c["chamada"].startswith("...") and c["chamada"].endswith("?")
+        assert 40 <= len(c["texto"]) <= 260, c["chamada"]
+        assert c["fonte"]["url"].startswith("https://") and c["fonte"]["nome"]
+    assert {c["cidade"] for c in dados["curiosidades"]} == cidades
+
+
+def test_curiosidade_do_dia_alterna_cidades_e_itens():
+    from datetime import date, timedelta
+
+    lista = [{"cidade": "A", "chamada": "a1"}, {"cidade": "A", "chamada": "a2"}, {"cidade": "B", "chamada": "b1"}]
+    inicio = date(2026, 12, 11)
+    dias = [build.curiosidade_do_dia(inicio + timedelta(d), ["A", "B", "C"], lista)["cidade"] for d in range(6)]
+    assert all(dias[i] != dias[i + 1] for i in range(5))  # nunca a mesma cidade dois dias seguidos
+    chamadas_a = {build.curiosidade_do_dia(inicio + timedelta(d), ["A", "B"], lista)["chamada"]
+                  for d in range(8)} - {"b1"}
+    assert chamadas_a == {"a1", "a2"}
+    assert build.curiosidade_do_dia(inicio, ["A"], []) is None

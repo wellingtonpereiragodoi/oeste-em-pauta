@@ -214,6 +214,36 @@ a.etiqueta:hover { border-color: currentColor; }
 .agenda-chamada b { font-size: 1.4rem; color: var(--coral); }
 .agenda-chamada:hover { background: var(--grafite-2); color: #fff; }
 
+/* card "Você sabia?" da capa: curiosidade histórica de uma cidade por dia (abre ao tocar) */
+.voce-sabia {
+  margin: 22px 0 6px; background: #FFF8E6; border: 1px solid #F5D98B; border-left: 5px solid #E9A800;
+  border-radius: 12px; box-shadow: var(--sombra-card);
+}
+.voce-sabia summary {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; cursor: pointer; list-style: none;
+}
+.voce-sabia summary::-webkit-details-marker { display: none; }
+.vs-icone {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: #E9A800; color: #fff;
+}
+.vs-corpo { display: block; min-width: 0; }
+.vs-rotulo { display: block; font: 900 .78rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #8A5A00; }
+.vs-cidade { font-weight: 700; letter-spacing: 0; text-transform: none; }
+.vs-chamada { display: block; font: 700 1.08rem/1.35 var(--serif); color: var(--tinta); margin: 3px 0 6px; }
+.vs-abrir { font-size: .85rem; font-weight: 700; color: var(--acento-escuro); }
+.vs-abrir::after { content: " ↓"; }
+.voce-sabia[open] .vs-abrir { display: none; }
+@media (hover: hover) { .voce-sabia summary:hover .vs-chamada { text-decoration: underline; text-decoration-thickness: 1px; } }
+.vs-texto { padding: 0 18px 16px 72px; }
+.vs-texto p { margin: 0 0 10px; line-height: 1.55; }
+.vs-rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: .85rem; color: var(--suave); }
+.vs-rodape a { font-weight: 700; }
+@media (max-width: 560px) {
+  .voce-sabia summary { padding: 14px; gap: 12px; }
+  .vs-texto { padding: 0 14px 14px; }
+}
+
 /* post */
 .post { padding: 32px 0 24px; max-width: 760px; }
 .post h1 { font: 700 2.2rem/1.2 var(--serif); margin: 8px 0 14px; }

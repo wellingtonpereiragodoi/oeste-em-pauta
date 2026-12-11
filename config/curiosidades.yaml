@@ -1,0 +1,177 @@
+# Card "Você sabia?" da capa: uma curiosidade histórica de UMA cidade por dia, em rodízio entre as cidades.
+# "chamada" é a frase curta que aparece no card, depois de "Você sabia" (o texto abre ao tocar).
+# Só entra fato conferido na fonte (de preferência IBGE, prefeitura ou Assembleia Legislativa), escrito
+# com palavras próprias. Nunca usar IA para inventar ou completar curiosidades.
+# A ordem dentro de cada cidade é a ordem em que aparecem; o build alterna as cidades sozinho
+# (dia 1 Santana de Parnaíba, dia 2 Barueri, ...). Para incluir uma nova, copie um bloco e
+# atualize "conferido_em".
+conferido_em: 2026-12-11
+
+curiosidades:
+  # ---------------- Santana de Parnaíba ----------------
+  - cidade: Santana de Parnaíba
+    chamada: "...que Santana de Parnaíba foi fundada em 1580 e é uma das cidades mais antigas de SP?"
+    texto: >
+      O povoado de Parnaíba foi fundado oficialmente em 1580, às margens do rio Tietê. O nome veio
+      dos indígenas e é traduzido como "lugar de muitas ilhas". O "Santana" só entrou no nome em 1944.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/santanadeparnaiba.pdf"}
+  - cidade: Santana de Parnaíba
+    chamada: "...que o bandeirante Anhanguera nasceu em Santana de Parnaíba?"
+    texto: >
+      Dois bandeirantes conhecidos nasceram em Parnaíba: Domingos Jorge Velho, que desbravou o sertão
+      do Piauí, e Bartolomeu Bueno da Silva, o "Anhanguera", que chegou a Goiás.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/santanadeparnaiba.pdf"}
+  - cidade: Santana de Parnaíba
+    chamada: "...que o centro de Santana de Parnaíba tem 209 construções tombadas?"
+    texto: >
+      Em 1982 o Condephaat tombou 209 edificações do centro histórico. Uma delas é a Casa do Anhanguera,
+      residência bandeirista do século 17 que hoje funciona como museu.
+    fonte: {nome: Assembleia Legislativa de SP, url: "https://www.al.sp.gov.br/noticia/?id=303293"}
+  - cidade: Santana de Parnaíba
+    chamada: "...que a primeira usina da Light no Brasil fica em Santana de Parnaíba?"
+    texto: >
+      A Barragem Edgard de Souza, no rio Tietê, foi inaugurada em setembro de 1901 como a primeira
+      usina da companhia Light no país.
+    fonte: {nome: Assembleia Legislativa de SP, url: "https://www.al.sp.gov.br/noticia/?id=303293"}
+
+  # ---------------- Barueri ----------------
+  - cidade: Barueri
+    chamada: "...que Barueri começou como uma aldeia de jesuítas?"
+    texto: >
+      Barueri nasceu como o aldeamento de "Maruery", iniciado pelo padre jesuíta João de Almeida,
+      que chegou de Cananéia com cerca de 600 indígenas tupis.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/barueri.pdf"}
+  - cidade: Barueri
+    chamada: "...que o nome Barueri pode significar \"flor vermelha que encanta\"?"
+    texto: >
+      O nome Barueri tem duas explicações em tupi: "flor vermelha que encanta", segundo João Mendes de
+      Almeida, ou uma variação de "rio dos mosquitos", segundo Theodoro Sampaio.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/barueri.pdf"}
+  - cidade: Barueri
+    chamada: "...que Barueri já fez parte de Santana de Parnaíba?"
+    texto: >
+      Barueri era um distrito de Parnaíba até 1948, quando virou município. A instalação aconteceu
+      em 26 de março de 1949, data do aniversário da cidade.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/barueri.pdf"}
+
+  # ---------------- Osasco ----------------
+  - cidade: Osasco
+    chamada: "...que o nome de Osasco veio de uma cidade da Itália?"
+    texto: >
+      Osasco homenageia a cidade natal do italiano Antônio Agú, na Itália. Em 1895 ele construiu uma
+      estação de trem, ofereceu à Sorocabana e pediu que ela se chamasse Osasco.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/osasco.pdf"}
+  - cidade: Osasco
+    chamada: "...que o primeiro voo de avião da América Latina foi em Osasco?"
+    texto: >
+      Em 7 de janeiro de 1910, Dimitri Sensaud de Lavaud decolou em Osasco com o monoplano "São Paulo".
+      Ficou cerca de 6 segundos no ar e percorreu uns 103 metros.
+    fonte: {nome: Correio Braziliense, url: "https://www.correiobraziliense.com.br/cbradar/primeiro-voo-aviao-america-latina-osasco-1910/"}
+  - cidade: Osasco
+    chamada: "...que Osasco precisou de dois plebiscitos para deixar de ser bairro da capital?"
+    texto: >
+      Osasco era um bairro da capital. O primeiro plebiscito pela emancipação foi em 1953, o segundo
+      em 1958, e o município só foi instalado em 19 de fevereiro de 1962.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/osasco.pdf"}
+
+  # ---------------- Carapicuíba ----------------
+  - cidade: Carapicuíba
+    chamada: "...que Carapicuíba tem a única aldeia jesuítica do século 16 que sobreviveu?"
+    texto: >
+      A Aldeia de Carapicuíba é a única, entre 12 aldeias fundadas no século 16, que se conservou.
+      Ela foi tombada pelo Iphan em 1940.
+    fonte: {nome: Prefeitura de Carapicuíba, url: "https://www.carapicuiba.sp.gov.br/turismo/view/1"}
+  - cidade: Carapicuíba
+    chamada: "...que os indígenas de Carapicuíba se recusaram a deixar a aldeia em 1698?"
+    texto: >
+      Em 1698 os jesuítas tentaram levar os moradores da aldeia para Itapecerica e mandaram derrubar
+      casas e igreja. Os indígenas ficaram e reconstruíram tudo no traçado original.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/carapicuiba.pdf"}
+
+  # ---------------- Itapevi ----------------
+  - cidade: Itapevi
+    chamada: "...que Itapevi quer dizer \"rio da pedra lisa\"?"
+    texto: >
+      Itapevi vem do tupi e quer dizer "rio da pedra lisa", por causa das lajes de pedra no leito
+      do rio da cidade.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/itapevi.pdf"}
+  - cidade: Itapevi
+    chamada: "...que foram os ferroviários que lideraram a emancipação de Itapevi?"
+    texto: >
+      Itapevi era distrito de Cotia. O movimento pela emancipação nasceu entre moradores, a maioria
+      ferroviários, e o município foi criado em 1959.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/itapevi.pdf"}
+
+  # ---------------- Jandira ----------------
+  - cidade: Jandira
+    chamada: "...que Jandira quer dizer \"favo de mel\"?"
+    texto: >
+      O nome foi escolhido pelo italiano Henrique Sammartino para a estação de trem do lugar.
+      Em tupi-guarani, Jandira significa "favo de mel".
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/jandira.pdf"}
+  - cidade: Jandira
+    chamada: "...que Jandira começou num sítio chamado Sítio das Palmeiras?"
+    texto: >
+      A cidade começou no Sítio das Palmeiras, comprado por Sammartino em 1912. Por volta de 1920 já
+      era um povoado, e a primeira escola pública chegou em 1924.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/jandira.pdf"}
+
+  # ---------------- Cotia ----------------
+  - cidade: Cotia
+    chamada: "...que o nome de Cotia vem de um bichinho?"
+    texto: >
+      Cotia vem da cutia, roedor que deu nome ao pouso de viajantes entre São Paulo e Sorocaba. Até
+      1906 a cidade se chamava Nossa Senhora do Monte Serrat de Cotia.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/cotia.pdf"}
+  - cidade: Cotia
+    chamada: "...que Itapevi, Jandira e Vargem Grande Paulista já fizeram parte de Cotia?"
+    texto: >
+      Itapevi, Jandira e Vargem Grande Paulista já foram distritos de Cotia. Eles viraram municípios
+      em 1959, 1964 e 1981.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/cotia.pdf"}
+  - cidade: Cotia
+    chamada: "...que um regente do Império foi criado em Cotia?"
+    texto: >
+      O padre Diogo Antônio Feijó, que depois governou o Brasil como regente, foi criado pela mãe em
+      Cotia até os 11 anos. Em 1842 a cidade participou da Revolução Liberal.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/cotia.pdf"}
+
+  # ---------------- Cajamar ----------------
+  - cidade: Cajamar
+    chamada: "...que Cajamar já se chamou Água Fria?"
+    texto: >
+      O povoado surgiu em 1938 como o distrito de Água Fria, de Santana de Parnaíba. O nome
+      mudou para Cajamar em 1944, e a emancipação veio em 1959.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/cajamar.pdf"}
+  - cidade: Cajamar
+    chamada: "...que o nome Cajamar tem a ver com uma fruta?"
+    texto: >
+      Cajamar vem de "cai-a-mar", que significa "fruto colorido e manchado", e tem relação com o cajá,
+      fruto do cajazeiro.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/cajamar.pdf"}
+  - cidade: Cajamar
+    chamada: "...que Jordanésia quase virou parte de Jundiaí?"
+    texto: >
+      Sem a Rodovia Anhanguera e o viaduto do km 38, o bairro de Jordanésia teria sido anexado a
+      Jundiaí. A estrada ajudou a manter o território de Cajamar unido.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/cajamar.pdf"}
+
+  # ---------------- Pirapora do Bom Jesus ----------------
+  - cidade: Pirapora do Bom Jesus
+    chamada: "...que Pirapora quer dizer \"salto de peixe\"?"
+    texto: >
+      Pirapora vem do tupi: "pira" é peixe e "pora" é pula. O nome quer dizer "salto de peixe",
+      por causa das corredeiras do rio Tietê.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/piraporadobomjesus.pdf"}
+  - cidade: Pirapora do Bom Jesus
+    chamada: "...que a imagem do Bom Jesus de Pirapora foi achada no rio Tietê?"
+    texto: >
+      A imagem do Senhor Bom Jesus foi encontrada numa corredeira do Tietê. A primeira missa na capela
+      construída para ela foi rezada em 6 de agosto de 1725.
+    fonte: {nome: IBGE, url: "https://biblioteca.ibge.gov.br/visualizacao/dtb/saopaulo/piraporadobomjesus.pdf"}
+  - cidade: Pirapora do Bom Jesus
+    chamada: "...que Pirapora do Bom Jesus é chamada de berço do samba paulista?"
+    texto: >
+      Perto da igreja, escravizados faziam samba de roda enquanto os fazendeiros iam à missa. A cidade
+      é lembrada como berço do samba paulista e virou música de Geraldo Filme.
+    fonte: {nome: Diário do Litoral, url: "https://www.diariodolitoral.com.br/diario-mais/cidade-da-grande-sp-e-conhecida-como-berco-do-samba-paulista-conheca/"}

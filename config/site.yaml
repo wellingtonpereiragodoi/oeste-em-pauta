@@ -33,7 +33,7 @@ redes:
   tiktok: ""                       # usuário, sem @  → ex.: oesteempauta
   facebook: https://www.facebook.com/profile.php?id=61597260294363   # nome da página (ex.: oesteempauta) ou o link completo
   youtube: ""                      # identificador com @ → ex.: @oesteempauta
-  whatsapp_canal: ""               # link completo do canal, ex.: https://whatsapp.com/channel/XXXX
+  whatsapp_canal: https://whatsapp.com/channel/0029Vb9j57nDDmFU3ULAmx0d   # link completo do canal
   x: ""                            # usuário do X/Twitter, sem @ (opcional; usado no twitter:site)
 
 # Vídeos curtos em destaque na home (seção "Na Rede"). Cole o link do Reels, TikTok ou

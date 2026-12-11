@@ -904,3 +904,36 @@ def test_curiosidade_do_dia_alterna_cidades_e_itens():
                   for d in range(8)} - {"b1"}
     assert chamadas_a == {"a1", "a2"}
     assert build.curiosidade_do_dia(inicio, ["A"], []) is None
+
+
+def test_renovar_token_da_pagina_so_confere(monkeypatch):
+    from oeste import instagram
+
+    chamadas = []
+
+    def falso(metodo, url, **params):
+        chamadas.append(url)
+        return {"data": {"is_valid": True, "expires_at": 0}} if "debug_token" in url else {"id": "1"}
+
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", "EAAteste")
+    monkeypatch.setattr(instagram, "_chamar", falso)
+    assert instagram.renovar() == ""
+    assert not any("refresh_access_token" in u for u in chamadas)
+
+
+def test_renovar_token_facebook_perto_de_vencer_falha(monkeypatch):
+    import time as _time
+
+    import pytest
+
+    from oeste import instagram
+
+    def falso(metodo, url, **params):
+        if "debug_token" in url:
+            return {"data": {"expires_at": int(_time.time()) + 5 * 86400}}
+        return {"id": "1"}
+
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", "EAAteste")
+    monkeypatch.setattr(instagram, "_chamar", falso)
+    with pytest.raises(SystemExit):
+        instagram.renovar()

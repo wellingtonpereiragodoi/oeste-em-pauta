@@ -15,7 +15,7 @@ Olá! Selecionamos os principais acontecimentos deste sábado na nossa região p
 
 ## Geral
 
-- **Cajamar integra 72 profissionais para reforçar a Saúde da Família** (Cajamar) — Com a chegada de 72 novos trabalhadores, a Prefeitura de Cajamar ganha cinco novas equipes da Estratégia Saúde da Família e cinco de Odontologia, buscando 100% de cobertura até 2027. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/11/cajamar-reforca-a-atencao-primaria-com-a-integracao-de-novos-profissionais-e-amplia-a-cobertura-da-estrategia-saude-da-familia/)*
+- **Cajamar integra 72 profissionais para reforçar a Saúde da Família** (Cajamar) — Com a chegada de 72 novos trabalhadores, a rede de saúde de Cajamar ganha cinco novas equipes da Estratégia Saúde da Família e cinco de Odontologia, buscando 100% de cobertura até 2027. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/11/cajamar-reforca-a-atencao-primaria-com-a-integracao-de-novos-profissionais-e-amplia-a-cobertura-da-estrategia-saude-da-familia/)*
 - **Cajamar organiza entrega de presentes de Natal para o dia 19** (Cajamar) — A distribuição de brinquedos do Natal Cajamar Feliz será no dia 19 de dezembro, em quatro pontos da cidade. As famílias contempladas devem retirar as cartinhas até o dia 17. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/12/natal-cajamar-feliz-realizara-tradicional-entrega-de-presentes-no-dia-19-de-dezembro/)*
 
 ---

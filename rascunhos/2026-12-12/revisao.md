@@ -20,3 +20,12 @@
 - [ ] Itapevi recebe feira de adoção de animais e distribuição de mudas nesta sexta (11) — `conteudo/materias/2026-12-12-itapevi-recebe-feira-de-adocao-de-animais-e-distribuicao-de-mudas-nest.md`
 
 Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro.
+
+
+### Pré-revisão do Claude (12/12)
+
+- Removida a feira de adoção de Itapevi (evento foi na sexta, 11) e apagada a matéria.
+- Removido o show do Vocal Livre (sábado às 17h, já terá passado na publicação).
+- Vagas da Casa do Trabalhador: retirada a data "terça-feira (24)" (24/12 é quinta; não deu para confirmar).
+- Matéria da saúde de Cajamar: corrigido de 8 para 5 equipes da Saúde da Família (bate com a fonte).
+- Matéria do Natal Cajamar Feliz: texto dizia quatro locais e listava três; ajustado e quadro de serviço consertado.

@@ -1,6 +1,6 @@
 ---
 titulo: "Entrega de presentes do Natal Cajamar Feliz acontece em 19 de dezembro"
-chamada: "Famílias cajamarenses receberão brinquedos e cartinhas em quatro pontos da cidade"
+chamada: "Brinquedos serão distribuídos em quatro pontos da cidade; cartinhas devem ser retiradas até o dia 17."
 linha_fina: "Evento contempla alunos da rede municipal, participantes da APAE, crianças cadastradas no CadÚnico e filhos de servidores"
 data: 2026-12-12
 editoria: "Geral"
@@ -18,8 +18,12 @@ Serão beneficiados os estudantes da rede municipal, os usuários das oficinas d
 
 As cartinhas são distribuídas entre 9 e 17 de dezembro: nas escolas durante as reuniões de pais, na APAE mediante retirada pelos responsáveis, e nos CRAS ou no Posto de Assistência Social de Ponunduva para as famílias cadastradas no CadÚnico.
 
-No dia da entrega, as famílias poderão retirar os presentes em quatro locais: Centro de Eventos Boiódromo (8h‑18h), EMEB Arnaldo em Ponunduva (8h‑12h) e EMEB Guilhermina em São Benedito (8h‑12h). A prefeitura convida todos a participar e celebrar o Natal.
+No dia da entrega, a distribuição acontece em quatro pontos da cidade. Entre eles estão o Centro de Eventos Boiódromo (das 8h às 18h), a EMEB Arnaldo, em Ponunduva (das 8h às 12h), e a EMEB Guilhermina, em São Benedito (das 8h às 12h). A lista completa de locais está na página da prefeitura.
 
 ### Serviço
 
-- 19 de dezembro – entrega dos presentes","Centro de Eventos Boiódromo (8h‑18h)","EMEB Arnaldo – Ponunduva (8h‑12h)","EMEB Guilhermina – São Benedito (8h‑12h)
+- Entrega dos presentes: 19 de dezembro, em quatro pontos da cidade
+- Centro de Eventos Boiódromo: das 8h às 18h
+- EMEB Arnaldo (Ponunduva): das 8h às 12h
+- EMEB Guilhermina (São Benedito): das 8h às 12h
+- Retirada das cartinhas: até 17 de dezembro

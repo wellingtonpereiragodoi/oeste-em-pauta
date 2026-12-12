@@ -1,6 +1,6 @@
 ---
 titulo: "Cajamar contrata novos profissionais para ampliar a Estratégia Saúde da Família"
-chamada: "Rede municipal ganha oito novas equipes da Saúde da Família e reforço no atendimento odontológico nos bairros."
+chamada: "Com 72 novos profissionais, rede municipal ganha cinco equipes da Saúde da Família e cinco de Odontologia."
 linha_fina: "Com novos médicos, enfermeiros e dentistas, município quer atingir a totalidade de cobertura no atendimento básico até 2027."
 data: 2026-12-12
 editoria: "Geral"
@@ -12,9 +12,9 @@ fontes:
 resumo_do_dia: 2026-12-12
 gerado_por: gemini
 ---
-A rede pública de atendimento de Cajamar recebeu o reforço de profissionais contratados para a Atenção Primária à Saúde. O ingresso dos trabalhadores possibilitou a formação de oito novas equipes da Estratégia Saúde da Família (ESF) e mais cinco grupos dedicados à área de Saúde Bucal.
+A rede pública de atendimento de Cajamar recebeu o reforço de profissionais contratados para a Atenção Primária à Saúde. Com a chegada de 72 novos profissionais, o município formou cinco novas equipes da Estratégia Saúde da Família (ESF) e outras cinco de Odontologia (Saúde Bucal).
 
-Cada uma das oito estruturas da Saúde da Família é formada por um médico de família com jornada de 40 horas, um enfermeiro e dois técnicos de enfermagem. O time realiza consultas de rotina, procedimentos diversos, pré-natal, acompanhamento de crianças e visitas nas residências dos moradores.
+Cada equipe da Saúde da Família é formada por um médico de família com jornada de 40 horas, um enfermeiro e dois técnicos de enfermagem. O time realiza consultas de rotina, procedimentos diversos, pré-natal, acompanhamento de crianças e visitas nas residências dos moradores.
 
 Já a área de Saúde Bucal passa a contar com cinco novas equipes compostas por cirurgiões-dentistas de 40 horas e auxiliares da mesma carga horária. O contingente se junta aos mais de 100 Agentes Comunitários de Saúde que já realizam visitas diárias aos moradores do município.
 
@@ -22,5 +22,6 @@ Com a ampliação das equipes, Cajamar busca elevar o índice de cobertura da ES
 
 ### Serviço
 
-- Equipes adicionadas: 8 da Estratégia Saúde da Família e 5 de Saúde Bucal
+- Novos profissionais: 72
+- Equipes adicionadas: 5 da Estratégia Saúde da Família e 5 de Odontologia (Saúde Bucal)
 - Meta de cobertura: atingir 100% da Estratégia Saúde da Família até 2027

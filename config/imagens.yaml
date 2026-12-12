@@ -31,9 +31,13 @@ temas:
              interdicao, interditada, desvio, semaforo, zona azul, mobilidade, tarifa, motorista, motoristas, estrada, viaria, viario]
   obras: [obra, obras, pavimentacao, recapeamento, asfalto, tapa-buraco, reforma, reformas, construcao, viaduto, ponte,
           drenagem, canalizacao, calcada, calcadas, iluminacao publica]
-  esporte: [esporte, esportes, esportivo, esportiva, campeonato, ciclismo, ciclistico, ciclistas, corrida, maratona,
-            ginasio, atleta, atletas, jogos regionais, futsal, natacao, judo, skate, olimpiada,
-            ginastica, torneio, futebol amador, campeonato amador, recopa, karate, volei, basquete]
+  # Modalidades com foto própria vêm antes de "esporte": foto de bicicleta ou de corrida só vai para
+  # notícia daquela modalidade (11/12/2026: final de futebol em Cotia saiu com foto de passeio ciclístico).
+  futebol: [futebol, futsal, futebol amador, campeonato amador, recopa, society]
+  ciclismo: [ciclismo, ciclistico, ciclistica, ciclista, ciclistas, bicicleta, bicicletas]
+  corrida: [corrida, corridas, corrida de rua, maratona, meia maratona, sao silvestre]
+  esporte: [esporte, esportes, esportivo, esportiva, campeonato, ginasio, atleta, atletas, jogos regionais,
+            natacao, judo, skate, olimpiada, ginastica, torneio, karate, volei, basquete]
   ambiente: [parque, parques, meio ambiente, ambiental, arvore, arvores, plantio, reciclagem, coleta seletiva, lixo,
              residuos, rio, tiete, represa, nascente, horta]
   educacao: [escola, escolas, aluno, alunos, estudante, estudantes, professor, professores, educacao, creche, creches,
@@ -47,6 +51,13 @@ temas:
 
 # Temas genéricos demais: com cidade na notícia, a foto da cidade vem antes da foto do tema
 temas_depois_da_cidade: [politica]
+
+# Tema sem foto própria no banco: usa as fotos gerais deste outro tema (ex.: futebol sem foto de
+# futebol → foto geral de esporte, nunca a de outra modalidade)
+tema_reserva:
+  futebol: esporte
+  ciclismo: esporte
+  corrida: esporte
 
 # Sem tema no título: usa o da editoria (slug da editoria → tema)
 tema_por_editoria:

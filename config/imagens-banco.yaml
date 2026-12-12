@@ -525,7 +525,7 @@ imagens:
   atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:2%C2%B0_Passeio_Cicl%C3%ADstico_da_Avia%C3%A7%C3%A3o_Naval_em_comemora%C3%A7%C3%A3o_aos_seus_108_anos_-_2024_(53918662829).jpg
   temas:
-  - esporte
+  - ciclismo
   descricao: Passeio ciclístico
   arquivo: static/imagens/banco/esporte/esporte-2-passeio-cicl-stico-da-avia-o-naval-em-comemora-o.jpg
   autor: Marinha do Brasil
@@ -536,7 +536,7 @@ imagens:
   atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Corrida_S%C3%A3o_Silvestre_2012.jpg
   temas:
-  - esporte
+  - corrida
   descricao: Largada de corrida de rua em São Paulo
   arquivo: static/imagens/banco/esporte/esporte-corrida-s-o-silvestre-2012-jpg.jpg
   autor: Mark Hillary from São Paulo, Brazil
@@ -547,7 +547,7 @@ imagens:
   atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:94%C2%AA_Corrida_Internacional_de_S%C3%A3o_Silvestre_2018_(46689199272).jpg
   temas:
-  - esporte
+  - corrida
   descricao: Corredores em prova de rua
   arquivo: static/imagens/banco/esporte/esporte-94-corrida-internacional-de-s-o-silvestre-2018-466.jpg
   autor: Carlos Varela
@@ -1787,3 +1787,25 @@ imagens:
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
   atribuicao: ''
+- origem: https://commons.wikimedia.org/wiki/File:Varzea-2014.JPG
+  temas:
+  - futebol
+  descricao: Estádio de futebol visto do alto
+  arquivo: static/imagens/banco/futebol/futebol-varzea-2014-jpg-0dd1ee.jpg
+  autor: Cuenqui
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_do_Pacaembu_visto_da_lateral_do_campo.jpg
+  temas:
+  - futebol
+  descricao: Gramado de estádio de futebol
+  arquivo: static/imagens/banco/futebol/futebol-est-dio-do-pacaembu-visto-da-lateral-do-397f29.jpg
+  autor: Boaventuravinicius
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida

@@ -13,4 +13,4 @@ Concurso estadual, comédia em Barueri e futebol em Carapicuíba.
 
 Fique por dentro das últimas notícias da região! Fontes citadas: Agência SP, Visão Oeste e Prefeitura de Carapicuíba.
 
-#barueri #carapicuiba #estadoesp #noticiasregionais #oesteempautasp
+#barueri #carapicuiba #estadodesaopaulo #noticiasregionais #oesteempautasp

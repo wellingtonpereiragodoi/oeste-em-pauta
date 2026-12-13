@@ -1052,3 +1052,58 @@ def test_meta_outros_erros_nao_repetem(monkeypatch):
     with pytest.raises(RuntimeError, match="código 190"):
         instagram._chamar("POST", "https://graph.facebook.com/x/media", image_url="https://s/01.jpg")
     assert len(chamadas) == 1
+
+
+def test_publicar_container_meta_erra_mas_publicou(monkeypatch):
+    from oeste import instagram
+
+    chamadas = []
+
+    def falso(metodo, url, _repetir=True, **params):
+        chamadas.append((metodo, url.rsplit("/", 1)[-1]))
+        if url.endswith("media_publish"):
+            raise RuntimeError("API da Meta recusou (403, código 4): Application request limit reached")
+        if url.endswith("/77"):
+            return {"status_code": "PUBLISHED"}
+        return {"data": [{"id": "999", "timestamp": "2026-12-12T23:07:00+0000"}]}
+
+    monkeypatch.setattr(instagram, "_chamar", falso)
+    monkeypatch.setattr(instagram.time, "sleep", lambda s: None)
+    assert instagram._publicar_container("https://g/v", "1", "77", "EAA") == "999"
+    assert [c for c in chamadas if c[1] == "media_publish"] == [("POST", "media_publish")]
+
+
+def test_publicar_container_ainda_nao_publicado_tenta_de_novo(monkeypatch):
+    from oeste import instagram
+
+    respostas = iter([RuntimeError("API da Meta recusou (403, código 4): limite"), {"id": "555"}])
+    esperas = []
+
+    def falso(metodo, url, _repetir=True, **params):
+        if url.endswith("media_publish"):
+            r = next(respostas)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        return {"status_code": "FINISHED"}
+
+    monkeypatch.setattr(instagram, "_chamar", falso)
+    monkeypatch.setattr(instagram.time, "sleep", esperas.append)
+    assert instagram._publicar_container("https://g/v", "1", "77", "EAA") == "555"
+    assert esperas == [60]
+
+
+def test_publicar_container_erro_no_container_desiste(monkeypatch):
+    import pytest
+
+    from oeste import instagram
+
+    def falso(metodo, url, _repetir=True, **params):
+        if url.endswith("media_publish"):
+            raise RuntimeError("API da Meta recusou (400, código -1): Fatal")
+        return {"status_code": "ERROR"}
+
+    monkeypatch.setattr(instagram, "_chamar", falso)
+    monkeypatch.setattr(instagram.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError, match="Fatal"):
+        instagram._publicar_container("https://g/v", "1", "77", "EAA")

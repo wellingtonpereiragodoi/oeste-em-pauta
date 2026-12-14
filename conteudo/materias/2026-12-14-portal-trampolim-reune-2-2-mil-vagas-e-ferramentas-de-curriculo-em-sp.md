@@ -3,7 +3,7 @@ titulo: "Portal Trampolim reúne 2,2 mil vagas e ferramentas de currículo em SP
 chamada: "Acesse o site gratuito da SDE e encontre milhares de oportunidades de emprego em todo o estado"
 linha_fina: "Com login gov.br, o Trampolim oferece vagas, simulador de entrevista e cursos do Qualifica SP para quem busca recolocação"
 data: 2026-12-14
-editoria: "Cursos gratuitos"
+editoria: "Empregos"
 cidades: ["Estado de SP"]
 noticia_id: e306e4bce093
 fontes:

@@ -3,7 +3,7 @@ titulo: "Polícia Militar e Bombeiros de SP formam 491 novos sargentos"
 chamada: "Profissionais concluíram graduação de nível superior para assumir funções de comando nas corporações paulistas."
 linha_fina: "Cerimônia realizada na capital reuniu 426 policiais militares e 65 bombeiros após 36 semanas de qualificação."
 data: 2026-12-14
-editoria: "Cursos gratuitos"
+editoria: "Geral"
 cidades: ["Estado de SP"]
 noticia_id: f44c9072e475
 fontes:

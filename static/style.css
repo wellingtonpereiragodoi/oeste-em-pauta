@@ -355,6 +355,10 @@ a.etiqueta:hover { border-color: currentColor; }
 .rodape-redes a.rede-facebook, .rodape-redes a.rede-instagram { border-color: transparent; }
 .menu .menu-redes a.rede-facebook:hover, .menu .menu-redes a.rede-instagram:hover,
 .rodape-redes a.rede-facebook:hover, .rodape-redes a.rede-instagram:hover { color: #fff; filter: brightness(1.1); transform: translateY(-1px); }
+/* WhatsApp no mesmo formato de Facebook e Instagram (antes era só o ícone solto, menor que os outros dois) */
+.menu .menu-redes a.rede-whatsapp_canal { color: #fff; background: #25d366; padding: 7px; border-radius: 50%; margin-left: 4px; }
+.rodape-redes a.rede-whatsapp_canal { color: #fff; background: #25d366; border-color: transparent; }
+.menu .menu-redes a.rede-whatsapp_canal:hover, .rodape-redes a.rede-whatsapp_canal:hover { color: #fff; background: #25d366; filter: brightness(1.1); transform: translateY(-1px); }
 .menu-movel { display: none; position: relative; }
 .menu-movel summary {
   list-style: none; cursor: pointer; display: inline-flex; padding: 7px; border-radius: 99px;
@@ -378,6 +382,8 @@ a.etiqueta:hover { border-color: currentColor; }
 .menu .menu-movel-painel .menu-movel-redes a.rede-instagram,
 .menu .menu-movel-painel .menu-movel-redes a.rede-instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); color: #fff; }
 .menu .menu-movel-redes a.rede-facebook:hover, .menu .menu-movel-redes a.rede-instagram:hover { filter: brightness(1.1); }
+.menu .menu-movel-painel .menu-movel-redes a.rede-whatsapp_canal,
+.menu .menu-movel-painel .menu-movel-redes a.rede-whatsapp_canal:hover { background: #25d366; color: #fff; }
 
 .rodape-topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
 .rodape-topo .rodape-marca { margin: 0 !important; }

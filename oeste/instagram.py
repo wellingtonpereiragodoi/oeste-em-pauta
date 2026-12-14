@@ -359,10 +359,12 @@ def _erro_de_imagem(erro: dict) -> bool:
     return erro.get("code") in (9004, 36000, 36001, 36003) or "image" in str(erro.get("message", "")).lower()
 
 
-def _chamar(metodo: str, url: str, **params) -> dict:
+def _chamar(metodo: str, url: str, _repetir: bool = True, **params) -> dict:
+    """Chama a API da Meta. Com _repetir=False, não espera nem repete quando a Meta recusa."""
     import requests
 
-    esperas_limite, esperas_imagem = list(ESPERAS_LIMITE), list(ESPERAS_IMAGEM)
+    esperas_limite = list(ESPERAS_LIMITE) if _repetir else []
+    esperas_imagem = list(ESPERAS_IMAGEM) if _repetir else []
     while True:
         for tentativa in range(3):
             r = requests.request(metodo, url, data=params if metodo == "POST" else None,
@@ -406,6 +408,41 @@ def _esperar_pronto(base: str, container: str, token: str):
     raise TimeoutError("O Instagram demorou demais para processar o carrossel.")
 
 
+ESPERAS_PUBLICAR = (60, 120, 240)  # segundos entre as tentativas de media_publish
+
+
+def _publicar_container(base: str, usuario: str, criacao: str, token: str) -> str:
+    """Faz o media_publish sem publicar duas vezes.
+
+    A Meta às vezes responde erro ("Application request limit reached", "Fatal") mesmo tendo publicado.
+    Por isso, depois de cada erro, confere o status do container: PUBLISHED = já está no ar, e pega o id
+    do post mais recente; FINISHED = ainda não publicou, espera e tenta de novo; outro = desiste."""
+    ultimo_erro: RuntimeError | None = None
+    for espera in (0, *ESPERAS_PUBLICAR):
+        if espera:
+            print(f"::warning::Tentando publicar de novo em {espera}s.", file=sys.stderr)
+            time.sleep(espera)
+        try:
+            return _chamar("POST", f"{base}/{usuario}/media_publish", _repetir=False,
+                           creation_id=criacao, access_token=token)["id"]
+        except RuntimeError as erro:
+            ultimo_erro = erro
+            status = _chamar("GET", f"{base}/{criacao}", fields="status_code",
+                             access_token=token).get("status_code")
+            print(f"::warning::media_publish recusado ({erro}); status do container: {status}.", file=sys.stderr)
+            if status == "PUBLISHED":
+                recentes = _chamar("GET", f"{base}/{usuario}/media", fields="id,timestamp", limit="1",
+                                   access_token=token).get("data") or []
+                if recentes:
+                    print("::warning::A Meta respondeu erro, mas o carrossel foi publicado.", file=sys.stderr)
+                    return recentes[0]["id"]
+                return f"publicado-container-{criacao}"
+            if status != "FINISHED":
+                raise
+    assert ultimo_erro is not None
+    raise ultimo_erro
+
+
 def registro() -> dict:
     return json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else {}
 
@@ -434,7 +471,7 @@ def publicar(dia: str, base_url: str) -> str:
         criacao = _chamar("POST", f"{base}/{usuario}/media", media_type="CAROUSEL",
                           children=",".join(filhos), caption=legenda, access_token=token)["id"]
     _esperar_pronto(base, criacao, token)
-    post = _chamar("POST", f"{base}/{usuario}/media_publish", creation_id=criacao, access_token=token)["id"]
+    post = _publicar_container(base, usuario, criacao, token)
 
     dados = registro()
     dados[dia] = post

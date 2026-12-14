@@ -14,6 +14,10 @@ on:
       dia:
         description: "Dia do rascunho (AAAA-MM-DD). Vazio = hoje."
         required: false
+      apenas_facebook:
+        description: "Só a Página do Facebook (o carrossel já saiu no Instagram)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,6 +47,7 @@ jobs:
         id: dia
         env:
           DIA_MANUAL: ${{ inputs.dia }}
+          APENAS_FACEBOOK: ${{ inputs.apenas_facebook }}
           ANTES: ${{ github.event.before }}
         run: |
           dia="$DIA_MANUAL"
@@ -51,7 +56,9 @@ jobs:
           fi
           [ -z "$dia" ] && dia=$(TZ=America/Sao_Paulo date +%F)
           echo "dia=$dia" >> "$GITHUB_OUTPUT"
-          if [ ! -f "rascunhos/$dia/instagram.md" ]; then
+          if [ "$APENAS_FACEBOOK" = "true" ]; then
+            echo "Só Facebook: o Instagram de $dia fica como está."; echo "pular=sim" >> "$GITHUB_OUTPUT"
+          elif [ ! -f "rascunhos/$dia/instagram.md" ]; then
             echo "Sem rascunho de Instagram para $dia."; echo "pular=sim" >> "$GITHUB_OUTPUT"
           elif python -c "import json,sys; sys.exit(0 if '$dia' in json.load(open('data/instagram.json')) else 1)" 2>/dev/null; then
             echo "Carrossel de $dia já publicado."; echo "pular=sim" >> "$GITHUB_OUTPUT"
@@ -124,14 +131,16 @@ jobs:
       - name: Publicar na Página do Facebook
         # Também roda quando o Instagram já tinha sido publicado (pular=sim), para não perder o Facebook.
         # Sem os secrets do Facebook, só avisa e termina verde.
-        if: hashFiles(format('rascunhos/{0}/instagram.md', steps.dia.outputs.dia)) != ''
+        # Roda mesmo se o passo do Instagram falhar: a Meta às vezes responde erro depois de publicar
+        # no Instagram, e o Facebook ficava de fora (de 08 a 13/12/2026 nenhum carrossel saiu lá).
+        if: ${{ !cancelled() && hashFiles(format('rascunhos/{0}/instagram.md', steps.dia.outputs.dia)) != '' }}
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
         run: python -m oeste.facebook publicar "${{ steps.dia.outputs.dia }}"
 
       - name: Registrar publicação no Facebook
-        if: hashFiles(format('rascunhos/{0}/instagram.md', steps.dia.outputs.dia)) != ''
+        if: ${{ !cancelled() && hashFiles(format('rascunhos/{0}/instagram.md', steps.dia.outputs.dia)) != '' }}
         run: |
           [ -f data/facebook.json ] || exit 0
           git add data/facebook.json

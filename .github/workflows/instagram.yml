@@ -143,6 +143,8 @@ jobs:
         if: ${{ !cancelled() && hashFiles(format('rascunhos/{0}/instagram.md', steps.dia.outputs.dia)) != '' }}
         run: |
           [ -f data/facebook.json ] || exit 0
+          git config user.name "oeste-em-pauta-bot"
+          git config user.email "actions@users.noreply.github.com"
           git add data/facebook.json
           if ! git diff --cached --quiet; then
             git commit -m "Facebook: carrossel de ${{ steps.dia.outputs.dia }} publicado"

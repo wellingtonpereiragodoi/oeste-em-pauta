@@ -351,7 +351,9 @@ def _host(token: str) -> str:
 # - imagem que a Meta foi buscar no site antes de a Cloudflare espalhar a nova versão por todos os
 #   servidores ("The image format is not supported": ela recebeu a página HTML no lugar do JPEG).
 CODIGOS_LIMITE = {4, 17, 32, 613}
-ESPERAS_LIMITE = (60, 120, 240)    # segundos; somam 7 minutos
+# Desde 14/12/2026 (pedido do Wellington): uma tentativa só. Quando a Meta recusa por limite, o
+# workflow falha na hora e o revisor avisa; repetir só gastava mais chamadas e piorava o bloqueio.
+ESPERAS_LIMITE: tuple[int, ...] = ()
 ESPERAS_IMAGEM = (30, 60, 90)      # segundos; somam 3 minutos
 
 
@@ -366,7 +368,7 @@ def _chamar(metodo: str, url: str, _repetir: bool = True, **params) -> dict:
     esperas_limite = list(ESPERAS_LIMITE) if _repetir else []
     esperas_imagem = list(ESPERAS_IMAGEM) if _repetir else []
     while True:
-        for tentativa in range(3):
+        for tentativa in range(3 if _repetir else 1):
             r = requests.request(metodo, url, data=params if metodo == "POST" else None,
                                  params=params if metodo == "GET" else None, timeout=60)
             if r.status_code < 500:
@@ -408,15 +410,15 @@ def _esperar_pronto(base: str, container: str, token: str):
     raise TimeoutError("O Instagram demorou demais para processar o carrossel.")
 
 
-ESPERAS_PUBLICAR = (60, 120, 240)  # segundos entre as tentativas de media_publish
+ESPERAS_PUBLICAR: tuple[int, ...] = ()  # uma tentativa só de media_publish (ver ESPERAS_LIMITE)
 
 
 def _publicar_container(base: str, usuario: str, criacao: str, token: str) -> str:
-    """Faz o media_publish sem publicar duas vezes.
+    """Faz o media_publish UMA vez, sem publicar duas vezes.
 
     A Meta às vezes responde erro ("Application request limit reached", "Fatal") mesmo tendo publicado.
-    Por isso, depois de cada erro, confere o status do container: PUBLISHED = já está no ar, e pega o id
-    do post mais recente; FINISHED = ainda não publicou, espera e tenta de novo; outro = desiste."""
+    Por isso, depois do erro, confere o status do container: PUBLISHED = já está no ar, e pega o id
+    do post mais recente; qualquer outro = desiste na hora (sem nova tentativa) e o workflow falha."""
     ultimo_erro: RuntimeError | None = None
     for espera in (0, *ESPERAS_PUBLICAR):
         if espera:
@@ -427,12 +429,18 @@ def _publicar_container(base: str, usuario: str, criacao: str, token: str) -> st
                            creation_id=criacao, access_token=token)["id"]
         except RuntimeError as erro:
             ultimo_erro = erro
-            status = _chamar("GET", f"{base}/{criacao}", fields="status_code",
-                             access_token=token).get("status_code")
+            try:
+                status = _chamar("GET", f"{base}/{criacao}", fields="status_code", _repetir=False,
+                                 access_token=token).get("status_code")
+            except RuntimeError:
+                status = "desconhecido"
             print(f"::warning::media_publish recusado ({erro}); status do container: {status}.", file=sys.stderr)
             if status == "PUBLISHED":
-                recentes = _chamar("GET", f"{base}/{usuario}/media", fields="id,timestamp", limit="1",
-                                   access_token=token).get("data") or []
+                try:
+                    recentes = _chamar("GET", f"{base}/{usuario}/media", fields="id,timestamp", limit="1",
+                                       _repetir=False, access_token=token).get("data") or []
+                except RuntimeError:
+                    recentes = []
                 if recentes:
                     print("::warning::A Meta respondeu erro, mas o carrossel foi publicado.", file=sys.stderr)
                     return recentes[0]["id"]

@@ -1016,20 +1016,25 @@ class _RespostaFalsa:
         return self._dados
 
 
-def test_meta_limite_de_chamadas_espera_e_tenta_de_novo(monkeypatch):
+def test_meta_limite_nao_repete(monkeypatch):
+    """Desde 14/12/2026: limite de chamadas da Meta = uma tentativa só, sem esperar nem repetir."""
+    import pytest
     import requests
 
     from oeste import instagram
 
-    respostas = [_RespostaFalsa(403, {"error": {"code": 4, "message": "Application request limit reached"}},
-                                {"X-App-Usage": '{"call_count":100}'}),
-                 _RespostaFalsa(200, {"id": "123"})]
-    esperas = []
-    monkeypatch.setattr(requests, "request", lambda *a, **k: respostas.pop(0))
-    monkeypatch.setattr(instagram.time, "sleep", esperas.append)
-    assert instagram._chamar("POST", "https://graph.facebook.com/x/media_publish", creation_id="9") == {"id": "123"}
-    assert esperas == [60]
+    chamadas, esperas = [], []
 
+    def falso(*a, **k):
+        chamadas.append(1)
+        return _RespostaFalsa(403, {"error": {"code": 4, "message": "Application request limit reached"}},
+                              {"X-App-Usage": '{"call_count":100}'})
+
+    monkeypatch.setattr(requests, "request", falso)
+    monkeypatch.setattr(instagram.time, "sleep", esperas.append)
+    with pytest.raises(RuntimeError, match="código 4"):
+        instagram._chamar("POST", "https://graph.facebook.com/x/media_publish", creation_id="9")
+    assert len(chamadas) == 1 and esperas == []
 
 def test_meta_imagem_ainda_nao_no_ar_tenta_de_novo(monkeypatch):
     import requests
@@ -1083,25 +1088,25 @@ def test_publicar_container_meta_erra_mas_publicou(monkeypatch):
     assert [c for c in chamadas if c[1] == "media_publish"] == [("POST", "media_publish")]
 
 
-def test_publicar_container_ainda_nao_publicado_tenta_de_novo(monkeypatch):
+def test_publicar_container_ainda_nao_publicado_nao_repete(monkeypatch):
+    """Recusa com o container ainda FINISHED: uma tentativa só de media_publish, e o erro sobe."""
+    import pytest
+
     from oeste import instagram
 
-    respostas = iter([RuntimeError("API da Meta recusou (403, código 4): limite"), {"id": "555"}])
-    esperas = []
+    publicacoes, esperas = [], []
 
     def falso(metodo, url, _repetir=True, **params):
         if url.endswith("media_publish"):
-            r = next(respostas)
-            if isinstance(r, Exception):
-                raise r
-            return r
+            publicacoes.append(1)
+            raise RuntimeError("API da Meta recusou (403, código 4): limite")
         return {"status_code": "FINISHED"}
 
     monkeypatch.setattr(instagram, "_chamar", falso)
     monkeypatch.setattr(instagram.time, "sleep", esperas.append)
-    assert instagram._publicar_container("https://g/v", "1", "77", "EAA") == "555"
-    assert esperas == [60]
-
+    with pytest.raises(RuntimeError, match="código 4"):
+        instagram._publicar_container("https://g/v", "1", "77", "EAA")
+    assert publicacoes == [1] and esperas == []
 
 def test_publicar_container_erro_no_container_desiste(monkeypatch):
     import pytest

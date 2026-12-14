@@ -1,5 +1,33 @@
 [
   {
+    "id": "ab7a5e54e82b",
+    "titulo": "Itapevi celebra formatura de 3,7 mil alunos da rede municipal de ensino",
+    "link": "https://noticias.itapevi.sp.gov.br/itapevi-celebra-formatura-de-37-mil-alunos-da-rede-municipal-de-ensino/?utm_source=rss&utm_medium=rss&utm_campaign=itapevi-celebra-formatura-de-37-mil-alunos-da-rede-municipal-de-ensino",
+    "resumo": "A Prefeitura de Itapevi encerrou mais um ciclo da educação municipal com a formatura de aproximadamente 3,7 mil estudantes que…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-14T17:09:38-03:00",
+    "coletado_em": "2026-12-14T18:42:43-03:00"
+  },
+  {
+    "id": "d855aebdaf54",
+    "titulo": "Parada de Natal reúne 8 mil pessoas e bate recorde de público em Itapevi",
+    "link": "https://noticias.itapevi.sp.gov.br/parada-de-natal-reune-8-mil-pessoas-e-bate-recorde-de-publico-em-itapevi/?utm_source=rss&utm_medium=rss&utm_campaign=parada-de-natal-reune-8-mil-pessoas-e-bate-recorde-de-publico-em-itapevi",
+    "resumo": "A Parada de Natal de Itapevi reuniu aproximadamente 8 mil pessoas neste domingo (13), o maior público da história do…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-14T16:46:28-03:00",
+    "coletado_em": "2026-12-14T18:42:43-03:00"
+  },
+  {
     "id": "eef2f567bb4f",
     "titulo": "Gabriela Rocha e Fernandinho se apresentam em Barueri nesta quinta (17)",
     "link": "https://jornaldebarueri.com.br/cultura/gabriela-rocha-fernandinho-barueri",

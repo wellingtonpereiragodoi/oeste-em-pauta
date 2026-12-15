@@ -18,6 +18,5 @@
 - [ ] Cotia lança aplicativo para agendamento de consultas na rede pública de saúde — `conteudo/materias/2026-12-15-cotia-lanca-aplicativo-para-agendamento-de-consultas-na-rede-publica-d.md`
 - [ ] Cotia oferece anistia fiscal com descontos de até 100% em juros e multas — `conteudo/materias/2026-12-15-cotia-oferece-anistia-fiscal-com-descontos-de-ate-100-em-juros-e-multa.md`
 - [ ] Cajamar obtém nota 8,2 e supera média nacional em transparência — `conteudo/materias/2026-12-15-cajamar-obtem-nota-8-2-e-supera-media-nacional-em-transparencia.md`
-- [ ] Barueri realiza Exercício de Apresentação de Reservistas no Ganha Tempo — `conteudo/materias/2026-12-15-barueri-realiza-exercicio-de-apresentacao-de-reservistas-no-ganha-temp.md`
 
 Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro.

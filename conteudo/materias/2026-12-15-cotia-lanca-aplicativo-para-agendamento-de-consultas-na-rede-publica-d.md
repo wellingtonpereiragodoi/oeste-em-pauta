@@ -12,11 +12,11 @@ fontes:
 resumo_do_dia: 2026-12-15
 gerado_por: gemini
 ---
-A Prefeitura de Cotia apresenta nesta quarta-feira (16) a novidade digital chamada Cidade Simples. O encontro está agendado para 9h no auditório do Paço Municipal. A ferramenta permite marcar atendimentos na rede pública de saúde diretamente pelo aparelho celular, evitando deslocamentos presenciais.
+A Prefeitura de Cotia lança nesta quarta-feira (16) o aplicativo Cidade Simples. A apresentação será às 9h, no auditório do Paço Municipal. Com a ferramenta, o paciente pode marcar consultas na rede pública de saúde pelo celular, sem precisar ir até a unidade.
 
-Inicialmente, os usuários conseguirão marcar horários para pediatra, clínico geral, ginecologista e médico generalista. O aplicativo também traz a opção de consultar qual posto conta com os medicamentos prescritos na receita. Outra função disponível é o acesso à lista com os endereços de todas as unidades de saúde da região.
+Inicialmente, os usuários conseguirão marcar horários para pediatra, clínico geral, ginecologista e médico generalista. O aplicativo também traz a opção de consultar em qual unidade há o medicamento prescrito na receita. Outra função disponível é a lista com os endereços das unidades de saúde do município.
 
-Para utilizar os recursos disponíveis, o paciente precisa ter registro ativo em uma unidade de referência do município. A Secretaria de Saúde exige que dados como número de telefone e endereço de e-mail estejam devidamente atualizados no sistema.
+Para utilizar os recursos disponíveis, o paciente precisa ter cadastro completo na rede municipal e vínculo com a UBS de referência. Telefone e e-mail também devem estar atualizados no sistema.
 
 ### Serviço
 

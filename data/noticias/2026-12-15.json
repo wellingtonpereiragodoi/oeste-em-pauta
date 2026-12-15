@@ -1,5 +1,77 @@
 [
   {
+    "id": "467c8cefb982",
+    "titulo": "Fábio Jr. e Mumuzinho levam milhares ao Natal Encantado de Barueri",
+    "link": "https://jornaldebarueri.com.br/cultura/fabio-jr-e-mumuzinho-levam-milhares-ao-natal-encantado-de-barueri",
+    "resumo": "Shows gratuitos marcaram o fim de semana no Centro; programação continua na quinta-feira (17)",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-15T13:19:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/mm3pdbtkst_1797351736853.webp",
+    "coletado_em": "2026-12-15T18:41:03-03:00"
+  },
+  {
+    "id": "5c8345572a34",
+    "titulo": "Teatro Municipal Luiz Gonzaga recebe exposição gratuita de arte sacra em Jandira",
+    "link": "https://visaooeste.com.br/teatro-municipal-luiz-gonzaga-recebe-exposicao-gratuita-de-arte-sacra-em-jandira/",
+    "resumo": "Mostra “Arte Sacra para Ver e Sentir” segue até 26 de janeiro de 2027, das 08h às 17h, com proposta acessível, interativa e voltada à inclusão.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Jandira"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-15T10:10:21-03:00",
+    "coletado_em": "2026-12-15T18:41:03-03:00"
+  },
+  {
+    "id": "2e0d68b98198",
+    "titulo": "Do talento à profissão: CULTSP PRO registra mais de 18 mil alunos em dois anos de atuação",
+    "link": "https://www.agenciasp.sp.gov.br/cultura/do-talento-a-profissao-cultsp-pro-registra-mais-de-18-mil-alunos-em-dois-anos-de-atuacao/",
+    "resumo": "Programa da Secretaria da Cultura, Economia e Indústria Criativas já ofertou 811 cursos gratuitos, distribuídos em 918 turmas, ampliando as oportunidades de qualificação profissional e geração de renda no setor cultural",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-15T15:22:14-03:00",
+    "coletado_em": "2026-12-15T18:41:03-03:00"
+  },
+  {
+    "id": "0b5b88fa1495",
+    "titulo": "Cajamar supera média nacional em avaliação de transparência pública da CGU",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/15/cajamar-supera-media-nacional-em-avaliacao-de-transparencia-publica-da-cgu/",
+    "resumo": "Município conquistou nota 8,2 na Escala Brasil Transparente 2025/2026, acima da média nacional de 7,38 dos municípios avaliados",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-15T10:44:58-03:00",
+    "coletado_em": "2026-12-15T18:41:03-03:00"
+  },
+  {
+    "id": "5c08f2f5700a",
+    "titulo": "Junta Militar de Barueri recebe reservistas de todo o Brasil até esta quarta-feira (16)",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/15-12-2026-junta-militar-de-barueri-recebe-reservistas-de-todo-o-brasil-ate-esta-quarta-feira-16",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-15T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/15-12-2026-junta-militar-de-barueri-recebe-reservistas-de-todo-o-brasil-ate-esta-quarta-feira-16-0-639329500852089411.jpg",
+    "coletado_em": "2026-12-15T18:41:03-03:00"
+  },
+  {
     "id": "2b26429b3544",
     "titulo": "Osasco ganha sessão extra de Frozen – Um Espetáculo Congelante neste domingo (13)",
     "link": "https://visaooeste.com.br/osasco-ganha-sessao-extra-de-frozen-um-espetaculo-congelante-neste-domingo-13/",
@@ -428,6 +500,30 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56636"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56722"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56721"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56720"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56718"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56717"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56716"
       }
     ]
   },
@@ -443,6 +539,12 @@
     ],
     "editoria": "geral",
     "publicado_em": "2026-12-16T21:00:00-03:00",
-    "coletado_em": "2026-12-15T03:39:36-03:00"
+    "coletado_em": "2026-12-15T03:39:36-03:00",
+    "outras_fontes": [
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56719"
+      }
+    ]
   }
 ]

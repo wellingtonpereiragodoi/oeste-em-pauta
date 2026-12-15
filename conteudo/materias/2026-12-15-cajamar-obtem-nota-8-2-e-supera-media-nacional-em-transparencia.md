@@ -15,5 +15,3 @@ gerado_por: groq
 A pontuação de 8,2 foi atribuída a Cajamar na edição 2025/2026 da Escala Brasil Transparente, avaliação conduzida pela Controladoria-Geral da União e divulgada em 4 de dezembro. O índice, que varia de zero a dez, ficou acima da média nacional, que foi de 7,38, entre os 789 municípios analisados.
 
 A avaliação considera duas dimensões, cada uma representando metade da nota final: a transparência ativa, que verifica a publicação espontânea de informações como receitas, despesas e contratos, e a transparência passiva, que mede a resposta a solicitações dos cidadãos por meio de canais adequados e prazos definidos.
-
-Entre os itens que receberam avaliação positiva estão a disponibilização do portal da transparência, a divulgação atualizada de receitas e despesas, a publicação da estrutura organizacional da prefeitura, a carta de serviços ao usuário, o diário oficial em formato digital, os canais eletrônicos para pedidos de informação e a apresentação de dados estatísticos sobre os acessos solicitados.

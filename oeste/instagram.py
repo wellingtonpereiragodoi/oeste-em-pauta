@@ -410,45 +410,51 @@ def _esperar_pronto(base: str, container: str, token: str):
     raise TimeoutError("O Instagram demorou demais para processar o carrossel.")
 
 
-ESPERAS_PUBLICAR: tuple[int, ...] = ()  # uma tentativa só de media_publish (ver ESPERAS_LIMITE)
+
+
+def _post_recente(base: str, usuario: str, token: str, desde: float) -> str | None:
+    """Id do post mais recente da conta, se ele saiu depois de `desde` (com 5 min de folga)."""
+    try:
+        recentes = _chamar("GET", f"{base}/{usuario}/media", fields="id,timestamp", limit="1",
+                           _repetir=False, access_token=token).get("data") or []
+    except RuntimeError:
+        return None
+    if not recentes:
+        return None
+    try:
+        quando = datetime.strptime(recentes[0]["timestamp"], "%Y-%m-%dT%H:%M:%S%z").timestamp()
+    except (KeyError, ValueError):
+        return None
+    return recentes[0]["id"] if quando >= desde - 300 else None
 
 
 def _publicar_container(base: str, usuario: str, criacao: str, token: str) -> str:
     """Faz o media_publish UMA vez, sem publicar duas vezes.
 
-    A Meta às vezes responde erro ("Application request limit reached", "Fatal") mesmo tendo publicado.
-    Por isso, depois do erro, confere o status do container: PUBLISHED = já está no ar, e pega o id
-    do post mais recente; qualquer outro = desiste na hora (sem nova tentativa) e o workflow falha."""
-    ultimo_erro: RuntimeError | None = None
-    for espera in (0, *ESPERAS_PUBLICAR):
-        if espera:
-            print(f"::warning::Tentando publicar de novo em {espera}s.", file=sys.stderr)
-            time.sleep(espera)
+    A Meta às vezes responde erro ("Application request limit reached", "Fatal") mesmo tendo publicado,
+    e o status do container pode vir PUBLISHED ou até ERROR (14/12/2026: veio ERROR e o post saiu).
+    Por isso, depois do erro, só lê: o status do container e o post mais recente da conta. Se o post
+    mais recente é de agora (ou o container diz PUBLISHED), conta como publicado; senão o erro sobe e
+    o workflow falha. media_publish nunca é chamado de novo."""
+    inicio = time.time()
+    try:
+        return _chamar("POST", f"{base}/{usuario}/media_publish", _repetir=False,
+                       creation_id=criacao, access_token=token)["id"]
+    except RuntimeError as erro:
         try:
-            return _chamar("POST", f"{base}/{usuario}/media_publish", _repetir=False,
-                           creation_id=criacao, access_token=token)["id"]
-        except RuntimeError as erro:
-            ultimo_erro = erro
-            try:
-                status = _chamar("GET", f"{base}/{criacao}", fields="status_code", _repetir=False,
-                                 access_token=token).get("status_code")
-            except RuntimeError:
-                status = "desconhecido"
-            print(f"::warning::media_publish recusado ({erro}); status do container: {status}.", file=sys.stderr)
-            if status == "PUBLISHED":
-                try:
-                    recentes = _chamar("GET", f"{base}/{usuario}/media", fields="id,timestamp", limit="1",
-                                       _repetir=False, access_token=token).get("data") or []
-                except RuntimeError:
-                    recentes = []
-                if recentes:
-                    print("::warning::A Meta respondeu erro, mas o carrossel foi publicado.", file=sys.stderr)
-                    return recentes[0]["id"]
-                return f"publicado-container-{criacao}"
-            if status != "FINISHED":
-                raise
-    assert ultimo_erro is not None
-    raise ultimo_erro
+            status = _chamar("GET", f"{base}/{criacao}", fields="status_code", _repetir=False,
+                             access_token=token).get("status_code")
+        except RuntimeError:
+            status = "desconhecido"
+        print(f"::warning::media_publish recusado ({erro}); status do container: {status}.", file=sys.stderr)
+        post = _post_recente(base, usuario, token, inicio)
+        if post:
+            print("::warning::A Meta respondeu erro, mas o carrossel foi publicado.", file=sys.stderr)
+            return post
+        if status == "PUBLISHED":
+            print("::warning::A Meta respondeu erro, mas o carrossel foi publicado.", file=sys.stderr)
+            return f"publicado-container-{criacao}"
+        raise
 
 
 def registro() -> dict:

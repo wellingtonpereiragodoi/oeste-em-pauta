@@ -1,6 +1,6 @@
 ---
-titulo: "Natal de Cajamar terá dia de funcionamento exclusivo para famílias atípicas"
-chamada: "Saiba como funcionará a visitação especial dedicada às famílias atípicas no Boiódromo de Cajamar."
+titulo: "Natal de Cajamar terá dia exclusivo para famílias atípicas"
+chamada: "Em 22 de dezembro, o parque natalino do Boiódromo abre só para crianças e jovens atípicos e acompanhantes."
 linha_fina: "Espaço em Jordanésia terá horário reservado e brinquedos gratuitos, sem atendimento ao público geral nesta data."
 data: 2026-12-16
 editoria: "Geral"
@@ -16,7 +16,7 @@ O Centro de Eventos Boiódromo, situado em Jordanésia, receberá uma programaç
 
 Durante este período específico, o recinto não ficará aberto aos demais visitantes da cidade. O local foi reservado para permitir que os participantes e seus convidados aproveitem a estrutura existente.
 
-Os frequentadores terão acesso sem custo aos brinquedos do parque de diversões. A estrutura do evento também reúne atrativos como a Vila Iluminada, uma árvore de Natal gigante, presépio, praça de alimentação e a Vila do Artesanato.
+Os frequentadores terão acesso sem custo aos brinquedos do parque de diversões. A estrutura do evento também reúne atrativos como a Vila Iluminada, uma árvore de Natal gigante, presépio e praça de alimentação.
 
 ### Serviço
 

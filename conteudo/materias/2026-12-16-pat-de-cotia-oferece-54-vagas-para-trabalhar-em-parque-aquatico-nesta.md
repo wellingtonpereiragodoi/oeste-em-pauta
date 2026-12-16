@@ -14,11 +14,11 @@ gerado_por: gemini
 ---
 O Posto de Atendimento ao Trabalhador de Cotia realiza nesta quinta-feira (17/12) um mutirão com 54 oportunidades de trabalho destinadas ao parque aquático Thermas da Mata. Os interessados devem comparecer à unidade do Jardim Nomura a partir das 9h.
 
-Para participar da triagem, os candidatos precisam ter idade mínima de 18 anos. A exigência sobre o nível de escolaridade varia de forma flexível entre as diferentes funções disponíveis no local.
+Para participar da triagem, os candidatos precisam ter idade mínima de 18 anos. A escolaridade é flexível em todas as funções.
 
-Entre as oportunidades ofertadas, há 20 vagas para atendente de alimentos e bebidas, sem necessidade de experiência anterior. Também estão disponíveis 20 postos para tratador de piscina e 10 para guarda-vidas, que demandam qualificação específica ou prática no setor.
+Entre as oportunidades ofertadas, há 20 vagas para atendente de alimentos e bebidas, sem necessidade de experiência anterior. Também são 20 postos para tratador de piscina, com experiência (vale a atuação como zelador com conhecimento em conservação de piscinas), e 10 para guarda-vidas, que precisam ter curso na área.
 
-A seleção conta ainda com duas vagas para auxiliar de limpeza e duas para auxiliar de jardinagem. Quem deseja concorrer precisa apresentar documentos pessoais e um currículo atualizado durante o atendimento presencial.
+Completam a lista duas vagas para auxiliar de limpeza, com experiência na função ou como diarista, e duas para auxiliar de jardinagem, para quem já trabalhou com poda e cuidado de áreas verdes. Quem deseja concorrer precisa apresentar documentos pessoais e um currículo atualizado durante o atendimento presencial.
 
 ### Serviço
 
@@ -27,4 +27,4 @@ A seleção conta ainda com duas vagas para auxiliar de limpeza e duas para auxi
 - Local: PAT de Cotia
 - Endereço: Rua Jorge Caixe, 306A – Jardim Nomura
 - Documentação: Documentos pessoais e currículo atualizado
-- Telefone: (11) 4616-0466 (atendimento de segunda a sexta-feira, das 8h às 17h)
+- Telefone geral da Prefeitura: (11) 4616-0466 (atendimento de segunda a sexta-feira, das 8h às 17h)

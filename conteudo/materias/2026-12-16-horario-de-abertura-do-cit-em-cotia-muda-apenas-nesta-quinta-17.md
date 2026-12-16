@@ -16,13 +16,13 @@ A Secretaria da Fazenda de Cotia informou que, de forma excepcional, o início d
 
 A unidade localizada na Avenida Benedito Isaac Pires, 35, no Parque Dom Henrique, passará a atender a partir das 9h30. As unidades de Caucaia do Alto (Avenida Roque Celestino Pires, 1.204) e Granja Viana (Avenida Denne, 163) terão abertura às 10h.
 
-Os contribuintes são orientados a se organizar com antecedência, considerando que o ajuste de horário vale somente para o dia mencionado. O atendimento regular será retomado nos demais dias da semana.
+Os contribuintes são orientados a se organizar com antecedência, considerando que o ajuste de horário vale somente para o dia mencionado.
 
-Para esclarecimentos, o telefone de contato é (11) 4616-0466, com funcionamento da ouvidoria de segunda a sexta, das 8h às 17h.
+Para esclarecimentos, o telefone geral da Prefeitura de Cotia é o (11) 4616-0466, de segunda a sexta, das 8h às 17h.
 
 ### Serviço
 
 - Data: 17/12
 - Locais: CIT Cotia – Av. Benedito Isaac Pires, 35; CIT Caucaia do Alto – Av. Roque Celestino Pires, 1.204; CIT Granja Viana – Av. Denne, 163
 - Horário de abertura: 9h30 (Cotia) e 10h (Caucaia do Alto e Granja Viana)
-- Contato: (11) 4616-0466
+- Contato: (11) 4616-0466 (telefone geral da Prefeitura)

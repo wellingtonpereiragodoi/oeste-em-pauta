@@ -1,5 +1,35 @@
 [
   {
+    "id": "c1808d392152",
+    "titulo": "Natal Encantado de Barueri tem shows de funk nesta quinta",
+    "link": "https://folhadealphaville.com.br/2026/12/16/natal-encantado-de-barueri-tem-shows-de-funk-nesta-quinta.html",
+    "resumo": "MC Rodolfinho e MC Joãozinho VT sobem ao palco em frente ao Ginásio José Corrêa nesta quinta-feira (17); evento gratuito segue até domingo com atrações nacionais",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-16T17:00:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/59eff016-8254-460a-8a76-2396dff96044/conversions/sampi-1844a1a79afb0d60-large.jpg",
+    "coletado_em": "2026-12-16T18:41:01-03:00"
+  },
+  {
+    "id": "6d86ee41be07",
+    "titulo": "Jandira recebe exposição Arte Sacra para Ver e Sentir, com obras para tocar",
+    "link": "https://jornaldebarueri.com.br/regiao/jandira-recebe-exposicao-arte-sacra-para-ver-e-sentir-com-obras-para-tocar",
+    "resumo": "Mostra itinerante com réplicas de obras do MASP fica no Teatro Municipal Luiz Gonzaga até 26 de janeiro, com braille, audiodescrição e Libras, de graça.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Jandira"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-16T12:00:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/prefeitura-jandira/487f981b93acc93d4fafcd62ffc7e0bd948d998d3813f106cd6bfc34becb7e5a.jpg",
+    "coletado_em": "2026-12-16T18:41:01-03:00"
+  },
+  {
     "id": "c083837b8fc9",
     "titulo": "“Vingadores: Doutor Destino” chega aos cinemas de Barueri nesta semana",
     "link": "https://jornaldebarueri.com.br/cultura/vingadores-doutor-destino-chega-aos-cinemas-de-barueri-nesta-semana",

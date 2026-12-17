@@ -1215,3 +1215,42 @@ def test_video_quadro_vertical(tmp_path):
         assert cena.quadro(t).size == (1080, 1920)
     assert video.CenaCapa(2.0, 3, "Quarta-feira").quadro(1.0).size == (1080, 1920)
     assert video.CenaFecho(2.0, 3, "oesteempauta2026").quadro(1.5).size == (1080, 1920)
+
+
+def test_reels_publica_uma_vez_e_registra(tmp_path, monkeypatch):
+    from oeste import instagram as ig
+    from oeste import reels
+
+    monkeypatch.setattr(reels, "REGISTRO", tmp_path / "reels.json")
+    monkeypatch.setattr(reels, "PASTA_VIDEO", tmp_path / "_video")
+    pasta = tmp_path / "_video" / "2026-12-17"
+    pasta.mkdir(parents=True)
+    (pasta / "resumo-do-dia.mp4").write_bytes(b"mp4")
+    (pasta / "legenda.txt").write_text("Resumo do dia\n", encoding="utf-8")
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", "IGtoken")
+    monkeypatch.setenv("INSTAGRAM_USER_ID", "123")
+    monkeypatch.setattr(reels.time, "sleep", lambda s: None)
+    chamadas = []
+
+    def chamar(metodo, url, _repetir=True, **params):
+        chamadas.append((metodo, url, params))
+        if url.endswith("/media"):
+            return {"id": "c1"}
+        if url.endswith("/media_publish"):
+            return {"id": "p1"}
+        return {"status_code": "FINISHED"}
+
+    monkeypatch.setattr(ig, "_chamar", chamar)
+    assert reels.publicar_instagram("2026-12-17", "https://oesteempauta.com") == "p1"
+    criar = chamadas[0][2]
+    assert criar["media_type"] == "REELS"
+    assert criar["video_url"] == "https://oesteempauta.com/static/videos/2026-12-17.mp4"
+    assert criar["caption"] == "Resumo do dia"
+    assert chamadas[0][1].startswith("https://graph.instagram.com/")
+    # segunda vez: já registrado, não chama a Meta de novo
+    n = len(chamadas)
+    assert reels.publicar_instagram("2026-12-17", "https://oesteempauta.com") == "p1"
+    assert len(chamadas) == n
+    # Facebook sem secrets: só avisa
+    monkeypatch.delenv("FACEBOOK_PAGE_TOKEN", raising=False)
+    assert reels.publicar_facebook("2026-12-17") is None

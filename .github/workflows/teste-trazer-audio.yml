@@ -1,0 +1,35 @@
+# TESTE: copia para este branch os áudios já gerados por um run de "Teste - voz do vídeo curto"
+# (o id do run fica em teste-video/trazer-run.txt). Não chama a API do Gemini e não publica nada.
+name: Teste - trazer narração para o branch
+
+on:
+  push:
+    branches: [teste/video-curto]
+    paths: [teste-video/trazer-run.txt]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  trazer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ler o id do run
+        id: run
+        run: echo "id=$(tr -dc 0-9 < teste-video/trazer-run.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: narracao-teste
+          path: teste-video/narracao
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Gravar no branch de teste
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add teste-video/narracao
+          git commit -m "Teste: narração do vídeo curto (áudios do run ${{ steps.run.outputs.id }})" || echo "nada novo"
+          git push

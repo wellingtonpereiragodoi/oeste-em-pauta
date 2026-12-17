@@ -1,0 +1,15 @@
+{
+  "estilo": "Diga em português do Brasil, como um locutor profissional de telejornal, com voz firme, tom animado e ritmo ágil:",
+  "vozes": ["Charon", "Kore"],
+  "modelos": ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview"],
+  "trechos": [
+    {"id": "00-capa", "texto": "Resumo do dia do Oeste em Pauta! Quinta-feira, 17 de dezembro. Confira os destaques da Região Oeste."},
+    {"id": "01", "texto": "Em Barueri, a dupla Maiara e Maraisa sobe ao palco nesta sexta, dia 18, no Natal Encantado."},
+    {"id": "02", "texto": "Carapicuíba preparou um dezembro especial, com Parada de Natal, calçadão iluminado e o Natal Mais Feliz."},
+    {"id": "03", "texto": "Em Cajamar, os alunos da ginástica artística se apresentam nesta sexta, às sete da noite, no Ginásio do Polvilho."},
+    {"id": "04", "texto": "A Saúde de Barueri começou um projeto para facilitar o acesso da população aos medicamentos."},
+    {"id": "05", "texto": "No estado, o Instituto Butantan e o Centro Paula Souza criaram um curso técnico em biofármacos, o primeiro do país."},
+    {"id": "06", "texto": "E migrantes e refugiados podem regularizar documentos e procurar emprego de graça, num serviço do estado na capital."},
+    {"id": "99-fecho", "texto": "Essas e outras notícias você lê em oesteempauta ponto com. Siga o Oeste em Pauta e até amanhã!"}
+  ]
+}

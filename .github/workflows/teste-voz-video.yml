@@ -1,0 +1,33 @@
+# TESTE: gera a narração do vídeo curto com a voz do Gemini e guarda os áudios como artefato.
+# Não publica nada (nem site, nem redes) e só roda no branch de teste.
+name: Teste - voz do vídeo curto
+
+on:
+  push:
+    branches: [teste/video-curto]
+    paths: [teste-video/**, .github/workflows/teste-voz-video.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Gerar narração (Gemini TTS)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python teste-video/voz_gemini.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: narracao-teste
+          path: teste-video/saida/
+          retention-days: 7

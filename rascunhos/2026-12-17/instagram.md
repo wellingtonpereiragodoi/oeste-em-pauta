@@ -3,16 +3,16 @@
 ## Slides
 
 1. RESUMO DO DIA — 17/12/2026
-Show gratuito de Maiara & Maraisa anima Barueri neste fim de semana
-2. BARUERI — A dupla Maiara & Maraisa se apresenta gratuitamente nesta sexta-feira em frente ao Ginásio José Corrêa.
-3. CAJAMAR — Alunos de ginástica artística realizam apresentação de encerramento nesta sexta-feira, às 19h, no Polvilho.
-4. COTIA — Câmara Municipal conclui os trabalhos do ano após votar dez proposituras na última sessão ordinária.
-5. CARAPICUÍBA — Município conta com calçadão iluminado e atrações gratuitas para celebrar o período natalino.
-6. ESTADO DE SP — Programa SP Por Todas disponibiliza mais de 4 mil vagas gratuitas de qualificação profissional para mulheres.
-7. Siga @oesteempauta2026 e leia a cobertura completa no site oesteempauta.com.
+Remédios controlados em cinco UBSs de Barueri e ginástica artística em Cajamar.
+2. BARUERI — Cinco UBSs passam a entregar remédios de controle especial: Jardim Tupã, Jardim Califórnia, Vila Boa Vista, Jardim Mutinga e Parque Imperial. Leve a receita válida.
+3. CAJAMAR — Alunos da ginástica artística se apresentam nesta sexta (18), às 19h, no Ginásio de Esportes do Polvilho.
+4. COTIA — Câmara faz a última sessão ordinária de 2026, com sete projetos aprovados e três vetos votados.
+5. CARAPICUÍBA — Natal Mais Feliz reuniu crianças no Parque dos Paturis no domingo (13), com brinquedos infláveis e presentes.
+6. ESTADO DE SP — Butantan e Centro Paula Souza terão curso técnico em biofármacos, com início previsto para o segundo semestre de 2027.
+7. Siga @oesteempauta2026 e leia todas as notícias completas no site oesteempauta.com
 
 ## Legenda
 
-Fique por dentro das principais notícias da Região Oeste da Grande SP nesta quinta-feira! Fontes citadas: Folha de Alphaville, Agência SP, Prefeitura de Barueri, Prefeitura de Carapicuíba, Prefeitura de Cajamar e Câmara de Cotia.
+Confira as principais notícias desta quinta-feira na Região Oeste da Grande São Paulo! Fontes citadas: Prefeitura de Barueri, Prefeitura de Cajamar, Câmara de Cotia, Prefeitura de Carapicuíba e Agência SP.
 
-#barueri #cotia #carapicuiba #cajamar #grandesp #oesteempautasp
+#barueri #cajamar #cotia #carapicuiba #grandesp #noticiasregionais #oesteempautasp

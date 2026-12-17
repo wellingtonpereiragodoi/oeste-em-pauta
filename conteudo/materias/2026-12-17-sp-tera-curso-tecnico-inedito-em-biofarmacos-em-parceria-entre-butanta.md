@@ -1,7 +1,7 @@
 ---
-titulo: "SP terá curso técnico inédito em biofármacos em parceria entre Butantan e Paula Souza"
-chamada: "Nova capacitação técnica de nível médio visa suprir a expansão da indústria de biotecnologia em SP."
-linha_fina: "Formação pioneira no país será oferecida na Etec CEPAM, na Cidade Universitária, com início previsto para 2027."
+titulo: "SP terá curso técnico em biofármacos em parceria entre Butantan e Paula Souza"
+chamada: "Formação de nível médio prepara para a indústria de biotecnologia e deve começar em 2027"
+linha_fina: "Aulas serão na Etec CEPAM, na Cidade Universitária, com início previsto para o segundo semestre de 2027"
 data: 2026-12-17
 editoria: "Cursos gratuitos"
 cidades: ["Estado de SP"]
@@ -16,13 +16,13 @@ O Instituto Butantan e o Centro Paula Souza firmaram uma cooperação para criar
 
 A grade curricular abrange temas como cultivo celular e de microrganismos, purificação de biomoléculas, Boas Práticas de Fabricação, controle de qualidade e noções de ensaios clínicos. A proposta une o conhecimento científico do Butantan com a estrutura educacional do Centro Paula Souza.
 
-A sede das aulas será a Etec CEPAM, localizada na Cidade Universitária. O espaço passa por reformas de adequação no Laboratório de Biotecnologia e nas salas de aula, além de melhorias gerais na infraestrutura da unidade. As obras contam com aporte de R$1,9 milhão investidos pelo Centro Paula Souza e devem ser concluídas no primeiro trimestre de 2027.
+A sede das aulas será a Etec CEPAM, localizada na Cidade Universitária. O espaço passa por reformas de adequação no Laboratório de Biotecnologia e nas salas de aula, além de melhorias gerais na infraestrutura da unidade. As obras contam com investimento de R$ 1,9 milhão do Centro Paula Souza e devem ser concluídas no primeiro trimestre de 2027.
 
-A expectativa das instituições envolvidas é de que o novo curso seja implementado no segundo semestre de 2027, atendendo às necessidades do mercado de saúde e inovação.
+O início do curso está previsto para o segundo semestre de 2027. O número de vagas e a forma de ingresso ainda não foram informados no anúncio.
 
 ### Serviço
 
 - Previsão de início do curso: 2º semestre de 2027
 - Local das aulas: Etec CEPAM (Cidade Universitária - São Paulo)
 - Término das obras na unidade: 1º trimestre de 2027
-- Investimento nas instalações: R$1,9 milhão
+- Investimento nas instalações: R$ 1,9 milhão

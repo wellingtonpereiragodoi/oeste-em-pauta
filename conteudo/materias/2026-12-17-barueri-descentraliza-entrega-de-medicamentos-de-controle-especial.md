@@ -1,7 +1,7 @@
 ---
-titulo: "Barueri descentraliza entrega de medicamentos de controle especial"
-chamada: "A partir de dezembro, cinco UBSs passarão a dispensar remédios que antes só estavam na Farmácia Central."
-linha_fina: "Projeto da Secretaria de Saúde amplia o acesso, reduzindo deslocamentos e mantendo exigências legais."
+titulo: "Barueri leva entrega de remédios controlados a cinco UBSs"
+chamada: "Remédios de controle especial, antes restritos à Farmácia Central, chegam a unidades de cinco bairros"
+linha_fina: "Primeira etapa do projeto inclui 36 apresentações de medicamentos; receita válida continua obrigatória"
 data: 2026-12-17
 editoria: "Geral"
 cidades: ["Barueri"]
@@ -12,12 +12,16 @@ fontes:
 resumo_do_dia: 2026-12-17
 gerado_por: groq
 ---
-A partir de dezembro de 2026, a Secretaria de Saúde de Barueri lança um programa que leva a entrega de medicamentos sujeitos a controle especial para unidades básicas de saúde próximas aos bairros.
+A Secretaria de Saúde de Barueri iniciou em dezembro um projeto que leva a entrega de medicamentos de controle especial para unidades básicas de saúde. Na primeira etapa, cinco UBSs participam.
 
-Na primeira fase, as unidades de Edini Cavalcante Consoli (Jardim Tupã), Pastor José Roberto Rossi (Jardim Califórnia), Benedito de Oliveira Crudo (Vila Boa Vista), Amaro José de Souza (Jardim Mutinga) e Armando Gonçalves de Freitas (Parque Imperial) passarão a oferecer o serviço.
+São 36 apresentações de remédios que até então eram fornecidas na rede municipal pela Farmácia Central 24 Horas. O objetivo é diminuir o deslocamento de quem precisa desses medicamentos.
 
-Serão disponibilizadas 36 apresentações de fármacos que até então eram fornecidas apenas pela Farmácia Central 24 Horas, ampliando as opções de retirada para a população.
+Para retirar, o paciente continua precisando de receita válida, do tipo exigido para cada remédio, e dos documentos pedidos pela rede municipal.
 
-A retirada continuará exigindo receita válida, conforme o tipo de receituário previsto na legislação, e a apresentação dos documentos habituais exigidos pela rede municipal.
+### Onde retirar
 
-Todas as UBSs já contam com farmacêutico em tempo integral e atendem aos requisitos técnicos e sanitários necessários para a nova modalidade de dispensação.
+- Jardim Tupã: UBS Edini Cavalcante Consoli
+- Jardim Califórnia: UBS Pastor José Roberto Rossi
+- Vila Boa Vista: UBS Benedito de Oliveira Crudo
+- Jardim Mutinga: UBS Amaro José de Souza
+- Parque Imperial: UBS Armando Gonçalves de Freitas

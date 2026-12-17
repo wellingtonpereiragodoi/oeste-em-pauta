@@ -1,4 +1,4 @@
-**Assunto:** Show gratuito em Barueri, vagas em SP e mais destaques
+**Assunto:** Remédios controlados em cinco UBSs de Barueri e mais destaques
 
 Olá! Selecionamos as principais novidades do dia para você ficar por dentro de tudo o que acontece na nossa região.
 
@@ -6,27 +6,25 @@ Olá! Selecionamos as principais novidades do dia para você ficar por dentro de
 
 ## Política
 
-- **Câmara de Cotia conclui votações do ano de 2026** (Cotia) — Na última sessão ordinária do ano, os vereadores de Cotia analisaram dez propostas, aprovando sete projetos e três vetos. *Fonte: [Câmara de Cotia](https://www.cotia.sp.leg.br/noticias/42a-sessao-ordinaria-2026-cob)*
+- **Câmara de Cotia faz a última sessão ordinária de 2026** (Cotia) — Na terça-feira (15), os vereadores aprovaram sete projetos e votaram três vetos na sessão que fechou o ano legislativo. *Fonte: [Câmara de Cotia](https://www.cotia.sp.leg.br/noticias/42a-sessao-ordinaria-2026-cob)*
 
 ## Empregos
 
-- **Atendimento gratuito auxilia migrantes a buscar emprego em SP** (Estado de SP) — Válido para todo o estado de SP, o serviço oferece apoio gratuito para a regularização de documentos e inserção no mercado de trabalho. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/justica-e-cidadania/migrantes-documentos/)*
+- **Centro gratuito ajuda migrantes com documentos e emprego** (Estado de SP) — O CIC do Imigrante, na capital, orienta sobre documentos, ajuda a fazer currículo e encaminha para vagas. Fica na Rua Guaianazes, 1112, Campos Elíseos, e atende de segunda a sexta, das 8h às 17h; alguns serviços pedem agendamento. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/justica-e-cidadania/migrantes-documentos/)*
 
 ## Cursos gratuitos
 
-- **Programa estadual abre vagas de qualificação para mulheres** (Estado de SP) — A iniciativa SP Por Todas oferece mais de 4 mil vagas de capacitação profissional voltadas ao público feminino em todo o estado de SP. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/politicas-para-mulheres/sp-todas-interior/)*
-- **SP ganha curso técnico inédito na área de biofármacos** (Estado de SP) — Uma parceria entre o Instituto Butantan e o Centro Paula Souza criou um curso técnico em biofármacos para atender o estado de SP. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/educacao/butantan-curso-biofarmacos/)*
+- **SP terá curso técnico em biofármacos a partir de 2027** (Estado de SP) — Parceria entre o Instituto Butantan e o Centro Paula Souza, a formação será na Etec CEPAM, na Cidade Universitária, com início previsto para o segundo semestre de 2027. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/educacao/butantan-curso-biofarmacos/)*
 
 ## Eventos
 
-- **Maiara & Maraisa realizam show gratuito em Barueri** (Barueri) — A dupla sertaneja se apresenta nesta sexta-feira em frente ao Ginásio José Corrêa, dentro da programação de Natal do município. *Fonte: [Folha de Alphaville](https://folhadealphaville.com.br/2026/12/17/maiara-maraisa-fazem-show-gratuito-nesta-sexta-em-barueri.html)*
-- **Novo filme da franquia Duna chega às telonas de Barueri** (Barueri) — O longa-metragem 'Duna: Parte Três' entra em cartaz nos cinemas da cidade nesta quinta-feira. *Fonte: [Jornal de Barueri](https://jornaldebarueri.com.br/cultura/duna-parte-tres-chega-aos-cinemas-de-barueri-e-regiao)*
+- **Ginástica artística de Cajamar se apresenta nesta sexta (18)** (Cajamar) — Os alunos do projeto municipal encerram o ano com apresentação às 19h, no Ginásio de Esportes do Polvilho. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/16/alunos-da-ginastica-artistica-de-cajamar-realizam-apresentacao-de-final-de-ano-nesta-sexta-feira-18/)*
+- **“Duna: Parte Três” estreia nos cinemas de Barueri** (Barueri) — O filme, que traz Timothée Chalamet e Zendaya no elenco, entrou em cartaz nesta quinta-feira (17). *Fonte: [Jornal de Barueri](https://jornaldebarueri.com.br/cultura/duna-parte-tres-chega-aos-cinemas-de-barueri-e-regiao)*
+- **Festa de Natal reúne crianças no Parque dos Paturis** (Carapicuíba) — O Natal Mais Feliz, no domingo (13), teve brinquedos infláveis e entrega de presentes. A programação de dezembro incluiu ainda parada na Vila Dirce e iluminação no Calçadão. *Fonte: [Prefeitura de Carapicuíba](https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11381/prefeitura-realiza-mes-especial-de-natal-com-parada-de-natal-calcadao-iluminado-e-natal-mais-feliz/)*
 
 ## Geral
 
-- **Barueri lança ação para ampliar acesso a remédios** (Barueri) — A Secretaria de Saúde de Barueri iniciou um projeto que busca facilitar a retirada e a distribuição de medicamentos para a população. *Fonte: [Prefeitura de Barueri](https://portal.barueri.sp.gov.br/Noticia/17-12-2026-secretaria-de-saude-de-barueri-inicia-projeto-para-ampliar-e-facilitar-acesso-da-populacao-a-medicamentos)*
-- **Carapicuíba promove programação natalina no centro** (Carapicuíba) — A cidade conta com calçadão iluminado e atrações festivas gratuitas para comemorar o fim de ano. *Fonte: [Prefeitura de Carapicuíba](https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11381/prefeitura-realiza-mes-especial-de-natal-com-parada-de-natal-calcadao-iluminado-e-natal-mais-feliz/)*
-- **Ginástica artística de Cajamar faz evento de encerramento** (Cajamar) — Os alunos do projeto municipal realizam apresentação nesta sexta-feira, às 19h, no Ginásio de Esportes do Polvilho. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/16/alunos-da-ginastica-artistica-de-cajamar-realizam-apresentacao-de-final-de-ano-nesta-sexta-feira-18/)*
+- **Barueri leva entrega de remédios controlados a cinco UBSs** (Barueri) — Moradores podem retirar medicamentos de controle especial em unidades do Jardim Tupã, Jardim Califórnia, Vila Boa Vista, Jardim Mutinga e Parque Imperial, com receita válida. *Fonte: [Prefeitura de Barueri](https://portal.barueri.sp.gov.br/Noticia/17-12-2026-secretaria-de-saude-de-barueri-inicia-projeto-para-ampliar-e-facilitar-acesso-da-populacao-a-medicamentos)*
 
 ---
 Leia no site: https://oesteempauta.com/posts/2026-12-17.html

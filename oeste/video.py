@@ -63,8 +63,6 @@ PADRAO = {
 # faixas de Kevin MacLeod (incompetech.com), licença CC BY 4.0: arquivo -> título original
 MUSICAS_LIVRES = {
     "inspired.mp3": "Inspired",
-    "local-forecast-elevator.mp3": "Local Forecast - Elevator",
-    "daily-beetle.mp3": "Daily Beetle",
 }
 # temas (config/imagens.yaml) e editorias que ganham animação de festa ou de brilho
 TEMAS_FESTA = {"natal", "cultura"}

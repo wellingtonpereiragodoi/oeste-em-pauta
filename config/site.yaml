@@ -52,7 +52,7 @@ video:
   noticias: 6                      # quantas notícias entram (as primeiras de cada editoria, alternando)
   voz: Charon                      # voz do Gemini (Charon = masculina; Kore = feminina)
   # música de fundo (licença livre, ver midia/musica/CREDITOS.md); vazio = sem música
-  # opções prontas: inspired, local-forecast-elevator, daily-beetle (o crédito sai sozinho na legenda)
+  # música escolhida: "Inspired", de Kevin MacLeod (o crédito sai sozinho na legenda)
   musica: midia/musica/inspired.mp3
 
 # ---------------------------------------------------------------------------

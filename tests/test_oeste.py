@@ -1140,3 +1140,117 @@ def test_publicar_container_erro_no_container_desiste(monkeypatch):
     with pytest.raises(RuntimeError, match="Fatal"):
         instagram._publicar_container("https://g/v", "1", "77", "EAA")
 
+
+
+# ------------------------------------------------------------------ vídeo curto (oeste/video.py)
+POST_VIDEO = """---
+titulo: "Destaques"
+data: 2026-12-16
+---
+
+## Política
+
+- **Câmara de Jandira entra em recesso de fim de ano** (Jandira) — Texto. *Fonte: [Câmara](https://camara.exemplo/a)*
+
+## Eventos
+
+- **Quebra-Nozes gratuito no sábado** (Carapicuíba) — Texto. *Fonte: [Jornal](https://jornal.exemplo/b)*
+
+## Cursos gratuitos
+
+- **Butantan cria curso técnico em biofármacos** (Estado de SP) — Texto. *Fonte: [Governo](https://gov.exemplo/c)*
+"""
+
+
+def _post_video(tmp_path):
+    from oeste import video
+    caminho = tmp_path / "2026-12-16.md"
+    caminho.write_text(POST_VIDEO, encoding="utf-8")
+    post = build.ler_post(caminho)
+    post["noticias"] = build.extrair_noticias(caminho, post)
+    return video, post, video.roteiro(post, build.destaques_do_dia(post, 6))
+
+
+def test_video_roteiro_so_repete_cidade_e_titulo(tmp_path):
+    video, post, trechos = _post_video(tmp_path)
+    assert [t["tipo"] for t in trechos] == ["capa", "noticia", "noticia", "noticia", "fecho"]
+    assert "Quarta-feira, 16 de dezembro" in trechos[0]["texto"]
+    textos = {t["noticia"]["titulo"]: t["texto"] for t in trechos if t["tipo"] == "noticia"}
+    # a cidade já está no título: não repete
+    assert textos["Câmara de Jandira entra em recesso de fim de ano"] == "Câmara de Jandira entra em recesso de fim de ano."
+    assert textos["Quebra-Nozes gratuito no sábado"] == "Carapicuíba. Quebra-Nozes gratuito no sábado."
+    assert textos["Butantan cria curso técnico em biofármacos"].startswith("Estado de São Paulo. ")
+
+
+def test_video_efeito_por_tema(tmp_path):
+    video, post, trechos = _post_video(tmp_path)
+    efeitos = {t["noticia"]["editoria"]: t["efeito"] for t in trechos if t["tipo"] == "noticia"}
+    assert efeitos["Eventos"] == "confete"
+    assert efeitos["Política"] == "luz"  # "fim de ano" na Câmara não vira festa
+
+
+def test_video_legenda_tem_creditos(tmp_path):
+    video, post, trechos = _post_video(tmp_path)
+    cfg = video.config_video({"video": {"musica": "midia/musica/inspired.mp3"}})
+    img = {"tipo": "banco", "autor": "Fulano", "licenca": "CC BY-SA 4.0", "acervo": "Wikimedia Commons"}
+    texto = video.legenda(post, {"url": "https://oesteempauta.com"}, cfg, trechos, [img, img])
+    assert "https://oesteempauta.com/posts/2026-12-16.html" in texto
+    assert '"Inspired" Kevin MacLeod (incompetech.com)' in texto
+    assert texto.count("Fulano (CC BY-SA 4.0, Wikimedia Commons)") == 1
+    with pytest.raises(SystemExit):
+        video.credito_musica({"musica": "midia/musica/outra.mp3", "musica_credito": ""})
+
+
+def test_video_musicas_existem():
+    from oeste import video
+    for arquivo in video.MUSICAS_LIVRES:
+        assert (util.RAIZ / "midia" / "musica" / arquivo).is_file()
+    assert (util.RAIZ / video.config_video()["musica"]).is_file()
+
+
+def test_video_quadro_vertical(tmp_path):
+    video, post, trechos = _post_video(tmp_path)
+    cena = video.CenaNoticia(trechos[1], {"tipo": "padrao"}, 1, 3, 3.0, "Quarta-feira, 16 de dezembro")
+    for t in (0.0, 1.5):
+        assert cena.quadro(t).size == (1080, 1920)
+    assert video.CenaCapa(2.0, 3, "Quarta-feira").quadro(1.0).size == (1080, 1920)
+    assert video.CenaFecho(2.0, 3, "oesteempauta2026").quadro(1.5).size == (1080, 1920)
+
+
+def test_reels_publica_uma_vez_e_registra(tmp_path, monkeypatch):
+    from oeste import instagram as ig
+    from oeste import reels
+
+    monkeypatch.setattr(reels, "REGISTRO", tmp_path / "reels.json")
+    monkeypatch.setattr(reels, "PASTA_VIDEO", tmp_path / "_video")
+    pasta = tmp_path / "_video" / "2026-12-17"
+    pasta.mkdir(parents=True)
+    (pasta / "resumo-do-dia.mp4").write_bytes(b"mp4")
+    (pasta / "legenda.txt").write_text("Resumo do dia\n", encoding="utf-8")
+    monkeypatch.setenv("INSTAGRAM_ACCESS_TOKEN", "IGtoken")
+    monkeypatch.setenv("INSTAGRAM_USER_ID", "123")
+    monkeypatch.setattr(reels.time, "sleep", lambda s: None)
+    chamadas = []
+
+    def chamar(metodo, url, _repetir=True, **params):
+        chamadas.append((metodo, url, params))
+        if url.endswith("/media"):
+            return {"id": "c1"}
+        if url.endswith("/media_publish"):
+            return {"id": "p1"}
+        return {"status_code": "FINISHED"}
+
+    monkeypatch.setattr(ig, "_chamar", chamar)
+    assert reels.publicar_instagram("2026-12-17", "https://oesteempauta.com") == "p1"
+    criar = chamadas[0][2]
+    assert criar["media_type"] == "REELS"
+    assert criar["video_url"] == "https://oesteempauta.com/static/videos/2026-12-17.mp4"
+    assert criar["caption"] == "Resumo do dia"
+    assert chamadas[0][1].startswith("https://graph.instagram.com/")
+    # segunda vez: já registrado, não chama a Meta de novo
+    n = len(chamadas)
+    assert reels.publicar_instagram("2026-12-17", "https://oesteempauta.com") == "p1"
+    assert len(chamadas) == n
+    # Facebook sem secrets: só avisa
+    monkeypatch.delenv("FACEBOOK_PAGE_TOKEN", raising=False)
+    assert reels.publicar_facebook("2026-12-17") is None

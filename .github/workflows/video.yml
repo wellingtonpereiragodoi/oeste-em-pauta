@@ -1,0 +1,147 @@
+name: Vídeo curto do dia
+
+# Gera o vídeo vertical do Resumo do Dia já aprovado e guarda como arquivo para baixar
+# (aba Actions → esta execução → Artifacts).
+#
+# Só posta quando alguém marca "postar" ao apertar "Run workflow": aí o vídeo sai como Reels no
+# Instagram (@oesteempauta2026) e como vídeo na Página do Facebook, com a legenda de legenda.txt.
+# Não há agendamento: nada roda nem é postado sozinho. Para ligar a geração diária depois,
+# acrescente em "on:" algo como:
+#   schedule:
+#     - cron: "30 22 * * *"   # 19h30 de Brasília
+on:
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Dia do resumo (AAAA-MM-DD). Vazio = hoje se for postar; senão, o mais recente."
+        required: false
+        default: ""
+      sem_voz:
+        description: "Prévia sem narração (não usa a chave do Gemini; nunca posta)"
+        type: boolean
+        default: false
+      postar:
+        description: "Postar no Instagram (Reels) e na Página do Facebook"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# mesmo grupo do carrossel: as chamadas à Meta nunca rodam ao mesmo tempo
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Qual dia
+        id: dia
+        env:
+          DIA: ${{ inputs.dia }}
+          SEM_VOZ: ${{ inputs.sem_voz }}
+          POSTAR: ${{ inputs.postar }}
+        run: |
+          dia="$DIA"
+          postar="nao"
+          if [ "$POSTAR" = "true" ]; then
+            if [ "$SEM_VOZ" = "true" ]; then echo "::error::Prévia sem voz não pode ser postada."; exit 1; fi
+            [ -z "$dia" ] && dia=$(TZ=America/Sao_Paulo date +%F)
+            postar="sim"
+          fi
+          [ -z "$dia" ] && dia=$(ls conteudo/posts/*.md | sort | tail -1 | xargs basename .md)
+          echo "dia=$dia" >> "$GITHUB_OUTPUT"
+          echo "postar=$postar" >> "$GITHUB_OUTPUT"
+          echo "Dia: $dia · postar: $postar"
+
+      - name: Gerar o vídeo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SEM_VOZ: ${{ inputs.sem_voz }}
+          DIA: ${{ steps.dia.outputs.dia }}
+        run: |
+          args=("$DIA")
+          if [ "$SEM_VOZ" = "true" ]; then args+=("--sem-voz"); fi
+          python -m oeste.video "${args[@]}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-curto
+          path: |
+            _video/*/resumo-do-dia.mp4
+            _video/*/legenda.txt
+            _video/*/roteiro.txt
+          retention-days: 14
+
+      # O Instagram só aceita vídeo por link público: uma cópia mais leve vai para o site.
+      - name: Colocar o vídeo no site
+        if: steps.dia.outputs.postar == 'sim'
+        env:
+          DIA: ${{ steps.dia.outputs.dia }}
+        run: |
+          mkdir -p static/videos
+          ffmpeg -y -loglevel error -i "_video/$DIA/resumo-do-dia.mp4" -c:v libx264 -preset slow -crf 25 \
+            -pix_fmt yuv420p -c:a copy -movflags +faststart "static/videos/$DIA.mp4"
+          ls -la "static/videos/$DIA.mp4"
+          git config user.name "oeste-em-pauta-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add "static/videos/$DIA.mp4"
+          if ! git diff --cached --quiet; then
+            git commit -m "Vídeo curto de $DIA"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Esperar a Cloudflare publicar o vídeo
+        if: steps.dia.outputs.postar == 'sim'
+        env:
+          DIA: ${{ steps.dia.outputs.dia }}
+        run: |
+          url="https://oesteempauta.com/static/videos/$DIA.mp4"
+          for i in $(seq 1 60); do
+            tipo=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$url?v=$i" || true)
+            echo "Tentativa $i: $tipo"
+            case "$tipo" in "200 video/mp4"*) sleep 60; exit 0;; esac
+            sleep 15
+          done
+          echo "O vídeo não apareceu em $url depois de 15 minutos."; exit 1
+
+      - name: Postar no Instagram e no Facebook
+        if: steps.dia.outputs.postar == 'sim'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          DIA: ${{ steps.dia.outputs.dia }}
+        run: python -m oeste.reels publicar "$DIA"
+
+      - name: Registrar publicação
+        if: ${{ !cancelled() && steps.dia.outputs.postar == 'sim' }}
+        env:
+          DIA: ${{ steps.dia.outputs.dia }}
+        run: |
+          [ -f data/reels.json ] || exit 0
+          git config user.name "oeste-em-pauta-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/reels.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Vídeo curto de $DIA postado"
+            git pull --rebase
+            git push
+          fi

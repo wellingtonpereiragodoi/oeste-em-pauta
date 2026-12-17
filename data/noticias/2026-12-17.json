@@ -1,5 +1,63 @@
 [
   {
+    "id": "c9b6d13b71aa",
+    "titulo": "Maiara & Maraisa fazem show gratuito nesta sexta em Barueri",
+    "link": "https://folhadealphaville.com.br/2026/12/17/maiara-maraisa-fazem-show-gratuito-nesta-sexta-em-barueri.html",
+    "resumo": "Apresentação sertaneja acontece em frente ao Ginásio José Corrêa e integra programação natalina gratuita da cidade",
+    "fonte": "Folha de Alphaville",
+    "fonte_id": "folha-alphaville",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-17T16:00:00-03:00",
+    "imagem": "https://cdn.folhadealphaville.com.br/Folder/2026/12/53e0d2b9-b5e4-4dfe-bc73-534fdd5cabd8/conversions/sampi-1d4c3aabcdb34137-large.jpg",
+    "coletado_em": "2026-12-17T18:13:52-03:00"
+  },
+  {
+    "id": "e22a0f4b1396",
+    "titulo": "“Duna: Parte Três” estreia nos cinemas de Barueri nesta quinta-feira (17)",
+    "link": "https://jornaldebarueri.com.br/cultura/duna-parte-tres-chega-aos-cinemas-de-barueri-e-regiao",
+    "resumo": "Com Timothée Chalamet e Zendaya, filme acompanha Paul Atreides no poder, 12 anos após os acontecimentos da segunda parte",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-17T13:08:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/ptr007wsml_1797525034338.webp",
+    "coletado_em": "2026-12-17T18:13:52-03:00"
+  },
+  {
+    "id": "af62e74882e8",
+    "titulo": "SP Por Todas leva proteção, acolhimento e qualificação ao interior, com mais de 4 mil vagas de capacitação e presença itinerante em dezenas de municípios",
+    "link": "https://www.agenciasp.sp.gov.br/politicas-para-mulheres/sp-todas-interior/",
+    "resumo": "Entre 2025 e 2026, Ônibus SP Por Todas percorreu 111 municípios, realizando 1.606 atendimentos e 13.409 orientações; ações de autonomia econômica certificaram 2.299 mulheres",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-17T16:00:07-03:00",
+    "coletado_em": "2026-12-17T18:13:52-03:00"
+  },
+  {
+    "id": "b1c3971792ba",
+    "titulo": "Vereadores de Cotia votam dez proposituras na última Sessão Ordinária de 2026",
+    "link": "https://www.cotia.sp.leg.br/noticias/42a-sessao-ordinaria-2026-cob",
+    "resumo": "Reunião dessa terça-feira, dia 15, teve sete projetos aprovados, além da votação de três Vetos",
+    "fonte": "Câmara de Cotia",
+    "fonte_id": "camara-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "politica",
+    "publicado_em": "2026-12-17T16:54:25-03:00",
+    "coletado_em": "2026-12-17T18:13:52-03:00"
+  },
+  {
     "id": "08d71eb1476c",
     "titulo": "Instituto Butantan cria, em parceria com Centro Paula Souza, curso técnico em biofármacos pioneiro no Brasil",
     "link": "https://www.agenciasp.sp.gov.br/educacao/butantan-curso-biofarmacos/",

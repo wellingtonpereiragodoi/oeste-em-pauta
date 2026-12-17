@@ -1,0 +1,36 @@
+# TESTE: baixa músicas livres (Kevin MacLeod, CC BY 4.0) para o branch de teste do vídeo curto.
+# Não publica nada.
+name: Teste - músicas do vídeo curto
+
+on:
+  push:
+    branches: [teste/video-curto]
+    paths: [teste-video/musicas.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Baixar do incompetech.com
+        run: |
+          mkdir -p teste-video/musica
+          grep -v '^#' teste-video/musicas.txt | grep -v '^\s*$' | while IFS= read -r nome; do
+            url="https://incompetech.com/music/royalty-free/mp3-royaltyfree/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$nome").mp3"
+            if curl -sSfL --max-time 60 -o "teste-video/musica/$nome.mp3" "$url"; then
+              echo "ok: $nome ($(stat -c %s "teste-video/musica/$nome.mp3") bytes)"
+            else
+              echo "falhou: $nome"; rm -f "teste-video/musica/$nome.mp3"
+            fi
+          done
+      - name: Gravar no branch de teste
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add teste-video/musica
+          git commit -m "Teste: músicas livres para o vídeo curto (Kevin MacLeod, CC BY 4.0)" || echo "nada novo"
+          git push

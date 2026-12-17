@@ -1,0 +1,60 @@
+name: Vídeo curto do dia
+
+# Gera o vídeo vertical (Reels, TikTok, Shorts) do Resumo do Dia já aprovado e guarda como
+# arquivo para baixar (aba Actions → esta execução → Artifacts). NÃO publica em lugar nenhum.
+#
+# Por enquanto só roda quando alguém aperta "Run workflow". A geração diária fica desligada até a
+# estrutura de postagem estar pronta. Para ligar depois, acrescente em "on:" algo como:
+#   schedule:
+#     - cron: "30 22 * * *"   # 19h30 de Brasília
+on:
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: "Dia do resumo (AAAA-MM-DD). Vazio = o mais recente."
+        required: false
+        default: ""
+      sem_voz:
+        description: "Prévia sem narração (não usa a chave do Gemini)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Gerar o vídeo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DIA: ${{ inputs.dia }}
+          SEM_VOZ: ${{ inputs.sem_voz }}
+        run: |
+          args=()
+          if [ -n "$DIA" ]; then args+=("$DIA"); fi
+          if [ "$SEM_VOZ" = "true" ]; then args+=("--sem-voz"); fi
+          python -m oeste.video "${args[@]}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-curto
+          path: |
+            _video/*/resumo-do-dia.mp4
+            _video/*/legenda.txt
+            _video/*/roteiro.txt
+          retention-days: 14

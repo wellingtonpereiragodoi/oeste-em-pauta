@@ -45,6 +45,16 @@ videos: []
 #    url: https://www.tiktok.com/@oesteempauta/video/1234567890123456789
 #    capa: static/videos/natal-barueri.jpg
 
+# Gerador do vídeo curto do Resumo do Dia (python -m oeste.video; workflow "Vídeo curto do dia").
+# Hoje ele só roda quando alguém aperta "Run workflow" no GitHub: não há geração diária nem
+# postagem automática. O vídeo sai como arquivo para baixar e postar à mão.
+video:
+  noticias: 6                      # quantas notícias entram (as primeiras de cada editoria, alternando)
+  voz: Charon                      # voz do Gemini (Charon = masculina; Kore = feminina)
+  # música de fundo (licença livre, ver midia/musica/CREDITOS.md); vazio = sem música
+  # opções prontas: inspired, local-forecast-elevator, daily-beetle (o crédito sai sozinho na legenda)
+  musica: midia/musica/inspired.mp3
+
 # ---------------------------------------------------------------------------
 # MÉTRICAS — os IDs ficam de preferência nas variáveis de ambiente da Cloudflare Pages
 # (Settings → Variables): GA4_ID, META_PIXEL_ID, TIKTOK_PIXEL_ID. Se a variável existir,

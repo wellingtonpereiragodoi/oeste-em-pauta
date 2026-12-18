@@ -233,7 +233,14 @@ def narrar(trechos: list[dict], pasta: Path, cfg: dict, sem_voz: bool = False) -
     for t in trechos:
         destino = pasta / f"{t['id']}.wav"
         if sem_voz:
+            destino = pasta / f"{t['id']}.mudo.wav"  # nunca reaproveitado como narração
             silencio(destino, 2.5 if t["tipo"] == "capa" else 4.0)
+            audios[t["id"]] = destino
+            continue
+        texto_salvo = pasta / f"{t['id']}.txt"
+        if (destino.exists() and texto_salvo.exists()
+                and texto_salvo.read_text(encoding="utf-8") == t["texto"]):
+            # já narrado numa tentativa anterior: não gasta de novo o limite do Gemini
             audios[t["id"]] = destino
             continue
         bruto = pasta / f"{t['id']}.bruto.wav"
@@ -248,6 +255,7 @@ def narrar(trechos: list[dict], pasta: Path, cfg: dict, sem_voz: bool = False) -
             raise SystemExit(f"não consegui a narração do trecho {t['id']}")
         aparar(bruto, destino)
         bruto.unlink()
+        texto_salvo.write_text(t["texto"], encoding="utf-8")
         audios[t["id"]] = destino
         time.sleep(6)  # não estourar o limite por minuto do Gemini
     return audios

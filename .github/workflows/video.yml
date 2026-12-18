@@ -1,15 +1,19 @@
 name: Vídeo curto do dia
 
-# Gera o vídeo vertical do Resumo do Dia já aprovado e guarda como arquivo para baixar
-# (aba Actions → esta execução → Artifacts).
+# Roda sozinho quando o Pull Request do resumo do dia recebe Merge (o post chega na main), como o
+# carrossel: gera o vídeo vertical, coloca uma cópia no site e posta como Reels no Instagram
+# (@oesteempauta2026) e como vídeo na Página do Facebook, com a legenda de legenda.txt.
+# Só posta o resumo de hoje ou de ontem (horário de Brasília) e nunca o mesmo dia duas vezes
+# (data/reels.json). Corrigir um resumo antigo não gera vídeo.
+# Se a voz do Gemini não sair nem depois de uma nova tentativa, nada é postado: dá para rodar de
+# novo pelo botão "Run workflow" com "postar" marcado.
 #
-# Só posta quando alguém marca "postar" ao apertar "Run workflow": aí o vídeo sai como Reels no
-# Instagram (@oesteempauta2026) e como vídeo na Página do Facebook, com a legenda de legenda.txt.
-# Não há agendamento: nada roda nem é postado sozinho. Para ligar a geração diária depois,
-# acrescente em "on:" algo como:
-#   schedule:
-#     - cron: "30 22 * * *"   # 19h30 de Brasília
+# Pelo botão também dá para só gerar o vídeo e baixar (aba Actions → esta execução → Artifacts).
 on:
+  push:
+    branches: [main]
+    paths:
+      - "conteudo/posts/*.md"
   workflow_dispatch:
     inputs:
       dia:
@@ -39,9 +43,11 @@ env:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -53,13 +59,32 @@ jobs:
       - name: Qual dia
         id: dia
         env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
           DIA: ${{ inputs.dia }}
           SEM_VOZ: ${{ inputs.sem_voz }}
           POSTAR: ${{ inputs.postar }}
         run: |
           dia="$DIA"
           postar="nao"
-          if [ "$POSTAR" = "true" ]; then
+          if [ "$EVENTO" = "push" ]; then
+            # resumo aprovado agora: o dia vem do arquivo que chegou na main
+            if [ -n "$ANTES" ] && git cat-file -e "$ANTES" 2>/dev/null; then
+              dia=$(git diff --name-only --diff-filter=AM "$ANTES" HEAD -- 'conteudo/posts/*.md' | sed -E 's#.*/([0-9-]{10})\.md#\1#' | sort | tail -1)
+            fi
+            hoje=$(TZ=America/Sao_Paulo date +%F)
+            ontem=$(TZ=America/Sao_Paulo date -d yesterday +%F)
+            if [ -z "$dia" ] || [ ! -f "conteudo/posts/$dia.md" ]; then
+              echo "Nenhum resumo novo neste push."; echo "pular=sim" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            if [ "$dia" != "$hoje" ] && [ "$dia" != "$ontem" ]; then
+              echo "O resumo de $dia não é de hoje nem de ontem: sem vídeo."; echo "pular=sim" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            if python -c "import json,sys; r=json.load(open('data/reels.json')); sys.exit(0 if '$dia' in r.get('instagram',{}) and '$dia' in r.get('facebook',{}) else 1)" 2>/dev/null; then
+              echo "O vídeo de $dia já foi postado."; echo "pular=sim" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            postar="sim"
+          elif [ "$POSTAR" = "true" ]; then
             if [ "$SEM_VOZ" = "true" ]; then echo "::error::Prévia sem voz não pode ser postada."; exit 1; fi
             [ -z "$dia" ] && dia=$(TZ=America/Sao_Paulo date +%F)
             postar="sim"
@@ -70,6 +95,7 @@ jobs:
           echo "Dia: $dia · postar: $postar"
 
       - name: Gerar o vídeo
+        if: steps.dia.outputs.pular != 'sim'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SEM_VOZ: ${{ inputs.sem_voz }}
@@ -77,9 +103,15 @@ jobs:
         run: |
           args=("$DIA")
           if [ "$SEM_VOZ" = "true" ]; then args+=("--sem-voz"); fi
+          # Se a voz do Gemini bater o limite, espera 10 minutos e tenta de novo uma vez.
+          # Os trechos já narrados são reaproveitados, então a segunda tentativa gasta pouco.
+          python -m oeste.video "${args[@]}" && exit 0
+          echo "::warning::A narração falhou; nova tentativa em 10 minutos."
+          sleep 600
           python -m oeste.video "${args[@]}"
 
       - uses: actions/upload-artifact@v4
+        if: steps.dia.outputs.pular != 'sim'
         with:
           name: video-curto
           path: |

@@ -1254,3 +1254,33 @@ def test_reels_publica_uma_vez_e_registra(tmp_path, monkeypatch):
     # Facebook sem secrets: só avisa
     monkeypatch.delenv("FACEBOOK_PAGE_TOKEN", raising=False)
     assert reels.publicar_facebook("2026-12-17") is None
+
+
+def test_video_narracao_reaproveita_trecho_ja_gravado(tmp_path, monkeypatch):
+    from oeste import video
+
+    chamadas = []
+
+    def falar(texto, voz, modelo, chave, tentativas=4):
+        chamadas.append(texto)
+        return b"\0\0" * 24000
+
+    monkeypatch.setenv("GEMINI_API_KEY", "teste")
+    monkeypatch.setattr(video, "falar", falar)
+    monkeypatch.setattr(video, "aparar", lambda origem, destino: destino.write_bytes(origem.read_bytes()))
+    monkeypatch.setattr(video.time, "sleep", lambda s: None)
+    cfg = video.config_video()
+    trechos = [{"id": "00-capa", "tipo": "capa", "texto": "Olá."},
+               {"id": "01", "tipo": "noticia", "texto": "Notícia um."}]
+    video.narrar(trechos, tmp_path, cfg)
+    assert len(chamadas) == 2
+    # segunda tentativa no mesmo dia: nada é narrado de novo
+    video.narrar(trechos, tmp_path, cfg)
+    assert len(chamadas) == 2
+    # texto mudou: narra só esse trecho
+    trechos[1]["texto"] = "Notícia corrigida."
+    video.narrar(trechos, tmp_path, cfg)
+    assert len(chamadas) == 3
+    # prévia sem voz nunca vira narração
+    mudos = video.narrar([{"id": "02", "tipo": "noticia", "texto": "Outra."}], tmp_path, cfg, sem_voz=True)
+    assert mudos["02"].name == "02.mudo.wav"

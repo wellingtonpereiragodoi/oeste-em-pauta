@@ -181,6 +181,29 @@
     });
   });
 
+  /* ---------- resumo do dia em vídeo (capa): toca ali mesmo, sem sair da página ---------- */
+  document.querySelectorAll("[data-video-resumo] .vr-fachada").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      var v = document.createElement("video");
+      var img = a.querySelector("img");
+      v.src = a.getAttribute("href");
+      if (img) v.poster = img.getAttribute("src");
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.preload = "auto";
+      v.className = "vr-video";
+      v.setAttribute("aria-label", a.getAttribute("aria-label") || "Resumo do dia em vídeo");
+      var secao = a.closest("[data-video-resumo]");
+      secao.classList.add("vr-tocando");
+      a.parentNode.replaceChild(v, a);
+      var tocar = v.play();
+      if (tocar && tocar.catch) tocar.catch(function () {});
+    });
+  });
+
   /* ---------- /links: repassa utm_* recebidos para os links internos ---------- */
   if (document.body && document.body.hasAttribute("data-preservar-utm")) {
     var recebidos = new URLSearchParams(location.search), utm = [];

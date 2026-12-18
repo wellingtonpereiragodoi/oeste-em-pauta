@@ -46,8 +46,8 @@ videos: []
 #    capa: static/videos/natal-barueri.jpg
 
 # Gerador do vídeo curto do Resumo do Dia (python -m oeste.video; workflow "Vídeo curto do dia").
-# Hoje ele só roda quando alguém aperta "Run workflow" no GitHub: não há geração diária nem
-# postagem automática. O vídeo sai como arquivo para baixar e postar à mão.
+# Roda sozinho quando o resumo do dia recebe Merge: posta nos Reels e na Página do Facebook e
+# coloca o vídeo no topo da capa do site (static/videos/AAAA-MM-DD.mp4 e o pôster .jpg).
 video:
   noticias: 6                      # quantas notícias entram (as primeiras de cada editoria, alternando)
   voz: Charon                      # voz do Gemini (Charon = masculina; Kore = feminina)

@@ -1332,3 +1332,6 @@ def test_imagem_nao_sai_fora_de_contexto():
     # a foto de mata continua indo para notícia de meio ambiente da cidade
     verde = {"titulo": "Barueri faz plantio de árvores no Dia do Meio Ambiente", "texto": "", "cidades": ["Barueri"]}
     assert so_mata.para_noticia(verde, "geral")["src"] == "mata.jpg"
+    # no título (e no texto do slide do carrossel) o nome do bairro também não conta
+    assert imagens.tema_da_noticia("Parque Dom José recebe ação de doação de sangue", "", "geral") == "saude"
+    assert imagens.tema_da_noticia("Feira no Parque Imperial neste sábado", "", "geral") is None

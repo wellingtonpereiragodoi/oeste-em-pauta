@@ -57,8 +57,8 @@ def sem_nomes_de_lugar(texto: str) -> str:
 
 def tema_da_noticia(titulo: str, texto: str, editoria: str, cfg: dict | None = None) -> str | None:
     """Tema da foto: 1) primeiro tema (na ordem de config/imagens.yaml) cujas palavras aparecem no
-    título; 2) o tema da editoria (vagas, cursos, eventos, política); 3) palavras no texto, sem os
-    nomes de bairro e de lugar (um "Parque Imperial" no texto não faz a notícia ser sobre parque)."""
+    título; 2) o tema da editoria (vagas, cursos, eventos, política); 3) palavras no texto. Nomes de
+    bairro e de lugar não contam (um "Parque Imperial" não faz a notícia ser sobre parque)."""
     cfg = cfg if cfg is not None else config()
     temas = cfg.get("temas", {})
 
@@ -68,6 +68,7 @@ def tema_da_noticia(titulo: str, texto: str, editoria: str, cfg: dict | None = N
                 return tema
         return None
 
+    titulo = sem_nomes_de_lugar(titulo)
     return (procurar(normalizar(titulo)) or cfg.get("tema_por_editoria", {}).get(editoria)
             or procurar(normalizar(f"{titulo} {sem_nomes_de_lugar(texto)}")))
 

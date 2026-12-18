@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block conteudo %}
 <h1 class="so-leitor">{{ site.nome }}: {{ site.slogan }}</h1>
+{# Resumo do dia em vídeo: o primeiro item da capa quando o vídeo do dia (ou de ontem) existe #}
+{% if video_resumo %}{% include "_video_resumo.html" %}{% endif %}
 {% include "_banner.html" %}
 
 {# "Você sabia?": curiosidade histórica de uma cidade por dia (config/curiosidades.yaml) #}

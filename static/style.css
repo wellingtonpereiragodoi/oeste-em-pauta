@@ -398,6 +398,27 @@ a.etiqueta:hover { border-color: currentColor; }
 
 /* ações dos cartões */
 /* home: Na Rede / vídeos curtos */
+/* Resumo do dia em vídeo: primeiro item da capa (templates/_video_resumo.html) */
+.video-resumo {
+  display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; margin: 18px 0 22px;
+  padding: 12px; border-radius: 16px; background: var(--grafite); color: #fff;
+}
+.vr-fachada {
+  position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #24272e;
+}
+.vr-fachada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vr-fachada:hover .video-play { transform: translate(-50%, -50%) scale(1.08); }
+.vr-selo { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #ff8a93; }
+.vr-titulo { font: 800 1.2rem/1.25 var(--serif); margin: 4px 0 6px; color: #fff; }
+.vr-dica { margin: 0 0 8px; font-size: .88rem; color: rgba(255, 255, 255, .72); }
+.vr-links { margin: 0; font-size: .9rem; }
+.vr-links a { color: #fff; font-weight: 700; }
+.video-resumo.vr-tocando { grid-template-columns: 1fr; justify-items: center; }
+.vr-video { width: 100%; max-width: 380px; max-height: 80vh; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; }
+.vr-tocando .vr-dica { display: none; }
+.vr-tocando .vr-texto { text-align: center; }
+@media (min-width: 700px) { .video-resumo { grid-template-columns: 170px 1fr; padding: 16px; } .vr-titulo { font-size: 1.5rem; } }
+
 .na-rede-cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--grafite); margin: 36px 0 16px; }
 .na-rede-cabeca .secao-titulo { border: 0; margin: 0; }
 .na-rede-cabeca .secao-titulo span { color: var(--coral); font-weight: 700; }

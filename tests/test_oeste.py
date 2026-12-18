@@ -1284,3 +1284,24 @@ def test_video_narracao_reaproveita_trecho_ja_gravado(tmp_path, monkeypatch):
     # prévia sem voz nunca vira narração
     mudos = video.narrar([{"id": "02", "tipo": "noticia", "texto": "Outra."}], tmp_path, cfg, sem_voz=True)
     assert mudos["02"].name == "02.mudo.wav"
+
+
+def test_capa_mostra_video_do_resumo_recente(tmp_path):
+    from datetime import date
+    pasta = tmp_path / "static" / "videos"
+    pasta.mkdir(parents=True)
+    posts = [{"slug": "2026-12-18", "data": date(2026, 12, 18)}, {"slug": "2026-12-17", "data": date(2026, 12, 17)},
+             {"slug": "2026-12-16", "data": date(2026, 12, 16)}]
+    assert build.video_do_resumo(posts, tmp_path) is None
+    # vídeo de 3 dias atrás não aparece na capa
+    (pasta / "2026-12-16.mp4").write_bytes(b"mp4")
+    assert build.video_do_resumo(posts, tmp_path) is None
+    # o de ontem aparece enquanto o de hoje não chega
+    (pasta / "2026-12-17.mp4").write_bytes(b"mp4")
+    (pasta / "2026-12-17.jpg").write_bytes(b"jpg")
+    v = build.video_do_resumo(posts, tmp_path)
+    assert v["src"] == "static/videos/2026-12-17.mp4" and v["capa"] == "static/videos/2026-12-17.jpg"
+    assert v["dia"] == "quinta-feira, 17 de dezembro"
+    (pasta / "2026-12-18.mp4").write_bytes(b"mp4")
+    v = build.video_do_resumo(posts, tmp_path)
+    assert v["slug"] == "2026-12-18" and v["capa"] == ""

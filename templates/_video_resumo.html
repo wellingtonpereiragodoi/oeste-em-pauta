@@ -12,5 +12,15 @@
     <h2 class="vr-titulo" id="video-resumo-titulo">Os destaques de {{ video_resumo.dia }}, em 1 minuto</h2>
     <p class="vr-dica">Toque no vídeo para assistir aqui mesmo, com som.</p>
     <p class="vr-links"><a href="posts/{{ video_resumo.slug }}.html">Ler o resumo completo →</a></p>
+    {% set vr_redes = redes | rejectattr("chave", "equalto", "x") | list %}
+    {% if vr_redes %}
+    {# Botões de seguir de verdade: o "Siga" que aparece no fim do vídeo é só texto na imagem. #}
+    <div class="vr-seguir">
+      <p class="vr-seguir-titulo">Gostou? Siga o {{ site.nome }}</p>
+      <div class="seguir-botoes">
+        {% for r in vr_redes %}<a class="seguir-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="video_resumo">{% set tam = 16 %}{% include "_icone.html" %}<span>{% if r.chave == "instagram" and r.usuario %}@{{ r.usuario }}{% elif r.chave == "whatsapp_canal" %}Canal de alertas{% else %}{{ r.curto }}{% endif %}</span></a>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>

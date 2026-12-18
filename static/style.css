@@ -417,6 +417,14 @@ a.etiqueta:hover { border-color: currentColor; }
 .vr-video { width: 100%; max-width: 380px; max-height: 80vh; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; display: block; }
 .vr-tocando .vr-dica { display: none; }
 .vr-tocando .vr-texto { text-align: center; }
+.vr-seguir { margin-top: 12px; }
+.vr-seguir-titulo { margin: 0 0 8px; font-size: .9rem; font-weight: 700; color: rgba(255, 255, 255, .85); }
+.vr-seguir .seguir-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.vr-tocando .vr-seguir .seguir-botoes { justify-content: center; }
+.vr-fim .vr-seguir-titulo { color: #fff; font-size: 1.05rem; }
+.vr-fim .vr-seguir .seguir-botoes a { animation: vr-destaque 1.2s ease-in-out 2; }
+@keyframes vr-destaque { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .vr-fim .vr-seguir .seguir-botoes a { animation: none; } }
 @media (min-width: 700px) { .video-resumo { grid-template-columns: 170px 1fr; padding: 16px; } .vr-titulo { font-size: 1.5rem; } }
 
 .na-rede-cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--grafite); margin: 36px 0 16px; }

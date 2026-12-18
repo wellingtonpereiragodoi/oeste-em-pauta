@@ -1189,6 +1189,14 @@ def test_video_sem_enfeites(tmp_path):
     assert all("efeito" not in t for t in trechos)
 
 
+def test_video_fecho_sem_botao_falso(tmp_path):
+    # pedido do Wellington em 18/12: o "Seguir" desenhado no fim do vídeo parecia botão e não abria nada
+    video, post, trechos = _post_video(tmp_path)
+    q = video.CenaFecho(3.0, 3, "oesteempauta2026").quadro(2.5).convert("RGB")
+    # onde ficava o botão coral (x 80-440, y 1290-1386) agora só há o fundo escuro
+    assert all(sum(q.getpixel((x, 1338))) < 200 for x in range(100, 420, 20))
+
+
 def test_video_legenda_tem_creditos(tmp_path):
     video, post, trechos = _post_video(tmp_path)
     cfg = video.config_video({"video": {"musica": "midia/musica/inspired.mp3"}})
@@ -1305,3 +1313,20 @@ def test_capa_mostra_video_do_resumo_recente(tmp_path):
     (pasta / "2026-12-18.mp4").write_bytes(b"mp4")
     v = build.video_do_resumo(posts, tmp_path)
     assert v["slug"] == "2026-12-18" and v["capa"] == ""
+
+
+def test_capa_video_tem_botoes_de_seguir_de_verdade():
+    from jinja2 import Environment, FileSystemLoader, select_autoescape
+    from oeste import social
+    env = Environment(loader=FileSystemLoader(util.RAIZ / "templates"), autoescape=select_autoescape(["html"]))
+    site = {"nome": "Oeste em Pauta", "redes": {"instagram": "oesteempauta2026",
+                                                "facebook": "https://www.facebook.com/oesteempauta"}}
+    redes = social.redes_ativas(site)
+    vr = {"src": "static/videos/2026-12-18.mp4", "capa": "", "slug": "2026-12-18",
+          "dia": "sexta-feira, 18 de dezembro", "versao": "1"}
+    html = env.get_template("_video_resumo.html").render(video_resumo=vr, redes=redes, site=site)
+    assert 'href="https://www.instagram.com/oesteempauta2026' in html
+    assert 'href="https://www.facebook.com/oesteempauta"' in html
+    assert 'data-local="video_resumo"' in html and "Gostou? Siga o Oeste em Pauta" in html
+    # sem redes configuradas, o bloco não aparece
+    assert "vr-seguir" not in env.get_template("_video_resumo.html").render(video_resumo=vr, redes=[], site=site)

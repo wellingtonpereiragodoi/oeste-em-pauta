@@ -19,6 +19,6 @@
 - [ ] Osasco lidera a geração de empregos na região Oeste em 2026 — `conteudo/materias/2026-12-18-osasco-lidera-a-geracao-de-empregos-na-regiao-oeste-em-2026.md`
 - [ ] Qualifica SP Empreenda abre 500 vagas em cursos gratuitos online de estética e gestão — `conteudo/materias/2026-12-18-qualifica-sp-empreenda-abre-500-vagas-em-cursos-gratuitos-online-de-es.md`
 - [ ] Escola de Xadrez França Garcia encerra 2026 com festival e torneios — `conteudo/materias/2026-12-18-escola-de-xadrez-franca-garcia-encerra-2026-com-festival-e-torneios.md`
-- [ ] Defesa Civil entrega kits de ajuda a Cajamar e municípios vizinhos — `conteudo/materias/2026-12-18-defesa-civil-entrega-kits-de-ajuda-a-cajamar-e-municipios-vizinhos.md`
+- [ ] Governo de SP envia kits de ajuda a Cajamar e outras cidades atingidas pela chuva — `conteudo/materias/2026-12-18-defesa-civil-entrega-kits-de-ajuda-a-cajamar-e-municipios-vizinhos.md`
 
 Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro.

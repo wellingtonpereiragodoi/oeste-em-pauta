@@ -20,4 +20,4 @@ Em outubro, foram contabilizadas 19.362 novas contratações, o maior número me
 
 O setor de serviços concentrou a maior parte das oportunidades, com 124.879 admissões e um saldo de 32.212 vagas, destacando-se especialmente o segmento de transporte, armazenagem e correio.
 
-Comparado ao mesmo período de 2025, Osasco aumentou as contratações em 13% e o saldo de empregos em 31,6%, superando os resultados de todo o ano anterior.
+Na comparação com todo o ano de 2025, os dez primeiros meses de 2026 já somam 13% mais contratações e um saldo de empregos 31,6% maior.

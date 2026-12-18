@@ -1,6 +1,6 @@
 ---
 titulo: "Escola de Xadrez França Garcia encerra 2026 com festival e torneios"
-chamada: "Evento reuniu jogadores, familiares e homenageou professor, além de coronar campeões nos torneios"
+chamada: "Festival reuniu enxadristas e famílias, homenageou professor e definiu os campeões da temporada"
 linha_fina: "Festival contou com lançamento de livro, homenagem ao professor José Antônio Rosa e disputas que definiram os vencedores da temporada"
 data: 2026-12-18
 editoria: "Eventos"
@@ -16,8 +16,6 @@ No domingo, 13 de dezembro, a Escola de Xadrez França Garcia promoveu o Festiva
 
 A programação iniciou com a apresentação do livro "Xadrez Vermelho", de Hugo Louzada, e seguiu com a homenagem ao professor José Antônio Rosa, recentemente falecido, cujo nome foi dedicado a uma nova sala da escola.
 
-A entrega da placa contou com a presença da esposa Ana Cristina, da irmã Vilma, do cunhado William, além de Nivaldo Freixeda, Maria Lourdes Silva e o secretário de Esportes, Marcelo Silva.
+A placa foi entregue na presença de familiares do professor e do secretário de Esportes, Marcelo Silva.
 
-O Torneio Aberto recebeu 65 competidores, tendo Joaquim de Deus como vencedor, enquanto a final do Circuito Rápido, com dez participantes, foi conquistada por Cauã Santos. A final foi transmitida ao vivo pelo canal Xadrez Osasco no YouTube.
-
-A arbitragem foi coordenada por Gabrielly Brito, com a colaboração de Bruce, Davison, Maycon e Thierry, e o trabalho de apoio nos bastidores foi destacado pela funcionária Valéria.
+O Torneio Aberto reuniu 65 competidores, e a final do Circuito Rápido teve dez participantes. A decisão do circuito foi transmitida ao vivo pelo canal Xadrez Osasco no YouTube.

@@ -14,7 +14,7 @@ gerado_por: groq
 ---
 No domingo, 13 de dezembro, a Escola de Xadrez França Garcia promoveu o Festival de Encerramento da temporada 2026, reunindo enxadristas, familiares e convidados para celebrar o esporte e sua história.
 
-A programação iniciou com a apresentação do livro "Xadrez Vermelho", de Hugo Louzada, e seguiu com a homenagem ao professor José Antônio Rosa, recentemente falecido, cujo nome foi dedicado a uma nova sala da escola.
+A programação iniciou com a apresentação do livro "Xadrez Vermelho", de Hugo Louzada, e seguiu com a homenagem ao professor José Antônio Rosa, recentemente falecido, que agora dá nome a uma das salas da escola.
 
 A placa foi entregue na presença de familiares do professor e do secretário de Esportes, Marcelo Silva.
 

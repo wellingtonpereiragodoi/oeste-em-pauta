@@ -23,7 +23,10 @@ temas:
   natal: [natal, natalino, natalina, papai noel, luzes de natal, arvore de natal, reveillon, fim de ano]
   saude: [upa, ubs, saude, vacina, vacinacao, vacinas, imunizacao, hospital, samu, medico, medicos, medica,
           consulta, consultas, dengue, covid, covid-19, gripe, pronto atendimento, pronto-socorro, posto de saude,
-          exame, exames, mamografia, odontologico, dentista, sus, cirurgia, cirurgias, enfermagem, farmacia]
+          exame, exames, mamografia, odontologico, dentista, sus, cirurgia, cirurgias, enfermagem, farmacia,
+          # 18/12/2026: "remédios controlados em cinco UBSs" de Barueri saiu com foto de mata
+          ubss, upas, unidade basica, unidades basicas, postos de saude, farmacias, remedio, remedios,
+          medicamento, medicamentos, receita medica, ultrassonografia]
   animais: [animal, animais, pet, pets, cao, caes, cachorro, cachorros, gato, gatos, castracao, zoonoses, bem-estar animal]
   defesa-civil: [chuva, chuvas, alagamento, alagamentos, enchente, enchentes, temporal, defesa civil, deslizamento, calor, frente fria]
   saneamento: [sabesp, saneamento, esgoto, tarifa de agua, tarifas de agua, abastecimento de agua, falta de agua, estacao de tratamento]

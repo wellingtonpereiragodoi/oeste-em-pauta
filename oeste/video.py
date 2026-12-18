@@ -23,7 +23,6 @@ import argparse
 import base64
 import math
 import os
-import random
 import re
 import subprocess
 import sys
@@ -36,7 +35,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .build import destaques_do_dia, extrair_noticias, ler_post, slug
-from .imagens import Escolhedor, tema_da_noticia
+from .imagens import Escolhedor
 from .util import PASTA_POSTS, RAIZ, config_site, normalizar
 
 SAIDA = RAIZ / "_video"
@@ -44,7 +43,6 @@ W, H, FPS = 1080, 1920, 30
 RESPIRO = 0.35  # segundos de pausa depois de cada trecho narrado
 TRANSICAO = 9  # quadros de mistura entre uma cena e outra
 GRAFITE, CORAL, BRANCO, CINZA = (24, 26, 31), (230, 57, 70), (255, 255, 255), (201, 204, 211)
-FESTA = [(230, 57, 70), (255, 200, 60), (60, 200, 180), (255, 255, 255), (120, 160, 255), (255, 120, 200)]
 MOVIMENTOS = ["zoom_in", "pan_dir", "zoom_out", "pan_esq", "zoom_in", "zoom_out"]
 DIAS = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado", "Domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
@@ -64,11 +62,6 @@ PADRAO = {
 MUSICAS_LIVRES = {
     "inspired.mp3": "Inspired",
 }
-# temas (config/imagens.yaml) e editorias que ganham animação de festa ou de brilho
-TEMAS_FESTA = {"natal", "cultura"}
-EDITORIAS_FESTA = {"eventos"}
-TEMAS_BRILHO = {"esporte", "futebol", "ciclismo", "corrida"}
-EDITORIAS_SERIAS = {"politica"}  # ex.: recesso de "fim de ano" da Câmara não leva confete
 
 
 # ------------------------------------------------------------------ roteiro
@@ -79,17 +72,6 @@ def config_video(site: dict | None = None) -> dict:
 
 def data_por_extenso(d: date) -> str:
     return f"{DIAS[d.weekday()]}, {d.day} de {MESES[d.month - 1]}"
-
-
-def efeito_da_noticia(n: dict) -> str:
-    """Animação da cena: confete (festa, cultura, eventos), brilho (esporte) ou luz (o resto)."""
-    ed = slug(n.get("editoria", ""))
-    tema = tema_da_noticia(n["titulo"], n.get("texto", ""), ed)
-    if ed in EDITORIAS_FESTA or (tema in TEMAS_FESTA and ed not in EDITORIAS_SERIAS):
-        return "confete"
-    if tema in TEMAS_BRILHO:
-        return "brilho"
-    return "luz"
 
 
 def _frase(texto: str) -> str:
@@ -117,8 +99,7 @@ def roteiro(post: dict, noticias: list[dict]) -> list[dict]:
             texto = f"{lugar}. {_frase(n['titulo'])}"
         else:
             texto = _frase(n["titulo"])
-        trechos.append({"id": f"{i:02d}", "tipo": "noticia", "texto": texto, "noticia": n,
-                        "efeito": efeito_da_noticia(n)})
+        trechos.append({"id": f"{i:02d}", "tipo": "noticia", "texto": texto, "noticia": n})
     trechos.append({"id": "99-fecho", "tipo": "fecho",
                     "texto": "Essas e outras notícias você lê em oesteempauta ponto com. "
                              "Siga o Oeste em Pauta e até amanhã!"})
@@ -233,7 +214,14 @@ def narrar(trechos: list[dict], pasta: Path, cfg: dict, sem_voz: bool = False) -
     for t in trechos:
         destino = pasta / f"{t['id']}.wav"
         if sem_voz:
+            destino = pasta / f"{t['id']}.mudo.wav"  # nunca reaproveitado como narração
             silencio(destino, 2.5 if t["tipo"] == "capa" else 4.0)
+            audios[t["id"]] = destino
+            continue
+        texto_salvo = pasta / f"{t['id']}.txt"
+        if (destino.exists() and texto_salvo.exists()
+                and texto_salvo.read_text(encoding="utf-8") == t["texto"]):
+            # já narrado numa tentativa anterior: não gasta de novo o limite do Gemini
             audios[t["id"]] = destino
             continue
         bruto = pasta / f"{t['id']}.bruto.wav"
@@ -248,6 +236,7 @@ def narrar(trechos: list[dict], pasta: Path, cfg: dict, sem_voz: bool = False) -
             raise SystemExit(f"não consegui a narração do trecho {t['id']}")
         aparar(bruto, destino)
         bruto.unlink()
+        texto_salvo.write_text(t["texto"], encoding="utf-8")
         audios[t["id"]] = destino
         time.sleep(6)  # não estourar o limite por minuto do Gemini
     return audios
@@ -339,58 +328,12 @@ def barra_progresso(d: ImageDraw.ImageDraw, indice: int, total: int, frac: float
             d.rounded_rectangle([x0, 60, x0 + larg * f, 68], 4, fill=CORAL + (255,))
 
 
-class Particulas:
-    """Animações por tema: confete caindo (festa), brilhos piscando (esporte), bolhas de luz (o resto)."""
-
-    def __init__(self, tipo: str, semente: int):
-        self.tipo = tipo
-        rnd = random.Random(semente)
-        n = {"confete": 70, "brilho": 26, "luz": 18}.get(tipo, 0)
-        self.p = [dict(x=rnd.uniform(0, W), y0=rnd.uniform(-H, H), v=rnd.uniform(160, 380),
-                       osc=rnd.uniform(20, 70), f=rnd.uniform(0.6, 1.8), fase=rnd.uniform(0, 6.3),
-                       cor=rnd.choice(FESTA), tam=rnd.uniform(14, 28), giro=rnd.uniform(-4, 4))
-                  for _ in range(n)]
-
-    def desenhar(self, base: Image.Image, t: float, alpha: float = 1.0) -> None:
-        if not self.p:
-            return
-        camada = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(camada)
-        for q in self.p:
-            if self.tipo == "confete":
-                y = (q["y0"] + q["v"] * t) % (H + 200) - 100
-                x = q["x"] + q["osc"] * math.sin(q["f"] * t * 3 + q["fase"])
-                ang = q["giro"] * t + q["fase"]
-                w2, h2 = q["tam"] / 2, q["tam"] * abs(math.cos(ang * 1.7)) / 4 + 2
-                ca, sa = math.cos(ang), math.sin(ang)
-                pts = [(x + px * ca - py * sa, y + px * sa + py * ca)
-                       for px, py in [(-w2, -h2), (w2, -h2), (w2, h2), (-w2, h2)]]
-                d.polygon(pts, fill=q["cor"] + (int(235 * alpha),))
-            elif self.tipo == "brilho":
-                x, y = q["x"], q["y0"] % H
-                b = (math.sin(q["f"] * t * 5 + q["fase"]) + 1) / 2
-                r = 4 + 12 * b
-                a = int(230 * b * alpha)
-                d.line([(x - r * 2, y), (x + r * 2, y)], fill=(255, 230, 150, a), width=3)
-                d.line([(x, y - r * 2), (x, y + r * 2)], fill=(255, 230, 150, a), width=3)
-                d.ellipse([x - r / 3, y - r / 3, x + r / 3, y + r / 3], fill=(255, 255, 255, a))
-            else:
-                y = H - ((q["y0"] + q["v"] * 0.25 * t) % (H + 200))
-                x = q["x"] + q["osc"] * math.sin(q["f"] * t + q["fase"])
-                r = q["tam"] * 1.6
-                d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, int(28 * alpha)))
-        if self.tipo == "luz":
-            camada = camada.filter(ImageFilter.GaussianBlur(6))
-        base.alpha_composite(camada)
-
-
 class CenaNoticia:
     FOTO_Y, FOTO_W, FOTO_H = 330, 1000, 640
 
     def __init__(self, trecho: dict, img_info: dict, indice: int, total: int, dur: float, data: str):
         n = trecho["noticia"]
         self.dur, self.indice, self.total, self.data = dur, indice, total, data
-        self.efeito = trecho["efeito"]
         self.mov = MOVIMENTOS[(indice - 1) % len(MOVIMENTOS)]
         arquivo = RAIZ / img_info.get("src", "")
         if img_info.get("tipo") == "banco" and arquivo.is_file():
@@ -426,7 +369,6 @@ class CenaNoticia:
             tam -= 4
         self.linhas = [texto_rgba(l, ft, BRANCO) for l in linhas]
         self.passo = int(tam * 1.3)
-        self.part = Particulas(self.efeito, indice * 7)
 
     def _recorte(self, t: float) -> Image.Image:
         p = suave(t / self.dur)
@@ -447,7 +389,6 @@ class CenaNoticia:
         fx = int((self.fundo.width - W) * (0.5 + 0.4 * math.sin(t * 0.35)))
         fy = int((self.fundo.height - H) * (0.5 + 0.3 * math.cos(t * 0.3)))
         im = self.fundo.crop((fx, fy, fx + W, fy + H))
-        self.part.desenhar(im, t, 0.55 if self.efeito == "confete" else 1.0)
         d = ImageDraw.Draw(im)
         barra_progresso(d, self.indice, self.total + 2, min(1, t / self.dur))
         im.alpha_composite(self.logo, (80, 110))
@@ -477,8 +418,6 @@ class CenaNoticia:
             if a > 0:
                 im.alpha_composite(com_alpha(ln, a), (80, int(y + 40 * (1 - a))))
             y += self.passo
-        if self.efeito == "confete":  # confete também na frente da foto
-            self.part.desenhar(im, t + 3.3, 0.9)
         ImageDraw.Draw(im).text((80, H - 150), "oesteempauta.com", font=fonte(32), fill=CINZA)
         return im
 
@@ -486,7 +425,6 @@ class CenaNoticia:
 class CenaCapa:
     def __init__(self, dur: float, total: int, data: str):
         self.dur, self.total = dur, total
-        self.part = Particulas("confete", 99)
         self.logo = logo()
         self.p1 = texto_rgba("RESUMO", fonte(150, True), BRANCO)
         self.p2 = texto_rgba("DO DIA", fonte(150, True), CORAL)
@@ -502,7 +440,6 @@ class CenaCapa:
             cy = H / 2 + 520 * math.sin(t * 0.5 + k * 2.1)
             dl.ellipse([cx - 330, cy - 330, cx + 330, cy + 330], fill=cor + (70,))
         im.alpha_composite(luz.filter(ImageFilter.GaussianBlur(120)))
-        self.part.desenhar(im, t, 0.8)
         barra_progresso(ImageDraw.Draw(im), 0, self.total + 2, min(1, t / self.dur))
         a = saida_rapida(t / 0.4)
         im.alpha_composite(com_alpha(self.logo, a), (80, int(600 - 40 * (1 - a))))
@@ -525,7 +462,6 @@ class CenaCapa:
 class CenaFecho:
     def __init__(self, dur: float, total: int, instagram: str):
         self.dur, self.total = dur, total
-        self.part = Particulas("luz", 5)
         self.logo = logo()
         self.l1 = texto_rgba("Leia tudo em", fonte(54), CINZA, False)
         self.l2 = texto_rgba("oesteempauta.com", fonte(84, True), BRANCO)
@@ -537,7 +473,6 @@ class CenaFecho:
         r = 420 + 40 * math.sin(t * 2)
         ImageDraw.Draw(luz).ellipse([W / 2 - r, 1000 - r, W / 2 + r, 1000 + r], fill=CORAL + (60,))
         im.alpha_composite(luz.filter(ImageFilter.GaussianBlur(140)))
-        self.part.desenhar(im, t)
         barra_progresso(ImageDraw.Draw(im), self.total + 1, self.total + 2, min(1, t / self.dur))
         partes = [(self.logo, 680, 0), (self.l1, 860, 0.2), (self.l2, 930, 0.35)]
         if self.l3:

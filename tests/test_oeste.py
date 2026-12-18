@@ -1182,11 +1182,11 @@ def test_video_roteiro_so_repete_cidade_e_titulo(tmp_path):
     assert textos["Butantan cria curso técnico em biofármacos"].startswith("Estado de São Paulo. ")
 
 
-def test_video_efeito_por_tema(tmp_path):
+def test_video_sem_enfeites(tmp_path):
     video, post, trechos = _post_video(tmp_path)
-    efeitos = {t["noticia"]["editoria"]: t["efeito"] for t in trechos if t["tipo"] == "noticia"}
-    assert efeitos["Eventos"] == "confete"
-    assert efeitos["Política"] == "luz"  # "fim de ano" na Câmara não vira festa
+    # pedido do Wellington em 18/12: sem confete, brilho ou outros enfeites nas cenas
+    assert not hasattr(video, "Particulas")
+    assert all("efeito" not in t for t in trechos)
 
 
 def test_video_legenda_tem_creditos(tmp_path):
@@ -1254,3 +1254,33 @@ def test_reels_publica_uma_vez_e_registra(tmp_path, monkeypatch):
     # Facebook sem secrets: só avisa
     monkeypatch.delenv("FACEBOOK_PAGE_TOKEN", raising=False)
     assert reels.publicar_facebook("2026-12-17") is None
+
+
+def test_video_narracao_reaproveita_trecho_ja_gravado(tmp_path, monkeypatch):
+    from oeste import video
+
+    chamadas = []
+
+    def falar(texto, voz, modelo, chave, tentativas=4):
+        chamadas.append(texto)
+        return b"\0\0" * 24000
+
+    monkeypatch.setenv("GEMINI_API_KEY", "teste")
+    monkeypatch.setattr(video, "falar", falar)
+    monkeypatch.setattr(video, "aparar", lambda origem, destino: destino.write_bytes(origem.read_bytes()))
+    monkeypatch.setattr(video.time, "sleep", lambda s: None)
+    cfg = video.config_video()
+    trechos = [{"id": "00-capa", "tipo": "capa", "texto": "Olá."},
+               {"id": "01", "tipo": "noticia", "texto": "Notícia um."}]
+    video.narrar(trechos, tmp_path, cfg)
+    assert len(chamadas) == 2
+    # segunda tentativa no mesmo dia: nada é narrado de novo
+    video.narrar(trechos, tmp_path, cfg)
+    assert len(chamadas) == 2
+    # texto mudou: narra só esse trecho
+    trechos[1]["texto"] = "Notícia corrigida."
+    video.narrar(trechos, tmp_path, cfg)
+    assert len(chamadas) == 3
+    # prévia sem voz nunca vira narração
+    mudos = video.narrar([{"id": "02", "tipo": "noticia", "texto": "Outra."}], tmp_path, cfg, sem_voz=True)
+    assert mudos["02"].name == "02.mudo.wav"

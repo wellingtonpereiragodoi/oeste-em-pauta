@@ -9,6 +9,7 @@ name: Vídeo curto do dia
 # novo pelo botão "Run workflow" com "postar" marcado.
 #
 # Pelo botão também dá para só gerar o vídeo e baixar (aba Actions → esta execução → Artifacts).
+# Visual sem enfeites (confete, brilhos, bolhas de luz), a pedido do Wellington em 18/12/2026.
 on:
   push:
     branches: [main]

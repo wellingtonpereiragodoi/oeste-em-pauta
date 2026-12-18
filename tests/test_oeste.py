@@ -1182,11 +1182,11 @@ def test_video_roteiro_so_repete_cidade_e_titulo(tmp_path):
     assert textos["Butantan cria curso técnico em biofármacos"].startswith("Estado de São Paulo. ")
 
 
-def test_video_efeito_por_tema(tmp_path):
+def test_video_sem_enfeites(tmp_path):
     video, post, trechos = _post_video(tmp_path)
-    efeitos = {t["noticia"]["editoria"]: t["efeito"] for t in trechos if t["tipo"] == "noticia"}
-    assert efeitos["Eventos"] == "confete"
-    assert efeitos["Política"] == "luz"  # "fim de ano" na Câmara não vira festa
+    # pedido do Wellington em 18/12: sem confete, brilho ou outros enfeites nas cenas
+    assert not hasattr(video, "Particulas")
+    assert all("efeito" not in t for t in trechos)
 
 
 def test_video_legenda_tem_creditos(tmp_path):

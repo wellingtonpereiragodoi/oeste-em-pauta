@@ -1,5 +1,89 @@
 [
   {
+    "id": "3a196a71b358",
+    "titulo": "BikeCine realiza sessão gratuita de cinema em Osasco neste sábado (19)",
+    "link": "https://visaooeste.com.br/bikecine-realiza-sessao-gratuita-de-cinema-em-osasco-neste-sabado-19/",
+    "resumo": "Projeto itinerante movido a energia gerada por bicicletas acontece em clima natalino no dia 19 de dezembro, a partir das 19h, com curtas-metragens, plateia de 150 cadeiras e pedal de mão inclusivo.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-18T11:42:32-03:00",
+    "coletado_em": "2026-12-18T12:46:36-03:00"
+  },
+  {
+    "id": "716452f0e01c",
+    "titulo": "Cursos online e gratuitos do Qualifica SP têm formação em estética, beleza e gestão de negócios; confira",
+    "link": "https://www.agenciasp.sp.gov.br/desenvolvimento/curso-qualifica-estetica/",
+    "resumo": "Secretaria de Desenvolvimento Econômico oferece formações online, quatro delas voltadas aos segmentos de estética; inscrições vão até 3 de janeiro",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-18T12:37:00-03:00",
+    "coletado_em": "2026-12-18T12:46:36-03:00"
+  },
+  {
+    "id": "831293e66f39",
+    "titulo": "Roubos caem ao menor patamar desde 2001 na região da antiga Cracolândia, no centro de São Paulo",
+    "link": "https://www.agenciasp.sp.gov.br/seguranca-publica/roubos-caem-ao-menor-patamar-desde-2001-na-regiao-da-antiga-cracolandia-no-centro-de-sao-paulo/",
+    "resumo": "Estratégia do Governo de SP reuniu reforço policial, capacitação de agentes e ações de inteligência contra estruturas do tráfico e do crime organizado",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-18T10:23:42-03:00",
+    "coletado_em": "2026-12-18T12:46:36-03:00"
+  },
+  {
+    "id": "4d32cc1fe6ab",
+    "titulo": "Osasco é líder na geração de empregos na região",
+    "link": "https://osasco.sp.gov.br/osasco-e-lider-na-geracao-de-empregos-na-regiao/",
+    "resumo": "Município registra mais de 165 mil contratações até outubro e lidera abertura de novas vagas Texto: Rogério Novaes Fotos: Arquivo/Secom Os dados mais recentes do Caged (Cadastro Geral de Empregados e Desempregados), divulgados pelo Ministério do Trabalho e Emprego, mostram que Osasco registrou 165.768 contratações entre janeiro e outubro de 2026, com saldo positivo…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-18T12:01:50-03:00",
+    "coletado_em": "2026-12-18T12:46:36-03:00"
+  },
+  {
+    "id": "a3d1b65aa2df",
+    "titulo": "Saúde, Segurança e Educação ganharam destaque em 2026",
+    "link": "https://osasco.sp.gov.br/saude-seguranca-e-educacao-ganharam-destaque-em-2026/",
+    "resumo": "Texto: Rogério Novaes Fotos: SECOM/PMO Investimentos necessários para ampliar a infraestrutura e garantir melhores serviços à população osasquense. Hospital da Criança e da Mulher é um dos destaques A inauguração do Hospital da Criança e da Mulher, a entrega do novo Centro de Segurança, a conclusão da primeira etapa das obras de urbanização…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-18T11:35:09-03:00",
+    "coletado_em": "2026-12-18T12:46:36-03:00"
+  },
+  {
+    "id": "2736cded3b43",
+    "titulo": "Cajamar conquista ouro, prata e bronze na final estadual dos Jogos da Melhor Idade 2026",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/17/cajamar-conquista-ouro-prata-e-bronze-na-final-estadual-dos-jogos-da-melhor-idade-2026/",
+    "resumo": "Atletas do Núcleo do Idoso conquistaram quatro pódios na competição realizada em Tupã, com o suporte da Prefeitura de Cajamar",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-17T15:34:00-03:00",
+    "coletado_em": "2026-12-18T12:46:36-03:00"
+  },
+  {
     "id": "8c2e7e785794",
     "titulo": "IPTU de Osasco passa a ser digital a partir de 2027",
     "link": "https://osasco.sp.gov.br/iptu-de-osasco-passa-a-ser-digital-a-partir-de-2027/",

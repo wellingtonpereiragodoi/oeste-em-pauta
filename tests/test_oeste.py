@@ -1315,6 +1315,36 @@ def test_capa_mostra_video_do_resumo_recente(tmp_path):
     assert v["slug"] == "2026-12-18" and v["capa"] == ""
 
 
+def test_imagem_nao_sai_fora_de_contexto():
+    # 18/12/2026: "remédios controlados em cinco UBSs" de Barueri saiu no Instagram com foto de mata,
+    # porque "Parque Imperial" (bairro) no texto fazia o tema virar "parque"
+    from oeste import imagens
+    banco = [
+        {"arquivo": "mata.jpg", "temas": ["cidade", "ambiente"], "cidade": "Barueri", "descricao": "Mata em Barueri"},
+        {"arquivo": "vista.jpg", "temas": ["cidade"], "cidade": "Barueri", "descricao": "Vista de Barueri"},
+        {"arquivo": "ubs.jpg", "temas": ["saude"], "descricao": "Unidade Básica de Saúde"},
+    ]
+    esc = imagens.Escolhedor(itens_banco=banco, fotos_fontes={})
+    remedios = {"titulo": "Barueri leva entrega de remédios controlados a cinco UBSs", "cidades": ["Barueri"],
+                "texto": "Moradores podem retirar nas unidades do Jardim Tupã, Vila Boa Vista e Parque Imperial."}
+    assert esc.para_noticia(remedios, "geral")["src"] == "ubs.jpg"
+    # nome de bairro no texto não escolhe tema
+    assert imagens.tema_da_noticia("Barueri faz balanço do ano", "Evento no Parque Imperial e no Jardim Tupã.",
+                                   "geral") is None
+    # notícia sem tema leva só a vista neutra da cidade, nunca a foto de mata
+    outra = {"titulo": "Barueri registra aumento na abertura de empresas", "texto": "", "cidades": ["Barueri"]}
+    assert all(esc.para_noticia(outra, "geral")["src"] == "vista.jpg" for _ in range(3))
+    # sem vista neutra: fundo escuro da marca, e não uma foto qualquer
+    so_mata = imagens.Escolhedor(itens_banco=banco[:1], fotos_fontes={})
+    assert so_mata.para_noticia(outra, "geral")["tipo"] == "padrao"
+    # a foto de mata continua indo para notícia de meio ambiente da cidade
+    verde = {"titulo": "Barueri faz plantio de árvores no Dia do Meio Ambiente", "texto": "", "cidades": ["Barueri"]}
+    assert so_mata.para_noticia(verde, "geral")["src"] == "mata.jpg"
+    # no título (e no texto do slide do carrossel) o nome do bairro também não conta
+    assert imagens.tema_da_noticia("Parque Dom José recebe ação de doação de sangue", "", "geral") == "saude"
+    assert imagens.tema_da_noticia("Feira no Parque Imperial neste sábado", "", "geral") is None
+
+
 def test_capa_video_tem_botoes_de_seguir_de_verdade():
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     from oeste import social

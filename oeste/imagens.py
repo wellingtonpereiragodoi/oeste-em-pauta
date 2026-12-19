@@ -6,7 +6,8 @@ Ordem de escolha:
   2. Banco próprio (config/imagens-banco.yaml): fotos de licença livre do Wikimedia Commons,
      escolhidas pelo tema da notícia (saúde, educação, trânsito...) e, se houver, pela cidade.
      Modalidade esportiva sem foto própria usa o tema reserva (config/imagens.yaml → tema_reserva).
-     Aparecem como "Imagem ilustrativa", com autor e licença.
+     Aparecem como "Imagem ilustrativa", com autor e licença. Sem tema, só uma vista neutra da
+     cidade (foto marcada apenas como "cidade"); nunca a foto de outro assunto.
   3. Arte padrão da marca (grafite + coral), uma por editoria.
 
 A escolha é fixa para cada notícia (não muda de um build para outro) e roda pelas fotos do
@@ -43,9 +44,21 @@ def _tem(termo: str, texto: str) -> bool:
     return re.search(rf"(?<![a-z0-9]){re.escape(termo)}(?![a-z0-9])", texto) is not None
 
 
+# Nome de bairro ou de lugar no texto ("Parque Imperial", "Jardim Tupã", "Vila Boa Vista") não diz
+# do que a notícia trata: sem isto, "remédios em UBSs do Parque Imperial" virava tema "parque" (mata).
+_NOME_DE_LUGAR = re.compile(
+    r"\b(?:Parque|Jardim|Jd\.|Vila|Recanto|Chácara|Chacara|Residencial|Conjunto|Bosque|Horto|Lago)"
+    r"(?:\s+(?:d[aoe]s?|e)\b)?(?:\s+[A-ZÁÂÃÉÊÍÓÔÕÚÇ][\wÀ-ÿ'-]*)+")
+
+
+def sem_nomes_de_lugar(texto: str) -> str:
+    return _NOME_DE_LUGAR.sub(" ", texto)
+
+
 def tema_da_noticia(titulo: str, texto: str, editoria: str, cfg: dict | None = None) -> str | None:
     """Tema da foto: 1) primeiro tema (na ordem de config/imagens.yaml) cujas palavras aparecem no
-    título; 2) o tema da editoria (vagas, cursos, eventos, política); 3) palavras no texto."""
+    título; 2) o tema da editoria (vagas, cursos, eventos, política); 3) palavras no texto. Nomes de
+    bairro e de lugar não contam (um "Parque Imperial" não faz a notícia ser sobre parque)."""
     cfg = cfg if cfg is not None else config()
     temas = cfg.get("temas", {})
 
@@ -55,8 +68,9 @@ def tema_da_noticia(titulo: str, texto: str, editoria: str, cfg: dict | None = N
                 return tema
         return None
 
+    titulo = sem_nomes_de_lugar(titulo)
     return (procurar(normalizar(titulo)) or cfg.get("tema_por_editoria", {}).get(editoria)
-            or procurar(normalizar(f"{titulo} {texto}")))
+            or procurar(normalizar(f"{titulo} {sem_nomes_de_lugar(texto)}")))
 
 
 def _ordem(chave: str, itens: list[dict]) -> list[dict]:
@@ -144,8 +158,11 @@ class Escolhedor:
         reserva = (self.cfg.get("tema_reserva") or {}).get(tema)
         if reserva:
             geral.append((reserva, [i for i in self.banco if reserva in i.get("temas", []) and not i.get("cidade")]))
-        for c in cidades:  # sem foto do tema: uma foto da cidade
-            da_cidade.append((f"cidade|{c}", [i for i in self.banco if "cidade" in i.get("temas", []) and i.get("cidade") == c]))
+        # sem foto do tema: uma vista neutra da cidade. Foto da cidade que mostra outra coisa (mata,
+        # borboletário, estação de trem) só vai para notícia daquele tema, nunca para qualquer uma;
+        # sem vista neutra, fica o fundo escuro da marca (no site, no carrossel e no vídeo)
+        for c in cidades:
+            da_cidade.append((f"cidade|{c}", [i for i in self.banco if i.get("temas") == ["cidade"] and i.get("cidade") == c]))
         # temas genéricos demais (ex.: política → urna) ficam atrás da foto da cidade
         if tema in (self.cfg.get("temas_depois_da_cidade") or []):
             grupos = do_tema + da_cidade + geral

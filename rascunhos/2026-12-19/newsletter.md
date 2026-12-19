@@ -15,8 +15,7 @@ Olá! O fim de semana chega com oportunidades de trabalho e opções de lazer pa
 
 ## Geral
 
-- **Estado de SP recebe lote de vacinas para ampliar imunização contra mpox** — O Governo do Estado de SP recebeu 3 mil frascos da vacina contra a mpox para expandir a imunização, tendo a capital como prioridade inicial. *Fonte: [Jornal Digital da Região Oeste](https://jornaldigitaldaregiaooeste.com.br/governo-de-sp-vai-ampliar-vacinacao-contra-a-mpox-apos-receber-3-mil-frascos-do-imunizante/)*
-- **Centros de Integração oferecem serviços gratuitos de documentação e emprego em SP** (Estado de SP) — Válido para todo o estado de SP, os postos do Centro de Integração da Cidadania garantem atendimento gratuito para emissão de documentos, orientação jurídica e busca de vagas. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/justica-e-cidadania/orientacao-gratis-sp/)*
+- **Centros de Integração oferecem serviços gratuitos de documentação e emprego em SP** (Estado de SP) — Os postos do Centro de Integração da Cidadania, espalhados pelo estado, fazem atendimento gratuito para emissão de documentos, orientação jurídica e busca de vagas. *Fonte: [Agência SP (Governo do Estado)](https://www.agenciasp.sp.gov.br/justica-e-cidadania/orientacao-gratis-sp/)*
 
 ---
 Leia no site: https://oesteempauta.com/posts/2026-12-19.html

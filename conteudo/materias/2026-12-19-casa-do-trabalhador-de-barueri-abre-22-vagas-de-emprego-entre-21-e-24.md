@@ -1,6 +1,6 @@
 ---
 titulo: "Casa do Trabalhador de Barueri abre 22 vagas de emprego entre 21 e 24 de dezembro"
-chamada: "São 22 oportunidades de trabalho, com salários e benefícios variados, disponíveis nos dias 21 a 24 de dezembro."
+chamada: "São 22 oportunidades para todos os níveis de escolaridade, com candidatura pelo app Carteira de Trabalho Digital."
 linha_fina: "Candidaturas são feitas pelo app Carteira de Trabalho Digital; orientação presencial no Ganha Tempo Municipal."
 data: 2026-12-19
 editoria: "Empregos"
@@ -18,7 +18,7 @@ As inscrições são realizadas exclusivamente pelo aplicativo Carteira de Traba
 
 Para quem prefere apoio presencial, a equipe da Casa do Trabalhador atende no Setor Amarelo do Ganha Tempo Municipal, na Av. Henriqueta Mendes Guerra, 550, Jardim São Pedro, e pode esclarecer dúvidas ou auxiliar no uso do aplicativo. O telefone de contato é (11) 4199-1290.
 
-Os salários variam conforme a função e muitas vagas incluem benefícios como vale‑transporte, vale‑alimentação, vale‑refeição, assistência médica, odontológica, seguro de vida, cesta básica e até participação nos lucões.
+Os salários variam conforme a função e muitas vagas incluem benefícios como vale‑transporte, vale‑alimentação, vale‑refeição, assistência médica, odontológica, seguro de vida, cesta básica e participação nos lucros.
 
 ### Serviço
 

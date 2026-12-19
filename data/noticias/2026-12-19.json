@@ -1,5 +1,47 @@
 [
   {
+    "id": "aff05b218080",
+    "titulo": "Programação de Natal em Itapevi vai até 23 de dezembro com shows e atrações gratuitas",
+    "link": "https://visaooeste.com.br/programacao-de-natal-em-itapevi-vai-ate-23-de-dezembro-com-shows-e-atracoes-gratuitas/",
+    "resumo": "Praça 18 de Fevereiro recebe shows e apresentações gratuitas de 19 a 23 de dezembro. Casa do Papai Noel funciona até o dia 25.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-19T11:30:43-03:00",
+    "coletado_em": "2026-12-19T11:59:39-03:00"
+  },
+  {
+    "id": "759eeca06abc",
+    "titulo": "Espetáculo de dança celebra 60 anos de carreira de Maria Bethânia em Barueri",
+    "link": "https://visaooeste.com.br/espetaculo-de-danca-celebra-60-anos-de-carreira-de-maria-bethania-em-barueri/",
+    "resumo": "Com 60 bailarinos, “Travessia – Cantos de Bethânia” celebra a trajetória de Maria Bethânia em apresentação neste sábado (19)",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-19T09:02:51-03:00",
+    "coletado_em": "2026-12-19T11:59:39-03:00"
+  },
+  {
+    "id": "40597862aca9",
+    "titulo": "Mais de 5 mil pessoas por dia buscam documentos, emprego e orientação jurídica gratuitos em SP",
+    "link": "https://www.agenciasp.sp.gov.br/justica-e-cidadania/orientacao-gratis-sp/",
+    "resumo": "Centros de Integração da Cidadania somam 8 milhões de atendimentos desde 2023 e ampliam oferta de serviços à população",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-19T10:16:58-03:00",
+    "coletado_em": "2026-12-19T11:59:39-03:00"
+  },
+  {
     "id": "91a2cea2abc6",
     "titulo": "Cotia lança nesta quarta-feira (16) novo aplicativo para agendamento de consultas",
     "link": "https://cotia.sp.gov.br/cotia-lanca-nesta-quarta-feira-16-novo-aplicativo-para-agendamento-de-consultas/",
@@ -255,6 +297,26 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56680"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56775"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56773"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56771"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56770"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56768"
       }
     ]
   },

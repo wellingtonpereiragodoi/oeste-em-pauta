@@ -484,15 +484,6 @@ class CenaFecho:
         lg = saida_rapida((t - 0.6) / 0.5)
         if lg > 0:
             ImageDraw.Draw(im).rectangle([80, 1110, 80 + 300 * lg, 1122], fill=CORAL)
-        if self.l3 and t > 1.0:  # botão "Seguir" pulsando
-            p = 1 + 0.04 * math.sin((t - 1) * 6)
-            bw, bh = int(360 * p), int(96 * p)
-            bot = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-            db = ImageDraw.Draw(bot)
-            db.rounded_rectangle([0, 0, bw - 1, bh - 1], bh // 2, fill=CORAL + (255,))
-            f = fonte(int(44 * p), True)
-            db.text(((bw - f.getlength("Seguir")) / 2, bh * 0.18), "Seguir", font=f, fill=BRANCO)
-            im.alpha_composite(bot, (80, 1290 - (bh - 96) // 2))
         return im
 
 

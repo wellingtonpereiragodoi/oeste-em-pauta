@@ -1,5 +1,20 @@
 [
   {
+    "id": "84de8a829303",
+    "titulo": "Jonathas dos Santos é tricampeão",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11382/jonathas-dos-santos-e-tricampeao/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-20T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/29ed908b912785bd5f27b466d6642331.jpg",
+    "coletado_em": "2026-12-20T16:22:33-03:00"
+  },
+  {
     "id": "c1808d392152",
     "titulo": "Natal Encantado de Barueri tem shows de funk nesta quinta",
     "link": "https://folhadealphaville.com.br/2026/12/16/natal-encantado-de-barueri-tem-shows-de-funk-nesta-quinta.html",

@@ -16,6 +16,6 @@ No domingo, dia 20, a Prefeitura de Carapicuíba organizou a 43ª edição da Co
 
 Jonathas Barbosa dos Santos chegou em primeiro lugar no masculino geral, completando o percurso em 25 minutos e 32 segundos. A vitória marca seu terceiro título na competição, já que também venceu as edições de 2018 e 2023, consolidando o tricampeonato.
 
-No feminino geral, Luzinete das Neves Ribeiro repetiu o desempenho do ano anterior, cruzando a linha de chegada em 33 minutos e 47 segundos. Seu tempo a manteve como a melhor atleta da prova entre as mulheres, garantindo mais um título consecutivo.
+No feminino geral, Luzinete das Neves Ribeiro repetiu o desempenho do ano anterior, cruzando a linha de chegada em 33 minutos e 47 segundos. Com o resultado, ela conquistou o título feminino pelo segundo ano seguido.
 
-Além dos vencedores gerais, a corrida contou com categorias por faixa etária, destacando atletas como Jhonny Rick dos Santos Alves (25m50s) na faixa 31‑40 anos masculina e Simone Maria de Lima Silva (38m35s) na faixa 41‑50 anos feminina. Os resultados completos incluem podios em todas as divisões, reforçando a participação ampla da comunidade local.
+Além dos vencedores gerais, a corrida contou com categorias por faixa etária, destacando atletas como Jhonny Rick dos Santos Alves (25m50s) na faixa 31‑40 anos masculina e Simone Maria de Lima Silva (38m35s) na faixa 41‑50 anos feminina. Os resultados completos incluem pódios em todas as divisões, reforçando a participação ampla da comunidade local.

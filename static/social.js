@@ -199,13 +199,6 @@
       var secao = a.closest("[data-video-resumo]");
       secao.classList.add("vr-tocando");
       a.parentNode.replaceChild(v, a);
-      // no fim do vídeo, os botões de seguir (logo abaixo) ganham destaque e entram na tela
-      v.addEventListener("ended", function () {
-        secao.classList.add("vr-fim");
-        var bot = secao.querySelector(".vr-seguir");
-        if (bot && bot.scrollIntoView) bot.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-      v.addEventListener("play", function () { secao.classList.remove("vr-fim"); });
       var tocar = v.play();
       if (tocar && tocar.catch) tocar.catch(function () {});
     });

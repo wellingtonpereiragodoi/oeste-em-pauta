@@ -21,6 +21,9 @@ empregos, cursos gratuitos, eventos e geral. Responda sempre em português do Br
   (`.github/workflows/instagram.yml`); `renovar-token-instagram.yml` renova o token (precisa de `GH_PAT`).
 - `oeste/facebook.py` — no mesmo workflow, publica o carrossel na Página do Facebook
   (`FACEBOOK_PAGE_TOKEN`, `FACEBOOK_PAGE_ID`; sem eles só avisa). Registro em `data/facebook.json`.
+- `oeste/tiktok.py` — posta o vídeo do dia no TikTok (@oesteempauta4) no workflow `video.yml`
+  (`TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`; sem eles só avisa). Conexão e perfil
+  em `docs/tiktok.md`. Não colocar o TikTok no site (`redes.tiktok`) antes de os vídeos estarem saindo.
 - `.github/workflows/` — coleta a cada 2h, rascunho diário via Pull Request (o dono aprova com Merge),
   publicação na Cloudflare Pages (https://oesteempauta.com, também em https://oeste-em-pauta.pages.dev). O `publicar.yml` (GitHub Pages) ficou só com disparo manual.
 

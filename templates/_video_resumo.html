@@ -1,26 +1,19 @@
-{# Resumo do dia em vídeo, primeiro item da capa. O vídeo é do próprio site (static/videos/), feito pelo
-   workflow "Vídeo curto do dia". Leve: só o pôster carrega; o vídeo começa a baixar quando o leitor toca.
-   Sem JavaScript, o toque abre o arquivo do vídeo direto no navegador. #}
+{# Resumo do dia em vídeo, primeiro item da capa, em destaque: título em cima e o vídeo grande logo abaixo.
+   O vídeo é do próprio site (static/videos/), feito pelo workflow "Vídeo curto do dia". Leve: só o pôster
+   carrega; o vídeo começa a baixar quando o leitor toca. Sem JavaScript, o toque abre o arquivo do vídeo
+   direto no navegador. Os botões de seguir ficam só no topo da página (não repetir aqui). #}
 <section class="video-resumo" data-video-resumo aria-labelledby="video-resumo-titulo">
+  <div class="vr-cabeca">
+    <span class="vr-selo">Resumo em vídeo</span>
+    <h2 class="vr-titulo" id="video-resumo-titulo">Os destaques de {{ video_resumo.dia }}, em 1 minuto</h2>
+  </div>
   <a class="vr-fachada" href="{{ video_resumo.src }}?v={{ video_resumo.versao }}"
      data-evento="video_resumo_play" data-item="{{ video_resumo.slug }}" aria-label="Assistir ao resumo de {{ video_resumo.dia }} em vídeo">
     {% if video_resumo.capa %}<img src="{{ video_resumo.capa }}?v={{ video_resumo.versao }}" alt="" width="540" height="960" decoding="async" fetchpriority="high">{% endif %}
-    <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
+    <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
   </a>
   <div class="vr-texto">
-    <span class="vr-selo">Resumo em vídeo</span>
-    <h2 class="vr-titulo" id="video-resumo-titulo">Os destaques de {{ video_resumo.dia }}, em 1 minuto</h2>
     <p class="vr-dica">Toque no vídeo para assistir aqui mesmo, com som.</p>
     <p class="vr-links"><a href="posts/{{ video_resumo.slug }}.html">Ler o resumo completo →</a></p>
-    {% set vr_redes = redes | rejectattr("chave", "equalto", "x") | list %}
-    {% if vr_redes %}
-    {# Botões de seguir de verdade: o "Siga" que aparece no fim do vídeo é só texto na imagem. #}
-    <div class="vr-seguir">
-      <p class="vr-seguir-titulo">Gostou? Siga o {{ site.nome }}</p>
-      <div class="seguir-botoes">
-        {% for r in vr_redes %}<a class="seguir-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="video_resumo">{% set tam = 16 %}{% include "_icone.html" %}<span>{% if r.chave == "instagram" and r.usuario %}@{{ r.usuario }}{% elif r.chave == "whatsapp_canal" %}Canal de alertas{% else %}{{ r.curto }}{% endif %}</span></a>{% endfor %}
-      </div>
-    </div>
-    {% endif %}
   </div>
 </section>

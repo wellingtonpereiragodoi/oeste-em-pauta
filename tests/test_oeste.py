@@ -1345,7 +1345,7 @@ def test_imagem_nao_sai_fora_de_contexto():
     assert imagens.tema_da_noticia("Feira no Parque Imperial neste sábado", "", "geral") is None
 
 
-def test_capa_video_tem_botoes_de_seguir_de_verdade():
+def test_capa_video_em_destaque_sem_botoes_de_seguir():
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     from oeste import social
     env = Environment(loader=FileSystemLoader(util.RAIZ / "templates"), autoescape=select_autoescape(["html"]))
@@ -1355,8 +1355,8 @@ def test_capa_video_tem_botoes_de_seguir_de_verdade():
     vr = {"src": "static/videos/2026-12-18.mp4", "capa": "", "slug": "2026-12-18",
           "dia": "sexta-feira, 18 de dezembro", "versao": "1"}
     html = env.get_template("_video_resumo.html").render(video_resumo=vr, redes=redes, site=site)
-    assert 'href="https://www.instagram.com/oesteempauta2026' in html
-    assert 'href="https://www.facebook.com/oesteempauta"' in html
-    assert 'data-local="video_resumo"' in html and "Gostou? Siga o Oeste em Pauta" in html
-    # sem redes configuradas, o bloco não aparece
-    assert "vr-seguir" not in env.get_template("_video_resumo.html").render(video_resumo=vr, redes=[], site=site)
+    # título vem antes do vídeo
+    assert html.index('id="video-resumo-titulo"') < html.index('class="vr-fachada"')
+    # os botões de seguir ficam só no topo da página, não repetem abaixo do vídeo
+    assert "vr-seguir" not in html and 'data-local="video_resumo"' not in html
+    assert "instagram.com" not in html and "facebook.com" not in html

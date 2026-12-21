@@ -2,35 +2,108 @@
 {% block titulo %}Anuncie · {{ site.nome }}{% endblock %}
 {% block descricao %}Anuncie no {{ site.nome }} e fale com moradores da Região Oeste da Grande SP.{% endblock %}
 {% block conteudo %}
-<article class="post">
-  <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a></p>
-  <h1>Anuncie no {{ site.nome }}</h1>
-  <div class="texto">
-    <p>O {{ site.nome }} publica todos os dias um resumo das notícias de Santana de Parnaíba, Barueri,
-      Osasco, Carapicuíba, Itapevi, Jandira, Cotia, Cajamar e Pirapora do Bom Jesus. É um jeito
-      direto de falar com quem mora e trabalha na Região Oeste.</p>
+{# Página comercial. Estilos em static/style.css, bloco "página Anuncie" (prefixo .an-).
+   Os links de WhatsApp levam mensagem pronta citando o formato escolhido; sem whatsapp_anuncie no
+   config/site.yaml, os botões caem para o e-mail de contato. #}
+{% set zap = "https://wa.me/" ~ site.whatsapp_anuncie ~ "?text=" if site.whatsapp_anuncie else "" %}
+{% set email = "mailto:" ~ site.contato ~ "?subject=" ~ ("Quero anunciar no " ~ site.nome) | urlencode %}
+{% macro contato(msg) -%}
+  {%- if zap %}{{ zap }}{{ msg | urlencode }}{% else %}{{ email }}{% endif -%}
+{%- endmacro %}
+{% set ic_zap %}<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>{% endset %}
 
-    <h2>Formatos</h2>
-    <ul>
-      <li><strong>Apoio do dia</strong> — sua marca em destaque no resumo diário do site.</li>
-      <li><strong>Banner</strong> — espaço na página inicial e nas páginas das cidades.</li>
-      <li><strong>Vagas e cursos</strong> — divulgação de processos seletivos e cursos da sua empresa ou escola.</li>
-    </ul>
+<article class="anuncie">
 
-    <h2>Regras</h2>
-    <ul>
-      <li>Todo conteúdo pago é identificado como publicidade.</li>
-      <li>Anúncios não influenciam a escolha nem o texto das notícias.</li>
-      <li>Não aceitamos propaganda política paga nem anúncios enganosos.</li>
-    </ul>
+  {# 1. Abertura #}
+  <header class="an-hero">
+    <p class="rotulo"><a href="{{ raiz }}index.html">← Início</a></p>
+    <p class="an-eyebrow">Mídia &amp; Parcerias</p>
+    <h1>Anuncie no {{ site.nome }}</h1>
+    <p class="an-sub">Sua marca ao lado do jornalismo local de Santana de Parnaíba, Barueri, Osasco, Carapicuíba,
+      Itapevi, Jandira, Cotia, Cajamar e Pirapora do Bom Jesus, todos os dias, para quem mora e trabalha na Região Oeste.</p>
+    <div class="an-hero-acoes">
+      {% if zap %}
+      <a class="botao botao-zap" href="{{ contato('Olá, quero anunciar no ' ~ site.nome) }}" target="_blank" rel="noopener"
+         data-evento="anunciar_whatsapp" data-local="anuncie_topo">{{ ic_zap }}Falar no WhatsApp</a>
+      {% endif %}
+      <a class="an-link-rolar" href="#fale-com-a-gente">Ver formatos e contato ↓</a>
+    </div>
+  </header>
 
-    <h2>Fale com a gente</h2>
-    <p>Chame no WhatsApp ou mande um e-mail contando sobre o seu negócio e o que você quer divulgar. Respondemos com valores e datas disponíveis.</p>
-    {% if site.whatsapp_anuncie %}
-    <p><a class="botao botao-zap" href="https://wa.me/{{ site.whatsapp_anuncie }}?text={{ ('Olá, quero anunciar no ' ~ site.nome) | urlencode }}"
-          target="_blank" rel="noopener" data-evento="anunciar_whatsapp" data-local="anuncie">Falar no WhatsApp</a></p>
-    {% endif %}
-    <p><a class="botao" href="mailto:{{ site.contato }}?subject=Quero%20anunciar%20no%20{{ site.nome | urlencode }}">Escrever para {{ site.contato }}</a></p>
-  </div>
+  {# 2. Diferenciais #}
+  <ul class="an-faixa" aria-label="Por que anunciar">
+    <li>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <strong>Foco regional</strong>
+      <span>Leitores da Região Oeste da Grande SP.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <strong>Conteúdo diário</strong>
+      <span>Presença recorrente nas notícias, vagas e agenda.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="4" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="15.5" y="9" width="6" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 18h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <strong>Multiplataforma</strong>
+      <span>Visibilidade no portal e nos canais sociais.</span>
+    </li>
+  </ul>
+
+  {# 3. Formatos #}
+  <section class="an-secao" aria-labelledby="an-formatos">
+    <h2 class="secao-titulo" id="an-formatos">Formatos</h2>
+    <div class="an-cards">
+      <div class="an-card an-card-destaque">
+        <span class="an-selo">Mais procurado</span>
+        <svg class="an-card-icone" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg>
+        <h3>Apoio do dia</h3>
+        <p>Sua marca em destaque no resumo diário do site.</p>
+        <a class="an-card-link" href="{{ contato('Olá, quero consultar disponibilidade do formato Apoio do dia no ' ~ site.nome) }}"
+           {% if zap %}target="_blank" rel="noopener"{% endif %} data-evento="anunciar_whatsapp" data-local="anuncie_apoio_do_dia">Consultar disponibilidade →</a>
+      </div>
+      <div class="an-card">
+        <svg class="an-card-icone" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="12" width="12" height="5" rx="1" fill="currentColor" opacity=".25"/></svg>
+        <h3>Banner</h3>
+        <p>Espaço na página inicial e nas páginas das cidades.</p>
+        <a class="an-card-link" href="{{ contato('Olá, quero consultar disponibilidade do formato Banner no ' ~ site.nome) }}"
+           {% if zap %}target="_blank" rel="noopener"{% endif %} data-evento="anunciar_whatsapp" data-local="anuncie_banner">Consultar disponibilidade →</a>
+      </div>
+      <div class="an-card">
+        <svg class="an-card-icone" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>Vagas e cursos</h3>
+        <p>Divulgação de processos seletivos e cursos da sua empresa ou escola.</p>
+        <a class="an-card-link" href="{{ contato('Olá, quero consultar disponibilidade do formato Vagas e cursos no ' ~ site.nome) }}"
+           {% if zap %}target="_blank" rel="noopener"{% endif %} data-evento="anunciar_whatsapp" data-local="anuncie_vagas_cursos">Consultar disponibilidade →</a>
+      </div>
+    </div>
+  </section>
+
+  {# 4. Regras #}
+  <section class="an-secao" aria-labelledby="an-regras">
+    <h2 class="secao-titulo" id="an-regras">Regras e transparência editorial</h2>
+    <div class="an-regras">
+      <ul>
+        <li>Todo conteúdo pago é identificado como publicidade.</li>
+        <li>Anúncios não influenciam a escolha nem o texto das notícias.</li>
+        <li>Não aceitamos propaganda política paga nem anúncios enganosos.</li>
+      </ul>
+    </div>
+  </section>
+
+  {# 5. Fale com a gente #}
+  <section class="an-fale" id="fale-com-a-gente" aria-labelledby="an-fale-titulo">
+    <h2 id="an-fale-titulo">Fale com a gente</h2>
+    <p>Chame no WhatsApp ou mande um e-mail contando sobre o seu negócio e o que você quer divulgar.
+      Respondemos com valores e datas disponíveis.</p>
+    <div class="an-fale-botoes">
+      {% if zap %}
+      <a class="botao botao-zap" href="{{ contato('Olá, quero anunciar no ' ~ site.nome) }}" target="_blank" rel="noopener"
+         data-evento="anunciar_whatsapp" data-local="anuncie">{{ ic_zap }}Falar no WhatsApp</a>
+      {% endif %}
+      <a class="botao an-botao-contorno" href="{{ email }}" data-evento="anunciar_email" data-local="anuncie"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>Mandar e-mail</a>
+    </div>
+    <p class="an-fale-email">ou escreva para <a href="mailto:{{ site.contato }}">{{ site.contato }}</a></p>
+  </section>
+
 </article>
 {% endblock %}

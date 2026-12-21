@@ -1,5 +1,207 @@
 [
   {
+    "id": "d542a2e2ed0d",
+    "titulo": "Vai a um show ou evento em SP? Ramada Encore Osasco une localização e conforto",
+    "link": "https://jornaldebarueri.com.br/turismo-e-viagem/hotel-em-osasco-ramada-encore-osasco-localizacao-conforto",
+    "resumo": "Hotel na Avenida dos Autonomistas fica a cerca de 14 minutos de carro do Nubank Parque, tem 176 apartamentos, café da manhã em bufê e reserva direta pelo site oficial",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-21T08:00:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/uploads/upload_direto_887cf873-a844-4384-8f3e-479bdd283ebf.jpg",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "dee2ceed729d",
+    "titulo": "Confira o que abre e fecha no fim de ano em Osasco",
+    "link": "https://osasco.sp.gov.br/confira-o-que-abre-e-fecha-no-fim-de-ano-em-osasco/",
+    "resumo": "Elisangela Silva Imagem: Arquivo Secom Em virtude das celebrações de final de ano, não haverá expediente na Prefeitura de Osasco e nas demais repartições públicas nos dias 24 de dezembro (ponto facultativo, véspera de Natal), dia 25 de dezembro (feriado de Natal), dia 31 de dezembro (ponto facultativo, véspera de Ano Novo) e 1º de…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T15:35:09-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "064bc2100a8d",
+    "titulo": "Osasco recebe o grupo 27 da Copa São Paulo de Juniores",
+    "link": "https://osasco.sp.gov.br/osasco-recebe-o-grupo-27-da-copa-sao-paulo-de-juniores/",
+    "resumo": "Por: Giane Vieira Fotos: Arquivo Secom Osasco será novamente uma das cidades-sede da 57ª Copa São Paulo de Futebol Júnior (Copinha) 2027, que contará com 128 equipes distribuídas em 32 grupos, com quatro times cada. Conforme anúncio oficial da Federação Paulista de Futebol (FPF), a competição começa dia 2 e termina dia 25 de janeiro,…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T15:31:00-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "1bc4d1b70ca8",
+    "titulo": "Agricultura Urbana de Osasco promove confraternização",
+    "link": "https://osasco.sp.gov.br/agricultura-urbana-de-osasco-promove-confraternizacao/",
+    "resumo": "Texto e fotos: Gabriel Felicio Aconteceu na sexta-feira, 18, a confraternização da Agricultura Urbana, no Parque Chico Mendes, patrocinada pela Transpetro. O evento reforçou a parceria entre a Secretaria de Emprego, Trabalho e Renda (SETRE) e a subsidiária da Petrobras. O programa tem entre seus objetivos o incentivo à geração de trabalho e renda, a…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-21T15:27:35-03:00",
+    "imagem": "https://osasco.sp.gov.br/wp-content/uploads/2026/12/homenagem-ao-agricultor-claudomir-luiz-do-nascimento-225x300.jpeg",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "85a67586b6c2",
+    "titulo": "Aplicativo Cidade Simples registra quase 2 mil agendamentos de consultas nos primeiros dias em Cotia",
+    "link": "https://cotia.sp.gov.br/aplicativo-cidade-simples-registra-quase-2-mil-agendamentos-de-consultas-nos-primeiros-dias-em-cotia/",
+    "resumo": "A Prefeitura de Cotia, por meio da Secretaria de Saúde, lançou, na última quarta-feira (16/12), no auditório do Paço Municipal, o aplicativo Cidade Simples, que permite aos pacientes cadastrados nas Unidades Básicas de Saúde (UBSs) do município agendar consultas diretamente pelo celular. Entre quarta e sexta-feira (16 e 18/12), a ferramenta contabilizou 1.942 agendamentos de…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T07:15:28-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "09d82ae87238",
+    "titulo": "Prefeitura de Itapevi terá recesso administrativo no final do ano",
+    "link": "https://noticias.itapevi.sp.gov.br/prefeitura-de-itapevi-tera-recesso-administrativo-no-final-do-ano/?utm_source=rss&utm_medium=rss&utm_campaign=prefeitura-de-itapevi-tera-recesso-administrativo-no-final-do-ano",
+    "resumo": "A Prefeitura de Itapevi não terá expediente administrativo entre os dias 24 de dezembro e 3 de janeiro de 2027,…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T10:12:01-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "8655195f8829",
+    "titulo": "Mutirão oftalmológico de Itapevi atende 751 moradores e realiza 217 cirurgias em cerca de um mês",
+    "link": "https://noticias.itapevi.sp.gov.br/mutirao-oftalmologico-de-itapevi-atende-751-moradores-e-realiza-217-cirurgias-em-cerca-de-um-mes/?utm_source=rss&utm_medium=rss&utm_campaign=mutirao-oftalmologico-de-itapevi-atende-751-moradores-e-realiza-217-cirurgias-em-cerca-de-um-mes",
+    "resumo": "A Prefeitura de Itapevi atendeu 751 moradores e realizou 217 cirurgias oftalmológicas em aproximadamente um mês de funcionamento do mutirão…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T09:55:53-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "722521312845",
+    "titulo": "Estudantes da rede municipal de Itapevi entram em recesso escolar no dia 21 de dezembro",
+    "link": "https://noticias.itapevi.sp.gov.br/estudantes-da-rede-municipal-de-itapevi-entram-em-recesso-escolar-no-dia-21-de-dezembro/?utm_source=rss&utm_medium=rss&utm_campaign=estudantes-da-rede-municipal-de-itapevi-entram-em-recesso-escolar-no-dia-21-de-dezembro",
+    "resumo": "Os estudantes da rede municipal de ensino de Itapevi entram em recesso escolar nesta segunda-feira (21). O período segue até…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T09:53:29-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "b7745e3dfb35",
+    "titulo": "Prefeitura de Itapevi orienta população sobre funcionamento dos Ecopontos e Operação Cata Bagulho no fim de ano",
+    "link": "https://noticias.itapevi.sp.gov.br/prefeitura-de-itapevi-orienta-populacao-sobre-funcionamento-dos-ecopontos-e-operacao-cata-bagulho-no-fim-de-ano/?utm_source=rss&utm_medium=rss&utm_campaign=prefeitura-de-itapevi-orienta-populacao-sobre-funcionamento-dos-ecopontos-e-operacao-cata-bagulho-no-fim-de-ano",
+    "resumo": "A Prefeitura de Itapevi orienta a população sobre o funcionamento dos Ecopontos e da Operação Cata Bagulho durante as festas…",
+    "fonte": "Prefeitura de Itapevi",
+    "fonte_id": "pref-itapevi",
+    "cidades": [
+      "Itapevi"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T09:51:09-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "d58c3ad72484",
+    "titulo": "Câmara Hiperbárica completa um ano no Complexo de Saúde de Cajamar com mais de 2 mil sessões realizadas",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/21/camara-hiperbarica-completa-um-ano-no-complexo-de-saude-de-cajamar-com-mais-de-2-mil-sessoes-realizadas/",
+    "resumo": "Serviço gratuito de oxigenoterapia já atendeu 53 pacientes e garantiu 30 altas, ampliando o acesso a tratamentos especializados para feridas complexas na rede municipal",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T08:37:37-03:00",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "f6b7970915f4",
+    "titulo": "Retrospectiva 2026: Barueri recupera créditos inscritos em Dívida Ativa e se destaca no Ranking Siconfi",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/21-12-2026-retrospectiva-2026-barueri-recupera-creditos-inscritos-em-divida-ativa-e-se-destaca-no-ranking-siconfi",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/21-12-2026-retrospectiva-2026-barueri-recupera-creditos-inscritos-em-divida-ativa-e-se-destaca-no-ranking-siconfi-0-639332065826982925.jpg",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "a36d647b4e8e",
+    "titulo": "Retrospectiva 2026: Tecnologia, inovação e transformação digital a serviço das pessoas",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/21-12-2026-retrospectiva-2026-tecnologia-inovacao-e-transformacao-digital-a-servico-das-pessoas",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/21-12-2026-retrospectiva-2026-tecnologia-inovacao-e-transformacao-digital-a-servico-das-pessoas-0-639332071890052065.jpg",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "dee4b438b892",
+    "titulo": "Retrospectiva 2026: Barueri amplia investimentos em tecnologia e fortalece ações de prevenção e proteção à população",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/21-12-2026-retrospectiva-2026-barueri-amplia-investimentos-em-tecnologia-e-fortalece-acoes-de-prevencao-e-protecao-a-populacao",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/21-12-2026-retrospectiva-2026-barueri-amplia-investimentos-em-tecnologia-e-fortalece-acoes-de-prevencao-e-protecao-a-populacao-0-639332080795523237.jpg",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
+    "id": "5fe51404b019",
+    "titulo": "Dezembro Vermelho: Barueri realiza mais de 2 mil testes rápidos durante campanha de prevenção",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/21-12-2026-dezembro-vermelho-barueri-realiza-mais-de-2-mil-testes-rapidos-durante-campanha-de-prevencao",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-21T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/21-12-2026-dezembro-vermelho-barueri-realiza-mais-de-2-mil-testes-rapidos-durante-campanha-de-prevencao-0-639332087081251811.jpg",
+    "coletado_em": "2026-12-21T15:57:39-03:00"
+  },
+  {
     "id": "c9b6d13b71aa",
     "titulo": "Maiara & Maraisa fazem show gratuito nesta sexta em Barueri",
     "link": "https://folhadealphaville.com.br/2026/12/17/maiara-maraisa-fazem-show-gratuito-nesta-sexta-em-barueri.html",

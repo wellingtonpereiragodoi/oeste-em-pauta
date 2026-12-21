@@ -14,7 +14,7 @@ gerado_por: gemini
 ---
 Com o atendimento suspenso nos dias 24, 25 e 31 de dezembro, além do dia 1º de janeiro de 2027, os serviços municipais de Osasco terão cronograma diferenciado nas festas de final de ano. As folgas ocorrem em razão dos feriados e pontos facultativos regulamentados no Decreto nº 14.952, de 9 de dezembro de 2025.
 
-O expediente administrativo no paço municipal e demais repartições funcionará normalmente entre os dias 21, 22 e 23 de dezembro, e também de 28 a 30 de dezembro, das 8h às 17h. A rotina padrão de atendimento ao público será retomada no dia 04/01/2027, a partir das 8h.
+O expediente administrativo no paço municipal e demais repartições funcionará normalmente nos dias 21, 22 e 23 de dezembro e também de 28 a 30 de dezembro, das 8h às 17h. A rotina padrão de atendimento ao público será retomada no dia 04/01/2027, a partir das 8h.
 
 As áreas operacionais e de urgência continuarão funcionando sem interrupção. Estarão abertos a Guarda Civil Municipal, Demutran, SAMU, Defesa Civil, parques municipais, além de equipamentos de saúde como UPAs, Prontos-Socorros, Hospital Municipal Antônio Giglio e Maternidade Amador Aguiar. O atendimento telefônico da Central 156 ficará disponível no modo eletrônico 24 horas por dia.
 

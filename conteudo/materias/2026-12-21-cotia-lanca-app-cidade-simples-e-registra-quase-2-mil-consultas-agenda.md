@@ -1,5 +1,5 @@
 ---
-titulo: "Cotia lança app Cidade Simples e registra quase 2 mil consultas agendadas"
+titulo: "App Cidade Simples registra quase 2 mil agendamentos de consultas em Cotia"
 chamada: "Aplicativo permite marcar consultas pelo celular e já soma 1.942 agendamentos"
 linha_fina: "Ferramenta, apresentada no Paço Municipal, oferece agendamento, cancelamento e consulta de medicamentos."
 data: 2026-12-21
@@ -14,7 +14,7 @@ gerado_por: groq
 ---
 Na última quarta‑feira (16/12) a Secretaria de Saúde de Cotia apresentou o novo aplicativo Cidade Simples, em evento realizado no auditório do Paço Municipal, com o objetivo de facilitar o acesso às consultas nas UBSs da cidade.
 
-Nos primeiros três dias de funcionamento, o app registrou 1.942 marcações, predominando as solicitações para clínico geral (982), seguidas por ginecologia e obstetrícia (696), médicos da Família (167) e generalistas (97).
+Nos primeiros três dias de funcionamento, o app registrou 1.942 marcações, predominando as solicitações para clínico geral (982), seguidas por ginecologia e obstetrícia (696), médico da família (167) e generalistas (97).
 
 Além de agendar, a plataforma permite ao usuário cancelar consultas com antecedência, consultar a disponibilidade de medicamentos nas unidades e localizar endereços das UBSs, reduzindo deslocamentos e otimizando vagas.
 

@@ -1,0 +1,55 @@
+name: Conectar TikTok
+
+# Liga a conta do TikTok (@oesteempauta4) à postagem automática do vídeo do dia. Só precisa rodar
+# uma vez (e de novo se o TikTok desconectar). Passo a passo em docs/tiktok.md:
+#  1. Rode este workflow com o campo vazio: o log mostra o link de autorização.
+#  2. Abra o link logado na conta do TikTok e autorize. O navegador vai para oesteempauta.com/links.html
+#     com "?code=..." no endereço. Copie o endereço inteiro.
+#  3. Rode de novo colando o endereço no campo (o código vence em poucos minutos).
+# Precisa dos secrets TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET e GH_PAT (para gravar TIKTOK_REFRESH_TOKEN).
+on:
+  workflow_dispatch:
+    inputs:
+      endereco:
+        description: "Endereço que o navegador mostrou depois de autorizar (vazio = mostrar o link)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Link ou conexão
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          ENDERECO: ${{ inputs.endereco }}
+          NOVO_REFRESH_ARQUIVO: ${{ runner.temp }}/tiktok_refresh
+        run: |
+          if [ -z "$ENDERECO" ]; then
+            echo "Abra este link logado no TikTok @oesteempauta4 e autorize:"
+            python -m oeste.tiktok link
+          else
+            python -m oeste.tiktok conectar "$ENDERECO"
+          fi
+      - name: Gravar no secret
+        if: inputs.endereco != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          arq="${{ runner.temp }}/tiktok_refresh"
+          [ -s "$arq" ] || { echo "::error::Nada a gravar."; exit 1; }
+          [ -n "$GH_TOKEN" ] || { echo "::error::Falta o secret GH_PAT."; exit 1; }
+          gh secret set TIKTOK_REFRESH_TOKEN --repo "${{ github.repository }}" < "$arq"
+          rm -f "$arq"
+          echo "Pronto: TikTok conectado. O próximo vídeo do dia já vai para lá."

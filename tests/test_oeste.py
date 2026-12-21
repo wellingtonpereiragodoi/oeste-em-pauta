@@ -1360,3 +1360,28 @@ def test_capa_video_em_destaque_sem_botoes_de_seguir():
     # os botões de seguir ficam só no topo da página, não repetem abaixo do vídeo
     assert "vr-seguir" not in html and 'data-local="video_resumo"' not in html
     assert "instagram.com" not in html and "facebook.com" not in html
+
+
+def test_tiktok_pedacos_link_e_conexao(monkeypatch, tmp_path):
+    from oeste import tiktok
+    mb = 1024 * 1024
+    assert tiktok.pedacos(8 * mb) == (8 * mb, 1)          # vídeo do dia: vai inteiro
+    assert tiktok.pedacos(100 * mb) == (10 * mb, 10)      # grande: o resto vai no último pedaço
+    # sem secrets, só avisa e não posta
+    for n in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"):
+        monkeypatch.delenv(n, raising=False)
+    assert tiktok.publicar("2026-12-20") is None
+    # link de autorização pede publicar vídeo e volta para o site
+    monkeypatch.setenv("TIKTOK_CLIENT_KEY", "chave123")
+    url = tiktok.link()
+    assert "client_key=chave123" in url and "video.publish" in url and "oesteempauta.com%2Flinks.html" in url
+    # conectar aceita o endereço inteiro colado do navegador e guarda o refresh token num arquivo
+    monkeypatch.setenv("TIKTOK_CLIENT_SECRET", "segredo")
+    arq = tmp_path / "refresh"
+    monkeypatch.setenv("NOVO_REFRESH_ARQUIVO", str(arq))
+    pedidos = []
+    monkeypatch.setattr(tiktok, "_token", lambda d: pedidos.append(d) or {
+        "access_token": "a", "refresh_token": "r-novo", "scope": "user.info.basic,video.publish"})
+    tiktok.conectar("https://oesteempauta.com/links.html?code=abc%2A123&scopes=video.publish&state=oesteempauta")
+    assert pedidos[0]["code"] == "abc*123" and pedidos[0]["grant_type"] == "authorization_code"
+    assert arq.read_text() == "r-novo"

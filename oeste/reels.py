@@ -30,6 +30,7 @@ def registro() -> dict:
     dados = json.loads(REGISTRO.read_text(encoding="utf-8")) if REGISTRO.exists() else {}
     dados.setdefault("instagram", {})
     dados.setdefault("facebook", {})
+    dados.setdefault("tiktok", {})
     return dados
 
 

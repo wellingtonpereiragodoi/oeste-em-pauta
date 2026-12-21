@@ -2,7 +2,7 @@ name: Vídeo curto do dia
 
 # Roda sozinho quando o Pull Request do resumo do dia recebe Merge (o post chega na main), como o
 # carrossel: gera o vídeo vertical, coloca uma cópia no site e posta como Reels no Instagram
-# (@oesteempauta2026) e como vídeo na Página do Facebook, com a legenda de legenda.txt.
+# (@oesteempauta2026), como vídeo na Página do Facebook e no TikTok (@oesteempauta4), com a legenda de legenda.txt.
 # Só posta o resumo de hoje ou de ontem (horário de Brasília) e nunca o mesmo dia duas vezes
 # (data/reels.json). Corrigir um resumo antigo não gera vídeo.
 # Se a voz do Gemini não sair nem depois de uma nova tentativa, nada é postado: dá para rodar de
@@ -166,6 +166,34 @@ jobs:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           DIA: ${{ steps.dia.outputs.dia }}
         run: python -m oeste.reels publicar "$DIA"
+
+      # TikTok (@oesteempauta4): roda mesmo se Instagram/Facebook falharem. Sem os secrets TIKTOK_*,
+      # só avisa. Enquanto o app não passar pela auditoria do TikTok, o vídeo sai privado (SELF_ONLY).
+      - name: Postar no TikTok
+        id: tiktok
+        if: ${{ !cancelled() && steps.dia.outputs.postar == 'sim' }}
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACIDADE: ${{ vars.TIKTOK_PRIVACIDADE }}
+          NOVO_REFRESH_ARQUIVO: ${{ runner.temp }}/tiktok_refresh
+          DIA: ${{ steps.dia.outputs.dia }}
+        run: python -m oeste.tiktok publicar "$DIA"
+
+      - name: Atualizar o token do TikTok
+        if: ${{ !cancelled() && steps.dia.outputs.postar == 'sim' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          arq="${{ runner.temp }}/tiktok_refresh"
+          [ -s "$arq" ] || exit 0
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::O TikTok mandou um refresh token novo, mas falta o secret GH_PAT para gravá-lo."; exit 0
+          fi
+          gh secret set TIKTOK_REFRESH_TOKEN --repo "${{ github.repository }}" < "$arq"
+          rm -f "$arq"
+          echo "Secret TIKTOK_REFRESH_TOKEN atualizado."
 
       - name: Registrar publicação
         if: ${{ !cancelled() && steps.dia.outputs.postar == 'sim' }}

@@ -1,6 +1,6 @@
 ---
 titulo: "Encerramento do Programa Talentos Partilhados traz exposição de artesanato e dança em Cotia"
-chamada: "Na última sexta-feira, 18/12, o programa celebra seu ano com mostra de trabalhos manuais e apresentações de dança."
+chamada: "Na sexta-feira (18/12), o programa fechou o ano com mostra de trabalhos manuais e apresentações de dança."
 linha_fina: "O evento reuniu professores, servidores e convidados para exibir peças de bordado, tricô, crochê e tear, além de danças de salão."
 data: 2026-12-22
 editoria: "Eventos"
@@ -18,6 +18,6 @@ A exposição apresentou criações das oficinas de bordado em fitas, tricô, cr
 
 A pista foi ocupada por danças de salão conduzidas pelos instrutores Antonio e Dulcineia, oferecendo momentos de integração entre os presentes.
 
-Autoridades municipais, entre elas a chefe de gabinete Alexandre Moraes, destacaram a dedicação dos participantes e o aprendizado ao longo do ano, ressaltando o impacto do programa na autoestima e nas relações de amizade.
+Representantes da administração municipal participaram do encerramento, que reuniu participantes das oficinas ao longo do ano.
 
 Instituído pela Lei Municipal nº 1.743, de 5 de dezembro de 2012, o programa pretende retomar as ações em 2027, com detalhes a serem divulgados pelos canais oficiais. Para informações, a Ouvidoria atende pelo telefone (11) 4616-0466, de segunda a sexta, das 8h às 17h.

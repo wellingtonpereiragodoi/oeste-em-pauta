@@ -1815,123 +1815,340 @@ imagens:
   temas:
   - residuos
   descricao: Ecoponto para descarte de resíduos
+  arquivo: static/imagens/banco/residuos/residuos-ecoponto-jpg-7e7382.jpg
+  autor: Nricardo
+  atribuicao: ''
+  licenca: CC BY 3.0
+  licenca_url: https://creativecommons.org/licenses/by/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Coleta_Seletiva_de_lixo.jpg
   temas:
   - residuos
   descricao: Coleta seletiva de lixo
+  arquivo: static/imagens/banco/residuos/residuos-coleta-seletiva-de-lixo-jpg-1bf0be.jpg
+  autor: Wlademir Villas Boas
+  atribuicao: ''
+  licenca: CC BY-SA 3.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Caminh%C3%A3o_da_coleta_de_lixo_de_Coronel_Fabriciano_MG.JPG
   temas:
   - residuos
   descricao: Caminhão de coleta de lixo
+  arquivo: static/imagens/banco/residuos/residuos-caminh-o-da-coleta-de-lixo-de-coronel-fa-257350.jpg
+  autor: HVL
+  atribuicao: ''
+  licenca: CC BY 3.0
+  licenca_url: https://creativecommons.org/licenses/by/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Ca%C3%A7amba.JPG
   temas:
   - residuos
   descricao: Caçamba de entulho na rua
+  arquivo: static/imagens/banco/residuos/residuos-ca-amba-jpg-f9cf09.jpg
+  autor: Andrevruas
+  atribuicao: ''
+  licenca: CC BY 3.0
+  licenca_url: https://creativecommons.org/licenses/by/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:TriagemDeLixo.jpg
   temas:
   - residuos
   descricao: Triagem de materiais recicláveis
+  arquivo: static/imagens/banco/residuos/residuos-triagemdelixo-jpg-9d3dcc.jpg
+  autor: Ignácio Costa
+  atribuicao: ''
+  licenca: CC BY 3.0
+  licenca_url: https://creativecommons.org/licenses/by/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Feira_livre_saoapaulo.jpg
   temas:
   - feira
   descricao: Feira livre em São Paulo
+  arquivo: static/imagens/banco/feira/feira-feira-livre-saoapaulo-jpg-04b4d1.jpg
+  autor: Ccarosio
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Barraca_de_frutas.jpg
   temas:
   - feira
   descricao: Barraca de frutas em feira
+  arquivo: static/imagens/banco/feira/feira-barraca-de-frutas-jpg-0872bd.jpg
+  autor: No machine-readable author provided. Lopmed assumed (based on copyright claims).
+  atribuicao: ''
+  licenca: Public domain
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Feira.jpg
   temas:
   - feira
   descricao: Barracas de feira livre
+  arquivo: static/imagens/banco/feira/feira-feira-jpg-84f9f1.jpg
+  autor: Lbertolotti
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Sa%C3%BAde_street_market_of_weekend,_S%C3%A3o_Paulo,_Brazil.jpg
   temas:
   - feira
   descricao: Feira livre de fim de semana em São Paulo
+  arquivo: static/imagens/banco/feira/feira-sa-de-street-market-of-weekend-s-o-paulo-29cd04.jpg
+  autor: Wilfredo Rodríguez (Wilfredor)
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Piscin%C3%A3o_e_ETE_em_Franco_da_Rocha_(33374337348).jpg
   temas:
   - drenagem
   descricao: Piscinão na Grande São Paulo
+  arquivo: static/imagens/banco/drenagem/drenagem-piscin-o-e-ete-em-franco-da-rocha-333743-958e6e.jpg
+  autor: Governo do Estado de São Paulo
+  atribuicao: ''
+  licenca: CC BY 2.0
+  licenca_url: https://creativecommons.org/licenses/by/2.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:C%C3%B3rrego_Carandiru.JPG
   temas:
   - drenagem
   descricao: Córrego canalizado em São Paulo
+  arquivo: static/imagens/banco/drenagem/drenagem-c-rrego-carandiru-jpg-b5b2ac.jpg
+  autor: Peter Louiz
+  atribuicao: ''
+  licenca: CC BY-SA 3.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:CAMPO_DE_FUTEBOL,_Rua_Anna_Machado_da_Costa_Nunes,_Jardim_Esperanca,_Mogi_das_Cruzes,_Sao_Paulo,_Brasil_-_panoramio.jpg
   temas:
   - futebol
   descricao: Campo de futebol de bairro
+  arquivo: static/imagens/banco/futebol/futebol-campo-de-futebol-rua-anna-machado-da-cos-563252.jpg
+  autor: Luciano Candido
+  atribuicao: Luciano Candido
+  licenca: CC BY-SA 3.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Campo_Futebol.jpg
   temas:
   - futebol
   descricao: Campo de futebol gramado
+  arquivo: static/imagens/banco/futebol/futebol-campo-futebol-jpg-f3e44e.jpg
+  autor: IceLince
+  atribuicao: ''
+  licenca: Public domain
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Artesanato_Bordado.jpg
   temas:
   - artesanato
   descricao: Peça de artesanato bordado
+  arquivo: static/imagens/banco/artesanato/artesanato-artesanato-bordado-jpg-18fc54.jpg
+  autor: Own work
+  atribuicao: ''
+  licenca: CC BY-SA 3.0
+  licenca_url: http://creativecommons.org/licenses/by-sa/3.0/
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Crochet.jpg
   temas:
   - artesanato
   descricao: Trabalho em crochê
+  arquivo: static/imagens/banco/artesanato/artesanato-crochet-jpg-61b2fd.jpg
+  autor: Cgoodwin
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Knitting_needles_and_yarn.jpg
   temas:
   - artesanato
   descricao: Agulhas de tricô e novelo de lã
+  arquivo: static/imagens/banco/artesanato/artesanato-knitting-needles-and-yarn-jpg-074a52.jpg
+  autor: Shisma
+  atribuicao: ''
+  licenca: CC BY 4.0
+  licenca_url: https://creativecommons.org/licenses/by/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Feira_de_artesanato_em_Vi%C3%A7osa_02.jpg
   temas:
   - artesanato
   descricao: Feira de artesanato
+  arquivo: static/imagens/banco/artesanato/artesanato-feira-de-artesanato-em-vi-osa-02-jpg-12f94e.jpg
+  autor: Mateus S. Figueiredo
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Parque_do_Carmo_Sao_Paulo.JPG
   temas:
   - ambiente
   descricao: Parque urbano em São Paulo
+  arquivo: static/imagens/banco/ambiente/ambiente-parque-do-carmo-sao-paulo-jpg-8992e5.jpg
+  autor: Icleao
+  atribuicao: ''
+  licenca: CC BY-SA 3.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Parque_do_Povo_-_S%C3%A3o_Paulo.jpg
   temas:
   - ambiente
   descricao: Gramado de parque urbano
+  arquivo: static/imagens/banco/ambiente/ambiente-parque-do-povo-s-o-paulo-jpg-2b25e8.jpg
+  autor: Agent010
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:2560x1920_Playground_before_Opera_in_Parque_do_Ibirapuera_sao_paulo_brasil.jpg
   temas:
   - ambiente
   descricao: Playground em parque
+  arquivo: static/imagens/banco/ambiente/ambiente-2560x1920-playground-before-opera-in-par-29524f.jpg
+  autor: everythere
+  atribuicao: ''
+  licenca: Public domain
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Parque_Previd%C3%AAncia_1.jpg
   temas:
   - ambiente
   descricao: Trilha em parque arborizado
+  arquivo: static/imagens/banco/ambiente/ambiente-parque-previd-ncia-1-jpg-c17861.jpg
+  autor: OS2Warp
+  atribuicao: ''
+  licenca: CC BY-SA 3.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Tax_calculator.jpg
   temas:
   - tributos
   descricao: Calculadora e cálculo de impostos
+  arquivo: static/imagens/banco/tributos/tributos-tax-calculator-jpg-f83525.jpg
+  autor: Joe lope
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Calculator_Office.jpg
   temas:
   - tributos
   descricao: Calculadora de escritório
+  arquivo: static/imagens/banco/tributos/tributos-calculator-office-jpg-1cc527.jpg
+  autor: Anton Ehrola
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Sala_Fisioterapia.jpg
   temas:
   - saude
   descricao: Sala de fisioterapia
+  arquivo: static/imagens/banco/saude/saude-sala-fisioterapia-jpg-4c0f6d.jpg
+  autor: Diana369369369
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Cl%C3%ADnica_de_Fisioterapia_em_Ivoti_002.JPG
   temas:
   - saude
   descricao: Clínica de fisioterapia
+  arquivo: static/imagens/banco/saude/saude-cl-nica-de-fisioterapia-em-ivoti-002-jpg-fc06b3.jpg
+  autor: Paulo rsmenezes
+  atribuicao: Paulo RS Menezes
+  licenca: CC BY-SA 3.0 br
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0/br/deed.en
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Ophthalmoscope.JPG
   temas:
   - saude
   descricao: Equipamento de exame dos olhos
+  arquivo: static/imagens/banco/saude/saude-ophthalmoscope-jpg-8f7ea5.jpg
+  autor: Joyce Tiu
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Ultrasound_machine_setup_in_a_clean_medical_room.jpg
   temas:
   - saude
   descricao: Aparelho de ultrassom em sala médica
+  arquivo: static/imagens/banco/saude/saude-ultrasound-machine-setup-in-a-clean-medi-f67ebc.jpg
+  autor: Shixart1985
+  atribuicao: ''
+  licenca: CC BY 2.0
+  licenca_url: https://creativecommons.org/licenses/by/2.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Guarulhos_International_Airport_Sao_Paulo_Brazil_Terminal_1_Wing_A.jpg
   temas:
   - intercambio
   descricao: Terminal do Aeroporto de Guarulhos
+  arquivo: static/imagens/banco/intercambio/intercambio-guarulhos-international-airport-sao-paul-eaee37.jpg
+  autor: Tango21961
+  atribuicao: ''
+  licenca: CC BY-SA 3.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Departure_lounge_of_Terminal_3_of_Sao_Paulo_Guarulhos_International_Airport_in_2025.jpg
   temas:
   - intercambio
   descricao: Sala de embarque do Aeroporto de Guarulhos
+  arquivo: static/imagens/banco/intercambio/intercambio-departure-lounge-of-terminal-3-of-sao-pa-847665.jpg
+  autor: TomasVial
+  atribuicao: ''
+  licenca: CC0
+  licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Empty_classroom.jpg
   temas:
   - intercambio
   descricao: Sala de aula vazia
+  arquivo: static/imagens/banco/intercambio/intercambio-empty-classroom-jpg-41dc54.jpg
+  autor: Onderwijsgek
+  atribuicao: Onderwijsgek at nl.wikipedia
+  licenca: CC BY-SA 3.0 nl
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Whiteboard_English_lesson.jpg
   temas:
   - intercambio
   descricao: Quadro com aula de inglês
+  arquivo: static/imagens/banco/intercambio/intercambio-whiteboard-english-lesson-jpg-463511.jpg
+  autor: Yuvte
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida

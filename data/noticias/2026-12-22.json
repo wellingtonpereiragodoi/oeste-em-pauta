@@ -1,5 +1,62 @@
 [
   {
+    "id": "7781904f1e55",
+    "titulo": "Talentos Partilhados encerra 2026 com artesanato e dança em Cotia",
+    "link": "https://jornaldebarueri.com.br/regiao/talentos-partilhados-encerra-2026-com-artesanato-e-danca-em-cotia",
+    "resumo": "Exposição de bordado, tricô, crochê e tear e apresentações de dança de salão marcaram o encerramento do programa para pessoas idosas de Cotia, em 18 de dezembro.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-22T14:36:25-03:00",
+    "imagem": "https://cotia.sp.gov.br/wp-content/uploads/2026/12/img_3139.jpg",
+    "coletado_em": "2026-12-22T18:41:25-03:00"
+  },
+  {
+    "id": "c37ee8104da6",
+    "titulo": "Centro Paula Souza divulga lista de aprovados para o Intercâmbio Cultural 2027",
+    "link": "https://www.agenciasp.sp.gov.br/educacao/centro-paula-souza-divulga-lista-de-aprovados-para-o-intercambio-cultural-2027/",
+    "resumo": "Programa oferece mais de 500 bolsas para cursos intensivos de inglês e espanhol no Reino Unido, Estados Unidos, Canadá e Espanha",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-22T16:04:29-03:00",
+    "coletado_em": "2026-12-22T18:41:25-03:00"
+  },
+  {
+    "id": "bb7235d5738d",
+    "titulo": "Ecopontos abrirão aos domingos com novo horário de funcionamento",
+    "link": "https://osasco.sp.gov.br/ecopontos-abrirao-aos-domingos-com-novo-horario-de-funcionamento/",
+    "resumo": "Texto: Marco Borba Fotos: Arquivo Secom/Osasco Em razão do fim da jornada de trabalho 6×1 no Brasil, resultado da aprovação da Emenda Constitucional 141/2026, que entrou em vigor no dia 16 deste mês, a partir de 21/12 os ecopontos de Osasco funcionarão em novo horário e agora abrirão também aos domingos (segunda a domingo, das…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-22T16:04:17-03:00",
+    "coletado_em": "2026-12-22T18:41:25-03:00"
+  },
+  {
+    "id": "2ff62d44f37b",
+    "titulo": "Jantar de fim de ano do Núcleo do Idoso de Cajamar promove integração e fortalece vínculos sociais",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/22/jantar-de-fim-de-ano-do-nucleo-do-idoso-de-cajamar-promove-integracao-e-fortalece-vinculos-sociais/",
+    "resumo": "Encontro proporcionou momentos de alegria, convivência e celebração, incentivando a inclusão social e o envelhecimento ativo",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-22T15:05:00-03:00",
+    "coletado_em": "2026-12-22T18:41:25-03:00"
+  },
+  {
     "id": "3a196a71b358",
     "titulo": "BikeCine realiza sessão gratuita de cinema em Osasco neste sábado (19)",
     "link": "https://visaooeste.com.br/bikecine-realiza-sessao-gratuita-de-cinema-em-osasco-neste-sabado-19/",

@@ -195,3 +195,34 @@ def fotos_das_fontes(pasta: Path | None = None) -> dict[str, str]:
             if isinstance(n, dict) and str(n.get("imagem", "")).startswith("https://") and n.get("link"):
                 fotos[_chave_link(n["link"])] = n["imagem"]
     return fotos
+
+
+def conferir(dia: str) -> list[dict]:
+    """Foto que cada notícia do resumo AAAA-MM-DD vai receber, para a revisão diária (22/12/2026):
+    mostra o tema achado e se caiu em foto genérica (vista da cidade ou arte da marca)."""
+    from . import build
+    from .util import PASTA_POSTS
+    caminho = PASTA_POSTS / f"{dia}.md"
+    post = build.ler_post(caminho)
+    escolhedor = Escolhedor()
+    por_arquivo = {i["arquivo"]: i for i in escolhedor.banco}
+    linhas = []
+    for n in build.extrair_noticias(caminho, post):
+        ed = build.slug(n["editoria"])
+        img = escolhedor.para_noticia(n, ed)
+        tema = tema_da_noticia(n["titulo"], n.get("texto", ""), ed, escolhedor.cfg)
+        item = por_arquivo.get(img.get("src"), {})
+        tem_foto_do_tema = bool(tema) and tema in item.get("temas", [])
+        linhas.append({"titulo": n["titulo"], "tema": tema, "foto": item.get("descricao") or img.get("tipo"),
+                       "arquivo": img.get("src"), "generica": not tem_foto_do_tema and img.get("tipo") != "fonte"})
+    return linhas
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "conferir":
+        for l in conferir(sys.argv[2]):
+            aviso = "  <-- SEM FOTO DO ASSUNTO" if l["generica"] else ""
+            print(f"[{l['tema'] or 'sem tema'}] {l['titulo']} -> {l['foto']}{aviso}")
+    else:
+        print("uso: python -m oeste.imagens conferir AAAA-MM-DD")

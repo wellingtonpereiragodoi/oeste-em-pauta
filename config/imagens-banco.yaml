@@ -1932,28 +1932,6 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:CAMPO_DE_FUTEBOL,_Rua_Anna_Machado_da_Costa_Nunes,_Jardim_Esperanca,_Mogi_das_Cruzes,_Sao_Paulo,_Brasil_-_panoramio.jpg
-  temas:
-  - futebol
-  descricao: Campo de futebol de bairro
-  arquivo: static/imagens/banco/futebol/futebol-campo-de-futebol-rua-anna-machado-da-cos-563252.jpg
-  autor: Luciano Candido
-  atribuicao: Luciano Candido
-  licenca: CC BY-SA 3.0
-  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:Campo_Futebol.jpg
-  temas:
-  - futebol
-  descricao: Campo de futebol gramado
-  arquivo: static/imagens/banco/futebol/futebol-campo-futebol-jpg-f3e44e.jpg
-  autor: IceLince
-  atribuicao: ''
-  licenca: Public domain
-  licenca_url: ''
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Artesanato_Bordado.jpg
   temas:
   - artesanato
@@ -1985,17 +1963,6 @@ imagens:
   atribuicao: ''
   licenca: CC BY 4.0
   licenca_url: https://creativecommons.org/licenses/by/4.0
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:Feira_de_artesanato_em_Vi%C3%A7osa_02.jpg
-  temas:
-  - artesanato
-  descricao: Feira de artesanato
-  arquivo: static/imagens/banco/artesanato/artesanato-feira-de-artesanato-em-vi-osa-02-jpg-12f94e.jpg
-  autor: Mateus S. Figueiredo
-  atribuicao: ''
-  licenca: CC BY-SA 4.0
-  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Parque_do_Carmo_Sao_Paulo.JPG
@@ -2075,17 +2042,6 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:Cl%C3%ADnica_de_Fisioterapia_em_Ivoti_002.JPG
-  temas:
-  - saude
-  descricao: Clínica de fisioterapia
-  arquivo: static/imagens/banco/saude/saude-cl-nica-de-fisioterapia-em-ivoti-002-jpg-fc06b3.jpg
-  autor: Paulo rsmenezes
-  atribuicao: Paulo RS Menezes
-  licenca: CC BY-SA 3.0 br
-  licenca_url: https://creativecommons.org/licenses/by-sa/3.0/br/deed.en
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Ophthalmoscope.JPG
   temas:
   - saude
@@ -2139,16 +2095,5 @@ imagens:
   atribuicao: Onderwijsgek at nl.wikipedia
   licenca: CC BY-SA 3.0 nl
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:Whiteboard_English_lesson.jpg
-  temas:
-  - intercambio
-  descricao: Quadro com aula de inglês
-  arquivo: static/imagens/banco/intercambio/intercambio-whiteboard-english-lesson-jpg-463511.jpg
-  autor: Yuvte
-  atribuicao: ''
-  licenca: CC BY-SA 4.0
-  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida

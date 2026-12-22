@@ -2,14 +2,14 @@
    O vídeo é do próprio site (static/videos/), feito pelo workflow "Vídeo curto do dia". Leve: só o pôster
    carrega; o vídeo começa a baixar quando o leitor toca. Sem JavaScript, o toque abre o arquivo do vídeo
    direto no navegador. Os botões de seguir ficam só no topo da página (não repetir aqui). #}
-<section class="video-resumo" data-video-resumo aria-labelledby="video-resumo-titulo">
+<section class="video-resumo{% if video_resumo.deitado %} vr-deitado{% endif %}" data-video-resumo aria-labelledby="video-resumo-titulo">
   <div class="vr-cabeca">
     <span class="vr-selo">Resumo em vídeo</span>
     <h2 class="vr-titulo" id="video-resumo-titulo">Os destaques de {{ video_resumo.dia }}, em 1 minuto</h2>
   </div>
   <a class="vr-fachada" href="{{ video_resumo.src }}?v={{ video_resumo.versao }}"
      data-evento="video_resumo_play" data-item="{{ video_resumo.slug }}" aria-label="Assistir ao resumo de {{ video_resumo.dia }} em vídeo">
-    {% if video_resumo.capa %}<img src="{{ video_resumo.capa }}?v={{ video_resumo.versao }}" alt="" width="540" height="960" decoding="async" fetchpriority="high">{% endif %}
+    {% if video_resumo.capa %}<img src="{{ video_resumo.capa }}?v={{ video_resumo.versao }}" alt="" {% if video_resumo.deitado %}width="960" height="540"{% else %}width="540" height="960"{% endif %} decoding="async" fetchpriority="high">{% endif %}
     <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
   </a>
   <div class="vr-texto">

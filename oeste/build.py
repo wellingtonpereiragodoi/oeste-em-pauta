@@ -64,16 +64,19 @@ MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "jul
 
 def video_do_resumo(posts: list[dict], raiz: Path | None = None) -> dict | None:
     """Vídeo curto do resumo mais recente que já tem vídeo (static/videos/AAAA-MM-DD.mp4, colocado no
-    site pelo workflow "Vídeo curto do dia"). Olha só os 2 resumos mais novos: vídeo antigo não fica na capa."""
+    site pelo workflow "Vídeo curto do dia"). Olha só os 2 resumos mais novos: vídeo antigo não fica na capa.
+    Se houver a versão deitada (AAAA-MM-DD-16x9.mp4, desde 22/12/2026), a capa mostra essa; a vertical
+    continua em static/videos/ porque o Instagram (Reels) busca o vídeo por esse link."""
     raiz = raiz or RAIZ
     for p in posts[:2]:
-        mp4 = raiz / "static" / "videos" / f"{p['slug']}.mp4"
+        deitado = raiz / "static" / "videos" / f"{p['slug']}-16x9.mp4"
+        mp4 = deitado if deitado.is_file() else raiz / "static" / "videos" / f"{p['slug']}.mp4"
         if not mp4.is_file():
             continue
         capa = mp4.with_suffix(".jpg")
         d = p["data"]
-        return {"src": f"static/videos/{p['slug']}.mp4",
-                "capa": f"static/videos/{p['slug']}.jpg" if capa.is_file() else "",
+        return {"src": f"static/videos/{mp4.name}", "deitado": mp4 == deitado,
+                "capa": f"static/videos/{capa.name}" if capa.is_file() else "",
                 "slug": p["slug"], "dia": f"{DIAS_LONGOS[d.weekday()]}, {d.day} de {MESES_LONGOS[d.month - 1]}",
                 "versao": hashlib.sha1(f"{mp4.stat().st_size}".encode()).hexdigest()[:8]}
     return None

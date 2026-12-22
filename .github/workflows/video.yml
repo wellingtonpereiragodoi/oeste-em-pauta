@@ -118,6 +118,7 @@ jobs:
           name: video-curto
           path: |
             _video/*/resumo-do-dia.mp4
+            _video/*/resumo-do-dia-16x9.mp4
             _video/*/legenda.txt
             _video/*/roteiro.txt
           retention-days: 14
@@ -133,10 +134,16 @@ jobs:
             -pix_fmt yuv420p -c:a copy -movflags +faststart "static/videos/$DIA.mp4"
           # pôster do vídeo na capa do site (quadro da abertura, leve)
           ffmpeg -y -loglevel error -ss 2 -i "static/videos/$DIA.mp4" -frames:v 1 -vf scale=540:-2 -q:v 4 "static/videos/$DIA.jpg"
-          ls -la "static/videos/$DIA.mp4" "static/videos/$DIA.jpg"
+          # versão deitada (16:9) só para a capa do site (pedido do Wellington em 22/12/2026)
+          if [ -f "_video/$DIA/resumo-do-dia-16x9.mp4" ]; then
+            ffmpeg -y -loglevel error -i "_video/$DIA/resumo-do-dia-16x9.mp4" -c:v libx264 -preset slow -crf 25 \
+              -vf scale=1280:-2 -pix_fmt yuv420p -c:a copy -movflags +faststart "static/videos/$DIA-16x9.mp4"
+            ffmpeg -y -loglevel error -ss 2 -i "static/videos/$DIA-16x9.mp4" -frames:v 1 -vf scale=960:-2 -q:v 4 "static/videos/$DIA-16x9.jpg"
+          fi
+          ls -la static/videos/$DIA*
           git config user.name "oeste-em-pauta-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add "static/videos/$DIA.mp4" "static/videos/$DIA.jpg"
+          git add static/videos/
           if ! git diff --cached --quiet; then
             git commit -m "Vídeo curto de $DIA"
             git pull --rebase

@@ -411,6 +411,8 @@ a.etiqueta:hover { border-color: currentColor; }
   position: relative; display: block; width: min(100%, 300px, calc(55vh * 9 / 16)); aspect-ratio: 9 / 16;
   border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
 }
+/* vídeo deitado (16:9) na capa, desde 22/12/2026: ocupa a largura do bloco */
+.vr-deitado .vr-fachada, .vr-deitado .vr-video { width: min(100%, 960px); aspect-ratio: 16 / 9; }
 .vr-fachada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vr-fachada .video-play { width: 76px; height: 76px; }
 .vr-fachada:hover .video-play { transform: translate(-50%, -50%) scale(1.08); }

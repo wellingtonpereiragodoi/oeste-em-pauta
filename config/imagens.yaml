@@ -20,31 +20,39 @@ prefeituras:
 #    no título (sem acento, minúsculas). Se nenhum bater no título, vale o tema da editoria
 #    (tema_por_editoria, abaixo) e, por último, as palavras do texto.
 temas:
+  # 22/12/2026: "Feira Noturna de Itapevi" saiu com foto de Natal e "Ecopontos de Osasco" sem foto do tema
+  feira: [feira livre, feiras livres, feira noturna, feirante, feirantes, hortifruti, sacolao, varejao]
+  intercambio: [intercambio, intercambios, idiomas, estudar no exterior, bolsas no exterior]
   natal: [natal, natalino, natalina, papai noel, luzes de natal, arvore de natal, reveillon, fim de ano]
-  saude: [upa, ubs, saude, vacina, vacinacao, vacinas, imunizacao, hospital, samu, medico, medicos, medica,
+  saude: [upa, ubs, saude, vacina, vacinacao, vacinas, imunizacao, hospital, samu, hiperbarica, oftalmologico, oftalmologica, oftalmologia, fisioterapia, reabilitacao, medico, medicos, medica,
           consulta, consultas, dengue, covid, covid-19, gripe, pronto atendimento, pronto-socorro, posto de saude,
           exame, exames, mamografia, odontologico, dentista, sus, cirurgia, cirurgias, enfermagem, farmacia,
           # 18/12/2026: "remédios controlados em cinco UBSs" de Barueri saiu com foto de mata
           ubss, upas, unidade basica, unidades basicas, postos de saude, farmacias, remedio, remedios,
           medicamento, medicamentos, receita medica, ultrassonografia, doacao de sangue, hemocentro]
   animais: [animal, animais, pet, pets, cao, caes, cachorro, cachorros, gato, gatos, castracao, zoonoses, bem-estar animal]
+  # piscinão e drenagem antes de defesa-civil: "Piscinões operam durante chuvas" leva foto de piscinão
+  drenagem: [piscinao, piscinoes, reservatorio, reservatorios, drenagem, canalizacao, galeria pluvial, galerias pluviais, corrego, corregos]
   defesa-civil: [chuva, chuvas, alagamento, alagamentos, enchente, enchentes, temporal, defesa civil, deslizamento, calor, frente fria]
   saneamento: [sabesp, saneamento, esgoto, tarifa de agua, tarifas de agua, abastecimento de agua, falta de agua, estacao de tratamento]
   transito: [transito, rodovia, castello branco, castelo branco, raposo tavares, rodoanel, onibus, trem, cptm, linha 8,
              interdicao, interditada, desvio, semaforo, zona azul, mobilidade, tarifa, motorista, motoristas, estrada, viaria, viario]
   obras: [obra, obras, pavimentacao, recapeamento, asfalto, tapa-buraco, reforma, reformas, construcao, viaduto, ponte,
-          drenagem, canalizacao, calcada, calcadas, iluminacao publica]
+          calcada, calcadas, iluminacao publica]
   # Modalidades com foto própria vêm antes de "esporte": foto de bicicleta ou de corrida só vai para
   # notícia daquela modalidade (11/12/2026: final de futebol em Cotia saiu com foto de passeio ciclístico).
-  futebol: [futebol, futsal, futebol amador, campeonato amador, recopa, society]
+  futebol: [futebol, futsal, futebol amador, campeonato amador, recopa, society, copa sao paulo, copinha, juniores, sub-20, sub-17]
   ciclismo: [ciclismo, ciclistico, ciclistica, ciclista, ciclistas, bicicleta, bicicletas]
   corrida: [corrida, corridas, corrida de rua, maratona, meia maratona, sao silvestre]
   esporte: [esporte, esportes, esportivo, esportiva, campeonato, ginasio, atleta, atletas, jogos regionais,
             natacao, judo, skate, olimpiada, ginastica, torneio, karate, volei, basquete]
-  ambiente: [parque, parques, meio ambiente, ambiental, arvore, arvores, plantio, reciclagem, coleta seletiva, lixo,
-             residuos, rio, tiete, represa, nascente, horta]
+  # resíduos separado de ambiente (22/12/2026: inauguração de parque saiu com foto de material reciclável)
+  residuos: [ecoponto, ecopontos, reciclagem, reciclavel, reciclaveis, coleta seletiva, coleta de lixo, lixo, residuos,
+             entulho, cata-bagulho, cata bagulho, descarte, cacamba, cacambas]
+  ambiente: [parque, parques, meio ambiente, ambiental, arvore, arvores, plantio, rio, tiete, represa, nascente, horta]
   educacao: [escola, escolas, aluno, alunos, estudante, estudantes, professor, professores, educacao, creche, creches,
              matricula, matriculas, rematricula, ensino, aulas, material escolar, uniforme escolar]
+  artesanato: [artesanato, artesas, artesaos, croche, trico, bordado, bordados, tear]
   cultura: [biblioteca, teatro, cultura, cultural, museu, livro, livros, leitura, exposicao, cinema, musica, orquestra, danca]
   social: [assistencia social, cras, creas, cadastro unico, cadunico, bolsa familia, cesta basica, idoso, idosos,
            terceira idade, vulnerabilidade, situacao de rua, fundo social, solidario, solidaria, doacao, doacoes, agasalho]
@@ -61,6 +69,8 @@ tema_reserva:
   futebol: esporte
   ciclismo: esporte
   corrida: esporte
+  intercambio: cursos
+  artesanato: cultura
 
 # Sem tema no título: usa o da editoria (slug da editoria → tema)
 tema_por_editoria:

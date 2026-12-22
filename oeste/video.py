@@ -318,8 +318,8 @@ def logo() -> Image.Image:
     return img
 
 
-def barra_progresso(d: ImageDraw.ImageDraw, indice: int, total: int, frac: float) -> None:
-    larg = (W - 160 - (total - 1) * 10) / total
+def barra_progresso(d: ImageDraw.ImageDraw, indice: int, total: int, frac: float, largura: int = W) -> None:
+    larg = (largura - 160 - (total - 1) * 10) / total
     for i in range(total):
         x0 = 80 + i * (larg + 10)
         d.rounded_rectangle([x0, 60, x0 + larg, 68], 4, fill=(255, 255, 255, 70))
@@ -487,6 +487,124 @@ class CenaFecho:
         return im
 
 
+# ------------------------------------------------------------------ versão deitada (16:9) para o site
+# Pedido do Wellington em 22/12/2026: no site o vídeo não fica "em pé" (formato de celular).
+# Mesma narração, mesmas fotos e mesma ordem do vídeo vertical; só o desenho muda.
+HW, HH = 1920, 1080
+
+
+class CenaNoticiaH(CenaNoticia):
+    FOTO_X, FOTO_Y, FOTO_W, FOTO_H = 80, 190, 1040, 585
+    COL_X = 1180
+
+    def __init__(self, trecho: dict, img_info: dict, indice: int, total: int, dur: float, data: str):
+        super().__init__(trecho, img_info, indice, total, dur, data)
+        n = trecho["noticia"]
+        largura = HW - self.COL_X - 80
+        foto = self.foto
+        self.fundo = cobrir(foto, int(HW * 1.12), int(HH * 1.12)).filter(ImageFilter.GaussianBlur(28))
+        self.fundo = Image.blend(self.fundo.convert("RGB"), Image.new("RGB", self.fundo.size, GRAFITE), 0.55).convert("RGBA")
+        fc = fonte(34, True)
+        cid = (_cidades(n.get("cidades", [])) or "Região Oeste").upper()
+        while fc.getlength(cid) > largura - 44 and fc.size > 20:
+            fc = fonte(fc.size - 2, True)
+        self.tag = Image.new("RGBA", (int(fc.getlength(cid)) + 40, 60), CORAL + (255,))
+        ImageDraw.Draw(self.tag).text((20, 6 + (36 - fc.size) // 2), cid, font=fc, fill=BRANCO)
+        tam = 60
+        while True:
+            ft = fonte(tam, True)
+            linhas = quebrar(n["titulo"], ft, largura)
+            if len(linhas) <= 6 or tam <= 38:
+                break
+            tam -= 4
+        self.linhas = [texto_rgba(l, ft, BRANCO) for l in linhas]
+        self.passo = int(tam * 1.3)
+
+    def quadro(self, t: float) -> Image.Image:
+        fx = int((self.fundo.width - HW) * (0.5 + 0.4 * math.sin(t * 0.35)))
+        fy = int((self.fundo.height - HH) * (0.5 + 0.3 * math.cos(t * 0.3)))
+        im = self.fundo.crop((fx, fy, fx + HW, fy + HH))
+        d = ImageDraw.Draw(im)
+        barra_progresso(d, self.indice, self.total + 2, min(1, t / self.dur), HW)
+        im.alpha_composite(self.logo, (80, 95))
+        d.text((HW - 80 - fonte(26).getlength(f"RESUMO DO DIA · {self.data.upper()}"), 112),
+               f"RESUMO DO DIA · {self.data.upper()}", font=fonte(26), fill=CINZA)
+        e = saida_rapida(t / 0.45)
+        foto = self._recorte(t).convert("RGBA")
+        foto.putalpha(self.mascara)
+        if e < 1:
+            esc = 0.9 + 0.1 * e
+            foto = com_alpha(foto.resize((int(self.FOTO_W * esc), int(self.FOTO_H * esc)), Image.BILINEAR), e)
+        x = self.FOTO_X + (self.FOTO_W - foto.width) // 2
+        y = self.FOTO_Y + (self.FOTO_H - foto.height) // 2
+        sombra = Image.new("RGBA", (foto.width + 60, foto.height + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(sombra).rounded_rectangle([30, 40, foto.width + 30, foto.height + 30], 28,
+                                                 fill=(0, 0, 0, int(120 * e)))
+        im.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(16)), (x - 30, y - 30))
+        im.alpha_composite(foto, (x, y))
+        if self.cred and e > 0.9:
+            im.alpha_composite(self.cred, (self.FOTO_X + 6, self.FOTO_Y + self.FOTO_H + 12))
+        altura = 60 + 40 + self.passo * len(self.linhas)
+        ty = max(self.FOTO_Y, self.FOTO_Y + (self.FOTO_H - altura) // 2)
+        et = saida_rapida((t - 0.25) / 0.4)
+        if et > 0:
+            im.alpha_composite(com_alpha(self.tag, et), (int(self.COL_X + 60 * (1 - et)), ty))
+        y = ty + 100
+        for i, ln in enumerate(self.linhas):
+            a = saida_rapida((t - 0.45 - 0.13 * i) / 0.4)
+            if a > 0:
+                im.alpha_composite(com_alpha(ln, a), (self.COL_X, int(y + 30 * (1 - a))))
+            y += self.passo
+        ImageDraw.Draw(im).text((80, HH - 120), "oesteempauta.com", font=fonte(30), fill=CINZA)
+        return im
+
+
+class CenaCapaH(CenaCapa):
+    def __init__(self, dur: float, total: int, data: str):
+        super().__init__(dur, total, data)
+        self.p1 = texto_rgba("RESUMO", fonte(140, True), BRANCO)
+        self.p2 = texto_rgba("DO DIA", fonte(140, True), CORAL)
+
+    def quadro(self, t: float) -> Image.Image:
+        im = Image.new("RGBA", (HW, HH), GRAFITE + (255,))
+        barra_progresso(ImageDraw.Draw(im), 0, self.total + 2, min(1, t / self.dur), HW)
+        x0 = 160
+        a = saida_rapida(t / 0.4)
+        im.alpha_composite(com_alpha(self.logo, a), (x0, int(250 - 40 * (1 - a))))
+        x = x0
+        for i, img in enumerate([self.p1, self.p2]):
+            e = saida_rapida((t - 0.25 - 0.2 * i) / 0.45)
+            if e > 0:
+                im.alpha_composite(com_alpha(img, e), (x, int(390 + 30 * (1 - e))))
+            x += img.width + 40
+        lg = saida_rapida((t - 0.8) / 0.5)
+        if lg > 0:
+            ImageDraw.Draw(im).rectangle([x0, 600, x0 + 300 * lg, 612], fill=CORAL)
+        for img, y, t0 in [(self.dt, 660, 1.0), (self.rg, 740, 1.2)]:
+            e = saida_rapida((t - t0) / 0.4)
+            if e > 0:
+                im.alpha_composite(com_alpha(img, e), (int(x0 - 60 * (1 - e)), y))
+        return im
+
+
+class CenaFechoH(CenaFecho):
+    def quadro(self, t: float) -> Image.Image:
+        im = Image.new("RGBA", (HW, HH), GRAFITE + (255,))
+        barra_progresso(ImageDraw.Draw(im), self.total + 1, self.total + 2, min(1, t / self.dur), HW)
+        x0 = 160
+        partes = [(self.logo, 280, 0), (self.l1, 440, 0.2), (self.l2, 510, 0.35)]
+        if self.l3:
+            partes.append((self.l3, 720, 0.8))
+        for img, y, t0 in partes:
+            e = saida_rapida((t - t0) / 0.4)
+            if e > 0:
+                im.alpha_composite(com_alpha(img, e), (x0, int(y + 50 * (1 - e))))
+        lg = saida_rapida((t - 0.6) / 0.5)
+        if lg > 0:
+            ImageDraw.Draw(im).rectangle([x0, 660, x0 + 300 * lg, 672], fill=CORAL)
+        return im
+
+
 # ------------------------------------------------------------------ montagem
 def mixar_audio(ordem: list[str], audios: dict[str, Path], musica: Path | None, total: float,
                 destino: Path) -> None:
@@ -512,9 +630,9 @@ def mixar_audio(ordem: list[str], audios: dict[str, Path], musica: Path | None, 
                     "-map", "[out]", "-ar", "48000", str(destino)], check=True)
 
 
-def renderizar(cenas: list, audio: Path, destino: Path) -> None:
+def renderizar(cenas: list, audio: Path, destino: Path, tamanho: tuple[int, int] = (W, H)) -> None:
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(audio),
+                            "-s", f"{tamanho[0]}x{tamanho[1]}", "-r", str(FPS), "-i", "-", "-i", str(audio),
                             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
                             str(destino)], stdin=subprocess.PIPE)
@@ -549,23 +667,29 @@ def gerar(dia: str | None = None, sem_voz: bool = False) -> Path:
     durs = {t["id"]: duracao_wav(audios[t["id"]]) + RESPIRO for t in trechos}
     data = data_por_extenso(post["data"])
     escolhedor = Escolhedor(fotos_fontes={})  # só o banco com licença livre
-    cenas, imagens = [], []
+    cenas, cenas_h, imagens = [], [], []
     total = len(noticias)
+    instagram = (site.get("redes") or {}).get("instagram", "")
     for t in trechos:
         if t["tipo"] == "capa":
             cenas.append(CenaCapa(durs[t["id"]], total, data))
+            cenas_h.append(CenaCapaH(durs[t["id"]], total, data))
         elif t["tipo"] == "fecho":
-            cenas.append(CenaFecho(durs[t["id"]], total, (site.get("redes") or {}).get("instagram", "")))
+            cenas.append(CenaFecho(durs[t["id"]], total, instagram))
+            cenas_h.append(CenaFechoH(durs[t["id"]], total, instagram))
         else:
             img = escolhedor.para_noticia(t["noticia"], slug(t["noticia"]["editoria"]))
             imagens.append(img)
             cenas.append(CenaNoticia(t, img, len(cenas), total, durs[t["id"]], data))
+            cenas_h.append(CenaNoticiaH(t, img, len(cenas_h), total, durs[t["id"]], data))
     duracao = sum(round(c.dur * FPS) for c in cenas) / FPS
     musica = RAIZ / cfg["musica"] if cfg.get("musica") else None
     audio = pasta / "audio.wav"
     mixar_audio([t["id"] for t in trechos], audios, musica, duracao, audio)
     video = pasta / "resumo-do-dia.mp4"
     renderizar(cenas, audio, video)
+    # versão deitada (16:9) para a capa do site; a vertical continua indo para Reels/TikTok
+    renderizar(cenas_h, audio, pasta / "resumo-do-dia-16x9.mp4", (HW, HH))
     (pasta / "legenda.txt").write_text(legenda(post, site, cfg, trechos, imagens), encoding="utf-8")
     (pasta / "roteiro.txt").write_text("\n".join(t["texto"] for t in trechos) + "\n", encoding="utf-8")
     print(f"pronto: {video.relative_to(RAIZ)} ({duracao:.0f} s)")

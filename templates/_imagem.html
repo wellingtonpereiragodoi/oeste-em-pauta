@@ -7,7 +7,7 @@
        onerror="this.onerror=null;this.src='{{ raiz }}static/imagens/padrao/geral.svg';this.parentNode.classList.add('sem-foto')">
   <figcaption>{{ img.credito }}</figcaption>
   {% else %}
-  {% set alt_foto %}{% if img.ilustrativa and img.alt %}Imagem ilustrativa: {{ img.alt }}{% endif %}{% endset %}
+  {% set alt_foto %}{% if img.alt %}{% if img.ilustrativa %}Imagem ilustrativa: {% endif %}{{ img.alt }}{% endif %}{% endset %}
   {% if img.tipo == "banco" and img.src.endswith(".jpg") %}
   {# WebP no tamanho certo para cada tela (gerado no build); o JPG fica de reserva #}
   {% set base_foto = raiz ~ img.src[:-4] %}
@@ -20,7 +20,7 @@
   <img src="{{ raiz }}{{ img.src }}" alt="{{ alt_foto }}" {% if primeira %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} width="960" height="540">
   {% endif %}
   {% if img.tipo == "banco" %}
-  <figcaption>Imagem ilustrativa · Foto: <a href="{{ img.origem }}" target="_blank" rel="noopener">{{ img.autor | truncate(36, true, "…") }}</a>
+  <figcaption>{% if img.ilustrativa %}Imagem ilustrativa · {% endif %}Foto: <a href="{{ img.origem }}" target="_blank" rel="noopener">{{ img.autor | truncate(36, true, "…") }}</a>
     ({{ img.acervo }}{% if img.licenca %}, {% if img.licenca_url %}<a href="{{ img.licenca_url }}" target="_blank" rel="noopener license">{{ img.licenca }}</a>{% else %}{{ img.licenca }}{% endif %}{% endif %})</figcaption>
   {% endif %}
   {% endif %}

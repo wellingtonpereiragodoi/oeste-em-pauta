@@ -1385,3 +1385,26 @@ def test_tiktok_pedacos_link_e_conexao(monkeypatch, tmp_path):
     tiktok.conectar("https://oesteempauta.com/links.html?code=abc%2A123&scopes=video.publish&state=oesteempauta")
     assert pedidos[0]["code"] == "abc*123" and pedidos[0]["grant_type"] == "authorization_code"
     assert arq.read_text() == "r-novo"
+
+
+def test_materia_junto_com_espera_o_resumo_do_dia(tmp_path):
+    materias, posts = tmp_path / "materias", tmp_path / "posts"
+    materias.mkdir(); posts.mkdir()
+    (materias / "2026-12-23-nota.md").write_text(
+        '---\ntitulo: "Nota"\ndata: 2026-12-23\nresumo_do_dia: avulsa\njunto_com: 2026-12-23\n---\nTexto.\n',
+        encoding="utf-8")
+    (materias / "2026-12-23-outra.md").write_text('---\ntitulo: "Outra"\ndata: 2026-12-23\n---\nTexto.\n',
+                                                  encoding="utf-8")
+    # sem o resumo de 23/12 aprovado, só a matéria comum entra
+    assert [m["titulo"] for m in build.ler_materias(materias, posts)] == ["Outra"]
+    # com o resumo aprovado (post na pasta), a nota avulsa entra junto
+    (posts / "2026-12-23.md").write_text("---\ntitle: x\n---\n", encoding="utf-8")
+    assert [m["titulo"] for m in build.ler_materias(materias, posts)] == ["Nota", "Outra"]
+
+
+def test_materia_le_foto_propria_do_frontmatter(tmp_path):
+    (tmp_path / "2026-12-23-nota.md").write_text(
+        '---\ntitulo: "Nota"\ndata: 2026-12-23\nfoto: https://commons.wikimedia.org/wiki/File:X.jpg\n---\nTexto.\n',
+        encoding="utf-8")
+    (m,) = build.ler_materias(tmp_path, tmp_path)
+    assert m["foto_origem"] == "https://commons.wikimedia.org/wiki/File:X.jpg"

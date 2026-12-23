@@ -2113,7 +2113,21 @@ imagens:
   temas:
   - registro-civil
   descricao: Registro civil (cartório)
+  arquivo: static/imagens/banco/registro-civil/registro-civil-registro-civil-jpg-c34286.jpg
+  autor: Richard Mendez
+  atribuicao: ''
+  licenca: Public domain
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:-_Thermometer_-.jpg
   temas:
   - calor
   descricao: Termômetro
+  arquivo: static/imagens/banco/calor/calor-thermometer-jpg-d5f2c7.jpg
+  autor: User:Nino Barbieri
+  atribuicao: ''
+  licenca: CC BY 2.5
+  licenca_url: https://creativecommons.org/licenses/by/2.5
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida

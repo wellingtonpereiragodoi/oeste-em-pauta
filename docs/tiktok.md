@@ -23,7 +23,7 @@ também libera estatísticas.
 
 1. Entre em <https://developers.tiktok.com> com a conta **@oesteempauta4** → **Manage apps** → **Connect an app**.
 2. Nome: `Oeste em Pauta SP`. Ícone: `static/marca/icone-512.png`. Categoria: News.
-   Termos e privacidade: `https://oesteempauta.com/sobre.html`.
+   Termos: `https://oesteempauta.com/termos.html` · Privacidade: `https://oesteempauta.com/privacidade.html`.
 3. Em **Products**, adicione **Login Kit** e **Content Posting API** (ligue **Direct Post**).
 4. Em **Scopes**, marque `user.info.basic` e `video.publish`.
 5. Em Login Kit → **Redirect URI** (Web): `https://oesteempauta.com/links.html`.

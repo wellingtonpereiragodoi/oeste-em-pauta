@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block titulo %}Política de privacidade · {{ site.nome }}{% endblock %}
+{% block conteudo %}
+<article class="post">
+  <h1>Política de privacidade</h1>
+  <div class="texto">
+    <p><em>Atualizada em 23 de dezembro de 2026.</em></p>
+    <p>Esta página explica quais dados o {{ site.nome }} ({{ site.url }}) usa, para quê e como você pode
+      pedir para corrigir ou apagar seus dados. Seguimos a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+
+    <h2>1. O que você lê no site</h2>
+    <p>Para ler as notícias você não precisa criar conta nem informar dados. O site não tem cadastro de leitores.</p>
+
+    <h2>2. Newsletter</h2>
+    <p>Se você se inscrever na newsletter, o seu e-mail fica guardado na ferramenta de envio (Brevo) só para mandar
+      o resumo do dia. Cada e-mail tem um link para cancelar a inscrição a qualquer momento.</p>
+
+    <h2>3. Avisos no navegador</h2>
+    <p>Se você aceitar os avisos no celular ou no computador, o serviço OneSignal guarda um identificador do seu
+      navegador para mandar o aviso do resumo do dia. Você pode desligar nas configurações do navegador.</p>
+
+    <h2>4. Métricas e cookies</h2>
+    <p>Quando estão ligadas, usamos ferramentas de medição de audiência (Google Analytics, Meta Pixel e TikTok Pixel)
+      para saber quantas pessoas leem o site e quais notícias interessam mais. Elas podem usar cookies. Não vendemos
+      dados de leitores a ninguém.</p>
+
+    <h2>5. Redes sociais e a ferramenta de publicação</h2>
+    <p>O {{ site.nome }} publica o vídeo do resumo do dia nas suas próprias contas do Instagram, do Facebook e do TikTok.
+      Para isso, a nossa ferramenta de publicação se conecta a essas contas com a autorização do dono delas.</p>
+    <ul>
+      <li>No TikTok, a ferramenta usa só as permissões de ler os dados básicos do perfil (nome e usuário) e de
+        publicar vídeos, e só na conta que autorizou a conexão.</li>
+      <li>Os códigos de acesso ficam guardados de forma protegida e servem só para publicar os nossos vídeos.
+        Não coletamos dados de outros usuários dessas redes, nem seguidores, nem mensagens.</li>
+      <li>A conexão pode ser desfeita a qualquer momento nas configurações de segurança da rede social
+        (no TikTok: Configurações e privacidade → Segurança → Apps e serviços).</li>
+    </ul>
+
+    <h2>6. Contato e pedidos sobre seus dados</h2>
+    <p>Para pedir acesso, correção ou exclusão de dados, ou para qualquer dúvida sobre privacidade, escreva para
+      <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>. Respondemos o quanto antes.</p>
+
+    <h2>Summary in English</h2>
+    <p>{{ site.nome }} is a regional news site. Readers do not need an account. We store newsletter e-mails (Brevo) and
+      browser push identifiers (OneSignal) only to send the daily summary, and may use audience metrics. Our publishing
+      tool connects only to our own Instagram, Facebook and TikTok accounts, with the owner's authorization, to post our
+      daily video. On TikTok it uses only the basic profile and video publishing permissions; access tokens are stored
+      securely and used only for that purpose. We do not collect data from other TikTok users. The connection can be
+      revoked at any time in TikTok's settings. Contact: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
+  </div>
+</article>
+{% endblock %}

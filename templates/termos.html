@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Termos de uso · {{ site.nome }}{% endblock %}
+{% block conteudo %}
+<article class="post">
+  <h1>Termos de uso</h1>
+  <div class="texto">
+    <p><em>Atualizados em 23 de dezembro de 2026.</em></p>
+    <p>Ao usar o {{ site.nome }} ({{ site.url }}) e os nossos perfis nas redes sociais, você concorda com estes termos.</p>
+
+    <h2>1. O que é o {{ site.nome }}</h2>
+    <p>Um site gratuito de notícias da Região Oeste da Grande São Paulo. Reunimos informações publicadas por fontes
+      oficiais e outros veículos, escrevemos um resumo próprio e indicamos o link para o original, como explicado em
+      <a href="{{ raiz }}sobre.html">Sobre</a>.</p>
+
+    <h2>2. Uso do conteúdo</h2>
+    <ul>
+      <li>Você pode ler, compartilhar o link e citar trechos das nossas notícias com o crédito “{{ site.nome }}”.</li>
+      <li>Fotos e vídeos de terceiros seguem a licença de cada autor, indicada nos
+        <a href="{{ raiz }}creditos-imagens.html">créditos das imagens</a>.</li>
+      <li>Não é permitido copiar o site inteiro ou republicar o conteúdo como se fosse seu.</li>
+    </ul>
+
+    <h2>3. Informações e links</h2>
+    <p>Fazemos o possível para que tudo esteja correto, mas vagas, cursos, datas e serviços podem mudar. Confirme sempre na
+      fonte oficial antes de se inscrever ou se deslocar. Não respondemos pelo conteúdo de sites externos.</p>
+
+    <h2>4. Ferramenta de publicação nas redes sociais</h2>
+    <p>A nossa ferramenta de publicação é usada pela equipe do {{ site.nome }} para publicar o vídeo do resumo do dia
+      nas contas do próprio {{ site.nome }} no Instagram, no Facebook e no TikTok, sempre seguindo as regras de cada
+      rede. O uso dos dados nessa ferramenta está descrito na <a href="{{ raiz }}privacidade.html">política de privacidade</a>.</p>
+
+    <h2>5. Correções e contato</h2>
+    <p>Pedidos de correção ou remoção e dúvidas sobre estes termos:
+      <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
+
+    <h2>6. Mudanças e lei aplicável</h2>
+    <p>Estes termos podem ser atualizados; a data no topo mostra a última versão. Valem as leis do Brasil.</p>
+
+    <h2>Summary in English</h2>
+    <p>{{ site.nome }} is a free regional news site. You may read, share and quote our content with credit. Third-party
+      images follow their authors' licenses. Always confirm information with the official source. Our publishing tool is
+      used by the {{ site.nome }} team to post our daily video to our own Instagram, Facebook and TikTok accounts,
+      following each platform's rules; data use is described in our <a href="{{ raiz }}privacidade.html">privacy policy</a>.
+      Brazilian law applies. Contact: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</p>
+  </div>
+</article>
+{% endblock %}

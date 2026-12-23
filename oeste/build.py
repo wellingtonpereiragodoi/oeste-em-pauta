@@ -424,6 +424,9 @@ def construir() -> int:
                    {"cidades": m["cidades"], "editoria": m["editoria"], "titulo": m["titulo"]}]}, noticias, 4)])
     gravar("sobre.html", "sobre.html", fontes=fontes)
     gravar("anuncie.html", "anuncie.html")
+    # páginas pedidas pelos apps das redes (TikTok, Meta): política de privacidade e termos de uso
+    gravar("privacidade.html", "privacidade.html")
+    gravar("termos.html", "termos.html")
     # Serviços úteis: emergência, trânsito/transporte e prefeituras (dados conferidos em config/servicos.yaml)
     gravar("servicos.html", "servicos.html", atual="servicos",
            servicos=yaml.safe_load((RAIZ / "config" / "servicos.yaml").read_text(encoding="utf-8")))

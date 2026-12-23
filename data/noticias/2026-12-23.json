@@ -1,5 +1,51 @@
 [
   {
+    "id": "7caefcd8ddd9",
+    "titulo": "Cajamar lidera contratações entre cidades paulistas de até 170 mil habitantes e registra 12.920 admissões em três meses",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/23/cajamar-lidera-contratacoes-entre-cidades-paulistas-de-ate-170-mil-habitantes-e-registra-12-920-admissoes-em-tres-meses/",
+    "resumo": "Município ocupa a 3ª posição em saldo de empregos entre os 645 municípios do Estado de São Paulo e alcança a marca de 61.118 trabalhadores com carteira assinada",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-23T10:47:27-03:00",
+    "coletado_em": "2026-12-23T13:37:58-03:00"
+  },
+  {
+    "id": "08211764f587",
+    "titulo": "Projeto do Governo de SP leva conectividade e melhorias na infraestrutura rodoviária ao sudoeste paulista",
+    "link": "https://www.agenciasp.sp.gov.br/desenvolvimento/projeto-do-governo-de-sp-leva-conectividade-e-melhorias-na-infraestrutura-rodoviaria-ao-sudoeste-paulista/",
+    "resumo": "Com R$ 6,3 bilhões em investimentos previstos, Lote Paranapanema integra a modernização da Raposo Tavares, corredor estratégico para o agronegócio, com duplicações e melhorias na segurança viária em 13 municípios",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp-regiao",
+    "cidades": [],
+    "editoria": "geral",
+    "publicado_em": "2026-12-23T11:37:09-03:00",
+    "coletado_em": "2026-12-23T13:37:58-03:00"
+  },
+  {
+    "id": "abe11fec4e71",
+    "titulo": "Aviso de Onda de Calor. Severidade Grau: Grande Perigo",
+    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56827",
+    "resumo": "Status Alert Evento Onda de Calor Severidade Grande Perigo Início 2026-12-23 09:00:00.0 Fim 2026-12-28 23:59:00.0 Descrição INMET publica aviso iniciando em: 23/12/2026 09:00. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. Área Aviso para as Áreas: Centro Goiano, Triângulo Mineiro/Alto Paranaíba, Central Mineira, Sul Cearense, Centro Sul Baiano, Vale…",
+    "fonte": "INMET (alertas de tempo)",
+    "fonte_id": "inmet-alertas",
+    "cidades": [
+      "Grande SP"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-23T06:00:00-03:00",
+    "coletado_em": "2026-12-23T13:37:58-03:00",
+    "outras_fontes": [
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56826"
+      }
+    ]
+  },
+  {
     "id": "aff05b218080",
     "titulo": "Programação de Natal em Itapevi vai até 23 de dezembro com shows e atrações gratuitas",
     "link": "https://visaooeste.com.br/programacao-de-natal-em-itapevi-vai-ate-23-de-dezembro-com-shows-e-atracoes-gratuitas/",
@@ -211,6 +257,22 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56725"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56825"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56821"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56815"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56811"
       }
     ]
   },

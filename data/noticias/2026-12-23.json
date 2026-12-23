@@ -1,5 +1,78 @@
 [
   {
+    "id": "b40eabfc44c8",
+    "titulo": "Tributo a Michael Jackson chega ao Centro de Eventos de Barueri em janeiro",
+    "link": "https://jornaldebarueri.com.br/cultura/tributo-michael-jackson-barueri",
+    "resumo": "Espetáculo “O Rei Ainda Vive”, com Michael James, será no dia 29; ingressos estão à venda a partir de R$ 60, mais taxa.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-23T16:44:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/n0ogu0u7wac_1798055150276.webp",
+    "coletado_em": "2026-12-23T18:41:05-03:00"
+  },
+  {
+    "id": "6160d44bfbe3",
+    "titulo": "Osasco segue Estado com o nome Helena na liderança de registros em 2026",
+    "link": "https://osasco.sp.gov.br/osasco-segue-estado-com-o-nome-helena-na-lideranca-de-registros-em-2026/",
+    "resumo": "Texto: Marco Borba Fotos: Secom Osasco Levantamento divulgado pela Associação dos Registros de Pessoas Naturais do Estado de São Paulo (Arpen-SP) aponta que a exemplo do que ocorreu em outras cidades paulistas, Osasco teve o nome Helena na liderança do ranking de registros em 2026 (110 casos). Já o nome masculino mais registrado na cidade…",
+    "fonte": "Prefeitura de Osasco",
+    "fonte_id": "pref-osasco",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-23T14:39:48-03:00",
+    "coletado_em": "2026-12-23T18:41:05-03:00"
+  },
+  {
+    "id": "32cb1a1ae21c",
+    "titulo": "Segundo tomógrafo de Cajamar ultrapassa a marca de 1.800 exames realizados em menos de seis meses",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/23/segundo-tomografo-de-cajamar-ultrapassa-a-marca-de-1-800-exames-realizados-em-menos-de-seis-meses/",
+    "resumo": "Equipamento inaugurado em julho no Complexo de Saúde ampliou a oferta de exames de imagem e possibilitou a separação dos atendimentos agendados dos casos de urgência e emergência",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-23T17:28:50-03:00",
+    "coletado_em": "2026-12-23T18:41:05-03:00"
+  },
+  {
+    "id": "e032614b45ea",
+    "titulo": "Feriados de Natal e Ano-Novo 2026: confira o que abre e o que fecha em Barueri",
+    "link": "https://portal.barueri.sp.gov.br/Noticia/23-12-2026-feriados-de-natal-e-ano-novo-2026-confira-o-que-abre-e-o-que-fecha-em-barueri",
+    "resumo": "",
+    "fonte": "Prefeitura de Barueri",
+    "fonte_id": "pref-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-23T12:00:00-03:00",
+    "imagem": "https://servicos.barueri.sp.gov.br/cms/Upload/Noticia/CAPA_IMG_3719_639336389599459959.jpg",
+    "coletado_em": "2026-12-23T18:41:05-03:00"
+  },
+  {
+    "id": "3e69727d5935",
+    "titulo": "Trampolim está com 500 vagas abertas em cursos profissionalizantes gratuitos Oportunidades são para as áreas de administração, comunicação, logística e vendas; inscrições vão até o dia 10 de janeiro 23/12/2026",
+    "link": "https://www.desenvolvimentoeconomico.sp.gov.br/DesenvolvimentoEconomico/noticias/trampolim+esta+com+500+vagas+abertas+em+cursos+profissionalizantes+gratuitos",
+    "resumo": "",
+    "fonte": "Secretaria de Desenvolvimento Econômico SP",
+    "fonte_id": "sde-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": null,
+    "imagem": "https://www.desenvolvimentoeconomico.sp.gov.br/wcm/connect/492b7ff0-e1b3-4645-8e97-292108c343cd/Noticia_padrao_preto.jpeg?MOD=AJPERES&CACHEID=ROOTWORKSPACE-492b7ff0-e1b3-4645-8e97-292108c343cd-qazQBmH",
+    "coletado_em": "2026-12-23T18:41:05-03:00"
+  },
+  {
     "id": "7caefcd8ddd9",
     "titulo": "Cajamar lidera contratações entre cidades paulistas de até 170 mil habitantes e registra 12.920 admissões em três meses",
     "link": "https://cajamar.sp.gov.br/noticias/2026/12/23/cajamar-lidera-contratacoes-entre-cidades-paulistas-de-ate-170-mil-habitantes-e-registra-12-920-admissoes-em-tres-meses/",

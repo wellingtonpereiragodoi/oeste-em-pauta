@@ -2109,3 +2109,11 @@ imagens:
   licenca_url: ''
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:Registro_civil.jpg
+  temas:
+  - registro-civil
+  descricao: Registro civil (cartório)
+- origem: https://commons.wikimedia.org/wiki/File:-_Thermometer_-.jpg
+  temas:
+  - calor
+  descricao: Termômetro

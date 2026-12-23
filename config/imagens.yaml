@@ -29,7 +29,9 @@ temas:
           exame, exames, mamografia, odontologico, dentista, sus, cirurgia, cirurgias, enfermagem, farmacia,
           # 18/12/2026: "remédios controlados em cinco UBSs" de Barueri saiu com foto de mata
           ubss, upas, unidade basica, unidades basicas, postos de saude, farmacias, remedio, remedios,
-          medicamento, medicamentos, receita medica, ultrassonografia, doacao de sangue, hemocentro]
+          medicamento, medicamentos, receita medica, ultrassonografia, doacao de sangue, hemocentro,
+          # 23/12/2026: espaço para TEA no Parque Imperial (Barueri) saiu com foto de rua
+          tea, autismo, autista, autistas, espectro autista, tomografo, tomografia]
   animais: [animal, animais, pet, pets, cao, caes, cachorro, cachorros, gato, gatos, castracao, zoonoses, bem-estar animal]
   # piscinão e drenagem antes de defesa-civil: "Piscinões operam durante chuvas" leva foto de piscinão
   drenagem: [piscinao, piscinoes, reservatorio, reservatorios, drenagem, canalizacao, galeria pluvial, galerias pluviais, corrego, corregos]

@@ -6,7 +6,7 @@
 ÁUDIO: 'Quer saber o que está acontecendo na Região Oeste da Grande SP? Se liga nos destaques de hoje!'
 
 [00:05 - 00:15] CENA: Imagem de Cajamar.
-ÁUDIO: 'Em Cajamar, a cidade comemorou a marca de mais de 12 mil contratações com carteira assinada em apenas três meses, liderando o saldo de empregos na região.'
+ÁUDIO: 'Cajamar registrou mais de 12 mil contratações com carteira assinada em três meses e lidera o ranking entre as cidades paulistas de até 170 mil habitantes.'
 
 [00:15 - 00:25] CENA: Arte com o texto '500 Vagas Grátis'.
 ÁUDIO: 'Para quem busca qualificação, o Governo do Estado abriu 500 vagas em cursos profissionalizantes gratuitos. As inscrições vão até 10 de janeiro.'

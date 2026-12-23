@@ -140,6 +140,8 @@ def ler_materias(pasta: Path | None = None, pasta_posts: Path | None = None) -> 
             "cidades": list(meta.get("cidades") or []),
             "fontes": [{"nome": f.get("nome", ""), "url": f.get("link", "")} for f in meta.get("fontes") or []],
             "resumo_do_dia": str(meta.get("resumo_do_dia") or data.isoformat()),
+            # foto própria da matéria: página do arquivo no Commons, já baixada no banco de imagens
+            "foto_origem": str(meta.get("foto") or ""),
             "html": html,
         })
     return saida
@@ -399,8 +401,11 @@ def construir() -> int:
     for n in noticias:
         if n.get("materia") in materia_por_slug:
             n["chamada"] = materia_por_slug[n["materia"]]["chamada"]
+    banco_por_origem = {i.get("origem"): i for i in escolhedor.banco}
     for m in materias:
         m["foto"] = next((n.get("imagem") for n in noticias if n.get("materia") == m["slug"]), None)
+        if m["foto_origem"] in banco_por_origem:  # foto da própria pessoa ou lugar: não é ilustrativa
+            m["foto"] = {**imagens.credito_banco(banco_por_origem[m["foto_origem"]]), "ilustrativa": False}
     materias_capa = sorted(materias, key=lambda m: (m["data"], m["slug"]), reverse=True)[:7]
     destaques = destaques_do_dia(posts[0] if posts else None)
     ids_destaques = {id(n) for n in destaques}

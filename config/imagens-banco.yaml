@@ -2097,15 +2097,8 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:Clint_Eastwood_visits_MCB_Camp_Pendleton_(1)_(cropped).jpg
+- origem: https://commons.wikimedia.org/wiki/File:Clint_Eastwood_visits_MCB_Camp_Pendleton_(1).jpg
   temas:
   - clint-eastwood
   descricao: Clint Eastwood em visita à base dos Fuzileiros Navais de Camp Pendleton
-  foco: 0.25
-  arquivo: static/imagens/banco/clint-eastwood/clint-eastwood-clint-eastwood-visits-mcb-camp-pendleton-0de989.jpg
-  autor: Lance Cpl. Melissa I. Ugalde
-  atribuicao: ''
-  licenca: Public domain
-  licenca_url: ''
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
+  foco: 0.2

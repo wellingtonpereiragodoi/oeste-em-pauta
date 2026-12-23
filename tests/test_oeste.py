@@ -1400,3 +1400,11 @@ def test_materia_junto_com_espera_o_resumo_do_dia(tmp_path):
     # com o resumo aprovado (post na pasta), a nota avulsa entra junto
     (posts / "2026-12-23.md").write_text("---\ntitle: x\n---\n", encoding="utf-8")
     assert [m["titulo"] for m in build.ler_materias(materias, posts)] == ["Nota", "Outra"]
+
+
+def test_materia_le_foto_propria_do_frontmatter(tmp_path):
+    (tmp_path / "2026-12-23-nota.md").write_text(
+        '---\ntitulo: "Nota"\ndata: 2026-12-23\nfoto: https://commons.wikimedia.org/wiki/File:X.jpg\n---\nTexto.\n',
+        encoding="utf-8")
+    (m,) = build.ler_materias(tmp_path, tmp_path)
+    assert m["foto_origem"] == "https://commons.wikimedia.org/wiki/File:X.jpg"

@@ -105,9 +105,14 @@ def saiba_mais(html: str, materias_por_link: dict | None = None) -> str:
     return LINHA_FONTE.sub(trocar, html)
 
 
-def ler_materias(pasta: Path | None = None) -> list[dict]:
-    """Matérias próprias em conteudo/materias/*.md (frontmatter + texto em Markdown)."""
+def ler_materias(pasta: Path | None = None, pasta_posts: Path | None = None) -> list[dict]:
+    """Matérias próprias em conteudo/materias/*.md (frontmatter + texto em Markdown).
+
+    Uma matéria com `junto_com: AAAA-MM-DD` só entra no site quando o resumo desse dia já está em
+    conteudo/posts/ (isto é, quando o editor aprova o resumo com Merge): assim uma nota avulsa vai
+    ao ar junto com as notícias do dia, e não antes."""
     pasta = pasta or PASTA_MATERIAS
+    pasta_posts = pasta_posts or PASTA_POSTS
     saida = []
     for arq in sorted(pasta.glob("*.md")) if pasta.exists() else []:
         texto = arq.read_text(encoding="utf-8")
@@ -115,6 +120,9 @@ def ler_materias(pasta: Path | None = None) -> list[dict]:
             continue
         _, bruto, corpo = texto.split("---", 2)
         meta = yaml.safe_load(bruto) or {}
+        junto_com = meta.get("junto_com")
+        if junto_com and not (pasta_posts / f"{junto_com}.md").exists():
+            continue  # espera o resumo desse dia ser aprovado
         data = meta.get("data")
         data = date.fromisoformat(data) if isinstance(data, str) else data or date.fromisoformat(arq.stem[:10])
         html = markdown.markdown(corpo, extensions=["extra", "sane_lists"])

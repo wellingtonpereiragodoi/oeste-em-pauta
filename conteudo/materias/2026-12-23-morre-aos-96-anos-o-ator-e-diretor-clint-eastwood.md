@@ -13,6 +13,8 @@ fontes:
 # Nota avulsa de teste (pedido do Wellington em 23/12/2026), fora do resumo do dia: não liga a
 # nenhum resumo, para a página usar a imagem padrão da marca e não a foto de uma notícia regional.
 resumo_do_dia: avulsa
+# Vai ao ar junto com as notícias de 23/12 (quando o resumo desse dia receber Merge, por volta das 20h).
+junto_com: 2026-12-23
 gerado_por: claude
 ---
 O ator e cineasta norte-americano Clint Eastwood morreu na terça-feira (22), aos 96 anos. Segundo Susie Arons, porta-voz da família, ele morreu de forma tranquila, por causas naturais, no rancho onde vivia em Carmel, na Califórnia.

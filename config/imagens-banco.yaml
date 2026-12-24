@@ -2113,15 +2113,43 @@ imagens:
   temas:
   - automobilismo
   descricao: Carro fazendo drift em pista
+  arquivo: static/imagens/banco/automobilismo/automobilismo-ae86-drift-jpg-05b1dc.jpg
+  autor: Tokino
+  atribuicao: ''
+  licenca: CC BY-SA 3.0
+  licenca_url: http://creativecommons.org/licenses/by-sa/3.0/
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Nissan_Silvia_Drift_Car_1.jpg
   temas:
   - automobilismo
   descricao: Carro preparado para drift
+  arquivo: static/imagens/banco/automobilismo/automobilismo-nissan-silvia-drift-car-1-jpg-3c4094.jpg
+  autor: Calreyn88
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Maior_toboagua_do_mundo.JPG
   temas:
   - parque-aquatico
   descricao: Toboágua em parque aquático
+  arquivo: static/imagens/banco/parque-aquatico/parque-aquatico-maior-toboagua-do-mundo-jpg-32d6ad.jpg
+  autor: David Anderson Silva
+  atribuicao: ''
+  licenca: Public domain
+  licenca_url: ''
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Parque_Aqu%C3%A1tico_de_Irati.jpg
   temas:
   - parque-aquatico
   descricao: Piscinas de parque aquático
+  arquivo: static/imagens/banco/parque-aquatico/parque-aquatico-parque-aqu-tico-de-irati-jpg-e6cd26.jpg
+  autor: Oelbarroso
+  atribuicao: ''
+  licenca: CC BY-SA 4.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/4.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida

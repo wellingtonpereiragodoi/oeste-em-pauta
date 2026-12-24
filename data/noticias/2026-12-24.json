@@ -1,5 +1,49 @@
 [
   {
+    "id": "2a984bf9b30a",
+    "titulo": "Núcleo de Dança de Barueri divulga aprovados na seletiva 2027",
+    "link": "https://jornaldebarueri.com.br/cultura/nucleo-danca-resultado-seletiva-2027",
+    "resumo": "Matrículas serão realizadas entre 4 e 15 de janeiro, na Praça das Artes; seleção ofereceu 80 vagas gratuitas",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-24T12:16:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/media/jb/2019/06/nucleo-de-danca_ad8d0bdd-34ae-4751-812d-39dba9380727.jpg",
+    "coletado_em": "2026-12-24T13:30:17-03:00"
+  },
+  {
+    "id": "e07054654be6",
+    "titulo": "Xande de Pilares canta cerca de 40 sambas no Natal Encantado de Barueri",
+    "link": "https://jornaldebarueri.com.br/cultura/xande-de-pilares-canta-cerca-de-40-sambas-no-natal-encantado-de-barueri",
+    "resumo": "Depois da chuva da tarde, o sambista fez quase duas horas de show no sábado (19), com homenagens a Zeca Pagodinho, Beth Carvalho, Arlindo Cruz e Sorriso Maroto.",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-23T12:00:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/prefeitura-barueri/261f67a8e44d3e31162a8d0e9d7ad7e9dca392f8cc8cf91ff19db850a5fdf4e5.jpg",
+    "coletado_em": "2026-12-24T13:30:17-03:00"
+  },
+  {
+    "id": "3354b2384619",
+    "titulo": "Trampolim está com 500 vagas abertas em cursos profissionalizantes gratuitos",
+    "link": "https://www.agenciasp.sp.gov.br/desenvolvimento/trampolim-esta-com-500-vagas-abertas-em-cursos-profissionalizantes-gratuitos/",
+    "resumo": "Oportunidades são para as áreas de administração, comunicação, logística e vendas; inscrições vão até o dia 10 de janeiro",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-24T07:28:00-03:00",
+    "coletado_em": "2026-12-24T13:30:17-03:00"
+  },
+  {
     "id": "f1543d8d631d",
     "titulo": "Prefeitura abre inscrições para o concurso Rainha de Cajamar 2027",
     "link": "https://cajamar.sp.gov.br/noticias/2026/12/23/prefeitura-abre-inscricoes-para-o-concurso-rainha-de-cajamar-2027/",

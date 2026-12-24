@@ -1,5 +1,35 @@
 [
   {
+    "id": "d817627b3a6a",
+    "titulo": "Aldeia da Serra terá evento de Velozes e Furiosos com drift em janeiro",
+    "link": "https://jornaldebarueri.com.br/cultura/velozes-experience-aldeia-da-serra",
+    "resumo": "Velozes Experience será realizado no kartódromo no sábado (30), às 21h30; ingressos para assistir às apresentações custavam R$ 109,89, com taxa",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-24T15:08:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/sp4s4g494jj_1798135772578.webp",
+    "coletado_em": "2026-12-24T18:41:00-03:00"
+  },
+  {
+    "id": "206b9c269be2",
+    "titulo": "Férias 2027: Thermas da Mata estreia espetáculo de piratas e fadas em Cotia",
+    "link": "https://girosa.com.br/ferias-2027-thermas-da-mata-piratas-e-fadas-em-cotia/",
+    "resumo": "Thermas da Mata, que está localizado nos arredores do km 36 da Raposo Tavares, mantém sua programação de Natal até o dia 3 de janeiro",
+    "fonte": "Giro S/A",
+    "fonte_id": "giro-sa",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-24T16:27:57-03:00",
+    "imagem": "https://girosa.com.br/wp-content/uploads/2026/12/O-Fantastico-Circo-da-Mata-1-scaled-1.jpg",
+    "coletado_em": "2026-12-24T18:41:00-03:00"
+  },
+  {
     "id": "2a984bf9b30a",
     "titulo": "Núcleo de Dança de Barueri divulga aprovados na seletiva 2027",
     "link": "https://jornaldebarueri.com.br/cultura/nucleo-danca-resultado-seletiva-2027",

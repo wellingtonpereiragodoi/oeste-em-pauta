@@ -13,7 +13,6 @@
 
 ### Matérias completas (fontes oficiais) — conferir cada uma
 
-- [ ] 500 vagas em cursos gratuitos de qualificação profissional pelo programa Qualifica SP — `conteudo/materias/2026-12-24-500-vagas-em-cursos-gratuitos-de-qualificacao-profissional-pelo-progra.md`
 - [ ] Cajamar abre inscrições para o concurso Rainha 2027 com premiação em dinheiro — `conteudo/materias/2026-12-24-cajamar-abre-inscricoes-para-o-concurso-rainha-2027-com-premiacao-em-d.md`
 
 Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro.

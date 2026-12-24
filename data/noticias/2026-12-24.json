@@ -1,0 +1,31 @@
+[
+  {
+    "id": "f1543d8d631d",
+    "titulo": "Prefeitura abre inscrições para o concurso Rainha de Cajamar 2027",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/23/prefeitura-abre-inscricoes-para-o-concurso-rainha-de-cajamar-2027/",
+    "resumo": "Interessadas em representar o município nos eventos de 2027 podem se inscrever até 12 de janeiro pelo App Cajamar",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-23T21:00:00-03:00",
+    "coletado_em": "2026-12-24T00:15:12-03:00"
+  },
+  {
+    "id": "84de8a829303",
+    "titulo": "Jonathas dos Santos é tricampeão",
+    "link": "https://www.carapicuiba.sp.gov.br/portal/noticias/0/3/11382/jonathas-dos-santos-e-tricampeao/",
+    "resumo": "",
+    "fonte": "Prefeitura de Carapicuíba",
+    "fonte_id": "pref-carapicuiba",
+    "cidades": [
+      "Carapicuíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-20T12:00:00-03:00",
+    "imagem": "https://www.carapicuiba.sp.gov.br/fotos/29ed908b912785bd5f27b466d6642331.jpg",
+    "coletado_em": "2026-12-24T00:15:12-03:00"
+  }
+]

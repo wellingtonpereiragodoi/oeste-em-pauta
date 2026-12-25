@@ -1,5 +1,34 @@
 [
   {
+    "id": "925f003a110a",
+    "titulo": "“Seja Luz Kids” estreia nos teatros de Osasco e Barueri em janeiro",
+    "link": "https://visaooeste.com.br/seja-luz-kids-estreia-nos-teatros-de-osasco-e-barueri-em-janeiro/",
+    "resumo": "Espetáculo infantil cristão combina louvores e atrações circenses; ingressos estão à venda a partir de R$ 50.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Barueri",
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-25T16:00:02-03:00",
+    "coletado_em": "2026-12-25T18:41:01-03:00"
+  },
+  {
+    "id": "84aec1b9dc69",
+    "titulo": "Operação Boas Festas apreende quase 70 motocicletas durante a noite de Natal em Cotia",
+    "link": "https://cotia.sp.gov.br/operacao-boas-festas-apreende-quase-70-motocicletas-durante-a-noite-de-natal-em-cotia/",
+    "resumo": "A Prefeitura de Cotia, por meio da Secretaria de Segurança Pública e Guarda Municipal realizou, entre a tarde desta quinta-feira (24/12) e a madrugada de sexta-feira (25/12), mais uma ação da Operação Boas Festas, com o objetivo de coibir a circulação de motocicletas irregulares, especialmente aquelas com escapamentos que provocam ruídos excessivos, e garantir o…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-25T11:24:09-03:00",
+    "coletado_em": "2026-12-25T18:41:01-03:00"
+  },
+  {
     "id": "e23ea80aa289",
     "titulo": "Cotia: Animália Park tem ingressos a R$ 98 até 01º de janeiro",
     "link": "https://girosa.com.br/cotia-animalia-park-tem-ingressos-r-98-01o-janeiro/",

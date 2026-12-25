@@ -13,4 +13,4 @@ Opções de lazer e atrações para as férias na Região Oeste
 
 Confira as opções de lazer e atrações para a família na Região Oeste! Fontes das notícias: Visão Oeste e Giro S/A.
 
-#GrandeSP # Cotia #Osasco #Barueri #RegiaoOeste
+#GrandeSP #Cotia #Osasco #Barueri #RegiaoOeste

@@ -26,6 +26,8 @@ temas:
   # 24/12/2026: evento de drift em Aldeia da Serra e atração do Thermas da Mata saíram com foto de palco/centro de eventos
   automobilismo: [drift, kart, kartodromo, automobilismo, autodromo, arrancada]
   parque-aquatico: [parque aquatico, parques aquaticos, thermas, toboagua, tobogua]
+  # 25/12/2026: promoção do Animália Park (Cotia) saiu com foto de teatro
+  parque-de-diversoes: [parque de diversoes, parque de diversao, parques de diversoes, roda gigante, roda-gigante, montanha-russa, montanha russa, animalia park]
   natal: [natal, natalino, natalina, papai noel, luzes de natal, arvore de natal, reveillon, fim de ano]
   saude: [upa, ubs, saude, vacina, vacinacao, vacinas, imunizacao, hospital, samu, hiperbarica, oftalmologico, oftalmologica, oftalmologia, fisioterapia, reabilitacao, medico, medicos, medica,
           consulta, consultas, dengue, covid, covid-19, gripe, pronto atendimento, pronto-socorro, posto de saude,
@@ -58,7 +60,8 @@ temas:
   educacao: [escola, escolas, aluno, alunos, estudante, estudantes, professor, professores, educacao, creche, creches,
              matricula, matriculas, rematricula, ensino, aulas, material escolar, uniforme escolar]
   artesanato: [artesanato, artesas, artesaos, croche, trico, bordado, bordados, tear]
-  cultura: [biblioteca, teatro, cultura, cultural, museu, livro, livros, leitura, exposicao, cinema, musica, orquestra, danca]
+  # 25/12/2026: "Teatros de Osasco e Barueri" não reconhecia o plural
+  cultura: [biblioteca, teatro, teatros, cultura, cultural, museu, livro, livros, leitura, exposicao, cinema, musica, orquestra, danca]
   social: [assistencia social, cras, creas, cadastro unico, cadunico, bolsa familia, cesta basica, idoso, idosos,
            terceira idade, vulnerabilidade, situacao de rua, fundo social, solidario, solidaria, doacao, doacoes, agasalho]
   consumidor: [procon, consumidor, consumidores]

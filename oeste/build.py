@@ -307,6 +307,64 @@ def leia_tambem(post: dict, noticias: list[dict], total: int = 6) -> list[dict]:
     return [n for _, _, n in candidatas[:total]]
 
 
+# Página "Sobre e fontes": as fontes do coletor agrupadas por tipo, sem repetir.
+# O coletor lê algumas prefeituras mais de uma vez (feed geral + categorias de emprego e cidade) e a
+# Agência SP duas vezes (cursos/empregos e notícias da região): no coletor isso é de propósito, mas na
+# página cada fonte aparece uma vez só.
+CATEGORIAS_FONTES = [("jornais", "Jornais e portais regionais"), ("prefeituras", "Prefeituras"),
+                     ("camaras", "Câmaras Municipais"), ("empregos", "Empregos e educação"),
+                     ("estado", "Estado e utilidade pública")]
+FONTES_EMPREGO = ["centro-paula-souza", "senai-sp", "sde-sp", "fundo-social-sp"]  # nesta ordem na página
+# serviços citados na página que o coletor não lê (aparecem sem link)
+FONTES_SEM_LINK = {"empregos": ["Postos de Atendimento ao Trabalhador (PATs)", "Emprega SP", "Qualifica SP"]}
+
+
+def categoria_fonte(f: dict) -> str:
+    fid = f.get("id", "")
+    if f.get("jornal"):
+        return "jornais"
+    if fid.startswith("pref-"):
+        return "prefeituras"
+    if fid.startswith("camara-"):
+        return "camaras"
+    if fid in FONTES_EMPREGO:
+        return "empregos"
+    return "estado"
+
+
+def endereco_fonte(f: dict) -> str:
+    """Página da fonte para o leitor: `site:` do sources.yaml, a própria página (fontes html) ou o início do
+    site (feeds, APIs e sitemaps não são páginas para ler)."""
+    if f.get("site"):
+        return f["site"]
+    url = f.get("url", "")
+    if f.get("tipo") == "html":
+        return url
+    m = re.match(r"https?://[^/]+", f.get("link_modelo") or url)
+    return m[0] + "/" if m else url
+
+
+def fontes_por_categoria(fontes: list[dict], cidades: list[str]) -> list[dict]:
+    """Fontes ativas em grupos (CATEGORIAS_FONTES), sem repetir nome nem endereço."""
+    grupos: dict[str, list[dict]] = {chave: [] for chave, _ in CATEGORIAS_FONTES}
+    vistos: set[str] = set()
+    for f in fontes:
+        nome, url = (f.get("nome") or "").strip(), endereco_fonte(f)
+        chaves = {"nome:" + normalizar(nome), "url:" + url.rstrip("/").lower()}
+        if not nome or chaves & vistos:
+            continue
+        vistos |= chaves
+        grupos[categoria_fonte(f)].append({"nome": nome, "url": url, "id": f.get("id", ""), "cidade": f.get("cidade")})
+    ordem_cidade = {c: i for i, c in enumerate(cidades)}
+    for chave in ("prefeituras", "camaras"):  # na ordem das cidades do site
+        grupos[chave].sort(key=lambda x: ordem_cidade.get(x["cidade"], len(ordem_cidade)))
+    grupos["empregos"].sort(key=lambda x: FONTES_EMPREGO.index(x["id"]) if x["id"] in FONTES_EMPREGO else 99)
+    for chave, nomes in FONTES_SEM_LINK.items():
+        grupos[chave] += [{"nome": n, "url": ""} for n in nomes]
+    return [{"chave": chave, "titulo": titulo, "itens": grupos[chave]}
+            for chave, titulo in CATEGORIAS_FONTES if grupos[chave]]
+
+
 def construir() -> int:
     site = config_site()
     env = Environment(
@@ -435,7 +493,7 @@ def construir() -> int:
         gravar(f"noticias/{m['slug']}.html", "materia.html", "../", materia=m, resumo=resumo, ld_artigo=ld,
                leia=[n for n in leia_tambem({"slug": m["resumo_do_dia"], "noticias": [
                    {"cidades": m["cidades"], "editoria": m["editoria"], "titulo": m["titulo"]}]}, noticias, 4)])
-    gravar("sobre.html", "sobre.html", fontes=fontes)
+    gravar("sobre.html", "sobre.html", grupos_fontes=fontes_por_categoria(fontes, list(site.get("cidades", {}))))
     gravar("anuncie.html", "anuncie.html")
     # Serviços úteis: emergência, trânsito/transporte e prefeituras (dados conferidos em config/servicos.yaml)
     gravar("servicos.html", "servicos.html", atual="servicos",

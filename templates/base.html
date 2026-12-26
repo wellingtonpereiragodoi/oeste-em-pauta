@@ -97,33 +97,49 @@
 
   <footer class="rodape">
     <div class="largura">
-      <div class="rodape-topo">
-        <p class="rodape-marca"><img src="{{ raiz }}static/marca/icone.svg?v={{ versao["marca/icone.svg"] }}" alt="" width="36" height="36"> <strong>Oeste em Pauta <span class="marca-sp">SP</span></strong></p>
-        {% if redes %}
-        <div class="rodape-redes">
-          <span>Siga o {{ site.nome }}</span>
-          <div>{% for r in redes %}<a class="rede-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ site.nome }} no {{ r.nome }}" title="Siga no {{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="rodape">{% set tam = 20 %}{% include "_icone.html" %}</a>{% endfor %}</div>
-        </div>
-        {% endif %}
+      <div class="rodape-colunas">
+        <section class="rodape-col rodape-sobre" aria-label="Sobre o {{ site.nome }}">
+          <p class="rodape-marca"><img src="{{ raiz }}static/marca/icone.svg?v={{ versao["marca/icone.svg"] }}" alt="" width="36" height="36"> <strong>Oeste em Pauta <span class="marca-sp">SP</span></strong></p>
+          <p>{{ site.nome }} reúne e resume notícias publicadas por jornais da região e órgãos públicos.
+            Cada notícia traz o link para a fonte original — leia a matéria completa lá.</p>
+          {% if redes %}
+          <div class="rodape-redes">
+            <span>Siga o {{ site.nome }}</span>
+            <div>{% for r in redes %}<a class="rede-{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ site.nome }} no {{ r.nome }}" title="Siga no {{ r.nome }}" data-evento="seguir_rede" data-rede="{{ r.chave }}" data-local="rodape">{% set tam = 20 %}{% include "_icone.html" %}</a>{% endfor %}</div>
+          </div>
+          {% endif %}
+        </section>
+        <nav class="rodape-col rodape-cidades" aria-labelledby="rodape-cidades-titulo">
+          <h2 class="rodape-titulo" id="rodape-cidades-titulo">Notícias por cidade</h2>
+          <ul class="rodape-lista rodape-lista-cidades">
+            {% for c in cidades %}<li><a href="{{ raiz }}cidade/{{ c.slug }}.html">{{ c.nome }}</a></li>{% endfor %}
+          </ul>
+        </nav>
+        <nav class="rodape-col" aria-labelledby="rodape-inst-titulo">
+          <h2 class="rodape-titulo" id="rodape-inst-titulo">Institucional</h2>
+          <ul class="rodape-lista">
+            <li><a href="{{ raiz }}agenda.html">Agenda da semana</a></li>
+            <li><a href="{{ raiz }}servicos.html">Serviços úteis</a></li>
+            <li><a href="{{ raiz }}sobre.html#politica-editorial">Política editorial</a></li>
+            <li><a href="{{ raiz }}arquivo.html">Arquivo</a></li>
+            <li><a href="{{ raiz }}anuncie.html">Anuncie</a></li>
+            <li><a href="{{ raiz }}creditos-imagens.html">Créditos das imagens</a></li>
+            <li><a href="{{ raiz }}links.html">Links</a></li>
+            <li><a href="{{ raiz }}rss.xml">RSS</a></li>
+          </ul>
+          <p class="rodape-contato">Correções ou pedidos de remoção:<br><a href="mailto:{{ site.contato }}">{{ site.contato }}</a></p>
+        </nav>
       </div>
-      <div class="rodape-cidades">
-        <strong>Notícias por cidade</strong>
-        <p>{% for c in cidades %}<a href="{{ raiz }}cidade/{{ c.slug }}.html">{{ c.nome }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
-      </div>
-      <p>{{ site.nome }} reúne e resume notícias publicadas por jornais da região e órgãos públicos.
-        Cada notícia traz o link para a fonte original — leia a matéria completa lá.</p>
-      <p>Correções ou pedidos de remoção: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>
-        · <a href="{{ raiz }}agenda.html">Agenda da semana</a> · <a href="{{ raiz }}servicos.html">Serviços úteis</a> · <a href="{{ raiz }}sobre.html">Política editorial</a> · <a href="{{ raiz }}arquivo.html">Arquivo</a> · <a href="{{ raiz }}anuncie.html">Anuncie</a> · <a href="{{ raiz }}creditos-imagens.html">Créditos das imagens</a>
-        · <a href="{{ raiz }}links.html">Links</a> · <a href="{{ raiz }}rss.xml">RSS</a> · © {{ ano }}</p>
-      {# avisos que antes ficavam no carrossel do topo: agora discretos, no fim da página #}
+      {# linha final: atalhos rápidos (newsletter, resumo do dia, app, anuncie) e o copyright #}
       {% set zap_anuncie = "https://wa.me/" ~ site.whatsapp_anuncie ~ "?text=" ~ (("Olá, quero anunciar no " ~ site.nome) | urlencode) if site.whatsapp_anuncie else "" %}
       <div class="rodape-extra" data-instalar-bloco>
-        <p><a href="{{ raiz }}index.html#cidades" data-evento="rodape" data-item="cidades">Receba as notícias da sua cidade</a>
+        <p class="rodape-atalhos">{% if site.newsletter_inscricao %}<a href="{{ site.newsletter_inscricao }}" target="_blank" rel="noopener" data-evento="newsletter_inscricao" data-item="rodape">Newsletter grátis</a> · {% endif %}<a href="{{ raiz }}index.html#cidades" data-evento="rodape" data-item="cidades">Receba as notícias da sua cidade</a>
           {% if ultimo_post %}· <a href="{{ raiz }}posts/{{ ultimo_post.slug }}.html" data-evento="rodape" data-item="resumo">Resumo do dia ({{ ultimo_post.data_curta }})</a>{% endif %}
           · <button class="rodape-instalar" type="button" data-instalar data-evento="rodape" data-item="instalar_app">Instalar o app no celular</button>
           <span data-push hidden>· <button class="rodape-instalar" type="button" data-evento="rodape" data-item="push">Avisar quando sair o resumo</button></span>
           · Anuncie aqui: {% if zap_anuncie %}<a href="{{ zap_anuncie }}" target="_blank" rel="noopener" data-evento="rodape" data-item="anuncie_whatsapp">WhatsApp</a> ou {% endif %}<a href="mailto:{{ site.contato }}?subject=Quero%20anunciar%20no%20{{ site.nome | urlencode }}" data-evento="rodape" data-item="anuncie_email">e-mail</a></p>
         <p class="rodape-dica" data-instalar-dica hidden role="status"></p>
+        <p class="rodape-copy">© {{ ano }} {{ site.nome }}</p>
       </div>
     </div>
   </footer>

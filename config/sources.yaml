@@ -348,6 +348,7 @@ fontes:
     nome: INMET (alertas de tempo)
     tipo: rss
     url: https://apiprevmet3.inmet.gov.br/avisos/rss
+    site: https://portal.inmet.gov.br/   # só para o link da página Sobre (o endereço da API não é página de leitura)
     # o INMET lista áreas, não cidades: só entram os avisos que incluem a Grande SP
     exigir_termos: [metropolitana de sao paulo]
     abrangencia: Grande SP

@@ -1408,3 +1408,21 @@ def test_materia_le_foto_propria_do_frontmatter(tmp_path):
         encoding="utf-8")
     (m,) = build.ler_materias(tmp_path, tmp_path)
     assert m["foto_origem"] == "https://commons.wikimedia.org/wiki/File:X.jpg"
+
+
+def test_sobre_fontes_sem_repeticao_e_por_categoria():
+    ativas = [f for f in util.config_fontes() if f.get("ativo", True)]
+    grupos = build.fontes_por_categoria(ativas, list(SITE["cidades"]))
+    assert [g["titulo"] for g in grupos] == ["Jornais e portais regionais", "Prefeituras", "Câmaras Municipais",
+                                             "Empregos e educação", "Estado e utilidade pública"]
+    nomes = [f["nome"] for g in grupos for f in g["itens"]]
+    assert len(nomes) == len(set(nomes)), "fonte repetida na página Sobre"
+    por = {g["chave"]: [f["nome"] for f in g["itens"]] for g in grupos}
+    assert por["prefeituras"][0] == "Prefeitura de Santana de Parnaíba" and len(por["prefeituras"]) == 8
+    assert por["camaras"] == ["Câmara de Santana de Parnaíba", "Câmara de Jandira", "Câmara de Cotia",
+                              "Câmara de Pirapora do Bom Jesus"]
+    assert por["empregos"][:2] == ["Centro Paula Souza (Etec/Fatec)", "SENAI-SP"] and "Emprega SP" in por["empregos"]
+    assert "Agência SP (Governo do Estado)" in por["estado"] and "Enel SP" in por["estado"]
+    # o leitor vai para a página da fonte, não para o feed ou a API
+    urls = [f["url"] for g in grupos for f in g["itens"] if f["url"]]
+    assert not any("/feed" in u or "wp-json" in u or u.split("/")[2].startswith("api") for u in urls)

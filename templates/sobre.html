@@ -1,32 +1,54 @@
 {% extends "base.html" %}
 {% block titulo %}Sobre e fontes · {{ site.nome }}{% endblock %}
 {% block conteudo %}
-<article class="post">
-  <h1>Sobre o {{ site.nome }}</h1>
+<article class="post sobre">
+  <header class="sobre-cabeca">
+    <h1>Sobre o {{ site.nome }}</h1>
+    <p class="sobre-subtitulo">{{ site.descricao }}</p>
+  </header>
+
   <div class="texto">
-    <p>{{ site.descricao }}</p>
+    <section aria-labelledby="como-funciona">
+      <h2 id="como-funciona">Como funciona</h2>
+      <p>Todos os dias reunimos as notícias publicadas pelas <a href="#fontes">fontes listadas abaixo</a>,
+        escrevemos um resumo curto de cada uma com nossas próprias palavras e indicamos o link para a matéria original.
+        Os resumos são preparados com ajuda de inteligência artificial e revisados por uma pessoa antes de serem publicados.</p>
+    </section>
 
-    <h2>Como funciona</h2>
-    <p>Todos os dias reunimos as notícias publicadas pelas fontes abaixo, escrevemos um resumo curto
-      de cada uma com nossas próprias palavras e indicamos o link para a matéria original.
-      Os resumos são preparados com ajuda de inteligência artificial e <strong>revisados por uma pessoa
-      antes de serem publicados</strong>.</p>
+    <section id="politica-editorial" aria-labelledby="politica-editorial-titulo">
+      <h2 id="politica-editorial-titulo">Política editorial</h2>
+      <ul class="politica-lista">
+        <li><strong>Resumo próprio, sempre com link.</strong> Não reproduzimos textos nem vídeos das fontes: cada notícia traz um resumo próprio e o link para o original.</li>
+        <li><strong>Imagens com crédito.</strong> Não copiamos fotos de jornais. As imagens vêm de prefeituras que permitem a reprodução (com crédito), de bancos de imagens livres (marcadas como “imagem ilustrativa”, com autor e licença) ou da arte da nossa marca. Veja os <a href="{{ raiz }}creditos-imagens.html">créditos das imagens</a>.</li>
+        <li><strong>Sem notícias policiais.</strong> Não publicamos crimes, prisões e ocorrências, e não divulgamos nomes de vítimas ou de menores de idade.</li>
+        <li><strong>Política sem partido.</strong> Descrevemos os fatos sem tomar partido.</li>
+        <li><strong>Vagas e cursos.</strong> São divulgados como informados pelos órgãos oficiais. Confirme sempre na fonte antes de se inscrever.</li>
+        <li><strong>Correções.</strong> Corrigimos erros assim que avisados. Pedidos de correção ou remoção: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</li>
+      </ul>
+    </section>
 
-    <h2>Política editorial</h2>
-    <ul>
-      <li>Não reproduzimos textos nem vídeos das fontes: cada notícia traz um resumo próprio e o link para o original.</li>
-      <li>Não copiamos fotos de jornais. As imagens vêm de prefeituras que permitem a reprodução (com crédito), de bancos de imagens livres (marcadas como “imagem ilustrativa”, com autor e licença) ou da arte da nossa marca. Veja os <a href="{{ raiz }}creditos-imagens.html">créditos das imagens</a>.</li>
-      <li>Não publicamos notícias policiais (crimes, prisões e ocorrências) e não divulgamos nomes de vítimas ou de menores de idade.</li>
-      <li>Em política, descrevemos os fatos sem tomar partido.</li>
-      <li>Vagas de emprego e cursos são divulgados como informados pelos órgãos oficiais — confirme sempre na fonte antes de se inscrever.</li>
-      <li>Corrigimos erros assim que avisados. Pedidos de correção ou remoção: <a href="mailto:{{ site.contato }}">{{ site.contato }}</a>.</li>
-    </ul>
-
-    <h2>Fontes acompanhadas</h2>
-    <ul>
-      {% for f in fontes %}<li><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.nome }}</a></li>{% endfor %}
-      <li>Postos de Atendimento ao Trabalhador (PATs), Emprega SP, Qualifica SP, Senai e Centro Paula Souza (empregos e cursos)</li>
-    </ul>
+    <section id="fontes" aria-labelledby="fontes-titulo">
+      <h2 id="fontes-titulo">Fontes acompanhadas</h2>
+      <div class="fontes-grade">
+        {% for g in grupos_fontes %}
+        <section class="fontes-grupo" aria-labelledby="fontes-{{ g.chave }}">
+          <h3 id="fontes-{{ g.chave }}">{{ g.titulo }}</h3>
+          <ul>
+            {% for f in g.itens %}<li>{% if f.url %}<a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.nome }}<span class="so-leitor"> (abre em nova aba)</span></a>{% else %}{{ f.nome }}{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </div>
+    </section>
   </div>
+
+  <section class="contato-editorial" aria-labelledby="contato-editorial-titulo">
+    <div>
+      <h2 id="contato-editorial-titulo">Encontrou algum erro ou quer pedir remoção?</h2>
+      <p>Escreva para a redação. Corrigimos assim que avisados.</p>
+    </div>
+    <a class="botao-contato" href="mailto:{{ site.contato }}?subject={{ ('Correção ou remoção no ' ~ site.nome) | urlencode }}">Escrever para {{ site.contato }}</a>
+  </section>
 </article>
 {% endblock %}

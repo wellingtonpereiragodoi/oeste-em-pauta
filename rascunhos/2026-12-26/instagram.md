@@ -5,11 +5,10 @@
 1. RESUMO DO DIA
 26 de dezembro de 2026
 
-Barueri oferece novas vagas de emprego a partir de segunda-feira.
+Vagas em Barueri e projeto de mobilidade em Osasco
 2. BARUERI — Casa do Trabalhador abre 20 vagas de emprego para a população a partir de segunda-feira (28).
-3. OSASCO — Especialista destaca como a infraestrutura de mobilidade urbana impacta o acesso do cidadão ao trabalho.
-4. GRANDE SP — Acompanhe os prazos e oportunidades de trabalho na Região Oeste neste fim de ano.
-5. Siga @oesteempauta2026 e confira todas as notícias completas no site oesteempauta.com
+3. OSASCO — Entorno da Estação Presidente Altino terá projeto com calçadas, iluminação, ciclovias e área de convivência a partir de 2027.
+4. Siga @oesteempauta2026 e confira todas as notícias completas no site oesteempauta.com
 
 ## Legenda
 

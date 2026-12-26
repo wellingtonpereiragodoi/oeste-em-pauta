@@ -10,7 +10,7 @@ Olá! Trazemos as principais atualizações deste fim de ano para você que mora
 
 ## Geral
 
-- **Especialista relaciona mobilidade urbana e desigualdade social** (Osasco) — A diretora do ITDP Brasil, Clarisse Linke, aponta que a distribuição do transporte e dos serviços impacta diretamente a igualdade de acesso a empregos. *Fonte: [Agência Brasil (EBC)](https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mobilidade-urbana-e-questao-de-desigualdade-social-diz-especialista)*
+- **Entorno da Estação Presidente Altino terá projeto de mobilidade a partir de 2027** (Osasco) — Reportagem sobre mobilidade e desigualdade social cita a iniciativa na divisa com São Paulo, que prevê calçadas, iluminação, ciclovias e um projeto-piloto na praça da estação, do lado de Osasco. *Fonte: [Agência Brasil (EBC)](https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mobilidade-urbana-e-questao-de-desigualdade-social-diz-especialista)*
 
 ---
 Leia no site: https://oesteempauta.com/posts/2026-12-26.html

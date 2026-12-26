@@ -12,13 +12,13 @@ fontes:
 resumo_do_dia: 2026-12-26
 gerado_por: gemini
 ---
-A região de Presidente Altino, situada no limite territorial entre Osasco e a capital paulista, deve receber a partir de 2027 um conjunto de ações voltadas para mobilidade, infraestrutura e sustentabilidade. O projeto é conduzido pelo Instituto Motiva e adota a premissa da "cidade de 15 minutos", modelo em que a população consegue acessar transporte público, comércio e serviços essenciais em um trajeto curto a pé ou de bicicleta.
+A região de Presidente Altino, situada no limite territorial entre Osasco e a capital paulista, deve receber a partir de 2027 um conjunto de ações voltadas para mobilidade, infraestrutura e sustentabilidade. O projeto, chamado Coalizão Territorial de Presidente Altino, é liderado pelo Instituto Motiva e adota a premissa da "cidade de 15 minutos", modelo em que a população consegue acessar transporte público, comércio e serviços essenciais em um trajeto curto a pé ou de bicicleta.
 
 Na primeira etapa de execução, haverá a montagem de uma estrutura experimental na praça conectada à Estação Presidente Altino, do lado pertencente a Osasco. Ao longo de 2027, o espaço deve oferecer programação cultural, serviços de saúde, ações de qualificação profissional, acervo de livros, além de ambientes de convivência e área infantil.
 
-O planejamento prevê ainda obras nas vias que dão acesso ao terminal de trem, com adequação de calçadas, nova iluminação, sinalização, rotas para ciclistas e reforma da passarela. A proposta busca organizar a integração entre trens, ônibus, bicicletas e pedestres, superando barreiras de circulação históricas no limite entre os dois municípios.
+O planejamento prevê ainda obras nas vias que dão acesso ao terminal de trem, com adequação de calçadas, nova iluminação, sinalização, rotas para ciclistas e reforma da passarela. A proposta busca organizar a integração entre trens, ônibus, bicicletas e pedestres, facilitando a circulação no limite entre os dois municípios.
 
-Para conter os problemas de enchentes na área, o eixo socioambiental inclui a restauração da bacia do Córrego Continental, parques lineares e redes de drenagem. A iniciativa também prevê o plantio de hortas coletivas, implantação de pomares urbanos, incentivo a cooperativas de coleta seletiva e ações contra o descarte inadequado de lixo.
+Para conter os problemas de enchentes na área, o eixo socioambiental inclui a restauração da bacia do Córrego Continental, parques lineares e redes de drenagem. A iniciativa também prevê o plantio de hortas coletivas, implantação de pomares urbanos, apoio a cooperativas de reciclagem e ações contra o descarte inadequado de lixo.
 
 ### Serviço
 

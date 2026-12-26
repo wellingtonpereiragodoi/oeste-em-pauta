@@ -1,5 +1,20 @@
 [
   {
+    "id": "7ae0c03d9160",
+    "titulo": "Mobilidade urbana é questão de desigualdade social, diz especialista",
+    "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/mobilidade-urbana-e-questao-de-desigualdade-social-diz-especialista",
+    "resumo": "A mobilidade urbana é questão de desigualdade social. A conclusão é da diretora-executiva do Instituto de Políticas de Transporte e Desenvolvimento (ITDP Brasil), arquiteta Clarisse Cunha Linke. A distribuição de empregos, serviços e infraestrutura de transporte pelo território tem impacto no acesso desigual da população à cidade, com prejuízo principalmente para quem vive nas periferias. São…",
+    "fonte": "Agência Brasil (EBC)",
+    "fonte_id": "agencia-brasil",
+    "cidades": [
+      "Osasco"
+    ],
+    "editoria": "empregos",
+    "publicado_em": "2026-12-26T12:38:00-03:00",
+    "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+    "coletado_em": "2026-12-26T18:41:29-03:00"
+  },
+  {
     "id": "bb7235d5738d",
     "titulo": "Ecopontos abrirão aos domingos com novo horário de funcionamento",
     "link": "https://osasco.sp.gov.br/ecopontos-abrirao-aos-domingos-com-novo-horario-de-funcionamento/",

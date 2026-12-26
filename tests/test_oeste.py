@@ -1423,6 +1423,19 @@ def test_sobre_fontes_sem_repeticao_e_por_categoria():
                               "Câmara de Pirapora do Bom Jesus"]
     assert por["empregos"][:2] == ["Centro Paula Souza (Etec/Fatec)", "SENAI-SP"] and "Emprega SP" in por["empregos"]
     assert "Agência SP (Governo do Estado)" in por["estado"] and "Enel SP" in por["estado"]
+    assert "Agência Brasil (EBC)" in por["estado"]
     # o leitor vai para a página da fonte, não para o feed ou a API
     urls = [f["url"] for g in grupos for f in g["itens"] if f["url"]]
     assert not any("/feed" in u or "wp-json" in u or u.split("/")[2].startswith("api") for u in urls)
+
+
+def test_agencia_brasil_so_entra_com_a_regiao():
+    fonte = FONTES["agencia-brasil"]
+    assert fonte["filtrar_regiao"] and not fonte.get("abrangencia") and not fonte.get("jornal")
+    momento = datetime(2026, 12, 26, 15, 0, tzinfo=FUSO)
+    fora = {"titulo": "Governo anuncia novo programa nacional de habitação", "link": "https://agenciabrasil.exemplo/1",
+            "resumo": "Medida vale para todo o país.", "publicado": None}
+    dentro = {"titulo": "Ministério libera recursos para obras em Barueri", "link": "https://agenciabrasil.exemplo/2",
+              "resumo": "Verba vai para drenagem em Barueri.", "publicado": None}
+    assert collect.enriquecer(fora, fonte, SITE, momento) is None
+    assert collect.enriquecer(dentro, fonte, SITE, momento) is not None

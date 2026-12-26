@@ -319,6 +319,16 @@ fontes:
     filtrar_regiao: true   # notícias do estado todo: só entra o que cita a região
     ativo: true
 
+  - id: agencia-brasil
+    nome: Agência Brasil (EBC)
+    tipo: rss
+    url: https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml
+    site: https://agenciabrasil.ebc.com.br/
+    # reprodução gratuita citando a Agência Brasil (página "about" da agência e serviço no gov.br, conferido em
+    # 26/12/2026); conteúdo de agências parceiras estrangeiras tem feed próprio e fica de fora
+    filtrar_regiao: true   # notícias do país todo: só entra o que cita a região
+    ativo: true   # o coletor confere o robots.txt antes de ler
+
   - id: metro-sp
     nome: Metrô SP
     tipo: rss

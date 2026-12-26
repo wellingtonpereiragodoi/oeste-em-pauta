@@ -323,6 +323,7 @@ imagens:
 - origem: https://commons.wikimedia.org/wiki/File:Linha_8_da_CPTM_01.jpg
   temas:
   - transito
+  - trem
   descricao: Trens da Linha 8-Diamante da CPTM
   arquivo: static/imagens/banco/transito/transito-linha-8-da-cptm-01-jpg.jpg
   autor: Dornicke
@@ -989,6 +990,7 @@ imagens:
   temas:
   - cidade
   - transito
+  - trem
   cidade: Jandira
   descricao: Estação de trem de Jandira
   arquivo: static/imagens/banco/cidade/jandira-estacion-jandira-jpg.jpg

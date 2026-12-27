@@ -1,5 +1,35 @@
 [
   {
+    "id": "7b1bc9f86f68",
+    "titulo": "Frozen chega ao Centro de Eventos de Barueri em janeiro",
+    "link": "https://jornaldebarueri.com.br/cultura/frozen-espetaculo-barueri",
+    "resumo": "Montagem infantil será apresentada no dia 31, às 15h; ingressos custam de R$ 40 a R$ 80, mais taxa",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-27T11:15:00-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/fhwfclgonss_1798381017886.webp",
+    "coletado_em": "2026-12-27T13:11:10-03:00"
+  },
+  {
+    "id": "9f82bedf597c",
+    "titulo": "Animália Park, em Cotia, oferece ingressos por R$ 98 em promoção de fim de ano",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/animalia-park-em-cotia-oferece-ingressos-por-r-98-em-promocao-de-fim-de-ano/",
+    "resumo": "Visitantes podem aproveitar a oferta para conhecer o Animália Reserva durante as férias; ingressos são limitados e precisam ser agendados previamente. Quem pretende aproveitar as férias para conhecer o Animália Park, em Cotia, tem uma oportunidade de economizar. O empreendimento está com uma promoção especial de fim de ano, oferecendo ingressos por R$ 98 para […] A postagem Animália Park, em…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-27T11:38:27-03:00",
+    "imagem": "https://girosa.com.br/wp-content/uploads/2026/12/animailia-reserva-2.jpg",
+    "coletado_em": "2026-12-27T13:11:10-03:00"
+  },
+  {
     "id": "6160d44bfbe3",
     "titulo": "Osasco segue Estado com o nome Helena na liderança de registros em 2026",
     "link": "https://osasco.sp.gov.br/osasco-segue-estado-com-o-nome-helena-na-lideranca-de-registros-em-2026/",
@@ -200,6 +230,14 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56780"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56886"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56877"
       }
     ]
   },
@@ -220,6 +258,14 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56826"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56876"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56875"
       }
     ]
   }

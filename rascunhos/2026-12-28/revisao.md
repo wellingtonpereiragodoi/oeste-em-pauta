@@ -16,7 +16,7 @@
 ### Matérias completas (fontes oficiais) — conferir cada uma
 
 - [ ] Cotia exige ação rápida da empresa de limpeza urbana após acúmulo de lixo — `conteudo/materias/2026-12-28-cotia-exige-acao-rapida-da-empresa-de-limpeza-urbana-apos-acumulo-de-l.md`
-- [ ] Grande SP tem 414 vagas em cursos gratuitos de qualificação profissional — `conteudo/materias/2026-12-28-grande-sp-tem-414-vagas-em-cursos-gratuitos-de-qualificacao-profission.md`
+- [x] ~~Grande SP tem 414 vagas em cursos gratuitos~~ — removida na revisão: as vagas são em Caieiras, Arujá, Biritiba Mirim, Guararema, Salesópolis e Santa Isabel (fora da Região Oeste).
 - [ ] Barueri orienta sobre mpox e define grupos prioritários para vacina — `conteudo/materias/2026-12-28-barueri-orienta-sobre-mpox-e-define-grupos-prioritarios-para-vacina.md`
 
 Em cada matéria: fatos, números e datas batem com a fonte; nada copiado; tom neutro.

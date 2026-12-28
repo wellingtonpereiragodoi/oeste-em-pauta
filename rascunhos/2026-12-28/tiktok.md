@@ -1,0 +1,5 @@
+# Roteiro TikTok/Reels — 28/12/2026
+
+Confira os destaques desta segunda-feira na Região Oeste de São Paulo! Em Cotia, a prefeitura notificou a empresa de lixo exigindo a regularização dos serviços. Em Osasco, o Estádio do Rochdale reformou o gramado para os jogos da Copinha. Barueri orienta sobre a mpox e tem exposição gratuita no Parque Shopping e tributo musical em janeiro. E em Santana de Parnaíba, as Etecs formaram 376 alunos. Quer saber mais? Siga o nosso perfil e fique por dentro!
+
+> Lembrete: cite as fontes na legenda e não use imagens das matérias originais.

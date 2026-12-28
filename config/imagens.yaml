@@ -46,11 +46,12 @@ temas:
   trem: [trem, trens, cptm, linha 8, linha 9, ferrovia, ferroviaria, estacao de trem, estacoes de trem, estacao presidente altino, estacao osasco, estacao carapicuiba, estacao barueri, estacao jandira, estacao itapevi]
   transito: [transito, rodovia, castello branco, castelo branco, raposo tavares, rodoanel, onibus, trem, cptm, linha 8,
              interdicao, interditada, desvio, semaforo, zona azul, mobilidade, tarifa, motorista, motoristas, estrada, viaria, viario]
+  # 28/12/2026: futebol antes de obras (troca de gramado do Rochdale para a Copinha saiu com foto de asfalto)
+  futebol: [futebol, futsal, futebol amador, campeonato amador, recopa, society, copa sao paulo, copinha, juniores, sub-20, sub-17, estadio, gramado]
   obras: [obra, obras, pavimentacao, recapeamento, asfalto, tapa-buraco, reforma, reformas, construcao, viaduto, ponte,
           calcada, calcadas, iluminacao publica]
   # Modalidades com foto própria vêm antes de "esporte": foto de bicicleta ou de corrida só vai para
   # notícia daquela modalidade (11/12/2026: final de futebol em Cotia saiu com foto de passeio ciclístico).
-  futebol: [futebol, futsal, futebol amador, campeonato amador, recopa, society, copa sao paulo, copinha, juniores, sub-20, sub-17]
   ciclismo: [ciclismo, ciclistico, ciclistica, ciclista, ciclistas, bicicleta, bicicletas]
   corrida: [corrida, corridas, corrida de rua, maratona, meia maratona, sao silvestre]
   esporte: [esporte, esportes, esportivo, esportiva, campeonato, ginasio, atleta, atletas, jogos regionais,

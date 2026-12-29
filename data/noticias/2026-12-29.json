@@ -1,0 +1,45 @@
+[
+  {
+    "id": "925f003a110a",
+    "titulo": "“Seja Luz Kids” estreia nos teatros de Osasco e Barueri em janeiro",
+    "link": "https://visaooeste.com.br/seja-luz-kids-estreia-nos-teatros-de-osasco-e-barueri-em-janeiro/",
+    "resumo": "Espetáculo infantil cristão combina louvores e atrações circenses; ingressos estão à venda a partir de R$ 50.",
+    "fonte": "Visão Oeste",
+    "fonte_id": "visao-oeste",
+    "cidades": [
+      "Barueri",
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-25T16:00:02-03:00",
+    "coletado_em": "2026-12-29T00:42:25-03:00"
+  },
+  {
+    "id": "84aec1b9dc69",
+    "titulo": "Operação Boas Festas apreende quase 70 motocicletas durante a noite de Natal em Cotia",
+    "link": "https://cotia.sp.gov.br/operacao-boas-festas-apreende-quase-70-motocicletas-durante-a-noite-de-natal-em-cotia/",
+    "resumo": "A Prefeitura de Cotia, por meio da Secretaria de Segurança Pública e Guarda Municipal realizou, entre a tarde desta quinta-feira (24/12) e a madrugada de sexta-feira (25/12), mais uma ação da Operação Boas Festas, com o objetivo de coibir a circulação de motocicletas irregulares, especialmente aquelas com escapamentos que provocam ruídos excessivos, e garantir o…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-28T12:00:09-03:00",
+    "coletado_em": "2026-12-29T00:42:25-03:00"
+  },
+  {
+    "id": "85a67586b6c2",
+    "titulo": "Aplicativo Cidade Simples registra quase 2 mil agendamentos de consultas nos primeiros dias em Cotia",
+    "link": "https://cotia.sp.gov.br/aplicativo-cidade-simples-registra-quase-2-mil-agendamentos-de-consultas-nos-primeiros-dias-em-cotia/",
+    "resumo": "A Prefeitura de Cotia, por meio da Secretaria de Saúde, lançou, na última quarta-feira (16/12), no auditório do Paço Municipal, o aplicativo Cidade Simples, que permite aos pacientes cadastrados nas Unidades Básicas de Saúde (UBSs) do município agendar consultas diretamente pelo celular. Entre quarta e sexta-feira (16 e 18/12), a ferramenta contabilizou 1.942 agendamentos de…",
+    "fonte": "Prefeitura de Cotia",
+    "fonte_id": "pref-cotia",
+    "cidades": [
+      "Cotia"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-28T11:58:28-03:00",
+    "coletado_em": "2026-12-29T00:42:25-03:00"
+  }
+]

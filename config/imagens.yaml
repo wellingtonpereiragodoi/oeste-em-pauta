@@ -29,6 +29,8 @@ temas:
   # 25/12/2026: promoção do Animália Park (Cotia) saiu com foto de teatro
   parque-de-diversoes: [parque de diversoes, parque de diversao, parques de diversoes, roda gigante, roda-gigante, montanha-russa, montanha russa, animalia park]
   natal: [natal, natalino, natalina, papai noel, luzes de natal, arvore de natal, reveillon, fim de ano]
+  # 29/12/2026: alerta de calor (Barueri) saiu com viaturas da Defesa Civil e baixa umidade (INMET) sem foto
+  calor-seco: [calor, calor severo, calor extremo, calor intenso, onda de calor, altas temperaturas, alta temperatura, baixa umidade, umidade do ar, tempo seco, termometro, termometros]
   saude: [upa, ubs, saude, vacina, vacinacao, vacinas, imunizacao, hospital, samu, hiperbarica, oftalmologico, oftalmologica, oftalmologia, fisioterapia, reabilitacao, medico, medicos, medica,
           consulta, consultas, dengue, covid, covid-19, gripe, pronto atendimento, pronto-socorro, posto de saude,
           exame, exames, mamografia, odontologico, dentista, sus, cirurgia, cirurgias, enfermagem, farmacia,
@@ -40,7 +42,7 @@ temas:
   animais: [animal, animais, pet, pets, cao, caes, cachorro, cachorros, gato, gatos, castracao, zoonoses, bem-estar animal]
   # piscinão e drenagem antes de defesa-civil: "Piscinões operam durante chuvas" leva foto de piscinão
   drenagem: [piscinao, piscinoes, reservatorio, reservatorios, drenagem, canalizacao, galeria pluvial, galerias pluviais, corrego, corregos]
-  defesa-civil: [chuva, chuvas, alagamento, alagamentos, enchente, enchentes, temporal, defesa civil, deslizamento, calor, frente fria]
+  defesa-civil: [chuva, chuvas, alagamento, alagamentos, enchente, enchentes, temporal, defesa civil, deslizamento, frente fria]
   saneamento: [sabesp, saneamento, esgoto, tarifa de agua, tarifas de agua, abastecimento de agua, falta de agua, estacao de tratamento]
   # 26/12/2026: projeto no entorno da Estação Presidente Altino (Osasco) saiu com foto do Rodoanel
   trem: [trem, trens, cptm, linha 8, linha 9, ferrovia, ferroviaria, estacao de trem, estacoes de trem, estacao presidente altino, estacao osasco, estacao carapicuiba, estacao barueri, estacao jandira, estacao itapevi]

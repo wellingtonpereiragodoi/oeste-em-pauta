@@ -9,6 +9,22 @@
 # Temas: os de config/imagens.yaml, mais politica, empregos, cursos, eventos, cidade (foto geral
 # da cidade, com "cidade").
 imagens:
+- origem: https://commons.wikimedia.org/wiki/File:34_Celsius_recorded_on_Thermometer.jpg
+  temas:
+  - calor-seco
+  descricao: Termômetro marcando 34 °C
+- origem: https://commons.wikimedia.org/wiki/File:Termometro.JPG
+  temas:
+  - calor-seco
+  descricao: Termômetro
+- origem: https://commons.wikimedia.org/wiki/File:Céu_azul_pela_manhã_em_Paranaguá.jpg
+  temas:
+  - calor-seco
+  descricao: Céu azul sem nuvens
+- origem: https://commons.wikimedia.org/wiki/File:Sunny_Day_(229526709).jpeg
+  temas:
+  - calor-seco
+  descricao: Dia de sol forte
 - origem: https://commons.wikimedia.org/wiki/File:Upa_(4387655306).jpg
   temas:
   - saude

@@ -9,17 +9,6 @@
 # Temas: os de config/imagens.yaml, mais politica, empregos, cursos, eventos, cidade (foto geral
 # da cidade, com "cidade").
 imagens:
-- origem: https://commons.wikimedia.org/wiki/File:34_Celsius_recorded_on_Thermometer.jpg
-  temas:
-  - calor-seco
-  descricao: Termômetro marcando 34 °C
-  arquivo: static/imagens/banco/calor-seco/calor-seco-34-celsius-recorded-on-thermometer-jpg-b873be.jpg
-  autor: Doggo19292
-  atribuicao: ''
-  licenca: CC0
-  licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Termometro.JPG
   temas:
   - calor-seco
@@ -29,28 +18,6 @@ imagens:
   atribuicao: ''
   licenca: CC BY 3.0
   licenca_url: https://creativecommons.org/licenses/by/3.0
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:C%C3%A9u_azul_pela_manh%C3%A3_em_Paranagu%C3%A1.jpg
-  temas:
-  - calor-seco
-  descricao: Céu azul sem nuvens
-  arquivo: static/imagens/banco/calor-seco/calor-seco-c-u-azul-pela-manh-em-paranagu-jpg-9e311a.jpg
-  autor: Derick Willi
-  atribuicao: ''
-  licenca: CC BY-SA 3.0
-  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
-  acervo: Wikimedia Commons
-  alterada: recortada e reduzida
-- origem: https://commons.wikimedia.org/wiki/File:Sunny_Day_(229526709).jpeg
-  temas:
-  - calor-seco
-  descricao: Dia de sol forte
-  arquivo: static/imagens/banco/calor-seco/calor-seco-sunny-day-229526709-jpeg-94cadd.jpg
-  autor: Dan Dan
-  atribuicao: ''
-  licenca: CC0
-  licenca_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Upa_(4387655306).jpg

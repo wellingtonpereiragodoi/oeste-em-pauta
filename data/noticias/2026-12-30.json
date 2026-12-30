@@ -1,5 +1,50 @@
 [
   {
+    "id": "45fdc6c66750",
+    "titulo": "Shopping Tamboré reúne parque inflável, kart e lazer gratuito nas férias",
+    "link": "https://jornaldebarueri.com.br/lazer/ferias-shopping-tambore-2027",
+    "resumo": "Jump Folia e Omni Arena integram a programação a partir de 8 de janeiro; confira preços, horários e regras das atrações",
+    "fonte": "Jornal de Barueri",
+    "fonte_id": "jornal-barueri",
+    "cidades": [
+      "Barueri"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-30T16:47:46-03:00",
+    "imagem": "https://api.cattive.com/storage/v1/object/public/news_assets/jb/62bo51xd3c5_1798660015428.webp",
+    "coletado_em": "2026-12-30T18:41:15-03:00"
+  },
+  {
+    "id": "778409a79695",
+    "titulo": "Copa sp de futebol junior cidade recebe jogos de dois grupos no estadio municipal",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/copa-sp-de-futebol-junior-cidade-recebe-jogos-de-dois-grupos-no-estadio-municipal",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22739170",
+    "coletado_em": "2026-12-30T18:41:15-03:00"
+  },
+  {
+    "id": "6f108db5d8ae",
+    "titulo": "Onda de calor atinge toda a regiao e requer cuidados especiais com a saude",
+    "link": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/noticia/detalhe-noticia/onda-de-calor-atinge-toda-a-regiao-e-requer-cuidados-especiais-com-a-saude",
+    "resumo": "",
+    "fonte": "Prefeitura de Santana de Parnaíba",
+    "fonte_id": "pref-santana-de-parnaiba",
+    "cidades": [
+      "Santana de Parnaíba"
+    ],
+    "editoria": "geral",
+    "publicado_em": null,
+    "imagem": "https://prefeitura.santanadeparnaiba.sp.gov.br/Plataforma/Home/ImagemArquivo/22739245",
+    "coletado_em": "2026-12-30T18:41:15-03:00"
+  },
+  {
     "id": "9bb2900a10ea",
     "titulo": "Angry Birds 3 estreia nos cinemas de Barueri e região",
     "link": "https://girosa.com.br/angry-birds-3-estreia-nos-cinemas-barueri-e-regiao/",

@@ -1,6 +1,6 @@
 ---
 titulo: "Vagas de emprego em Barueri são abertas de 4 a 8 de janeiro"
-chamada: "Candidatos podem se inscrever pelo app Carteira de Trabalho Digital e concorrer a oportunidades com diferentes salários"
+chamada: "Inscrições pelo app Carteira de Trabalho Digital, com apoio presencial na Casa do Trabalhador"
 linha_fina: "A Casa do Trabalhador orienta presencialmente e oferece apoio para quem tem dúvidas sobre a inscrição"
 data: 2026-12-30
 editoria: "Empregos"
@@ -20,11 +20,11 @@ As inscrições são feitas pelo aplicativo gratuito Carteira de Trabalho Digita
 
 Após escolher a vaga, o candidato clica em “Candidatar‑se”, e a inscrição é enviada automaticamente à empresa ou ao Sine, podendo ser acompanhada pelo próprio aplicativo.
 
-Para quem precisar de ajuda, a Casa do Trabalhador, no Setor Amarelo do Ganha Tempo Municipal, Av. Henriqueta Mendes Guerra, 550, Jardim São Pedro, oferece atendimento presencial; o telefone de contato é (11) 4199‑1290.
+Para quem precisar de ajuda, a Casa do Trabalhador, no Setor Amarelo do Ganha Tempo Municipal, Av. Henriqueta Mendes Guerra, 550, oferece atendimento presencial; o telefone de contato é (11) 4199‑1290.
 
 ### Serviço
 
 - Período de inscrições: 4 a 8 de janeiro
-- Local de apoio presencial: Casa do Trabalhador, Av. Henriqueta Mendes Guerra, 550, Jardim São Pedro
+- Local de apoio presencial: Casa do Trabalhador, Av. Henriqueta Mendes Guerra, 550
 - Telefone: (11) 4199-1290
 - Inscrições via aplicativo Carteira de Trabalho Digital (Android/iOS)

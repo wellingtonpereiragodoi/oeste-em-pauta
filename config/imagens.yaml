@@ -65,6 +65,12 @@ temas:
   educacao: [escola, escolas, aluno, alunos, estudante, estudantes, professor, professores, educacao, creche, creches,
              matricula, matriculas, rematricula, ensino, aulas, material escolar, uniforme escolar]
   artesanato: [artesanato, artesas, artesaos, croche, trico, bordado, bordados, tear]
+  # 30/12/2026: comédia em teatro saiu com foto de biblioteca; estreia de filme saiu com foto de teatro;
+  # alistamento militar sem foto do tema; férias no Shopping Tamboré saiu com foto de centro de eventos
+  teatro: [teatro, teatros, espetaculo, espetaculos, comedia, monologo, peca teatral, stand-up]
+  cinema: [cinema, cinemas, filme, filmes, em cartaz, estreia nos cinemas, sala de cinema]
+  militar: [alistamento, alistamento militar, servico militar, junta militar, junta de servico militar, reservista, tiro de guerra, exercito]
+  shopping: [shopping, shoppings, shopping center]
   # 25/12/2026: "Teatros de Osasco e Barueri" não reconhecia o plural
   cultura: [biblioteca, teatro, teatros, cultura, cultural, museu, livro, livros, leitura, exposicao, cinema, musica, orquestra, danca]
   social: [assistencia social, cras, creas, cadastro unico, cadunico, bolsa familia, cesta basica, idoso, idosos,

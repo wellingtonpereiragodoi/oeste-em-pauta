@@ -592,6 +592,7 @@ imagens:
   atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Teatro_Municipal_de_Sabar%C3%A1_-_palco.jpg
   temas:
+  - teatro
   - cultura
   - eventos
   descricao: Plateia e palco de teatro municipal
@@ -604,6 +605,7 @@ imagens:
   atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Palco_do_Teatro_Arthur_Azevedo.jpg
   temas:
+  - teatro
   - cultura
   - eventos
   descricao: Palco de teatro
@@ -616,6 +618,7 @@ imagens:
   atribuicao: ''
 - origem: https://commons.wikimedia.org/wiki/File:Plateia_e_palco_do_Teatro_Arthur_Azevedo.jpg
   temas:
+  - teatro
   - cultura
   - eventos
   descricao: Plateia e palco de teatro
@@ -2155,3 +2158,31 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:Sala_de_cine.jpg
+  temas:
+  - cinema
+  descricao: Sala de cinema
+- origem: https://commons.wikimedia.org/wiki/File:CineSala_-_01.jpg
+  temas:
+  - cinema
+  descricao: Poltronas de sala de cinema
+- origem: https://commons.wikimedia.org/wiki/File:Cinema_Seats_I_(51830912465).jpg
+  temas:
+  - cinema
+  descricao: Poltronas de cinema
+- origem: https://commons.wikimedia.org/wiki/File:Quartel_do_Segundo_Batalh%C3%A3o_de_Guardas_24.jpg
+  temas:
+  - militar
+  descricao: Quartel do Exército em São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:Quartel_General_do_Ex%C3%A9rcito_Brasileiro.jpg
+  temas:
+  - militar
+  descricao: Quartel-General do Exército Brasileiro
+- origem: https://commons.wikimedia.org/wiki/File:Interior_do_Rio_Sul_Shopping_(2).jpg
+  temas:
+  - shopping
+  descricao: Interior de shopping center
+- origem: https://commons.wikimedia.org/wiki/File:Vista_interior_do_Shopping_Vale_do_A%C3%A7o,_Ipatinga_MG.JPG
+  temas:
+  - shopping
+  descricao: Interior de shopping center

@@ -1,4 +1,4 @@
-**Assunto:** Destaques do dia na Grande SP Oeste: saúde, cultura e lazer
+**Assunto:** Destaques do dia na Grande SP Oeste: saúde, cursos e lazer
 
 Olá! Acompanhe o resumo com as principais informações desta quinta-feira para terminar o ano bem informado. Confira novidades em serviços municipais, capacitação profissional e opções de entretenimento na região.
 
@@ -10,13 +10,12 @@ Olá! Acompanhe o resumo com as principais informações desta quinta-feira para
 
 ## Eventos
 
-- **Zoo São Paulo e Simba Safari oferecem desconto na promoção de Ano Novo** — Nos dias 31 de dezembro e 1º de janeiro, ingressos para o Zoo São Paulo e Simba Safari custam R$ 49,90. A campanha especial de Réveillon garante 65% de desconto nas entradas. *Fonte: [Jornal Digital da Região Oeste](https://jornaldigitaldaregiaooeste.com.br/zoo-sao-paulo-e-simba-safari-oferecem-ingressos-a-r-4990-em-promocao-de-ano-novo/)*
-- **Pedro Cardoso traz comédia para Barueri e Osasco em janeiro** (Barueri, Osasco) — O ator Pedro Cardoso apresenta seu espetáculo autoral de comédia em Barueri e Osasco nos dias 23 e 24 de janeiro. A peça estreou na capital em 2023. *Fonte: [Giro S/A](https://girosa.com.br/pedro-cardoso-barueri-e-osasco-em-23-e-24-de-janeiro/)*
+- **Zoo São Paulo e Simba Safari oferecem desconto na promoção de Ano Novo** — Nos dias 31 de dezembro e 1º de janeiro, ingressos para o Zoo São Paulo e Simba Safari custam R$ 49,90 cada. A campanha especial de Réveillon garante 65% de desconto nas entradas. *Fonte: [Jornal Digital da Região Oeste](https://jornaldigitaldaregiaooeste.com.br/zoo-sao-paulo-e-simba-safari-oferecem-ingressos-a-r-4990-em-promocao-de-ano-novo/)*
 
 ## Geral
 
 - **Cajamar passa a exigir CPF para atendimentos na rede de saúde** (Cajamar) — A partir de 4 de janeiro de 2027, o documento de CPF será obrigatório nas unidades de saúde de Cajamar. Atendimentos de urgência continuam garantidos mesmo sem a apresentação do documento. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/29/cpf-passa-a-ser-obrigatorio-para-atendimento-na-rede-municipal-de-saude-de-cajamar-a-partir-de-janeiro-de-2027/)*
-- **Cajamar é contemplada com Selo FNAS pelo segundo ano consecutivo** (Cajamar) — O município de Cajamar conquistou novamente a certificação nacional do Selo FNAS. A premiação destaca a qualidade da gestão de recursos públicos aplicados na Assistência Social. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/31/cajamar-conquista-selo-fnas-pelo-segundo-ano-consecutivo/)*
+- **Cajamar é contemplada com Selo FNAS pelo segundo ano consecutivo** (Cajamar) — O município de Cajamar recebeu novamente o Selo FNAS, concedido pelo governo federal. O selo avalia a gestão do orçamento e a execução dos recursos da Assistência Social. *Fonte: [Prefeitura de Cajamar](https://cajamar.sp.gov.br/noticias/2026/12/31/cajamar-conquista-selo-fnas-pelo-segundo-ano-consecutivo/)*
 
 ---
 Leia no site: https://oesteempauta.com/posts/2026-12-31.html

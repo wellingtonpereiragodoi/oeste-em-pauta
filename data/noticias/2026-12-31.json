@@ -1,5 +1,61 @@
 [
   {
+    "id": "737b43b652be",
+    "titulo": "Pedro Cardoso traz comédia para Barueri e Osasco em 23 e 24 de janeiro",
+    "link": "https://girosa.com.br/pedro-cardoso-barueri-e-osasco-em-23-e-24-de-janeiro/",
+    "resumo": "O show foi criado, escrito e roteirizado por Pedro Cardoso. A peça estreou sua primeira temporada em São Paulo, em 2023; veja mais detalhes",
+    "fonte": "Giro S/A",
+    "fonte_id": "giro-sa",
+    "cidades": [
+      "Barueri",
+      "Osasco"
+    ],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-31T14:06:00-03:00",
+    "imagem": "https://girosa.com.br/wp-content/uploads/2026/12/pedro-cardoso-o-recem-nascido-1.jpg",
+    "coletado_em": "2026-12-31T18:41:16-03:00"
+  },
+  {
+    "id": "55f1cad06a45",
+    "titulo": "Zoo São Paulo e Simba Safari oferecem ingressos a R$ 49,90 em promoção de Ano Novo",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/zoo-sao-paulo-e-simba-safari-oferecem-ingressos-a-r-4990-em-promocao-de-ano-novo/",
+    "resumo": "Campanha válida nos dias 31 de dezembro e 1º de janeiro concede 65% de desconto e oferece o menor preço do ano O Zoo São Paulo e o Simba Safari prepararam uma promoção especial de Ano Novo nos dias 31 de dezembro e 1º de janeiro. Durante os dois dias, os ingressos para cada atração […] A postagem Zoo São Paulo e Simba Safari oferecem ingressos a R$ 49,90 em promoção de Ano Novo apareceu primeiro…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-31T14:35:52-03:00",
+    "coletado_em": "2026-12-31T18:41:16-03:00"
+  },
+  {
+    "id": "f5d5f352f566",
+    "titulo": "Cajamar conquista Selo FNAS pelo segundo ano consecutivo",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/31/cajamar-conquista-selo-fnas-pelo-segundo-ano-consecutivo/",
+    "resumo": "Reconhecimento nacional destaca a qualidade da gestão dos recursos públicos destinados à Assistência Social no município",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-31T15:15:00-03:00",
+    "coletado_em": "2026-12-31T18:41:16-03:00"
+  },
+  {
+    "id": "35296b1d44fc",
+    "titulo": "CPF passa a ser obrigatório para atendimento na rede municipal de saúde de Cajamar a partir de janeiro de 2027",
+    "link": "https://cajamar.sp.gov.br/noticias/2026/12/29/cpf-passa-a-ser-obrigatorio-para-atendimento-na-rede-municipal-de-saude-de-cajamar-a-partir-de-janeiro-de-2027/",
+    "resumo": "Medida entra em vigor no dia 4 de janeiro e segue lei federal que unifica o cadastro dos cidadãos no SUS; atendimento segue garantido para casos de urgência e grupos específicos sem o documento",
+    "fonte": "Prefeitura de Cajamar",
+    "fonte_id": "pref-cajamar",
+    "cidades": [
+      "Cajamar"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-29T15:14:38-03:00",
+    "coletado_em": "2026-12-31T18:41:16-03:00"
+  },
+  {
     "id": "b501d24c7697",
     "titulo": "Agenda Viva SP: Plataforma cultural do governo ultrapassa 780 mil acessos com benefícios e gratuidade",
     "link": "https://jornaldigitaldaregiaooeste.com.br/agenda-viva-sp-plataforma-cultural-do-governo-ultrapassa-780-mil-acessos-com-beneficios-e-gratuidade/",

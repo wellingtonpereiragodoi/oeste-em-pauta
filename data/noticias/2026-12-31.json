@@ -1,0 +1,73 @@
+[
+  {
+    "id": "3e69727d5935",
+    "titulo": "Trampolim está com 500 vagas abertas em cursos profissionalizantes gratuitos Oportunidades são para as áreas de administração, comunicação, logística e vendas; inscrições vão até o dia 10 de janeiro 23/12/2026",
+    "link": "https://www.desenvolvimentoeconomico.sp.gov.br/DesenvolvimentoEconomico/noticias/trampolim+esta+com+500+vagas+abertas+em+cursos+profissionalizantes+gratuitos",
+    "resumo": "",
+    "fonte": "Secretaria de Desenvolvimento Econômico SP",
+    "fonte_id": "sde-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": null,
+    "imagem": "https://www.desenvolvimentoeconomico.sp.gov.br/wcm/connect/492b7ff0-e1b3-4645-8e97-292108c343cd/Noticia_padrao_preto.jpeg?MOD=AJPERES&CACHEID=ROOTWORKSPACE-492b7ff0-e1b3-4645-8e97-292108c343cd-qazQBmH",
+    "coletado_em": "2026-12-31T00:42:44-03:00"
+  },
+  {
+    "id": "c641942ae89a",
+    "titulo": "Aviso de Onda de Calor. Severidade Grau: Grande Perigo",
+    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56934",
+    "resumo": "Status Alert Evento Onda de Calor Severidade Grande Perigo Início 2026-12-27 08:45:00.0 Fim 2027-01-02 23:59:00.0 Descrição INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. Área Aviso para as Áreas: Centro Goiano, Triângulo Mineiro/Alto Paranaíba, Leste Goiano, Central Mineira, Centro Sul Baiano, Zona da Mata, Sul…",
+    "fonte": "INMET (alertas de tempo)",
+    "fonte_id": "inmet-alertas",
+    "cidades": [
+      "Grande SP"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-27T05:45:00-03:00",
+    "coletado_em": "2026-12-31T00:42:44-03:00",
+    "outras_fontes": [
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56908"
+      }
+    ]
+  },
+  {
+    "id": "d282334d468c",
+    "titulo": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
+    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56886",
+    "resumo": "Status Alert Evento Tempestade Severidade Perigo Potencial Início 2026-12-28 00:00:00.0 Fim 2026-12-28 23:59:00.0 Descrição INMET publica aviso iniciando em: 28/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos. Área Aviso para as…",
+    "fonte": "INMET (alertas de tempo)",
+    "fonte_id": "inmet-alertas",
+    "cidades": [
+      "Grande SP"
+    ],
+    "editoria": "geral",
+    "publicado_em": "2026-12-27T21:00:00-03:00",
+    "coletado_em": "2026-12-31T00:42:44-03:00",
+    "outras_fontes": [
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56877"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56869"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56868"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56863"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56838"
+      }
+    ]
+  }
+]

@@ -31,6 +31,9 @@ temas:
   natal: [natal, natalino, natalina, papai noel, luzes de natal, arvore de natal, reveillon, fim de ano]
   # 29/12/2026: alerta de calor (Barueri) saiu com viaturas da Defesa Civil e baixa umidade (INMET) sem foto
   calor-seco: [calor, calor severo, calor extremo, calor intenso, onda de calor, altas temperaturas, alta temperatura, baixa umidade, umidade do ar, tempo seco, termometro, termometros]
+  # 31/12/2026: cursos de Libras e TEA saíram com foto de UPA; promoção do Zoo SP com foto de teatro
+  inclusao: [libras, lingua de sinais, lingua brasileira de sinais, escola da inclusao, pessoa com deficiencia, pessoas com deficiencia]
+  zoologico: [zoo, zoologico, zoologicos, simba safari, safari]
   saude: [upa, ubs, saude, vacina, vacinacao, vacinas, imunizacao, hospital, samu, hiperbarica, oftalmologico, oftalmologica, oftalmologia, fisioterapia, reabilitacao, medico, medicos, medica,
           consulta, consultas, dengue, covid, covid-19, gripe, pronto atendimento, pronto-socorro, posto de saude,
           exame, exames, mamografia, odontologico, dentista, sus, cirurgia, cirurgias, enfermagem, farmacia,
@@ -73,7 +76,8 @@ temas:
   shopping: [shopping, shoppings, shopping center]
   # 25/12/2026: "Teatros de Osasco e Barueri" não reconhecia o plural
   cultura: [biblioteca, teatro, teatros, cultura, cultural, museu, livro, livros, leitura, exposicao, cinema, musica, orquestra, danca]
-  social: [assistencia social, cras, creas, cadastro unico, cadunico, bolsa familia, cesta basica, idoso, idosos,
+  # 31/12/2026: Selo FNAS de Cajamar saiu com foto genérica da cidade
+  social: [selo fnas, fnas, suas, assistencia social, cras, creas, cadastro unico, cadunico, bolsa familia, cesta basica, idoso, idosos,
            terceira idade, vulnerabilidade, situacao de rua, fundo social, solidario, solidaria, doacao, doacoes, agasalho]
   consumidor: [procon, consumidor, consumidores]
   habitacao: [moradia, moradias, habitacao, habitacional, casas populares, cdhu, regularizacao fundiaria, apartamentos]
@@ -90,6 +94,7 @@ tema_reserva:
   corrida: esporte
   intercambio: cursos
   artesanato: cultura
+  inclusao: cursos
 
 # Sem tema no título: usa o da editoria (slug da editoria → tema)
 tema_por_editoria:

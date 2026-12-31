@@ -2213,3 +2213,19 @@ imagens:
   licenca_url: https://creativecommons.org/licenses/by/3.0
   acervo: Wikimedia Commons
   alterada: recortada e reduzida
+- origem: https://commons.wikimedia.org/wiki/File:Flamingos_e_Marrecos_-_Zool%C3%B3gico_de_S%C3%A3o_Paulo_-_panoramio.jpg
+  temas:
+  - zoologico
+  descricao: Flamingos no Zoológico de São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:Parque_Zool%C3%B3gico_de_S%C3%A3o_Paulo_-_Sao_Paulo_Zoo_-_Arara-Piranga,_Aracanga,_Arara-Macau,_Macau_-_Scarlet_Macaw_(11539962083).jpg
+  temas:
+  - zoologico
+  descricao: Arara-vermelha no Zoológico de São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:Parque_Zool%C3%B3gico_de_S%C3%A3o_Paulo_-_Sao_Paulo_Zoo_-_Dromed%C3%A1rio_-_Dromedary_(11540165536).jpg
+  temas:
+  - zoologico
+  descricao: Dromedário no Zoológico de São Paulo
+- origem: https://commons.wikimedia.org/wiki/File:CRAS_Lomba_do_Pinheiro.jpg
+  temas:
+  - social
+  descricao: Fachada de Centro de Referência de Assistência Social (CRAS)

@@ -2217,15 +2217,43 @@ imagens:
   temas:
   - zoologico
   descricao: Flamingos no Zoológico de São Paulo
+  arquivo: static/imagens/banco/zoologico/zoologico-flamingos-e-marrecos-zool-gico-de-s-o-pa-20f6ff.jpg
+  autor: MARCO AURÉLIO ESPARZ…
+  atribuicao: MARCO AURÉLIO ESPARZ…
+  licenca: CC BY-SA 3.0
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Parque_Zool%C3%B3gico_de_S%C3%A3o_Paulo_-_Sao_Paulo_Zoo_-_Arara-Piranga,_Aracanga,_Arara-Macau,_Macau_-_Scarlet_Macaw_(11539962083).jpg
   temas:
   - zoologico
   descricao: Arara-vermelha no Zoológico de São Paulo
+  arquivo: static/imagens/banco/zoologico/zoologico-parque-zool-gico-de-s-o-paulo-sao-paulo-bf5dcb.jpg
+  autor: Deni Williams from São Paulo, Brasil
+  atribuicao: ''
+  licenca: CC BY 2.0
+  licenca_url: https://creativecommons.org/licenses/by/2.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:Parque_Zool%C3%B3gico_de_S%C3%A3o_Paulo_-_Sao_Paulo_Zoo_-_Dromed%C3%A1rio_-_Dromedary_(11540165536).jpg
   temas:
   - zoologico
   descricao: Dromedário no Zoológico de São Paulo
+  arquivo: static/imagens/banco/zoologico/zoologico-parque-zool-gico-de-s-o-paulo-sao-paulo-7824ae.jpg
+  autor: Deni Williams from São Paulo, Brasil
+  atribuicao: ''
+  licenca: CC BY 2.0
+  licenca_url: https://creativecommons.org/licenses/by/2.0
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida
 - origem: https://commons.wikimedia.org/wiki/File:CRAS_Lomba_do_Pinheiro.jpg
   temas:
   - social
   descricao: Fachada de Centro de Referência de Assistência Social (CRAS)
+  arquivo: static/imagens/banco/social/social-cras-lomba-do-pinheiro-jpg-b59086.jpg
+  autor: Paulo rsmenezes
+  atribuicao: Paulo RS Menezes
+  licenca: CC BY-SA 3.0 br
+  licenca_url: https://creativecommons.org/licenses/by-sa/3.0/br/deed.en
+  acervo: Wikimedia Commons
+  alterada: recortada e reduzida

@@ -1,5 +1,31 @@
 [
   {
+    "id": "b501d24c7697",
+    "titulo": "Agenda Viva SP: Plataforma cultural do governo ultrapassa 780 mil acessos com benefícios e gratuidade",
+    "link": "https://jornaldigitaldaregiaooeste.com.br/agenda-viva-sp-plataforma-cultural-do-governo-ultrapassa-780-mil-acessos-com-beneficios-e-gratuidade/",
+    "resumo": "A busca por exposições, shows, espetáculos e festivais em território paulista ganhou um aliado tecnológico expressivo. Desenvolvida pelo Governo de São Paulo, por intermédio da Secretaria da Cultura, Economia e Indústria Criativas, a <b>Agenda Viva SP</b> consolida-se como o principal polo digital de difusão artística do estado, acumulando mais de 780 mil acessos em seu […] A postagem Agenda Viva…",
+    "fonte": "Jornal Digital da Região Oeste",
+    "fonte_id": "jornal-digital-regiao-oeste",
+    "cidades": [],
+    "editoria": "eventos",
+    "publicado_em": "2026-12-31T09:32:51-03:00",
+    "coletado_em": "2026-12-31T14:12:40-03:00"
+  },
+  {
+    "id": "992ed10fc687",
+    "titulo": "Escola da Inclusão capacita mais de 50 mil pessoas em cursos como de Libras e TEA",
+    "link": "https://www.agenciasp.sp.gov.br/social/escola-da-inclusao-capacita-mais-de-50-mil-pessoas-em-cursos-como-de-libras-e-tea/",
+    "resumo": "Iniciativa da SEDPcD amplia o acesso à formação gratuita, promove a conscientização sobre a deficiência e prepara cidadãos para contribuir com uma sociedade mais acessível e inclusiva",
+    "fonte": "Agência SP (Governo do Estado)",
+    "fonte_id": "agencia-sp",
+    "cidades": [
+      "Estado de SP"
+    ],
+    "editoria": "cursos",
+    "publicado_em": "2026-12-31T07:28:00-03:00",
+    "coletado_em": "2026-12-31T14:12:40-03:00"
+  },
+  {
     "id": "3e69727d5935",
     "titulo": "Trampolim está com 500 vagas abertas em cursos profissionalizantes gratuitos Oportunidades são para as áreas de administração, comunicação, logística e vendas; inscrições vão até o dia 10 de janeiro 23/12/2026",
     "link": "https://www.desenvolvimentoeconomico.sp.gov.br/DesenvolvimentoEconomico/noticias/trampolim+esta+com+500+vagas+abertas+em+cursos+profissionalizantes+gratuitos",
@@ -67,6 +93,18 @@
       {
         "fonte": "INMET (alertas de tempo)",
         "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56838"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56944"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56942"
+      },
+      {
+        "fonte": "INMET (alertas de tempo)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56938"
       }
     ]
   }

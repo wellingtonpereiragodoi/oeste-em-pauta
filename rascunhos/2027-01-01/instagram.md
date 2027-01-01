@@ -5,7 +5,7 @@
 1. RESUMO DO DIA
 1º de janeiro de 2027
 Guia de férias para crianças no estado de SP
-2. ESTADO DE SP — Roteiro de férias escolares reúne opções de lazer infantil como museus interativos e passeios em parques.
+2. ESTADO DE SP — Guia de férias sugere museus interativos como o Catavento, o Parque da Água Branca e passeios em Jundiaí, Indaiatuba e Ubatuba.
 3. Para ler mais detalhes e acompanhar as notícias da região, siga @oesteempauta2026 e acesse oesteempauta.com
 
 ## Legenda

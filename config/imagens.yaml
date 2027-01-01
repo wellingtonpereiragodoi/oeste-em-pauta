@@ -82,6 +82,8 @@ temas:
   consumidor: [procon, consumidor, consumidores]
   habitacao: [moradia, moradias, habitacao, habitacional, casas populares, cdhu, regularizacao fundiaria, apartamentos]
   tributos: [iptu, refis, imposto, impostos, divida ativa, nota fiscal, tributos, tributaria]
+  # 01/01/2027: guia de passeios para crianças nas férias saiu com foto de teatro (fica no fim: shopping, parque etc. vencem)
+  ferias: [ferias escolares, passeios para criancas, lazer infantil, museu interativo, museus interativos]
 
 # Temas genéricos demais: com cidade na notícia, a foto da cidade vem antes da foto do tema
 temas_depois_da_cidade: [politica]
